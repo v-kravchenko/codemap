@@ -1,5 +1,7 @@
 # codemap
 
+<img src="docs/assets/social-preview.png" alt="codemap: what an Android change affects, up to the screens, and how users reach them" width="100%">
+
 [![CI](https://github.com/v-kravchenko/codemap/actions/workflows/ci.yml/badge.svg)](https://github.com/v-kravchenko/codemap/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/v-kravchenko/codemap)](https://github.com/v-kravchenko/codemap/releases/latest)
 [![Coverage](https://codecov.io/gh/v-kravchenko/codemap/graph/badge.svg)](https://codecov.io/gh/v-kravchenko/codemap)
