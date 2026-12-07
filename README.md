@@ -6,12 +6,12 @@
 [![Go](https://img.shields.io/github/go-mod/go-version/v-kravchenko/codemap)](go.mod)
 [![License](https://img.shields.io/github/license/v-kravchenko/codemap)](LICENSE)
 
-The code map of an Android project, built from its compiled classes and resources: what a change
-affects (`impact`, `changes`), who uses a symbol (`used-by`, `uses`), how a user reaches a screen
-(`nav-path`), what a screen opens (`graph`). Every command has a stable `--json`.
+**What an Android change affects, up to the screens, and how users reach them.**
 
-`build` writes a binary snapshot of the map (what the CLI loads, mapped: ~50 ms a query) and walks
-who opens every screen. A full build of a large app (~35k classes) takes ~3 s.
+codemap reads the compiled classes, resources and manifests of an Android project and answers
+questions a code review, a QA plan or a CI job asks: which screens does this change touch, how does
+a user get to that screen, what does it open. One static binary, no Gradle plugin needed, answers
+in ~50 ms.
 
 ```
 $ codemap impact CartViewModel.total
@@ -33,10 +33,61 @@ Cheapest way to InfoDialog (launcher):
   -> InfoDialog
 ```
 
+`codemap graph MainActivity --to InfoDialog` draws the same way as a Mermaid flowchart, which GitHub
+and GitLab render in Markdown:
+
+```mermaid
+flowchart LR
+  n1(["MainActivity"])
+  n2["ViewsActivity"]
+  n3["ListFragment"]
+  n4["DetailFragment"]
+  n5["InfoDialog"]
+  n1 -->|"onCreate"| n2
+  n2 -->|"@navigation/views_graph"| n3
+  n3 -->|"onViewCreated"| n4
+  n4 -->|"onViewCreated"| n5
+```
+
+## Why codemap
+
+- **Impact up to the screens.** `impact` and `changes` follow calls, overrides, dependency injection,
+  resources and navigation from the changed code to the Activities, Fragments, dialogs and Compose
+  routes it reaches, with the path to each, and say whether the screen uses the code directly or
+  only through a shared opener or base class.
+- **How a user gets there.** `nav-path` finds the cheapest way to a screen from the launcher, a
+  push or a deep link; `graph` draws what a screen opens. Navigation XML, Navigation Compose
+  (typed and string routes), Navigation 3 and Intents are understood out of the box.
+- **Built for CI and agents.** Every command has a stable, versioned `--json`
+  ([docs/json.md](docs/json.md)); `changes --base origin/main` turns a merge request into the
+  screens to test, `crash` turns a stack trace, obfuscated too (R8 mapping), into the screens it ran for.
+- **Fast and self-contained.** A map of a large app (~35k classes, ~1600 screens) builds in ~3 s
+  from the classes Gradle already compiled; queries read a mapped snapshot and never start Gradle
+  or touch the network.
+- **Any project, no code changes.** What differs between projects (screen base classes,
+  navigation calls, the variant) lives in a `codemap.yml` and built-in presets.
+
+## Quick start
+
+```
+curl -fsSL https://raw.githubusercontent.com/v-kravchenko/codemap/main/install.sh | sh
+cd my-android-app
+./gradlew assembleDebug                # codemap reads the compiled classes
+codemap build                          # writes build/codemap/debug.snap
+codemap screens                        # the screens it found
+codemap impact CheckoutViewModel.submit # what a change to it reaches
+codemap changes --base origin/main     # the screens your branch touches
+```
+
+> [!NOTE]
+> codemap reads `.class` files, not sources: compile the variant first. A query warns when the map
+> is older than the sources or some modules were not compiled.
+
 ## Install
 
-On Linux or macOS, in CI too (`CODEMAP_VERSION=0.3.0` pins a release, `CODEMAP_INSTALL_DIR` changes
-the directory, default `~/.local/bin`, `CODEMAP_QUIET=1` keeps it to errors; the download is checked against the release's checksums):
+On Linux or macOS, in CI too (`CODEMAP_VERSION=0.15.2` pins a release, `CODEMAP_INSTALL_DIR`
+changes the directory, default `~/.local/bin`, `CODEMAP_QUIET=1` keeps it to errors; the download
+is checked against the release's checksums):
 
 ```
 curl -fsSL https://raw.githubusercontent.com/v-kravchenko/codemap/main/install.sh | sh
@@ -50,7 +101,8 @@ with Go:
 go install github.com/v-kravchenko/codemap/cmd/codemap@latest
 ```
 
-### In a project: codemapw and the build hook
+<details>
+<summary><b>In a project: codemapw and the build hook</b></summary>
 
 `codemap wrapper` writes four files to commit with the project: `codemapw` and `codemapw.cmd`,
 which download this release once (to `$CODEMAP_HOME`, default `~/.cache/codemap` or
@@ -61,11 +113,27 @@ build of the project keep the map fresh: the configuration writes the model (no 
 and a build that compiles a variant, even up to date, runs `codemapw build --variant` for it
 before it ends (a failure is a warning, `CODEMAP_SKIP=1` skips it). A stalled download is cut after
 two minutes, a failed one is not tried again by the hook for 15 minutes, and the build waits on codemap
-3 minutes at most (0018). After a pull, a build is all
+3 minutes at most (docs/decisions/0018). After a pull, a build is all
 a developer needs before `./codemapw screens`. `--version` picks another release, `--distribution-url` a mirror;
 keep `build/codemap` and `codemap.model.json` out of git.
 
-## Usage
+</details>
+
+## Commands
+
+| Command | Answers |
+|---|---|
+| `impact SYMBOL...` | what a change to classes, methods or fields reaches, up to the screens |
+| `changes` | the impact of a change: git against the base branch, a diff or a list of files |
+| `used-by SYMBOL...`, `uses SYMBOL` | what uses a symbol directly, and what it uses |
+| `nav-path SCREEN` | how a user gets to a screen: the cheapest way from an entry, and the branches |
+| `graph [SCREEN]` | what a screen opens, as a Mermaid flowchart; without a screen, the whole graph |
+| `screens [FILTER]` | the screens by kind, with their hosts, content and previews |
+| `find PATTERN` | classes, members, resources and routes whose name matches a regexp |
+| `crash [-\|FILE]` | where a stack trace ran, and the screens and components it ran for |
+| `diff` | what one map has and another has not: two variants, or two revisions |
+| `build`, `build --info` | build the map (skipped when nothing changed); what it holds |
+| `init`, `wrapper`, `config` | the project model, the wrapper and build hook, `codemap.yml` |
 
 ```
 codemap init [--gradle CMD]                        # once, and after build files change
@@ -77,6 +145,9 @@ codemap version                                    # the release, or dev for a b
 CODEMAP_TIMES=1 codemap build                      # time of each stage on stderr
 CODEMAP_PROFILE=/tmp/cpu.prof codemap impact X     # CPU profile of a build or a query
 ```
+
+<details>
+<summary><b>More on the commands</b></summary>
 
 `nav-path` shows the cheapest way to a screen; `--via SCREEN` a way through given screens, `--ways`
 one way through each screen that opens it, `--from SCREEN` a way from a screen the user is on,
@@ -115,7 +186,27 @@ and the other has not: two variants, or two revisions.
 check whether the map is older than the sources and warn of modules not compiled when it was built
 (`--strict`: exit with an error when the answer touches a changed file or modules are missing). `changes` needs git; nothing else does (`build` records HEAD when there is one).
 
-## Project model: codemap init
+</details>
+
+## How it compares
+
+- **Find Usages in Android Studio** answers one symbol at a time and stops at the call sites;
+  codemap follows the change on to the screens, for a whole diff at once, and runs in CI.
+- **Affected-module tools** (Gradle plugins that pick the modules to test) work at module level: a
+  change to a shared module marks every module that depends on it. codemap works at the level of methods and screens.
+- **Dependency-graph plugins** show how modules depend on each other; codemap shows how screens
+  open each other and what code each one runs.
+
+It is static analysis: reflection, deep links built at run time and code inside libraries are not
+followed, and one map holds one build variant. [docs/limitations.md](docs/limitations.md) lists
+what the map does not see or gets wrong.
+
+## Configuration
+
+Without a `codemap.yml`, codemap runs on the `android` and `nav2-compose` presets; [docs/config.md](docs/config.md) has every setting.
+
+<details>
+<summary><b>Project model: codemap init</b></summary>
 
 `codemap init [--gradle CMD]` runs Gradle once (`help` with `codemap.gradle`, configuration
 only, nothing compiled; `--gradle gw` or `$CODEMAP_GRADLE` for another launcher) and writes
@@ -127,7 +218,10 @@ gradle.properties, included builds) changed since `init`. Without it the modules
 walking the tree for `build.class_dirs`. The build hook (`codemap wrapper`) writes the model on
 each configuration instead, and `build` takes it over when it is newer than the build files.
 
-## Settings: codemap.yml
+</details>
+
+<details>
+<summary><b>Settings: codemap.yml and presets</b></summary>
 
 `codemap.yml` at the root (next to `settings.gradle`) holds what is particular to the project: the
 variant, the class directories, the screen base classes, the navigation calls, the nav-path costs.
@@ -166,6 +260,8 @@ a URI at run time do not count. `navigation.string_routes`: a route is the strin
 left out; a route kept in a variable or passed as `Any` is not seen. `navigation.graph`: a nested
 graph from its start route and its own route; opening the graph opens the start route.
 
+</details>
+
 ## Documentation
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): the parts, the data flow, the rules of the walks, invariants
@@ -174,21 +270,14 @@ graph from its start route and its own route; opening the graph opens the start 
 - [docs/limitations.md](docs/limitations.md): what the map does not see or gets wrong
 - [docs/decisions](docs/decisions): why it is built this way (ADRs)
 - [ROADMAP.md](ROADMAP.md): what is planned
-- [AGENTS.md](AGENTS.md): how to work on the code
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release
-- [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md): issues, pull requests, reporting a vulnerability
 
-## Checks
+## Contributing
 
-```
-go vet ./... && go test ./...
-```
+Issues and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) has the checks and the
+rules, [AGENTS.md](AGENTS.md) how the code is laid out, [SECURITY.md](SECURITY.md) how to report a
+vulnerability. This project follows a [Code of Conduct](CODE_OF_CONDUCT.md).
 
-`internal/build/navigation_test.go` builds the map of `testdata/navapp`, an app with one screen set per navigation
-preset and one of fragments in an XML navigation graph (an `<action>`, a nested graph, a dialog, an
-Activity started with an Intent); `testdata/navapp/update.sh` compiles it into `classes.zip` (Android SDK, Gradle).
+## License
 
-`cmd/codemap/golden_test.go` runs the CLI on the fixture and compares the `--json` of each call in `goldenCalls`
-(without `meta`) with `testdata/golden`. The impact calls are the precision rules of the walk, one
-scenario each in `testdata/navapp/app/src/main/java/navapp/impact`. A change that means to change
-an answer rewrites the files with `go test -run TestGolden -update`; the diff is part of the review.
+[Apache License 2.0](LICENSE)
