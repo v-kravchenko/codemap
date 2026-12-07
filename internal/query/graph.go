@@ -67,7 +67,8 @@ type Graph struct {
 	previews          map[int32][]int32         // screen -> the previews drawing its own composables (ScreenRelated)
 	callVia           map[int32]map[int32]int32 // callee -> caller -> class the call names
 	diGlue            map[int32]bool
-	shown             []bool // by file id: the files of the nodes an answer names or walks
+	diModules         map[int32]bool // the hand-written ones among diGlue: a class with a DI annotation
+	shown             []bool         // by file id: the files of the nodes an answer names or walks
 
 	supCache                   map[int32]map[int32]bool
 	children                   map[int32][]int32
@@ -106,7 +107,7 @@ func NewGraph(m *snapshot.Map, root string) *Graph {
 	g := &Graph{m: m, root: root, classByName: m.ClassIndex(), supRows: m.SuperRows(),
 		filePath: map[int32]string{}, fileID: map[string]int32{}, screens: map[int32][]ScreenRow{},
 		screenTops: map[int32]bool{}, components: map[int32]string{}, routeOf: map[int32]int32{}, routeContentNames: map[string]int32{},
-		callVia: map[int32]map[int32]int32{}, diGlue: map[int32]bool{},
+		callVia: map[int32]map[int32]int32{}, diGlue: map[int32]bool{}, diModules: map[int32]bool{},
 		supCache: map[int32]map[int32]bool{}, viewmodels: map[int32]bool{}}
 	n := m.Nodes()
 	g.labels, g.qualifieds, g.callers = make([]string, n), make([]string, n), make([]int32, n)
@@ -194,6 +195,7 @@ func NewGraph(m *snapshot.Map, root string) *Graph {
 	for i := range m.Annotation.Node {
 		if diAnnotations[m.Annotation.Name.At(i)] {
 			g.diGlue[m.Index(m.Annotation.Node[i])] = true
+			g.diModules[m.Index(m.Annotation.Node[i])] = true
 		}
 	}
 	return g

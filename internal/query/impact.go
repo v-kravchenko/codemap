@@ -640,6 +640,13 @@ func (wk *walker) visit(key Key) {
 		return
 	}
 	if g.diGlue[top] && s.depth > 0 {
+		// a hand-written module may register a route's content (a tab of a multibound graph): the
+		// content is the route's screen, the module's own code stays glue
+		if g.diModules[top] {
+			if route := g.routeContaining(nid); route >= 0 {
+				wk.push(plainKey(route, modeWhole), s.depth, &key, "route content")
+			}
+		}
 		return
 	}
 	if wk.maxDepth >= 0 && s.depth >= wk.maxDepth {

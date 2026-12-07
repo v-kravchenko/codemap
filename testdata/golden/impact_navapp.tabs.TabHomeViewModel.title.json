@@ -1,0 +1,109 @@
+{
+  "schema_version": "5.0.0",
+  "command": "impact",
+  "changed": [
+    {
+      "symbol": "navapp.tabs.TabHomeViewModel.title",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:46"
+    }
+  ],
+  "affected": [
+    {
+      "symbol": "navapp.tabs.TabsKt.TabHomeScreen$lambda$1",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:52",
+      "depth": 1,
+      "path": [
+        "navapp.tabs.TabHomeViewModel.title",
+        "navapp.tabs.TabsKt.TabHomeScreen$lambda$1"
+      ]
+    },
+    {
+      "symbol": "navapp.tabs.TabsKt.TabHomeScreen",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:50",
+      "depth": 2,
+      "path": [
+        "navapp.tabs.TabHomeViewModel.title",
+        "navapp.tabs.TabsKt.TabHomeScreen$lambda$1",
+        "navapp.tabs.TabsKt.TabHomeScreen"
+      ]
+    },
+    {
+      "symbol": "navapp.tabs.TabsKt.TabHomeScreen$lambda$2",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt",
+      "depth": 3,
+      "path": [
+        "navapp.tabs.TabHomeViewModel.title",
+        "navapp.tabs.TabsKt.TabHomeScreen$lambda$1",
+        "navapp.tabs.TabsKt.TabHomeScreen",
+        "navapp.tabs.TabsKt.TabHomeScreen$lambda$2"
+      ]
+    },
+    {
+      "symbol": "navapp.tabs.TabsModule.provideHomeTab$lambda$0$0",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:41",
+      "depth": 3,
+      "path": [
+        "navapp.tabs.TabHomeViewModel.title",
+        "navapp.tabs.TabsKt.TabHomeScreen$lambda$1",
+        "navapp.tabs.TabsKt.TabHomeScreen",
+        "navapp.tabs.TabsModule.provideHomeTab$lambda$0$0"
+      ]
+    },
+    {
+      "symbol": "route TabHome",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt",
+      "depth": 3,
+      "path": [
+        "navapp.tabs.TabHomeViewModel.title",
+        "navapp.tabs.TabsKt.TabHomeScreen$lambda$1",
+        "navapp.tabs.TabsKt.TabHomeScreen",
+        "navapp.tabs.TabsModule.provideHomeTab$lambda$0$0",
+        "route TabHome"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "kind": "route",
+      "name": "TabHome",
+      "target": "navapp.tabs.TabHome",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt",
+      "host": null,
+      "hosts": [],
+      "depth": 3,
+      "via": "direct",
+      "opened_from": [],
+      "previews": [],
+      "path": [
+        "navapp.tabs.TabHomeViewModel.title",
+        "navapp.tabs.TabsKt.TabHomeScreen$lambda$1",
+        "navapp.tabs.TabsKt.TabHomeScreen",
+        "navapp.tabs.TabsModule.provideHomeTab$lambda$0$0",
+        "route TabHome"
+      ]
+    }
+  ],
+  "components": [],
+  "hidden": {},
+  "modules": {
+    "app": 6
+  },
+  "packages": {
+    "navapp.tabs": 5
+  },
+  "not_covered": [],
+  "warnings": []
+}

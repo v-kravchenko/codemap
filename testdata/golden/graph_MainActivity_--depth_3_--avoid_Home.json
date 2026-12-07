@@ -12,7 +12,7 @@
       "name": "MainActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/MainActivity.kt:14",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
       "host": null,
       "hosts": [],
       "content": [
@@ -20,6 +20,7 @@
         "Nav3WhenAppKt.Nav3WhenApp()",
         "SectionsAppKt.SectionsApp()",
         "StringAppKt.StringApp()",
+        "TabsKt.TabsApp()",
         "TypedAppKt.TypedApp()"
       ],
       "previews": [],
@@ -30,7 +31,7 @@
       "name": "MainActivity: SectionsAppKt.SectionsApp",
       "kind": "action",
       "module": "app",
-      "location": "app/src/main/java/navapp/MainActivity.kt:14",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
       "host": null,
       "hosts": [],
       "content": [],
@@ -138,6 +139,20 @@
       "debug": false
     },
     {
+      "id": "navapp.tabs.TabHome",
+      "name": "TabHome",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt",
+      "host": null,
+      "hosts": [],
+      "content": [
+        "TabsKt.TabHomeScreen()"
+      ],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.views.ViewsActivity",
       "name": "ViewsActivity",
       "kind": "activity",
@@ -189,6 +204,22 @@
       ],
       "content": [],
       "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.sections.HelpActivity",
+      "name": "HelpActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/sections/HelpActivity.kt:10",
+      "host": null,
+      "hosts": [],
+      "content": [
+        "HelpScreenKt.HelpScreen()"
+      ],
+      "previews": [
+        "navapp.sections.HelpActivityKt.HelpPreview"
+      ],
       "debug": false
     },
     {
@@ -315,7 +346,7 @@
       "host": null,
       "host_module": null,
       "location": "app/src/main/java/navapp/sections/SectionsApp.kt:40",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:23"
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:24"
     },
     {
       "from": "navapp.MainActivity: SectionsAppKt.SectionsApp",
@@ -329,7 +360,7 @@
       "host": null,
       "host_module": null,
       "location": "app/src/main/java/navapp/sections/SectionsApp.kt:40",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:23"
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:24"
     },
     {
       "from": "navapp.MainActivity: SectionsAppKt.SectionsApp",
@@ -343,7 +374,7 @@
       "host": null,
       "host_module": null,
       "location": "app/src/main/java/navapp/sections/SectionsApp.kt:38",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:23"
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:24"
     },
     {
       "from": "navapp.MainActivity",
@@ -357,7 +388,7 @@
       "host": null,
       "host_module": null,
       "location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt:19",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:22"
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:23"
     },
     {
       "from": "navapp.MainActivity",
@@ -371,7 +402,7 @@
       "host": null,
       "host_module": null,
       "location": "app/src/main/java/navapp/typed/TypedApp.kt:53",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:19"
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:20"
     },
     {
       "from": "navapp.MainActivity",
@@ -385,7 +416,21 @@
       "host": null,
       "host_module": null,
       "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:22",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:21"
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:22"
+    },
+    {
+      "from": "navapp.MainActivity",
+      "to": "navapp.tabs.TabHome",
+      "label": "TabsApp",
+      "hint": "TabsKt.TabsApp",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:31",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:25"
     },
     {
       "from": "navapp.MainActivity",
@@ -398,8 +443,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:24",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:24"
+      "location": "app/src/main/java/navapp/MainActivity.kt:26",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:26"
     },
     {
       "from": "navapp.MainActivity",
@@ -413,7 +458,7 @@
       "host": null,
       "host_module": null,
       "location": "app/src/main/java/navapp/strings/StringApp.kt:20",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:20"
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:21"
     },
     {
       "from": "navapp.nav3when.Catalog",
@@ -442,6 +487,20 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:29",
       "source_location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:29"
+    },
+    {
+      "from": "navapp.tabs.TabHome",
+      "to": "navapp.sections.HelpActivity",
+      "label": "provideHomeTab",
+      "hint": "TabsModule.provideHomeTab",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:52",
+      "source_location": "app/src/main/java/navapp/tabs/Tabs.kt:41"
     },
     {
       "from": "navapp.views.ViewsActivity",

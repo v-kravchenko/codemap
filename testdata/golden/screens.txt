@@ -36,8 +36,8 @@ Activities (50)
   LimitActivity                                      app                          app/src/main/java/navapp/impact/Constants.kt:10
   LinkActivity                                       app                          app/src/main/java/navapp/views/ViewsActivity.kt:59
   LoudActivity                                       app                          app/src/main/java/navapp/impact/Overrides.kt:20
-  MainActivity                                       app                          app/src/main/java/navapp/MainActivity.kt:14
-      content Nav3DslAppKt.Nav3DslApp(), Nav3WhenAppKt.Nav3WhenApp(), SectionsAppKt.SectionsApp(), StringAppKt.StringApp(), TypedAppKt.TypedApp()
+  MainActivity                                       app                          app/src/main/java/navapp/MainActivity.kt:15
+      content Nav3DslAppKt.Nav3DslApp(), Nav3WhenAppKt.Nav3WhenApp(), SectionsAppKt.SectionsApp(), StringAppKt.StringApp(), TabsKt.TabsApp(), TypedAppKt.TypedApp()
   MessageActivity                                    app                          app/src/main/java/navapp/via/Via.kt:34
   NicknameActivity                                   app                          app/src/main/java/navapp/impact/DataClasses.kt:11
   PickActivity                                       app                          app/src/main/java/navapp/views/Contracts.kt:16
@@ -70,7 +70,7 @@ Fragments (9)
 Dialog fragments (1)
   InfoDialog                                         app                          app/src/main/java/navapp/views/ViewsActivity.kt:54  host ViewsActivity
 
-Compose routes (20)
+Compose routes (21)
   About                                              app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity
       content SectionsAppKt.AboutScreen()
       previews navapp.sections.AboutPreviewsKt.AboutPreview, navapp.sections.AboutScreenPreviewsKt.AboutPreview
@@ -95,6 +95,8 @@ Compose routes (20)
   Profile                                            app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
       content TypedAppKt.ProfileScreen()
   Settings                                           app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
+  TabHome                                            app                          app/src/main/java/navapp/tabs/Tabs.kt
+      content TabsKt.TabHomeScreen()
   Terms                                              app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity
       content SectionsAppKt.TermsScreen()
       previews navapp.sections.AboutScreenPreviewsKt.ScreenPreview, navapp.sections.SectionsAppKt.TermsScreenPreview, navapp.sections.TermsPreviewsKt.ScreenPreview

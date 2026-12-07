@@ -8,6 +8,7 @@ import navapp.nav3dsl.Nav3DslApp
 import navapp.nav3when.Nav3WhenApp
 import navapp.sections.SectionsApp
 import navapp.strings.StringApp
+import navapp.tabs.TabsApp
 import navapp.typed.TypedApp
 import navapp.views.ViewsActivity
 
@@ -21,6 +22,7 @@ class MainActivity : ComponentActivity() {
                 2 -> Nav3DslApp()
                 3 -> Nav3WhenApp()
                 4 -> SectionsApp()
+                5 -> TabsApp()
                 else -> startActivity(Intent(this, ViewsActivity::class.java))
             }
         }

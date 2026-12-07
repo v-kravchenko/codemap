@@ -78,7 +78,7 @@
       "name": "MainActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/MainActivity.kt:14",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
       "host": null,
       "hosts": [],
       "content": [
@@ -86,6 +86,7 @@
         "Nav3WhenAppKt.Nav3WhenApp()",
         "SectionsAppKt.SectionsApp()",
         "StringAppKt.StringApp()",
+        "TabsKt.TabsApp()",
         "TypedAppKt.TypedApp()"
       ],
       "previews": [],
@@ -160,8 +161,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:24",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:24"
+      "location": "app/src/main/java/navapp/MainActivity.kt:26",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:26"
     }
   ],
   "more": {},

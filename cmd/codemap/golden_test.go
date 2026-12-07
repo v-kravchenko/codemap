@@ -43,6 +43,7 @@ var goldenCalls = [][]string{
 	{"impact", "navapp.impact.Session.listen", "--module", "!app"},              // the fixture's one module: all outside
 	{"impact", "navapp.watch.SessionNavigator.signOut"},                         // one navigator calling another crosses it
 	{"impact", "navapp.sections.ContactsFragment.ContactsRow", "--kind", "all"}, // the preview in the screen's class
+	{"impact", "navapp.tabs.TabHomeViewModel.title"},                            // a tab registered in a hand-written DI module
 	{"used-by", "navapp.sections.ContactsFragment.ContactsScreen"},              // its preview is not the screen's code
 	{"used-by", "navapp.impact.defaultLabel"},
 	{"used-by", "navapp.impact.defaultLabel", "--module", "!app"},

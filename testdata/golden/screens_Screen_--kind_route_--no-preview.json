@@ -61,6 +61,19 @@
         "TypedAppKt.ProfileScreen()"
       ],
       "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "TabHome",
+      "target": "navapp.tabs.TabHome",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt",
+      "content": [
+        "TabsKt.TabHomeScreen()"
+      ],
+      "previews": []
     }
   ],
   "hidden": {

@@ -1,5 +1,5 @@
 
-Activities (43)
+Activities (42)
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
       ends at AvatarActivity: nothing opens it
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -61,10 +61,6 @@ Activities (43)
       ends at FlowTenActivity: nothing opens it
       ends at FlowThreeActivity: nothing opens it
       ends at FlowTwoActivity: nothing opens it
-  HelpActivity                                       app                          app/src/main/java/navapp/sections/HelpActivity.kt:10
-      content HelpScreenKt.HelpScreen()
-      previews navapp.sections.HelpActivityKt.HelpPreview
-      ends at HelpActivity: nothing opens it
   InboxActivity                                      app                          app/src/main/java/navapp/via/Via.kt:27
       ends at InboxActivity: nothing opens it
   LabelledCopyActivity                               app                          app/src/main/java/navapp/impact/Defaults.kt:23
@@ -141,4 +137,4 @@ Compose routes (2)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(50 screens no entry of the manifest reaches, as far as the code map sees)
+(49 screens no entry of the manifest reaches, as far as the code map sees)

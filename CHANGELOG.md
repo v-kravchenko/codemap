@@ -7,6 +7,15 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Fixed
+
+- A route whose content a hand-written DI module registers (`@Module` `@Provides` a graph of tabs)
+  is reached from its content: `impact` and `changes` gave no screen for the code of such a tab,
+  and `graph`, `nav-path` and `screens --unreachable` saw nothing the tab opens. On a large project
+  with its main tabs registered that way, unreachable screens fall from 77 to 22 and `nav-path`
+  goes through the tabs instead of a push. `graph`, `nav-path` and `--unreachable` read it from
+  the map, which `build` redoes for a new codemap.
+
 ## [0.15.1] - 2026-11-04
 
 ### Changed

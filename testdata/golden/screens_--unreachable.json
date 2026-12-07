@@ -833,37 +833,6 @@
     {
       "kind": "activity",
       "module": "app",
-      "name": "HelpActivity",
-      "target": "navapp.sections.HelpActivity",
-      "host": null,
-      "hosts": [],
-      "location": "app/src/main/java/navapp/sections/HelpActivity.kt:10",
-      "content": [
-        "HelpScreenKt.HelpScreen()"
-      ],
-      "previews": [
-        "navapp.sections.HelpActivityKt.HelpPreview"
-      ],
-      "entries": [
-        {
-          "name": "HelpActivity",
-          "kind": "activity",
-          "module": "app",
-          "location": "app/src/main/java/navapp/sections/HelpActivity.kt:10",
-          "host": null,
-          "hosts": [],
-          "entry": [
-            {
-              "kind": "unknown",
-              "detail": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "activity",
-      "module": "app",
       "name": "InboxActivity",
       "target": "navapp.via.InboxActivity",
       "host": null,
