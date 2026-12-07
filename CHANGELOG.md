@@ -7,6 +7,8 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-12-07
+
 ### Fixed
 
 - A route whose content a hand-written DI module registers (`@Module` `@Provides` a graph of tabs)
@@ -15,6 +17,7 @@ notes from its section here (`tools/release-notes.sh`).
   with its main tabs registered that way, unreachable screens fall from 77 to 22 and `nav-path`
   goes through the tabs instead of a push. `graph`, `nav-path` and `--unreachable` read it from
   the map, which `build` redoes for a new codemap.
+- Built with Go 1.27.4, which fixes the `net/http` vulnerability GO-2026-6859.
 
 ## [0.15.1] - 2026-11-04
 
