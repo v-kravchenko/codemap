@@ -25,18 +25,11 @@ Screens: 1  (fragment 1)
 Fragments
   CartFragment                                       app
       CartViewModel.total() -> CartFragment.onViewCreated()
-
-$ codemap nav-path InfoDialog
-Cheapest way to InfoDialog (launcher):
-  MainActivity              MainActivity.onCreate
-  -> ViewsActivity          @navigation/views_graph
-  -> ListFragment           ListFragment.onViewCreated
-  -> DetailFragment         DetailFragment.onViewCreated
-  -> InfoDialog
 ```
 
-`codemap graph MainActivity --to InfoDialog` draws the same way as a Mermaid flowchart, which GitHub
-and GitLab render in Markdown:
+`codemap nav-path InfoDialog` finds the cheapest way a user gets to a screen, and
+`codemap graph MainActivity --to InfoDialog` draws it as a Mermaid flowchart, which GitHub and
+GitLab render in Markdown:
 
 ```mermaid
 flowchart LR
