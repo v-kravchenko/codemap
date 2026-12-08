@@ -51,3 +51,60 @@ class OrderDetailsActivity : FragmentActivity() {
 }
 
 class ReadyActivity : FragmentActivity()
+
+// A ViewModel nested in another class opens the next screen by itself as WaitViewModel does.
+class NestedWaitActivity : FragmentActivity() {
+    private val vm: Poll.StatusViewModel by viewModels()
+}
+
+object Poll {
+    class StatusViewModel : ViewModel() {
+        init {
+            viewModelScope.launch {
+                delay(1000)
+                AppContext.get.startActivity(Intent(AppContext.get, PolledActivity::class.java))
+            }
+        }
+    }
+}
+
+class PolledActivity : FragmentActivity()
+
+// The callback a plain (not suspend) lambda: Kotlin 2 makes it a method of the ViewModel itself
+// (`_init_$lambda$0`), not a class.
+class BusWaitActivity : FragmentActivity() {
+    private val vm: BusViewModel by viewModels()
+}
+
+object Bus {
+    private val listeners = mutableListOf<() -> Unit>()
+    fun subscribe(listener: () -> Unit) {
+        listeners += listener
+    }
+}
+
+class BusViewModel : ViewModel() {
+    init {
+        Bus.subscribe { AppContext.get.startActivity(Intent(AppContext.get, NotifiedActivity::class.java)) }
+    }
+}
+
+class NotifiedActivity : FragmentActivity()
+
+// Not by itself: the constructor only makes the intent a tap starts later.
+class TapWaitActivity : FragmentActivity() {
+    private val vm: TapViewModel by viewModels()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val view = View(this)
+        view.setOnClickListener { vm.next() }
+        setContentView(view)
+    }
+}
+
+class TapViewModel : ViewModel() {
+    private val prepared = Intent(AppContext.get, PreparedActivity::class.java)
+    fun next() = AppContext.get.startActivity(prepared)
+}
+
+class PreparedActivity : FragmentActivity()

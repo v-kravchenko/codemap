@@ -25,6 +25,9 @@ class MainActivity : ComponentActivity() {
                 5 -> TabsApp()
                 6 -> startActivity(Intent(this, navapp.auto.WaitActivity::class.java))
                 7 -> startActivity(Intent(this, navapp.auto.OrdersActivity::class.java))
+                8 -> startActivity(Intent(this, navapp.auto.NestedWaitActivity::class.java))
+                9 -> startActivity(Intent(this, navapp.auto.BusWaitActivity::class.java))
+                10 -> startActivity(Intent(this, navapp.auto.TapWaitActivity::class.java))
                 else -> startActivity(Intent(this, ViewsActivity::class.java))
             }
         }

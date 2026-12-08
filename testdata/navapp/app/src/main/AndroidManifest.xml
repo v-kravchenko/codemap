@@ -31,6 +31,12 @@
         <activity android:name=".auto.OrdersActivity" />
         <activity android:name=".auto.OrderDetailsActivity" />
         <activity android:name=".auto.ReadyActivity" />
+        <activity android:name=".auto.NestedWaitActivity" />
+        <activity android:name=".auto.PolledActivity" />
+        <activity android:name=".auto.BusWaitActivity" />
+        <activity android:name=".auto.NotifiedActivity" />
+        <activity android:name=".auto.TapWaitActivity" />
+        <activity android:name=".auto.PreparedActivity" />
         <receiver android:name=".components.BootReceiver" android:exported="false" />
         <provider android:name=".components.NotesProvider" android:authorities="navapp.notes" android:exported="false" />
     </application>

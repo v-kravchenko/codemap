@@ -46,6 +46,7 @@ func TestErrorJSON(t *testing.T) {
 		{"used-by lib/src/main/kotlin/L.kt", "not_found", "not_compiled", "lib"},
 		{"screens --module :nope", "not_found", "no_module", ""},
 		{"impact navapp.Nope --bogus", "usage", "", ""},
+		{"changes --files nope.txt --to MainActivity --base-db base.snap", "usage", "", ""},
 		{"screens --db nope.snap", "map", "", ""},
 	} {
 		out, code := run(append(strings.Fields(c.args), "--json")...)

@@ -1,0 +1,91 @@
+{
+  "schema_version": "5.1.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "PolledActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:71",
+      "host": null,
+      "hosts": []
+    }
+  ],
+  "screens": [
+    {
+      "name": "NestedWaitActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:56",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 11,
+      "hosted_in": null,
+      "opens": "PolledActivity",
+      "way": "own",
+      "shared": null,
+      "hint": "Poll.StatusViewModel",
+      "via": [
+        "navapp.auto.Poll.StatusViewModel.1.invokeSuspend",
+        "navapp.auto.Poll.StatusViewModel.<init>",
+        "navapp.auto.Poll.StatusViewModel",
+        "navapp.auto.NestedWaitActivity.<init>"
+      ]
+    },
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "cost": 12,
+      "hosted_in": null,
+      "opens": "NestedWaitActivity",
+      "way": "own",
+      "shared": null,
+      "hint": "MainActivity.onCreate",
+      "via": [
+        "navapp.MainActivity.onCreate$lambda$0"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "launcher",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "MainActivity",
+      "NestedWaitActivity",
+      "PolledActivity"
+    ]
+  ],
+  "branches": [
+    {
+      "entry": "MainActivity",
+      "through": "NestedWaitActivity",
+      "cost": 12,
+      "shared": null,
+      "path": [
+        "MainActivity",
+        "NestedWaitActivity",
+        "PolledActivity"
+      ]
+    }
+  ]
+}

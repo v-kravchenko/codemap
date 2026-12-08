@@ -10,13 +10,18 @@ C     navapp.via.TargetActivity                                              app
 C     navapp.views.LinkActivity                                              app                          app/src/main/java/navapp/views/ViewsActivity.kt:59
 C     navapp.views.PickActivity                                              app                          app/src/main/java/navapp/views/Contracts.kt:16
 C     navapp.auto.OrdersActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:35
+C     navapp.auto.PolledActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:71
 C     navapp.impact.BaseActivity                                             app                          app/src/main/java/navapp/impact/Overrides.kt:9
 C     navapp.impact.LoudActivity                                             app                          app/src/main/java/navapp/impact/Overrides.kt:20
 C     navapp.via.MessageActivity                                             app                          app/src/main/java/navapp/via/Via.kt:34
 C     navapp.views.ViewsActivity                                             app                          app/src/main/java/navapp/views/ViewsActivity.kt:16
+C     navapp.auto.BusWaitActivity                                            app                          app/src/main/java/navapp/auto/Auto.kt:75
+C     navapp.auto.TapWaitActivity                                            app                          app/src/main/java/navapp/auto/Auto.kt:95
 C     navapp.impact.FirstActivity                                            app                          app/src/main/java/navapp/impact/Constructors.kt:12
 C     navapp.impact.LimitActivity                                            app                          app/src/main/java/navapp/impact/Constants.kt:10
 C     navapp.impact.QuietActivity                                            app                          app/src/main/java/navapp/impact/Overrides.kt:22
+C     navapp.auto.NotifiedActivity                                           app                          app/src/main/java/navapp/auto/Auto.kt:92
+C     navapp.auto.PreparedActivity                                           app                          app/src/main/java/navapp/auto/Auto.kt:110
 C     navapp.graph.FlowOneActivity                                           app                          app/src/main/java/navapp/graph/Flows.kt:29
 C     navapp.graph.FlowSixActivity                                           app                          app/src/main/java/navapp/graph/Flows.kt:64
 C     navapp.graph.FlowTenActivity                                           app                          app/src/main/java/navapp/graph/Flows.kt:92
@@ -40,6 +45,7 @@ C     navapp.views.LicensesActivity                                          app
 C     navapp.watch.FormFiveActivity                                          app                          app/src/main/java/navapp/watch/Screens.kt:47
 C     navapp.watch.FormFourActivity                                          app                          app/src/main/java/navapp/watch/Screens.kt:40
 C     navapp.watch.FormNineActivity                                          app                          app/src/main/java/navapp/watch/Screens.kt:75
+C     navapp.auto.NestedWaitActivity                                         app                          app/src/main/java/navapp/auto/Auto.kt:56
 C     navapp.graph.FlowEightActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:78
 C     navapp.graph.FlowSevenActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:71
 C     navapp.graph.FlowThreeActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:43
@@ -59,4 +65,4 @@ C     navapp.auto.OrderDetailsActivity                                       app
 C     navapp.impact.LabelledCopyActivity                                     app                          app/src/main/java/navapp/impact/Defaults.kt:23
 C     navapp.sections.ComposableSingletons.HelpActivityKt                    app                          app/src/main/java/navapp/sections/HelpActivity.kt:13
 C     navapp.sections.ComposableSingletons.GuideActivityKt                   app                          app/src/main/java/navapp/sections/GuideActivity.kt:24
-(5 synthetic hidden: Hilt glue, lambdas, DefaultImpls; --all shows them)
+(14 synthetic hidden: Hilt glue, lambdas, DefaultImpls; --all shows them)

@@ -46,5 +46,9 @@ code cannot tell.
   take. Three other projects: no change. 5, 10 and 30 gave the same answers.
 - A ViewModel that subscribes in its constructor to its own click events and opens a screen from
   that subscription is charged too, though a user taps; none was found on four projects.
+- The callback is told by the compiler's names: a class (`VM$1`, `VM$lambda$0`) or a method of the
+  ViewModel itself (javac `lambda$new$0`, Kotlin 2 `_init_$lambda$0`, Kotlin 1.x `$lambda-0`), so
+  the same source gives the same answer from either compiler; a ViewModel nested in another class
+  counts as a top-level one.
 - A ViewModel the screen makes by calling its constructor (no class step on the way), or one of a
   base class codemap does not see as a ViewModel, is not charged (docs/limitations.md).

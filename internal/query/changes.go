@@ -322,6 +322,9 @@ func (g *Graph) cmdChanges(o opts) int {
 	if o.to != "" && len(o.modules) > 0 {
 		panic(util.UserError("argument --module: not allowed with argument --to"))
 	}
+	if o.to != "" && o.baseDB != "" { // the way to one target has no added or removed to tell
+		panic(util.UserError("argument --base-db: not allowed with argument --to"))
+	}
 	checkRef("--base", o.base)
 	checkRef("--head", o.head)
 	head := ""
@@ -471,7 +474,7 @@ func (g *Graph) cmdChanges(o opts) int {
 		builtAt, _ := strconv.ParseInt(g.m.MetaValue("built_at"), 10, 64)
 		var newer []string
 		for _, p := range analysed {
-			if st, err := os.Stat(filepath.Join(g.root, p)); err == nil && float64(st.ModTime().UnixNano())/1e9 > float64(builtAt) {
+			if st, err := os.Stat(filepath.Join(g.root, p)); err == nil && st.ModTime().Unix() > builtAt { // built_at has whole seconds: a file saved in the second of the build is older
 				newer = append(newer, p)
 			}
 		}

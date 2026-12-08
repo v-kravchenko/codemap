@@ -344,7 +344,7 @@ previous one, `null` for the first step). Empty `steps` with no error means no p
 ## changes
 
 ```
-codemap changes [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--to TARGET] [--nav] [--depth N] [--kind KIND] [--direct] [--no-paths] [--module GLOB]... [--json]
+codemap changes [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--to TARGET] [--nav] [--depth N] [--kind KIND] [--direct] [--no-paths] [--module GLOB]... [--all] [--json]
 ```
 
 - `--base REF` — the branch the change forked from: the diff starts at the merge-base of `REF` and
@@ -357,7 +357,8 @@ codemap changes [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--to
 - `--files -|FILE` — read a list of `path`, `path:N` or `path:N-M` lines instead of a diff.
 - `--depth`, `--kind`, `--direct`, `--nav`, `--no-paths`, `--module`, `--json` — as in `impact`.
 - `--to TARGET` — as in `impact`: only the shortest way from the change to a named screen or symbol
-  (see "changes --to" below). Not with `--module`.
+  (see "changes --to" below); `--all` takes every match of an ambiguous TARGET. Not with `--module`
+  or `--base-db`.
 - `--base-db FILE` — the code map of the base (`codemap build --out FILE` on a checkout of it):
   what the change adds and removes, by the two maps (docs/decisions/0022). Without it
   `changed[].status`, `screens[].added` and `removed` are `null`.
@@ -422,6 +423,29 @@ a dirty tree or of another variant than the head's adds and removes what the cha
 }
 ```
 
+### changes --to
+
+The fields of `impact --to` (`to`, `changed`, `steps`; `changed` the qualified names of the seeds
+the diff gives), then `not_covered` and `warnings` as without `--to` (schema 5.1.0).
+
+```json
+{
+  "schema_version": "5.1.0",
+  "command": "changes",
+  "to": "LoudActivity",
+  "changed": ["navapp.impact.Session.listen"],
+  "steps": [
+    { "symbol": "navapp.impact.LoudActivity", "kind": "class", "module": "app",
+      "location": "app/src/main/java/navapp/impact/Overrides.kt:20", "edge": null },
+    "...",
+    { "symbol": "navapp.impact.Session.listen", "kind": "method", "module": "app",
+      "location": "app/src/main/java/navapp/impact/Overrides.kt:27", "edge": "call" }
+  ],
+  "not_covered": [{ "path": "README.md", "reason": "deleted" }],
+  "warnings": []
+}
+```
+
 ## diff
 
 ```
@@ -467,30 +491,6 @@ Result: `screens`, `entries` and `opens`, each `{added, removed}`: `added` what 
     "added": [{ "from": "LinkActivity", "to": "ViewsActivity", "from_module": "app", "to_module": "app" }],
     "removed": []
   },
-  "warnings": []
-}
-```
-
-
-### changes --to
-
-The fields of `impact --to` (`to`, `changed`, `steps`; `changed` the qualified names of the seeds
-the diff gives), then `not_covered` and `warnings` as without `--to` (schema 5.1.0).
-
-```json
-{
-  "schema_version": "5.1.0",
-  "command": "changes",
-  "to": "LoudActivity",
-  "changed": ["navapp.impact.Session.listen"],
-  "steps": [
-    { "symbol": "navapp.impact.LoudActivity", "kind": "class", "module": "app",
-      "location": "app/src/main/java/navapp/impact/Overrides.kt:20", "edge": null },
-    "...",
-    { "symbol": "navapp.impact.Session.listen", "kind": "method", "module": "app",
-      "location": "app/src/main/java/navapp/impact/Overrides.kt:27", "edge": "call" }
-  ],
-  "not_covered": [{ "path": "README.md", "reason": "deleted" }],
   "warnings": []
 }
 ```

@@ -12,7 +12,8 @@ notes from its section here (`tools/release-notes.sh`).
 - `changes --to TARGET`, as `impact --to`: the whole way from a diff to one screen or symbol, each
   step with its kind and line, so a reader asking why a merge request reaches a screen gets it in one
   query, not one `impact --to` per changed symbol. Its `--json` has `to`, `changed` and `steps`, then
-  `not_covered` and `warnings` (schema 5.1.0).
+  `not_covered` and `warnings` (schema 5.1.0). `--all` takes every match of an ambiguous target;
+  not with `--base-db`.
 
 ### Changed
 
@@ -21,6 +22,13 @@ notes from its section here (`tools/release-notes.sh`).
   start). Such a step costs `nav_path.costs.auto` (10) more, so the way a user taps through wins
   without a `push_markers` entry for each such method. On a large project 86 ways leave a task
   queue for the flows users take; projects without such steps are unchanged.
+
+### Fixed
+
+- `impact --to` a method, a field or a nested class gave a way to any other code of its file: a
+  sibling method or top-level function counted as the target. Now the way ends at the symbol, and
+  a class target at its own code (its nested classes and lambdas included).
+- `changes` warned that a file saved in the second the map was built had been edited after it.
 
 ## [0.15.2] - 2026-12-07
 

@@ -13,7 +13,7 @@
   "frames": [
     {
       "exception": 0,
-      "class": "ng0",
+      "class": "pg0",
       "method": "a",
       "file": "SourceFile",
       "line": 40,
@@ -26,7 +26,7 @@
     },
     {
       "exception": 0,
-      "class": "l80$a",
+      "class": "n80$a",
       "method": "r",
       "file": "SourceFile",
       "line": 17,

@@ -2,8 +2,8 @@
   "schema_version": "5.1.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 61,
-  "synthetic": 5,
+  "total": 67,
+  "synthetic": 14,
   "symbols": [
     {
       "symbol": "navapp.MainActivity",
@@ -100,6 +100,14 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.auto.PolledActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:71",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.impact.BaseActivity",
       "kind": "class",
       "module": "app",
@@ -132,6 +140,22 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.auto.BusWaitActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:75",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.TapWaitActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:95",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.impact.FirstActivity",
       "kind": "class",
       "module": "app",
@@ -152,6 +176,22 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/impact/Overrides.kt:22",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.NotifiedActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:92",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.PreparedActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:110",
       "visibility": "public",
       "synthetic": false
     },
@@ -336,6 +376,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/watch/Screens.kt:75",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.NestedWaitActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:56",
       "visibility": "public",
       "synthetic": false
     },

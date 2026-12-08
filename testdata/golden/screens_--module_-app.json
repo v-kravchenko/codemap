@@ -27,6 +27,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "BusWaitActivity",
+      "target": "navapp.auto.BusWaitActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:75",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "EntryActivity",
       "target": "navapp.via.EntryActivity",
       "host": null,
@@ -412,11 +423,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "NestedWaitActivity",
+      "target": "navapp.auto.NestedWaitActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:56",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "NicknameActivity",
       "target": "navapp.impact.NicknameActivity",
       "host": null,
       "hosts": [],
       "location": "app/src/main/java/navapp/impact/DataClasses.kt:11",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "NotifiedActivity",
+      "target": "navapp.auto.NotifiedActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:92",
       "content": [],
       "previews": []
     },
@@ -461,6 +494,28 @@
       "host": null,
       "hosts": [],
       "location": "app/src/main/java/navapp/impact/Defaults.kt:16",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "PolledActivity",
+      "target": "navapp.auto.PolledActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:71",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "PreparedActivity",
+      "target": "navapp.auto.PreparedActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:110",
       "content": [],
       "previews": []
     },
@@ -538,6 +593,17 @@
       "host": null,
       "hosts": [],
       "location": "app/src/main/java/navapp/via/Via.kt:52",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "TapWaitActivity",
+      "target": "navapp.auto.TapWaitActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:95",
       "content": [],
       "previews": []
     },

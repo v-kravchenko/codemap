@@ -199,8 +199,13 @@ func (g *Graph) pushWay(via []int32) bool {
 	return false
 }
 
-// madeClass: a class the compiler makes for a lambda or an anonymous class (Foo$1, Foo$lambda$2).
-var madeClass = regexp.MustCompile(`\$(\d|lambda)`)
+// madeClass: a class the compiler makes for a lambda or an anonymous class (Foo$1, Foo$lambda$2);
+// madeMethod: a method it makes for a lambda in the class itself (javac `lambda$new$0`, Kotlin 2
+// `_init_$lambda$0`, Kotlin 1.x indy `setup$lambda-0`).
+var (
+	madeClass  = regexp.MustCompile(`\$(\d|lambda)`)
+	madeMethod = regexp.MustCompile(`^lambda\$|\$lambda[$-]`)
+)
 
 // autoWay: whether the screen opens the next one by itself: the opener's constructor makes an
 // object (its ViewModel) whose constructor starts a callback (a coroutine, a flow collector) that
@@ -209,13 +214,13 @@ var madeClass = regexp.MustCompile(`\$(\d|lambda)`)
 func (g *Graph) autoWay(via []int32) bool {
 	n := len(via)
 	if n < 4 || g.kind(via[n-1]) != "M" || g.sname(via[n-1]) != "<init>" || g.kind(via[n-2]) != "C" ||
-		g.kind(via[n-3]) != "M" || g.sname(via[n-3]) != "<init>" || g.topOf(via[n-3]) != via[n-2] {
+		g.kind(via[n-3]) != "M" || g.sname(via[n-3]) != "<init>" || g.owner(via[n-3]) != via[n-2] {
 		return false
 	}
 	for _, x := range via[:n-3] {
 		if g.made[x] == 0 {
 			g.made[x] = 1
-			if g.kind(x) == "M" && (madeClass.MatchString(g.name(g.owner(x))) || strings.HasPrefix(g.sname(x), "lambda$")) {
+			if g.kind(x) == "M" && (madeClass.MatchString(g.name(g.owner(x))) || madeMethod.MatchString(g.name(x))) {
 				g.made[x] = 2
 			}
 		}

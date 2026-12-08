@@ -97,6 +97,90 @@
       "debug": false
     },
     {
+      "id": "navapp.MainActivity: MainActivity.onCreate",
+      "name": "MainActivity: MainActivity.onCreate",
+      "kind": "action",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.auto.BusWaitActivity",
+      "name": "BusWaitActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:75",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.auto.NestedWaitActivity",
+      "name": "NestedWaitActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:56",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.auto.OrdersActivity",
+      "name": "OrdersActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:35",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.auto.TapWaitActivity",
+      "name": "TapWaitActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:95",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.views.ViewsActivity",
+      "name": "ViewsActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:16",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.auto.WaitActivity",
+      "name": "WaitActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:18",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.nav3when.Catalog",
       "name": "Catalog",
       "kind": "route",
@@ -139,54 +223,6 @@
       "debug": false
     },
     {
-      "id": "navapp.MainActivity: MainActivity.onCreate",
-      "name": "MainActivity: MainActivity.onCreate",
-      "kind": "action",
-      "module": "app",
-      "location": "app/src/main/java/navapp/MainActivity.kt:15",
-      "host": null,
-      "hosts": [],
-      "content": [],
-      "previews": [],
-      "debug": false
-    },
-    {
-      "id": "navapp.auto.OrdersActivity",
-      "name": "OrdersActivity",
-      "kind": "activity",
-      "module": "app",
-      "location": "app/src/main/java/navapp/auto/Auto.kt:35",
-      "host": null,
-      "hosts": [],
-      "content": [],
-      "previews": [],
-      "debug": false
-    },
-    {
-      "id": "navapp.views.ViewsActivity",
-      "name": "ViewsActivity",
-      "kind": "activity",
-      "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:16",
-      "host": null,
-      "hosts": [],
-      "content": [],
-      "previews": [],
-      "debug": false
-    },
-    {
-      "id": "navapp.auto.WaitActivity",
-      "name": "WaitActivity",
-      "kind": "activity",
-      "module": "app",
-      "location": "app/src/main/java/navapp/auto/Auto.kt:18",
-      "host": null,
-      "hosts": [],
-      "content": [],
-      "previews": [],
-      "debug": false
-    },
-    {
       "id": "navapp.tabs.TabHome",
       "name": "TabHome",
       "kind": "route",
@@ -215,29 +251,25 @@
       "debug": false
     },
     {
-      "id": "navapp.nav3when.Item",
-      "name": "Item",
-      "kind": "route",
+      "id": "navapp.auto.NotifiedActivity",
+      "name": "NotifiedActivity",
+      "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt",
-      "host": "MainActivity",
-      "hosts": [
-        "MainActivity"
-      ],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:92",
+      "host": null,
+      "hosts": [],
       "content": [],
       "previews": [],
       "debug": false
     },
     {
-      "id": "navapp.nav3dsl.Message",
-      "name": "Message",
-      "kind": "route",
+      "id": "navapp.auto.PolledActivity",
+      "name": "PolledActivity",
+      "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt",
-      "host": "MainActivity",
-      "hosts": [
-        "MainActivity"
-      ],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:71",
+      "host": null,
+      "hosts": [],
       "content": [],
       "previews": [],
       "debug": false
@@ -248,6 +280,18 @@
       "kind": "activity",
       "module": "app",
       "location": "app/src/main/java/navapp/auto/Auto.kt:44",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.auto.PreparedActivity",
+      "name": "PreparedActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:110",
       "host": null,
       "hosts": [],
       "content": [],
@@ -276,6 +320,34 @@
       "location": "app/src/main/java/navapp/auto/Auto.kt:53",
       "host": null,
       "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.nav3when.Item",
+      "name": "Item",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.nav3dsl.Message",
+      "name": "Message",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
       "content": [],
       "previews": [],
       "debug": false
@@ -337,20 +409,6 @@
       "debug": false
     },
     {
-      "id": "navapp.nav3dsl.Compose",
-      "name": "Compose",
-      "kind": "route",
-      "module": "app",
-      "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt",
-      "host": "MainActivity",
-      "hosts": [
-        "MainActivity"
-      ],
-      "content": [],
-      "previews": [],
-      "debug": false
-    },
-    {
       "id": "navapp.views.DetailFragment",
       "name": "DetailFragment",
       "kind": "fragment",
@@ -359,6 +417,20 @@
       "host": "ViewsActivity",
       "hosts": [
         "ViewsActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.nav3dsl.Compose",
+      "name": "Compose",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
       ],
       "content": [],
       "previews": [],
@@ -438,6 +510,104 @@
     },
     {
       "from": "navapp.MainActivity",
+      "to": "navapp.MainActivity: MainActivity.onCreate",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": null,
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": null,
+      "source_location": null
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.auto.BusWaitActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:29",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:29"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.auto.NestedWaitActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:28",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:28"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.auto.OrdersActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:27",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:27"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.auto.TapWaitActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:30",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:30"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.views.ViewsActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:31",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:31"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.auto.WaitActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:26",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:26"
+    },
+    {
+      "from": "navapp.MainActivity",
       "to": "navapp.nav3when.Catalog",
       "label": "Nav3WhenApp",
       "hint": "Nav3WhenAppKt.Nav3WhenApp",
@@ -480,62 +650,6 @@
     },
     {
       "from": "navapp.MainActivity",
-      "to": "navapp.MainActivity: MainActivity.onCreate",
-      "label": null,
-      "hint": "MainActivity.onCreate",
-      "via": null,
-      "hub": null,
-      "base": null,
-      "shared": [],
-      "host": null,
-      "host_module": null,
-      "location": null,
-      "source_location": null
-    },
-    {
-      "from": "navapp.MainActivity: MainActivity.onCreate",
-      "to": "navapp.auto.OrdersActivity",
-      "label": null,
-      "hint": "MainActivity.onCreate",
-      "via": "direct",
-      "hub": null,
-      "base": null,
-      "shared": [],
-      "host": null,
-      "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:27",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:27"
-    },
-    {
-      "from": "navapp.MainActivity: MainActivity.onCreate",
-      "to": "navapp.views.ViewsActivity",
-      "label": null,
-      "hint": "MainActivity.onCreate",
-      "via": "direct",
-      "hub": null,
-      "base": null,
-      "shared": [],
-      "host": null,
-      "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:28",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:28"
-    },
-    {
-      "from": "navapp.MainActivity: MainActivity.onCreate",
-      "to": "navapp.auto.WaitActivity",
-      "label": null,
-      "hint": "MainActivity.onCreate",
-      "via": "direct",
-      "hub": null,
-      "base": null,
-      "shared": [],
-      "host": null,
-      "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:26",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:26"
-    },
-    {
-      "from": "navapp.MainActivity",
       "to": "navapp.tabs.TabHome",
       "label": "TabsApp",
       "hint": "TabsKt.TabsApp",
@@ -563,32 +677,32 @@
       "source_location": "app/src/main/java/navapp/MainActivity.kt:21"
     },
     {
-      "from": "navapp.nav3when.Catalog",
-      "to": "navapp.nav3when.Item",
-      "label": "Nav3WhenApp",
-      "hint": "Nav3WhenAppKt.Nav3WhenApp",
+      "from": "navapp.auto.BusWaitActivity",
+      "to": "navapp.auto.NotifiedActivity",
+      "label": "_init_",
+      "hint": "BusViewModel._init_",
       "via": "direct",
       "hub": null,
       "base": null,
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt:27",
-      "source_location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt:27"
+      "location": "app/src/main/java/navapp/auto/Auto.kt:88",
+      "source_location": "app/src/main/java/navapp/auto/Auto.kt:76"
     },
     {
-      "from": "navapp.nav3dsl.Inbox",
-      "to": "navapp.nav3dsl.Message",
-      "label": "Nav3DslApp",
-      "hint": "Nav3DslAppKt.Nav3DslApp",
+      "from": "navapp.auto.NestedWaitActivity",
+      "to": "navapp.auto.PolledActivity",
+      "label": "StatusViewModel",
+      "hint": "Poll.StatusViewModel",
       "via": "direct",
       "hub": null,
       "base": null,
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:29",
-      "source_location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:29"
+      "location": "app/src/main/java/navapp/auto/Auto.kt:65",
+      "source_location": "app/src/main/java/navapp/auto/Auto.kt:57"
     },
     {
       "from": "navapp.auto.OrdersActivity",
@@ -603,6 +717,20 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/auto/Auto.kt:39",
       "source_location": "app/src/main/java/navapp/auto/Auto.kt:39"
+    },
+    {
+      "from": "navapp.auto.TapWaitActivity",
+      "to": "navapp.auto.PreparedActivity",
+      "label": "<init>",
+      "hint": "TapViewModel.<init>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/auto/Auto.kt:106",
+      "source_location": "app/src/main/java/navapp/auto/Auto.kt:96"
     },
     {
       "from": "navapp.views.ViewsActivity",
@@ -631,6 +759,34 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/auto/Auto.kt:26",
       "source_location": "app/src/main/java/navapp/auto/Auto.kt:19"
+    },
+    {
+      "from": "navapp.nav3when.Catalog",
+      "to": "navapp.nav3when.Item",
+      "label": "Nav3WhenApp",
+      "hint": "Nav3WhenAppKt.Nav3WhenApp",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt:27",
+      "source_location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt:27"
+    },
+    {
+      "from": "navapp.nav3dsl.Inbox",
+      "to": "navapp.nav3dsl.Message",
+      "label": "Nav3DslApp",
+      "hint": "Nav3DslAppKt.Nav3DslApp",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:29",
+      "source_location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:29"
     },
     {
       "from": "navapp.tabs.TabHome",
@@ -689,20 +845,6 @@
       "source_location": "app/src/main/java/navapp/strings/StringApp.kt:23"
     },
     {
-      "from": "navapp.nav3dsl.Message",
-      "to": "navapp.nav3dsl.Compose",
-      "label": "Nav3DslApp",
-      "hint": "Nav3DslAppKt.Nav3DslApp",
-      "via": "direct",
-      "hub": null,
-      "base": null,
-      "shared": [],
-      "host": null,
-      "host_module": null,
-      "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:32",
-      "source_location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:32"
-    },
-    {
       "from": "navapp.auto.OrderDetailsActivity",
       "to": "navapp.auto.ReadyActivity",
       "label": "onCreate",
@@ -729,6 +871,20 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/views/ViewsActivity.kt:20",
       "source_location": "app/src/main/java/navapp/views/ViewsActivity.kt:20"
+    },
+    {
+      "from": "navapp.nav3dsl.Message",
+      "to": "navapp.nav3dsl.Compose",
+      "label": "Nav3DslApp",
+      "hint": "Nav3DslAppKt.Nav3DslApp",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:32",
+      "source_location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:32"
     },
     {
       "from": "post/{id}",

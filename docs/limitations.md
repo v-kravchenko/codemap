@@ -103,8 +103,13 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   constructor starts the callback that opens the next screen. A ViewModel the screen makes by
   calling its constructor, one codemap does not see as a ViewModel (below), or a screen opened from a Compose
   `LaunchedEffect` is costed as a tap; telling a `LaunchedEffect` from a click needs operand stack
-  tracking, and most `LaunchedEffect`s collect events a click emits. A ViewModel that subscribes in
-  its constructor to its own click events is charged, though a user taps.
+  tracking, and most `LaunchedEffect`s collect events a click emits. So is a ViewModel the screen
+  gets in `onCreate` or `by lazy` (its constructor is not on the way) and a Compose route's
+  ViewModel (the way runs through the composable, not a constructor). Any lambda the ViewModel's
+  constructor makes counts as the callback, so one it only keeps for a tap (a field
+  `val onTap = { ... }`, a click listener it sets) or its own click events it subscribes to are
+  charged, though a user taps. The charge is not shown: such a step has `way` `own` and a higher
+  `cost`, nothing names it.
 - A ViewModel is a class that it or a superclass in the repo declares `androidx.lifecycle.ViewModel`
   as its supertype; one extending `AndroidViewModel` or another library base is not, and a screen
   that only names its type (`by viewModels()`) is not seen opening what that ViewModel opens.

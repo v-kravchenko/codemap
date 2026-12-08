@@ -68,7 +68,10 @@ var goldenCalls = [][]string{
 	{"nav-path", "comments/{postId}"},
 	{"nav-path", "Message"},
 	{"nav-path", "Item"},
-	{"nav-path", "ReadyActivity"}, // by hand, not through WaitActivity opening it by itself (nav_path.costs.auto)
+	{"nav-path", "ReadyActivity"},    // by hand, not through WaitActivity opening it by itself (nav_path.costs.auto)
+	{"nav-path", "PolledActivity"},   // by itself, from a nested ViewModel
+	{"nav-path", "NotifiedActivity"}, // by itself, from a lambda Kotlin 2 makes a method
+	{"nav-path", "PreparedActivity"}, // a tap: the ViewModel's constructor only makes the intent
 	{"nav-path", "Settings", "--via", "Profile"},
 	{"nav-path", "Settings", "--via", "Login"},
 	{"nav-path", "InfoDialog", "--ways"},
@@ -85,7 +88,8 @@ var goldenCalls = [][]string{
 	{"graph"}, // the whole graph: every way, the navigators, the bases, the entries
 	{"graph", "--module", "!app"},
 	{"changes", "--files", "changed.txt"},
-	{"changes", "--files", "line.txt", "--to", "LoudActivity"}, // a changed line's whole way, and a file left out
+	{"changes", "--files", "line.txt", "--to", "LoudActivity"},          // a changed line's whole way, and a file left out
+	{"changes", "--files", "line.txt", "--to", "BaseActivity.onCreate"}, // a method, not other code of its class
 	{"screens", "--kind", "preview"},
 	{"screens", "Screen", "--kind", "route", "--no-preview"},
 	{"impact", "navapp.sections.WelcomeScreen", "--kind", "all"},

@@ -5,6 +5,7 @@ package query
 import (
 	"cmp"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -619,13 +620,30 @@ func (g *Graph) impactTo(seeds []Seed, o opts, command string, nc []notCovered, 
 			}
 		}
 	} else {
-		sources, tops := map[int32]bool{}, map[int32]bool{}
+		// a method or field is reached by itself; a class by its code, nested and compiler-made
+		// classes (lambdas) included, not by other classes of its file
+		sources, classes := map[int32]bool{}, []string{}
 		for _, s := range g.resolveOne(o.to, o.all) {
 			sources[s.N] = true
-			tops[g.topOf(s.N)] = true
+			if g.kind(s.N) == "C" {
+				classes = append(classes, g.name(s.N))
+			}
+		}
+		inTarget := func(n int32) bool {
+			if sources[n] {
+				return true
+			}
+			c := n
+			if k := g.kind(n); k == "M" || k == "F" {
+				c = g.owner(n)
+			} else if k != "C" {
+				return false
+			}
+			name := g.name(c)
+			return slices.ContainsFunc(classes, func(t string) bool { return name == t || strings.HasPrefix(name, t+"$") })
 		}
 		for _, k := range w.Keys {
-			if sources[k.N] || g.isMember(k.N) && tops[g.topOf(k.N)] {
+			if inTarget(k.N) {
 				if hit == nil || g.before(w, k, *hit) {
 					k := k
 					hit = &k
@@ -663,8 +681,19 @@ func (g *Graph) impactTo(seeds []Seed, o opts, command string, nc []notCovered, 
 		g.printJSON(command, result)
 		return exitOK
 	}
-	for _, w := range warnings {
-		fmt.Println("warning: " + w)
+	if command == "changes" { // what the way starts from, as the full report shows it
+		if len(seeds) == 0 {
+			fmt.Println("Changed: nothing the code map analyses")
+		} else {
+			fmt.Println("Changed:")
+		}
+		for _, s := range seeds {
+			fmt.Printf("  %s  %s  %s\n", g.label(s.N), g.module(s.N), g.changedLocation(s.N))
+		}
+		for _, w := range warnings {
+			fmt.Println("  warning: " + w)
+		}
+		fmt.Println()
 	}
 	if hit == nil {
 		fmt.Printf("No dependency path: %s does not depend on %s (as far as the code map sees).\n", o.to, changed)

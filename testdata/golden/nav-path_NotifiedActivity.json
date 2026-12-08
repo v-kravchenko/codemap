@@ -1,0 +1,91 @@
+{
+  "schema_version": "5.1.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "NotifiedActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:92",
+      "host": null,
+      "hosts": []
+    }
+  ],
+  "screens": [
+    {
+      "name": "BusWaitActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:75",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 11,
+      "hosted_in": null,
+      "opens": "NotifiedActivity",
+      "way": "own",
+      "shared": null,
+      "hint": "BusViewModel._init_",
+      "via": [
+        "navapp.auto.BusViewModel._init_$lambda$0",
+        "navapp.auto.BusViewModel.<init>",
+        "navapp.auto.BusViewModel",
+        "navapp.auto.BusWaitActivity.<init>"
+      ]
+    },
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "cost": 12,
+      "hosted_in": null,
+      "opens": "BusWaitActivity",
+      "way": "own",
+      "shared": null,
+      "hint": "MainActivity.onCreate",
+      "via": [
+        "navapp.MainActivity.onCreate$lambda$0"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "launcher",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "MainActivity",
+      "BusWaitActivity",
+      "NotifiedActivity"
+    ]
+  ],
+  "branches": [
+    {
+      "entry": "MainActivity",
+      "through": "BusWaitActivity",
+      "cost": 12,
+      "shared": null,
+      "path": [
+        "MainActivity",
+        "BusWaitActivity",
+        "NotifiedActivity"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "5.1.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "PreparedActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:110",
+      "host": null,
+      "hosts": []
+    }
+  ],
+  "screens": [
+    {
+      "name": "TapWaitActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:95",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 1,
+      "hosted_in": null,
+      "opens": "PreparedActivity",
+      "way": "own",
+      "shared": null,
+      "hint": "TapViewModel.<init>",
+      "via": [
+        "navapp.auto.TapViewModel.<init>",
+        "navapp.auto.TapViewModel",
+        "navapp.auto.TapWaitActivity.<init>"
+      ]
+    },
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "cost": 2,
+      "hosted_in": null,
+      "opens": "TapWaitActivity",
+      "way": "own",
+      "shared": null,
+      "hint": "MainActivity.onCreate",
+      "via": [
+        "navapp.MainActivity.onCreate$lambda$0"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "launcher",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "MainActivity",
+      "TapWaitActivity",
+      "PreparedActivity"
+    ]
+  ],
+  "branches": [
+    {
+      "entry": "MainActivity",
+      "through": "TapWaitActivity",
+      "cost": 2,
+      "shared": null,
+      "path": [
+        "MainActivity",
+        "TapWaitActivity",
+        "PreparedActivity"
+      ]
+    }
+  ]
+}
