@@ -58,6 +58,7 @@ var goldenCalls = [][]string{
 	{"screens"},
 	{"screens", "--module", ":app"},
 	{"screens", "--host", "ViewsActivity"},
+	{"screens", "--host", "PagerActivity"}, // fragments its code makes, not a base nor one another Activity makes
 	{"screens", "--unreachable"},
 	{"screens", "WelcomeScreen"}, // by the composable the route draws
 	{"nav-path", "AboutFragment"},

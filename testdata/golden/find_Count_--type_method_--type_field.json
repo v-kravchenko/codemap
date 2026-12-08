@@ -44,7 +44,7 @@
       "symbol": "navapp.pager.PagesAdapter.getItemCount",
       "kind": "method",
       "module": "app",
-      "location": "app/src/main/java/navapp/pager/Pager.kt:17",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:19",
       "visibility": "public",
       "overrides": [],
       "synthetic": false

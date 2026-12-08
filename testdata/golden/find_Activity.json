@@ -2,7 +2,7 @@
   "schema_version": "5.1.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 79,
+  "total": 80,
   "synthetic": 19,
   "symbols": [
     {
@@ -151,7 +151,7 @@
       "symbol": "navapp.pager.PagerActivity",
       "kind": "class",
       "module": "app",
-      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:24",
       "visibility": "public",
       "synthetic": false
     },
@@ -464,6 +464,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/impact/DataClasses.kt:11",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.pager.PagerHelpActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:43",
       "visibility": "public",
       "synthetic": false
     },

@@ -2402,6 +2402,83 @@ func (b *Builder) hosts() {
 			}
 		}
 	}
+	// a fragment no navigation graph hosts: the Activity whose code makes it (a transaction, a
+	// pager's page), through the screens that make it; none when two Activities do, one would mislead
+	xmlHost := map[int64]int64{}
+	for _, s := range b.Screens {
+		if s.Host != 0 {
+			xmlHost[s.Node] = s.Host
+		}
+	}
+	for _, s := range b.Screens {
+		if (s.Kind == "fragment" || s.Kind == "dialog") && s.Host == 0 {
+			s.Host = b.madeIn(s.Node, rev, activities, xmlHost)
+		}
+	}
+}
+
+// madeIn: the one Activity whose code makes class c, walking up its constructors' callers: a
+// method nothing calls (one the framework calls, an adapter's createFragment) runs as the code of
+// whoever makes its class, a fragment with a host is code of that host. 0 for two Activities, or
+// for a way up that ends short of one (a screen nobody hosts makes it too), so as not to mislead.
+func (b *Builder) madeIn(c int64, rev map[int64]map[int64]bool, activities map[int64]bool, xmlHost map[int64]int64) int64 {
+	found := int64(0)
+	seen := map[int64]bool{}
+	var frontier []int64
+	up := func(cls int64) bool {
+		made := false
+		for _, init := range b.inits[cls] {
+			for u := range rev[init] {
+				if b.Nodes[u].Name == "<init>" && b.ancestorOf(b.Nodes[cls].Name, b.Nodes[b.Nodes[u].Owner].Name) {
+					continue // a subclass's super(...), not making it
+				}
+				made = true
+				if !seen[u] {
+					seen[u] = true
+					frontier = append(frontier, u)
+				}
+			}
+		}
+		return made
+	}
+	if !up(c) {
+		return 0
+	}
+	for d := 0; len(frontier) > 0; d++ {
+		if d == 8 {
+			return 0
+		}
+		cur := frontier
+		frontier = nil
+		for _, n := range cur {
+			top := b.Nodes[n].Top
+			if top == 0 {
+				top = n
+			}
+			h := xmlHost[top]
+			if activities[top] {
+				h = top
+			}
+			if h != 0 {
+				if found != 0 && found != h {
+					return 0
+				}
+				found = h
+				continue
+			}
+			callers := rev[n]
+			for u := range callers {
+				if !seen[u] {
+					seen[u] = true
+					frontier = append(frontier, u)
+				}
+			}
+			if len(callers) == 0 && (b.Nodes[n].Kind != "M" || !up(b.Nodes[n].Owner)) {
+				return 0
+			}
+		}
+	}
+	return found
 }
 
 // ---------------------------------------------------------------- inputs

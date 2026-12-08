@@ -6,10 +6,6 @@ itself.
 
 ## Next
 
-- **The host of a fragment made in code** (a transaction, a `ViewPager2` adapter's page): `nav-path`
-  reaches it, but its `host` and `screens --host` come from XML navigation graphs only; the screen
-  whose code makes the fragment would be its host.
-
 ## Later
 
 - **A narrower impact for a widely-implemented, non-generic base contract** (many classes

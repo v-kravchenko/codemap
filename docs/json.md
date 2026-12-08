@@ -273,7 +273,7 @@ Result fields (full `impact`, no `--to`):
   qualified names from a changed symbol down to this one.
 - `screens` — affected screens, as `{kind, name, target, module, location, host, hosts, depth, via,
   opened_from, previews, path[, nav]}`. `host`/`hosts`: the Activity/parent hosting a fragment/dialog (`host`
-  is `hosts[0]` or `null`). `opened_from`: for a dialog, the screens observed to open it (by name);
+  is `hosts[0]` or `null`): its navigation graph's, else the one Activity whose code makes it. `opened_from`: for a dialog, the screens observed to open it (by name);
   empty if none found. `previews`: as in `screens` (since 3.7.0); `--no-preview` keeps only the
   activities, fragments, dialogs and routes with none. `nav`: present only with `--nav`, `{entry, detail, cost, path}` (see
   `nav-path`) or `null` if no way was found.

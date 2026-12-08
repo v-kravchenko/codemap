@@ -79,10 +79,10 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 
 ## Navigation / nav-path
 
-- A fragment made in code — added by a transaction, or a `ViewPager2` adapter's page made in
-  `createFragment` — is reached in `nav-path` (the adapter's method counts as code of the screen that
-  makes the adapter), but has no `host`: the host of a fragment, and `screens --host`, come from an XML
-  navigation graph only.
+- A fragment not in a navigation graph gets as its `host` the Activity whose code makes it (a
+  transaction, a `ViewPager2` adapter's page, a dialog a hosted fragment shows), only when every way
+  up from its constructor ends in the same one: a dialog several Activities show, or one a screen
+  with no known host also makes, has none; so has one made by name (a `FragmentFactory`).
 - A string route kept in a variable, rebuilt with string concatenation beyond a simple
   template, or passed through as `Any`/an opaque parameter is not resolved; only a literal
   constant (or a `{placeholder}`/string-template segment) right before a `register`/`open`

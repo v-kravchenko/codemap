@@ -506,7 +506,18 @@
       "target": "navapp.pager.PagerActivity",
       "host": null,
       "hosts": [],
-      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:24",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "PagerHelpActivity",
+      "target": "navapp.pager.PagerHelpActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:43",
       "content": [],
       "previews": []
     },
@@ -766,6 +777,41 @@
       "previews": []
     },
     {
+      "kind": "dialog",
+      "module": "app",
+      "name": "NoticeDialog",
+      "target": "navapp.pager.NoticeDialog",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:36",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "dialog",
+      "module": "app",
+      "name": "PageTipDialog",
+      "target": "navapp.pager.PageTipDialog",
+      "host": "PagerActivity",
+      "hosts": [
+        "PagerActivity"
+      ],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:38",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "dialog",
+      "module": "app",
+      "name": "SharedTipDialog",
+      "target": "navapp.pager.SharedTipDialog",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:41",
+      "content": [],
+      "previews": []
+    },
+    {
       "kind": "fragment",
       "module": "app",
       "name": "AboutFragment",
@@ -822,9 +868,11 @@
       "module": "app",
       "name": "FeedFragment",
       "target": "navapp.pager.FeedFragment",
-      "host": null,
-      "hosts": [],
-      "location": "app/src/main/java/navapp/pager/Pager.kt:12",
+      "host": "PagerActivity",
+      "hosts": [
+        "PagerActivity"
+      ],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:14",
       "content": [],
       "previews": []
     },
@@ -857,9 +905,11 @@
       "module": "app",
       "name": "NewsFragment",
       "target": "navapp.pager.NewsFragment",
-      "host": null,
-      "hosts": [],
-      "location": "app/src/main/java/navapp/pager/Pager.kt:14",
+      "host": "PagerActivity",
+      "hosts": [
+        "PagerActivity"
+      ],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:16",
       "content": [],
       "previews": []
     },
@@ -879,8 +929,10 @@
       "module": "app",
       "name": "PaymentsFragment",
       "target": "navapp.injected.PaymentsFragment",
-      "host": null,
-      "hosts": [],
+      "host": "PaymentsActivity",
+      "hosts": [
+        "PaymentsActivity"
+      ],
       "location": "app/src/main/java/navapp/injected/Payments.kt:24",
       "content": [],
       "previews": []

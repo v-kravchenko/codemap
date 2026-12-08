@@ -163,7 +163,7 @@
       "name": "PagerActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:24",
       "host": null,
       "hosts": [],
       "content": [],

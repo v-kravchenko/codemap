@@ -163,7 +163,7 @@
       "name": "PagerActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:24",
       "host": null,
       "hosts": [],
       "content": [],
@@ -373,7 +373,7 @@
       "name": "PagerActivity: PagesAdapter.createFragment",
       "kind": "action",
       "module": "app",
-      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:24",
       "host": null,
       "hosts": [],
       "content": [],
@@ -385,9 +385,11 @@
       "name": "FeedFragment",
       "kind": "fragment",
       "module": "app",
-      "location": "app/src/main/java/navapp/pager/Pager.kt:12",
-      "host": null,
-      "hosts": [],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:14",
+      "host": "PagerActivity",
+      "hosts": [
+        "PagerActivity"
+      ],
       "content": [],
       "previews": [],
       "debug": false
@@ -397,7 +399,47 @@
       "name": "NewsFragment",
       "kind": "fragment",
       "module": "app",
-      "location": "app/src/main/java/navapp/pager/Pager.kt:14",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:16",
+      "host": "PagerActivity",
+      "hosts": [
+        "PagerActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.pager.PagerActivity: PagerActivity.onCreate",
+      "name": "PagerActivity: PagerActivity.onCreate",
+      "kind": "action",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:24",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.pager.PageTipDialog",
+      "name": "PageTipDialog",
+      "kind": "dialog",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:38",
+      "host": "PagerActivity",
+      "hosts": [
+        "PagerActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.pager.SharedTipDialog",
+      "name": "SharedTipDialog",
+      "kind": "dialog",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:41",
       "host": null,
       "hosts": [],
       "content": [],
@@ -410,8 +452,10 @@
       "kind": "fragment",
       "module": "app",
       "location": "app/src/main/java/navapp/injected/Payments.kt:24",
-      "host": null,
-      "hosts": [],
+      "host": "PaymentsActivity",
+      "hosts": [
+        "PaymentsActivity"
+      ],
       "content": [],
       "previews": [],
       "debug": false
@@ -590,6 +634,18 @@
       "hosts": [
         "MainActivity"
       ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.pager.NoticeDialog",
+      "name": "NoticeDialog",
+      "kind": "dialog",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:36",
+      "host": null,
+      "hosts": [],
       "content": [],
       "previews": [],
       "debug": false
@@ -1027,8 +1083,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/pager/Pager.kt:19",
-      "source_location": "app/src/main/java/navapp/pager/Pager.kt:26"
+      "location": "app/src/main/java/navapp/pager/Pager.kt:21",
+      "source_location": "app/src/main/java/navapp/pager/Pager.kt:28"
     },
     {
       "from": "navapp.pager.PagerActivity: PagesAdapter.createFragment",
@@ -1041,8 +1097,50 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/pager/Pager.kt:19",
-      "source_location": "app/src/main/java/navapp/pager/Pager.kt:26"
+      "location": "app/src/main/java/navapp/pager/Pager.kt:21",
+      "source_location": "app/src/main/java/navapp/pager/Pager.kt:28"
+    },
+    {
+      "from": "navapp.pager.PagerActivity",
+      "to": "navapp.pager.PagerActivity: PagerActivity.onCreate",
+      "label": null,
+      "hint": "PagerActivity.onCreate",
+      "via": null,
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": null,
+      "source_location": null
+    },
+    {
+      "from": "navapp.pager.PagerActivity: PagerActivity.onCreate",
+      "to": "navapp.pager.PageTipDialog",
+      "label": null,
+      "hint": "PagerActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/pager/Pager.kt:30",
+      "source_location": "app/src/main/java/navapp/pager/Pager.kt:30"
+    },
+    {
+      "from": "navapp.pager.PagerActivity: PagerActivity.onCreate",
+      "to": "navapp.pager.SharedTipDialog",
+      "label": null,
+      "hint": "PagerActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/pager/Pager.kt:31",
+      "source_location": "app/src/main/java/navapp/pager/Pager.kt:31"
     },
     {
       "from": "navapp.injected.PaymentsActivity",
@@ -1253,6 +1351,20 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/auto/Auto.kt:48",
       "source_location": "app/src/main/java/navapp/auto/Auto.kt:48"
+    },
+    {
+      "from": "navapp.pager.PageTipDialog",
+      "to": "navapp.pager.NoticeDialog",
+      "label": "<init>",
+      "hint": "PageTipDialog.<init>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/pager/Pager.kt:38",
+      "source_location": "app/src/main/java/navapp/pager/Pager.kt:38"
     },
     {
       "from": "navapp.views.ListFragment",

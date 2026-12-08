@@ -6,9 +6,11 @@
       "name": "NewsFragment",
       "kind": "fragment",
       "module": "app",
-      "location": "app/src/main/java/navapp/pager/Pager.kt:14",
-      "host": null,
-      "hosts": []
+      "location": "app/src/main/java/navapp/pager/Pager.kt:16",
+      "host": "PagerActivity",
+      "hosts": [
+        "PagerActivity"
+      ]
     }
   ],
   "screens": [
@@ -16,7 +18,7 @@
       "name": "PagerActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:24",
       "host": null,
       "hosts": [],
       "depth": 1,

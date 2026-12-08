@@ -7,6 +7,12 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Added
+
+- `screens`, `nav-path`, `impact`: a fragment or dialog no navigation graph hosts gets as its host the
+  Activity whose code makes it (a transaction, a `ViewPager2` page, a dialog a hosted fragment shows),
+  when only one does; `screens --host` lists it.
+
 ### Fixed
 
 - `nav-path`, `graph` and `screens --unreachable`: a project's own function in `navigation.graph`

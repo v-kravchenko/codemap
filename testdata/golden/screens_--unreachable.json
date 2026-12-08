@@ -995,6 +995,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "PagerHelpActivity",
+      "target": "navapp.pager.PagerHelpActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:43",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "PagerHelpActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/pager/Pager.kt:43",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "PlainCopyActivity",
       "target": "navapp.impact.PlainCopyActivity",
       "host": null,

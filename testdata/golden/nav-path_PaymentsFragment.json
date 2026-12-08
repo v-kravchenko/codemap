@@ -7,8 +7,10 @@
       "kind": "fragment",
       "module": "app",
       "location": "app/src/main/java/navapp/injected/Payments.kt:24",
-      "host": null,
-      "hosts": []
+      "host": "PaymentsActivity",
+      "hosts": [
+        "PaymentsActivity"
+      ]
     }
   ],
   "screens": [

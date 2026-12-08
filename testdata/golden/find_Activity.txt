@@ -16,7 +16,7 @@ C     navapp.auto.OrdersActivity                                             app
 C     navapp.auto.PolledActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:71
 C     navapp.impact.BaseActivity                                             app                          app/src/main/java/navapp/impact/Overrides.kt:9
 C     navapp.impact.LoudActivity                                             app                          app/src/main/java/navapp/impact/Overrides.kt:20
-C     navapp.pager.PagerActivity                                             app                          app/src/main/java/navapp/pager/Pager.kt:22
+C     navapp.pager.PagerActivity                                             app                          app/src/main/java/navapp/pager/Pager.kt:24
 C     navapp.via.MessageActivity                                             app                          app/src/main/java/navapp/via/Via.kt:34
 C     navapp.views.ViewsActivity                                             app                          app/src/main/java/navapp/views/ViewsActivity.kt:16
 C     navapp.auto.BusWaitActivity                                            app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -56,6 +56,7 @@ C     navapp.graph.FlowEightActivity                                         app
 C     navapp.graph.FlowSevenActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:71
 C     navapp.graph.FlowThreeActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:43
 C     navapp.impact.NicknameActivity                                         app                          app/src/main/java/navapp/impact/DataClasses.kt:11
+C     navapp.pager.PagerHelpActivity                                         app                          app/src/main/java/navapp/pager/Pager.kt:43
 C     navapp.sections.HelpActivityKt                                         app                          app/src/main/java/navapp/sections/HelpActivity.kt:19
 C     navapp.via.FirstOpenerActivity                                         app                          app/src/main/java/navapp/via/Via.kt:54
 C     navapp.via.ThirdOpenerActivity                                         app                          app/src/main/java/navapp/via/Via.kt:68

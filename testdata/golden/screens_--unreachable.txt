@@ -1,5 +1,5 @@
 
-Activities (42)
+Activities (43)
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
       ends at AvatarActivity: nothing opens it
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -73,6 +73,8 @@ Activities (42)
       ends at MessageActivity: nothing opens it
   NicknameActivity                                   app                          app/src/main/java/navapp/impact/DataClasses.kt:11
       ends at NicknameActivity: nothing opens it
+  PagerHelpActivity                                  app                          app/src/main/java/navapp/pager/Pager.kt:43
+      ends at PagerHelpActivity: nothing opens it
   PlainCopyActivity                                  app                          app/src/main/java/navapp/impact/Defaults.kt:16
       ends at PlainCopyActivity: nothing opens it
   QuietActivity                                      app                          app/src/main/java/navapp/impact/Overrides.kt:22
@@ -137,4 +139,4 @@ Compose routes (2)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(49 screens no entry of the manifest reaches, as far as the code map sees)
+(50 screens no entry of the manifest reaches, as far as the code map sees)
