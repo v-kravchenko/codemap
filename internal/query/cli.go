@@ -23,7 +23,7 @@ import (
 )
 
 const (
-	schemaVersion = "5.0.0"
+	schemaVersion = "5.1.0"
 	exitOK        = 0
 	exitError     = 2
 )

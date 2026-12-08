@@ -7,6 +7,13 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Added
+
+- `changes --to TARGET`, as `impact --to`: the whole way from a diff to one screen or symbol, each
+  step with its kind and line, so a reader asking why a merge request reaches a screen gets it in one
+  query, not one `impact --to` per changed symbol. Its `--json` has `to`, `changed` and `steps`, then
+  `not_covered` and `warnings` (schema 5.1.0).
+
 ### Changed
 
 - `nav-path` charges a step a screen takes by itself: its ViewModel, made when the screen is, starts

@@ -69,6 +69,7 @@ var commands = []command{
 			{name: "base-db", arg: "FILE", help: "the code map of the base: added and removed by the two maps, not by the base's text"},
 			{name: "diff", arg: "-|FILE", help: "a unified diff from stdin or a file instead of git diff"},
 			{name: "files", arg: "-|FILE", help: "lines of path, path:N or path:N-M instead of a diff"},
+			{name: "to", arg: "TARGET", help: "only the shortest way from the change to this screen or symbol"},
 			optNav, optDepth, optKind, optNoPrev, optDirect, optNoPaths, optModule}},
 	{name: "crash", args: "[-|FILE]", query: true, about: "Where a crash's stack trace ran, and the screens and components it ran for.",
 		flags: []flagSpec{

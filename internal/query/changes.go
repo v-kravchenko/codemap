@@ -319,6 +319,9 @@ func (g *Graph) cmdChanges(o opts) int {
 	if o.diff != "" && o.files != "" {
 		panic(util.UserError("--diff and --files cannot be combined"))
 	}
+	if o.to != "" && len(o.modules) > 0 {
+		panic(util.UserError("argument --module: not allowed with argument --to"))
+	}
 	checkRef("--base", o.base)
 	checkRef("--head", o.head)
 	head := ""
@@ -480,6 +483,9 @@ func (g *Graph) cmdChanges(o opts) int {
 			warnings = append(warnings, "edited after the code map was built, its line numbers may not match: "+
 				strings.Join(newer, ", ")+more)
 		}
+	}
+	if o.to != "" {
+		return g.impactTo(sortSeeds(seeds), o, "changes", nc, warnings)
 	}
 	return g.reportImpactWith(sortSeeds(seeds), o, "changes", nc, warnings)
 }

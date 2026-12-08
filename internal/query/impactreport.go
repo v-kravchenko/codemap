@@ -38,7 +38,7 @@ func (g *Graph) cmdImpact(o opts) int {
 		if len(o.modules) > 0 {
 			panic(util.UserError("argument --module: not allowed with argument --to"))
 		}
-		return g.impactTo(seeds, o)
+		return g.impactTo(seeds, o, "impact", nil, nil)
 	}
 	return g.reportImpact(seeds, o, "impact")
 }
@@ -274,10 +274,7 @@ func (g *Graph) impactJSON(a *impactAnswer, command string) {
 		}
 		return a.get("location") < b.get("location")
 	})
-	var ncJSON []any
-	for _, x := range a.notCov {
-		ncJSON = append(ncJSON, obj{{"path", x.path}, {"reason", x.reason}})
-	}
+	ncJSON := notCoveredJSON(a.notCov)
 	screens, components := g.screensJSON(a, command), g.componentsJSON(a)
 	result := obj{
 		{"changed", objs(changed)},
@@ -504,6 +501,14 @@ func (g *Graph) impactScreenText(a *impactAnswer, o opts, kind string, it screen
 	}
 }
 
+func notCoveredJSON(notCov []notCovered) []any {
+	var out []any
+	for _, x := range notCov {
+		out = append(out, obj{{"path", x.path}, {"reason", x.reason}})
+	}
+	return out
+}
+
 func notCoveredText(notCov []notCovered) {
 	fmt.Println("\nNot covered:")
 	for _, t := range notCoveredTitles {
@@ -595,8 +600,9 @@ func whyOf(path []Step, n int32) string {
 }
 
 // impactTo: the shortest path from the change to a screen named TARGET, else to the symbol TARGET or
-// code of its top-level class.
-func (g *Graph) impactTo(seeds []Seed, o opts) int {
+// code of its top-level class; changes adds what of the diff it left out (nc) and why the answer
+// may be wrong (warnings), as without --to.
+func (g *Graph) impactTo(seeds []Seed, o opts, command string, nc []notCovered, warnings []string) int {
 	w := g.impact(seeds, o.depth)
 	var named []int32
 	for _, n := range g.screenOrder {
@@ -632,6 +638,10 @@ func (g *Graph) impactTo(seeds []Seed, o opts) int {
 		path = g.path(w, *hit)
 	}
 	changed := strings.Join(o.pos, ", ")
+	if command == "changes" {
+		changed = "the change"
+	}
+	nc = uniqueNotCovered(nc)
 	if o.json {
 		set := map[string]bool{}
 		for _, s := range seeds {
@@ -646,21 +656,31 @@ func (g *Graph) impactTo(seeds []Seed, o opts) int {
 			}
 			steps = append(steps, append(g.symbol(n), kv{"edge", edge}))
 		}
-		g.printJSON("impact", obj{{"to", o.to}, {"changed", strs(util.SortedKeys(set))}, {"steps", list(steps)}})
+		result := obj{{"to", o.to}, {"changed", strs(util.SortedKeys(set))}, {"steps", list(steps)}}
+		if command == "changes" {
+			result = append(result, kv{"not_covered", list(notCoveredJSON(nc))}, kv{"warnings", strs(warnings)})
+		}
+		g.printJSON(command, result)
 		return exitOK
+	}
+	for _, w := range warnings {
+		fmt.Println("warning: " + w)
 	}
 	if hit == nil {
 		fmt.Printf("No dependency path: %s does not depend on %s (as far as the code map sees).\n", o.to, changed)
-		return exitOK
-	}
-	fmt.Printf("%s depends on %s in %d steps:\n", o.to, changed, len(path)-1)
-	for i := len(path) - 1; i >= 0; i-- {
-		n := path[i].N
-		prefix := ""
-		if i != len(path)-1 {
-			prefix = "<-[" + whyOf(path, n) + "]- "
+	} else {
+		fmt.Printf("%s depends on %s in %d steps:\n", o.to, changed, len(path)-1)
+		for i := len(path) - 1; i >= 0; i-- {
+			n := path[i].N
+			prefix := ""
+			if i != len(path)-1 {
+				prefix = "<-[" + whyOf(path, n) + "]- "
+			}
+			fmt.Printf("  %s%-50s %s\n", prefix, g.label(n), g.location(n))
 		}
-		fmt.Printf("  %s%-50s %s\n", prefix, g.label(n), g.location(n))
+	}
+	if len(nc) > 0 {
+		notCoveredText(nc)
 	}
 	return exitOK
 }

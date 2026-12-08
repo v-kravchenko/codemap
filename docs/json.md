@@ -11,7 +11,7 @@ strips it since `meta.run` is never reproducible).
 
 ```json
 {
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "command": "impact",
   "meta": {
     "tool_version": "0.3.0",
@@ -33,7 +33,7 @@ strips it since `meta.run` is never reproducible).
 }
 ```
 
-- `schema_version` — the shape of the JSON output (`"5.0.0"`, `internal/query/cli.go`). Independent
+- `schema_version` — the shape of the JSON output (`"5.1.0"`, `internal/query/cli.go`). Independent
   of `tool_version`.
 - `command` — the command name that produced the result (`"used-by"`, `"uses"`, `"impact"`,
   `"changes"`, `"diff"`, `"crash"`, `"nav-path"`, `"graph"`, `"screens"`, `"find"`, `"build"`).
@@ -102,7 +102,7 @@ stdout, an envelope with no `meta` (the map may not have loaded) and an `error` 
 
 ```json
 {
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "command": "impact",
   "error": {
     "kind": "not_found",
@@ -219,7 +219,7 @@ Result fields:
 
 ```json
 {
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "command": "used-by",
   "symbols": ["navapp.impact.DefaultsKt.defaultLabel"],
   "items": [
@@ -304,7 +304,7 @@ Result fields (full `impact`, no `--to`):
 
 ```json
 {
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "command": "impact",
   "changed": [
     {
@@ -344,7 +344,7 @@ previous one, `null` for the first step). Empty `steps` with no error means no p
 ## changes
 
 ```
-codemap changes [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--nav] [--depth N] [--kind KIND] [--direct] [--no-paths] [--module GLOB]... [--json]
+codemap changes [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--to TARGET] [--nav] [--depth N] [--kind KIND] [--direct] [--no-paths] [--module GLOB]... [--json]
 ```
 
 - `--base REF` — the branch the change forked from: the diff starts at the merge-base of `REF` and
@@ -356,6 +356,8 @@ codemap changes [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--na
 - `--diff -|FILE` — read a unified diff from stdin (`-`) or a file instead of running `git diff`.
 - `--files -|FILE` — read a list of `path`, `path:N` or `path:N-M` lines instead of a diff.
 - `--depth`, `--kind`, `--direct`, `--nav`, `--no-paths`, `--module`, `--json` — as in `impact`.
+- `--to TARGET` — as in `impact`: only the shortest way from the change to a named screen or symbol
+  (see "changes --to" below). Not with `--module`.
 - `--base-db FILE` — the code map of the base (`codemap build --out FILE` on a checkout of it):
   what the change adds and removes, by the two maps (docs/decisions/0022). Without it
   `changed[].status`, `screens[].added` and `removed` are `null`.
@@ -402,7 +404,7 @@ a dirty tree or of another variant than the head's adds and removes what the cha
 
 ```json
 {
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "command": "changes",
   "changed": [
     { "symbol": "@navigation/views_graph", "kind": "resource", "module": "app",
@@ -450,7 +452,7 @@ Result: `screens`, `entries` and `opens`, each `{added, removed}`: `added` what 
 
 ```json
 {
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "command": "diff",
   "screens": {
     "added": [{ "name": "LinkActivity", "kind": "activity", "module": "app",
@@ -465,6 +467,30 @@ Result: `screens`, `entries` and `opens`, each `{added, removed}`: `added` what 
     "added": [{ "from": "LinkActivity", "to": "ViewsActivity", "from_module": "app", "to_module": "app" }],
     "removed": []
   },
+  "warnings": []
+}
+```
+
+
+### changes --to
+
+The fields of `impact --to` (`to`, `changed`, `steps`; `changed` the qualified names of the seeds
+the diff gives), then `not_covered` and `warnings` as without `--to` (schema 5.1.0).
+
+```json
+{
+  "schema_version": "5.1.0",
+  "command": "changes",
+  "to": "LoudActivity",
+  "changed": ["navapp.impact.Session.listen"],
+  "steps": [
+    { "symbol": "navapp.impact.LoudActivity", "kind": "class", "module": "app",
+      "location": "app/src/main/java/navapp/impact/Overrides.kt:20", "edge": null },
+    "...",
+    { "symbol": "navapp.impact.Session.listen", "kind": "method", "module": "app",
+      "location": "app/src/main/java/navapp/impact/Overrides.kt:27", "edge": "call" }
+  ],
+  "not_covered": [{ "path": "README.md", "reason": "deleted" }],
   "warnings": []
 }
 ```
@@ -509,7 +535,7 @@ Result:
 
 ```json
 {
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "command": "crash",
   "exceptions": [{ "class": "java.lang.IllegalArgumentException", "message": "negative amount: -1" }],
   "crashed_at": { "frame": 0, "symbol": "navapp.crash.Money.format", "module": "app",
@@ -585,7 +611,7 @@ Result fields:
 
 ```json
 {
-  "schema_version": "5.0.0", "command": "nav-path",
+  "schema_version": "5.1.0", "command": "nav-path",
   "targets": [{ "name": "Login", "kind": "route", "module": "app",
     "location": "app/src/main/java/navapp/typed/TypedApp.kt", "host": null, "hosts": [] }],
   "screens": [
@@ -709,7 +735,7 @@ Every node has the same keys:
 
 ```json
 {
-  "schema_version": "5.0.0", "command": "graph",
+  "schema_version": "5.1.0", "command": "graph",
   "walk": "all",
   "nodes": [
     { "id": "navapp.graph.FlowTwoActivity", "name": "FlowTwoActivity", "kind": "activity",
@@ -782,7 +808,7 @@ where the walk back ends, as in `nav-path` (`{name, kind, module, location, host
 
 ```json
 {
-  "schema_version": "5.0.0", "command": "screens",
+  "schema_version": "5.1.0", "command": "screens",
   "screens": [
     { "kind": "activity", "module": "app", "name": "AvatarActivity",
       "target": "navapp.impact.AvatarActivity", "host": null, "hosts": [],
@@ -831,7 +857,7 @@ separate symbols; `hidden_by_module` — with `--module` only:
 
 ```json
 {
-  "schema_version": "5.0.0", "command": "find", "pattern": "Activity",
+  "schema_version": "5.1.0", "command": "find", "pattern": "Activity",
   "total": 15, "synthetic": 0,
   "symbols": [
     { "symbol": "navapp.MainActivity", "kind": "class", "module": "app",

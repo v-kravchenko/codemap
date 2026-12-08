@@ -85,6 +85,7 @@ var goldenCalls = [][]string{
 	{"graph"}, // the whole graph: every way, the navigators, the bases, the entries
 	{"graph", "--module", "!app"},
 	{"changes", "--files", "changed.txt"},
+	{"changes", "--files", "line.txt", "--to", "LoudActivity"}, // a changed line's whole way, and a file left out
 	{"screens", "--kind", "preview"},
 	{"screens", "Screen", "--kind", "route", "--no-preview"},
 	{"impact", "navapp.sections.WelcomeScreen", "--kind", "all"},
@@ -113,6 +114,7 @@ var goldenText = [][]string{
 	{"graph", "MainActivity", "--to", "InfoDialog"},
 	{"graph"},
 	{"changes", "--files", "changed.txt"},
+	{"changes", "--files", "line.txt", "--to", "LoudActivity"}, // a changed line's whole way, and a file left out
 	{"crash", "crash/invoice.txt"},
 }
 
@@ -124,8 +126,12 @@ func TestGolden(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(root, "changed.txt"), []byte(changed), 0o644); err != nil {
 		t.Fatal(err)
 	}
+	if err := os.WriteFile(filepath.Join(root, "line.txt"), []byte("app/src/main/java/navapp/impact/Overrides.kt:27\nREADME.md\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	old := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
 	os.Chtimes(filepath.Join(root, "changed.txt"), old, old)
+	os.Chtimes(filepath.Join(root, "line.txt"), old, old)
 	run := func(args ...string) []byte {
 		cmd := exec.Command(os.Args[0], args...)
 		cmd.Dir, cmd.Env = root, append(os.Environ(), "CODEMAP_AS_MAIN=1")

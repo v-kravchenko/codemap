@@ -166,6 +166,8 @@ generated DI code.
 
 `changes --base-db base.snap` tells what the change adds and removes, from the map of the base
 (`build --out base.snap` on a checkout of it): routes and nested screens included.
+`changes --to LoudActivity` (like `impact --to`) gives the whole way from the change to one screen
+or symbol, each step with its kind and line: why the change reaches it.
 
 `crash trace.txt` reads a crash's stack trace (Crashlytics, logcat or Java; stdin with `-`) and
 answers where it threw, where the trace entered the app's code, and the screens and components it

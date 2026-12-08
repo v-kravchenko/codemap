@@ -6,9 +6,6 @@ itself.
 
 ## Next
 
-- **`changes --to TARGET`.** The whole way from a diff to one screen, as `impact --to` gives it for
-  one symbol: today a reader asking why a merge request reaches a screen runs `impact --to` on each
-  changed symbol. The way to each screen is already in the text (short) and in `--json` (`path`).
 - **More fixture scenarios in `testdata/navapp`.** Golden tests currently cover one screen set
   per navigation preset plus XML nav graphs/dialogs/Activity intents; still missing: a
   dagger-android screen base (abstract base + generated `Dagger*`/`*_MembersInjector` glue, to

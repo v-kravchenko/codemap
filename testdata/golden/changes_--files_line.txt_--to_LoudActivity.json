@@ -1,0 +1,52 @@
+{
+  "schema_version": "5.1.0",
+  "command": "changes",
+  "to": "LoudActivity",
+  "changed": [
+    "navapp.impact.Session.listen"
+  ],
+  "steps": [
+    {
+      "symbol": "navapp.impact.LoudActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Overrides.kt:20",
+      "edge": null
+    },
+    {
+      "symbol": "navapp.impact.BaseActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Overrides.kt:9",
+      "edge": "extends"
+    },
+    {
+      "symbol": "navapp.impact.BaseActivity.onCreate",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Overrides.kt:11",
+      "edge": "framework callback"
+    },
+    {
+      "symbol": "navapp.impact.BaseActivity.observeLogout",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Overrides.kt:16",
+      "edge": "call"
+    },
+    {
+      "symbol": "navapp.impact.Session.listen",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Overrides.kt:27",
+      "edge": "call"
+    }
+  ],
+  "not_covered": [
+    {
+      "path": "README.md",
+      "reason": "deleted"
+    }
+  ],
+  "warnings": []
+}
