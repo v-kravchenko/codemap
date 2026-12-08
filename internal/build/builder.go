@@ -4,6 +4,7 @@ package build
 
 import (
 	"bytes"
+	"cmp"
 	"crypto/sha1"
 	"crypto/sha256"
 	"encoding/binary"
@@ -302,6 +303,13 @@ type Builder struct {
 	registrations []registration
 	screenCls     map[int64]string
 	inits         map[int64][]int64
+	enclosing     []enclosing
+}
+
+// enclosing: a class made inside a method, its outer class and the method (empty: none).
+type enclosing struct {
+	cls           int64
+	outer, method string
 }
 
 type tableSet struct {
@@ -527,26 +535,42 @@ func (b *Builder) Build() {
 	b.Stats["class_files"] = fmt.Sprint(len(files))
 	b.Stats["parse_errors"] = fmt.Sprint(errors)
 	b.Stats["parse_s"] = fmt.Sprintf("%.1f", time.Since(t0).Seconds())
-	b.Timed("parse", t0)
+	Timed("parse", t0)
 	t := time.Now()
 	b.classes()
 	b.members()
-	b.Timed("classes+members", t)
+	Timed("classes+members", t)
 	t = time.Now()
 	b.edgesAll()
-	b.Timed("edges", t)
+	Timed("edges", t)
 	t = time.Now()
 	b.resources()
-	b.Timed("resources", t)
+	Timed("resources", t)
 	t = time.Now()
 	b.screensAll()
-	b.Timed("screens", t)
+	Timed("screens", t)
 	b.Stats["build_s"] = fmt.Sprintf("%.1f", time.Since(t0).Seconds())
+	b.release()
+}
+
+// release keeps of the parsed classes only what Map writes and drops the rest: on a
+// 34,000-class project they are half the live heap, which Map and the walks after it would carry.
+func (b *Builder) release() {
+	for name, p := range b.parsed {
+		if id, ok := b.classID[name]; ok && p.C.Enclosing[0] != "" {
+			b.enclosing = append(b.enclosing, enclosing{id, p.C.Enclosing[0], p.C.Enclosing[1]})
+		}
+	}
+	slices.SortFunc(b.enclosing, func(a, c enclosing) int { return cmp.Compare(a.cls, c.cls) })
+	b.parsed, b.parsedNames, b.classTables, b.genericImpls, b.tables, b.sourceNames, b.lineCache = nil, nil, nil, nil, nil, nil, nil
+	b.routeClasses, b.childClasses, b.navTypes, b.enumClasses = nil, nil, nil, nil
+	b.childStart, b.routeOpens, b.routeOpenList, b.classLiterals, b.registrations, b.screenCls, b.inits = nil, nil, nil, nil, nil, nil, nil
+	b.memberID, b.memberOrder, b.resID, b.resOrder, b.classOrder, b.owned = nil, nil, nil, nil, nil, nil
 }
 
 var verbose = os.Getenv("CODEMAP_TIMES") != ""
 
-func (b *Builder) Timed(stage string, t time.Time) {
+func Timed(stage string, t time.Time) {
 	if verbose {
 		fmt.Fprintf(os.Stderr, "  %-16s %.3f s\n", stage, time.Since(t).Seconds())
 	}
@@ -837,8 +861,9 @@ func (b *Builder) edgesAll() {
 	b.routeOpens = map[[2]any]int32{}
 	b.classLiterals = map[[2]int64]int32{}
 	b.edgeLines = map[snapshot.Edge]int32{}
-	for _, p := range parts {
+	for i, p := range parts {
 		b.mergeEdges(p)
+		parts[i] = nil // merged: free for the next collection
 	}
 }
 
@@ -2612,18 +2637,10 @@ func (b *Builder) otherColumns(m *snapshot.Map) {
 		m.ScreenRelated.Screen = append(m.ScreenRelated.Screen, p[0])
 		m.ScreenRelated.Related = append(m.ScreenRelated.Related, p[1])
 	}
-	encl := make([]string, 0, len(b.parsed)/4)
-	for name, p := range b.parsed {
-		if _, ok := b.classID[name]; ok && p.C.Enclosing[0] != "" {
-			encl = append(encl, name)
-		}
-	}
-	sort.Slice(encl, func(i, j int) bool { return b.classID[encl[i]] < b.classID[encl[j]] })
-	for _, name := range encl {
-		e := b.parsed[name].C.Enclosing
-		m.Enclosing.Cls = append(m.Enclosing.Cls, b.classID[name])
-		m.Enclosing.Outer.Add(e[0])
-		m.Enclosing.Method.Add(e[1])
+	for _, e := range b.enclosing {
+		m.Enclosing.Cls = append(m.Enclosing.Cls, e.cls)
+		m.Enclosing.Outer.Add(e.outer)
+		m.Enclosing.Method.Add(e.method)
 	}
 	for _, p := range snapshot.SortedPairs(b.content) {
 		m.ScreenContent.Screen = append(m.ScreenContent.Screen, p[0])

@@ -121,7 +121,8 @@ func buildCmd(args []string) {
 	fs.Parse(args)
 	abs, _ := filepath.Abs(*root)
 	defer util.Profile()()
-	debug.SetGCPercent(400)
+	// No SetGCPercent(400) as the queries: on 34,000 classes it took the peak from 1.8 to 2.7 GB for
+	// 0.2 s. GOGC=400 in the environment buys the time back where memory is plenty.
 	t0 := time.Now()
 	c, err := config.LoadConfig(abs)
 	if err != nil {
@@ -169,10 +170,12 @@ func buildCmd(args []string) {
 		"dirty": dirty, "inputs_sha1": inputsSha1(b), "built_at": fmt.Sprint(time.Now().Unix()), "root": abs,
 		"class_dirs": project.ClassDirsJSON(abs, modules), "config": c.JSON(),
 		"module_paths": project.ModulePathsJSON(modules), "missing_modules": project.MissingJSON(abs, missing)})
-	b.Timed("columns", t)
+	build.Timed("columns", t)
+	classes, nodes, edges, screens, walkJobs := b.Stats["class_files"], len(b.Nodes), len(b.Edges), len(b.Screens), b.Jobs
+	b = nil // the map has it all: the walks need the builder's ~300 MB no more
 	t = time.Now()
-	_, capped := query.PrecomputeOpenedBy(m, abs, b.Jobs)
-	b.Timed("opened by", t)
+	_, capped := query.PrecomputeOpenedBy(m, abs, walkJobs)
+	build.Timed("opened by", t)
 	if capped > 0 {
 		fmt.Fprintf(os.Stderr, "nav: %d pairs left out: none of their first %d shortest ways passed the host checks\n", capped, config.PathLimit)
 	}
@@ -181,7 +184,7 @@ func buildCmd(args []string) {
 	if err := m.WriteSnapshot(*out); err != nil {
 		util.Fail("write %s: %v", *out, err)
 	}
-	b.Timed("write snapshot", t)
+	build.Timed("write snapshot", t)
 	r, _ := filepath.Rel(abs, *out)
 	mods := fmt.Sprintf("%d modules", len(modules))
 	if len(missing) > 0 {
@@ -192,5 +195,5 @@ func buildCmd(args []string) {
 		mods = fmt.Sprintf("%d of %d modules compiled", len(all)-len(missing), len(all))
 	}
 	fmt.Fprintf(os.Stderr, "code map: %s, %s classes, %d nodes, %d edges, %d screens, %.1fs -> %s\n",
-		mods, b.Stats["class_files"], len(b.Nodes), len(b.Edges), len(b.Screens), time.Since(t0).Seconds(), r)
+		mods, classes, nodes, edges, screens, time.Since(t0).Seconds(), r)
 }
