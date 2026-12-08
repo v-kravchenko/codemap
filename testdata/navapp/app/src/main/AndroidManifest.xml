@@ -9,6 +9,7 @@
         </activity>
         <activity android:name=".views.ViewsActivity" />
         <activity android:name=".injected.PaymentsActivity" />
+        <activity android:name=".pager.PagerActivity" />
         <activity android:name=".sections.GuideActivity" />
         <activity android:name=".sections.HelpActivity" />
         <activity android:name=".views.LicensesActivity" />

@@ -709,6 +709,42 @@
       "debug": false
     },
     {
+      "id": "navapp.pager.FeedFragment",
+      "name": "FeedFragment",
+      "kind": "fragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:12",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.pager.NewsFragment",
+      "name": "NewsFragment",
+      "kind": "fragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:14",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.pager.PagerActivity",
+      "name": "PagerActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.sections.About",
       "name": "About",
       "kind": "route",
@@ -1570,6 +1606,20 @@
     },
     {
       "from": "navapp.MainActivity",
+      "to": "navapp.pager.PagerActivity",
+      "label": "onCreate",
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:37",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:37"
+    },
+    {
+      "from": "navapp.MainActivity",
       "to": "navapp.sections.About",
       "label": "SectionsApp",
       "hint": "SectionsAppKt.SectionsApp",
@@ -1663,8 +1713,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:37",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:37"
+      "location": "app/src/main/java/navapp/MainActivity.kt:38",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:38"
     },
     {
       "from": "navapp.auto.BusWaitActivity",
@@ -2065,6 +2115,34 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt:27",
       "source_location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt:27"
+    },
+    {
+      "from": "navapp.pager.PagerActivity",
+      "to": "navapp.pager.FeedFragment",
+      "label": "createFragment",
+      "hint": "PagesAdapter.createFragment",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/pager/Pager.kt:19",
+      "source_location": "app/src/main/java/navapp/pager/Pager.kt:26"
+    },
+    {
+      "from": "navapp.pager.PagerActivity",
+      "to": "navapp.pager.NewsFragment",
+      "label": "createFragment",
+      "hint": "PagesAdapter.createFragment",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/pager/Pager.kt:19",
+      "source_location": "app/src/main/java/navapp/pager/Pager.kt:26"
     },
     {
       "from": "navapp.sections.GuideActivity",
@@ -2871,7 +2949,7 @@
       "screen": "navapp.views.LinkActivity",
       "kind": "deeplink",
       "detail": "https://navapp.example/views",
-      "location": "app/src/main/AndroidManifest.xml:19"
+      "location": "app/src/main/AndroidManifest.xml:20"
     }
   ]
 }

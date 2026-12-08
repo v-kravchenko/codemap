@@ -159,6 +159,18 @@
       "debug": false
     },
     {
+      "id": "navapp.pager.PagerActivity",
+      "name": "PagerActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.injected.PaymentsActivity",
       "name": "PaymentsActivity",
       "kind": "activity",
@@ -466,6 +478,20 @@
     },
     {
       "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.pager.PagerActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:37",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:37"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
       "to": "navapp.injected.PaymentsActivity",
       "label": null,
       "hint": "MainActivity.onCreate",
@@ -503,8 +529,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:37",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:37"
+      "location": "app/src/main/java/navapp/MainActivity.kt:38",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:38"
     },
     {
       "from": "navapp.MainActivity: MainActivity.onCreate",

@@ -2,7 +2,7 @@
   "schema_version": "5.1.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 78,
+  "total": 79,
   "synthetic": 19,
   "symbols": [
     {
@@ -144,6 +144,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/impact/Overrides.kt:20",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.pager.PagerActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
       "visibility": "public",
       "synthetic": false
     },

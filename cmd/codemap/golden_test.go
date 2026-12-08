@@ -71,6 +71,7 @@ var goldenCalls = [][]string{
 	{"nav-path", "Checkout"},         // a route a ViewModel posts on LiveData (nav-events)
 	{"nav-path", "CardLimits"},       // the project's own route base, in its own nested graph
 	{"nav-path", "PaymentsFragment"}, // dagger-android screens: their bases in the library
+	{"nav-path", "NewsFragment"},     // a ViewPager2 page, made in the adapter's createFragment
 	{"nav-path", "InfoDialog"},
 	{"nav-path", "Login"},
 	{"nav-path", "comments/{postId}"},

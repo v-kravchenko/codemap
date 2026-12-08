@@ -35,6 +35,7 @@ dependencies {
     implementation("androidx.navigation3:navigation3-ui:1.3.0-alpha02")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
     implementation("androidx.work:work-runtime-ktx:2.11.2")
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
     // dagger-android: its screen bases live in the library, its generated glue in the app's classes
     implementation("com.google.dagger:dagger:2.60.1")
     implementation("com.google.dagger:dagger-android-support:2.60.1")

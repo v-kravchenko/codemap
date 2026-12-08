@@ -159,6 +159,18 @@
       "debug": false
     },
     {
+      "id": "navapp.pager.PagerActivity",
+      "name": "PagerActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.injected.PaymentsActivity",
       "name": "PaymentsActivity",
       "kind": "activity",
@@ -350,6 +362,42 @@
       "kind": "activity",
       "module": "app",
       "location": "app/src/main/java/navapp/auto/Auto.kt:44",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.pager.PagerActivity: PagesAdapter.createFragment",
+      "name": "PagerActivity: PagesAdapter.createFragment",
+      "kind": "action",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.pager.FeedFragment",
+      "name": "FeedFragment",
+      "kind": "fragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:12",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.pager.NewsFragment",
+      "name": "NewsFragment",
+      "kind": "fragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:14",
       "host": null,
       "hosts": [],
       "content": [],
@@ -732,6 +780,20 @@
     },
     {
       "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.pager.PagerActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:37",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:37"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
       "to": "navapp.injected.PaymentsActivity",
       "label": null,
       "hint": "MainActivity.onCreate",
@@ -769,8 +831,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:37",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:37"
+      "location": "app/src/main/java/navapp/MainActivity.kt:38",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:38"
     },
     {
       "from": "navapp.MainActivity: MainActivity.onCreate",
@@ -939,6 +1001,48 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/auto/Auto.kt:39",
       "source_location": "app/src/main/java/navapp/auto/Auto.kt:39"
+    },
+    {
+      "from": "navapp.pager.PagerActivity",
+      "to": "navapp.pager.PagerActivity: PagesAdapter.createFragment",
+      "label": null,
+      "hint": "PagesAdapter.createFragment",
+      "via": null,
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": null,
+      "source_location": null
+    },
+    {
+      "from": "navapp.pager.PagerActivity: PagesAdapter.createFragment",
+      "to": "navapp.pager.FeedFragment",
+      "label": null,
+      "hint": "PagesAdapter.createFragment",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/pager/Pager.kt:19",
+      "source_location": "app/src/main/java/navapp/pager/Pager.kt:26"
+    },
+    {
+      "from": "navapp.pager.PagerActivity: PagesAdapter.createFragment",
+      "to": "navapp.pager.NewsFragment",
+      "label": null,
+      "hint": "PagesAdapter.createFragment",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/pager/Pager.kt:19",
+      "source_location": "app/src/main/java/navapp/pager/Pager.kt:26"
     },
     {
       "from": "navapp.injected.PaymentsActivity",

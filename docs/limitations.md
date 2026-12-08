@@ -79,10 +79,10 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 
 ## Navigation / nav-path
 
-- A destination that is reached only through a dynamic host — a `ViewPager`/`ViewPager2`
-  adapter's `createFragment(position)`, or a `FragmentContainerView android:name="..."` set
-  from code rather than declared in the layout — has no static edge from its host, so
-  `nav-path` reports it as unreachable (`unknown`) or `outside` its real host.
+- A fragment made in code — added by a transaction, or a `ViewPager2` adapter's page made in
+  `createFragment` — is reached in `nav-path` (the adapter's method counts as code of the screen that
+  makes the adapter), but has no `host`: the host of a fragment, and `screens --host`, come from an XML
+  navigation graph only.
 - A string route kept in a variable, rebuilt with string concatenation beyond a simple
   template, or passed through as `Any`/an opaque parameter is not resolved; only a literal
   constant (or a `{placeholder}`/string-template segment) right before a `register`/`open`

@@ -502,6 +502,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "PagerActivity",
+      "target": "navapp.pager.PagerActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "PaymentsActivity",
       "target": "navapp.injected.PaymentsActivity",
       "host": null,
@@ -809,6 +820,17 @@
     {
       "kind": "fragment",
       "module": "app",
+      "name": "FeedFragment",
+      "target": "navapp.pager.FeedFragment",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:12",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "fragment",
+      "module": "app",
       "name": "InvoiceFragment",
       "target": "navapp.crash.InvoiceFragment",
       "host": null,
@@ -827,6 +849,17 @@
         "ViewsActivity"
       ],
       "location": "app/src/main/java/navapp/views/ViewsActivity.kt:18",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "fragment",
+      "module": "app",
+      "name": "NewsFragment",
+      "target": "navapp.pager.NewsFragment",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/pager/Pager.kt:14",
       "content": [],
       "previews": []
     },

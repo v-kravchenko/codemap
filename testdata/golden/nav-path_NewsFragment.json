@@ -1,0 +1,92 @@
+{
+  "schema_version": "5.1.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "NewsFragment",
+      "kind": "fragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:14",
+      "host": null,
+      "hosts": []
+    }
+  ],
+  "screens": [
+    {
+      "name": "PagerActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:22",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 1,
+      "hosted_in": null,
+      "opens": "NewsFragment",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "PagesAdapter.createFragment",
+      "via": [
+        "navapp.pager.PagesAdapter.createFragment",
+        "navapp.pager.PagesAdapter",
+        "navapp.pager.PagerActivity.onCreate"
+      ]
+    },
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:17",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "cost": 2,
+      "hosted_in": null,
+      "opens": "PagerActivity",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "MainActivity.onCreate",
+      "via": [
+        "navapp.MainActivity.onCreate$lambda$0"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:17",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "launcher",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "MainActivity",
+      "PagerActivity",
+      "NewsFragment"
+    ]
+  ],
+  "branches": [
+    {
+      "entry": "MainActivity",
+      "through": "PagerActivity",
+      "cost": 2,
+      "shared": null,
+      "path": [
+        "MainActivity",
+        "PagerActivity",
+        "NewsFragment"
+      ]
+    }
+  ]
+}

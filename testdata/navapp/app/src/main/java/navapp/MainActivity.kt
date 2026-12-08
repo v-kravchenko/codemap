@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
                 12 -> ShopApp()
                 13 -> PagesApp()
                 14 -> startActivity(Intent(this, navapp.injected.PaymentsActivity::class.java))
+                15 -> startActivity(Intent(this, navapp.pager.PagerActivity::class.java))
                 else -> startActivity(Intent(this, ViewsActivity::class.java))
             }
         }

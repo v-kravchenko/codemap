@@ -16,6 +16,7 @@ C     navapp.auto.OrdersActivity                                             app
 C     navapp.auto.PolledActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:71
 C     navapp.impact.BaseActivity                                             app                          app/src/main/java/navapp/impact/Overrides.kt:9
 C     navapp.impact.LoudActivity                                             app                          app/src/main/java/navapp/impact/Overrides.kt:20
+C     navapp.pager.PagerActivity                                             app                          app/src/main/java/navapp/pager/Pager.kt:22
 C     navapp.via.MessageActivity                                             app                          app/src/main/java/navapp/via/Via.kt:34
 C     navapp.views.ViewsActivity                                             app                          app/src/main/java/navapp/views/ViewsActivity.kt:16
 C     navapp.auto.BusWaitActivity                                            app                          app/src/main/java/navapp/auto/Auto.kt:75

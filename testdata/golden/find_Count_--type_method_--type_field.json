@@ -2,7 +2,7 @@
   "schema_version": "5.1.0",
   "command": "find",
   "pattern": "Count",
-  "total": 4,
+  "total": 5,
   "synthetic": 0,
   "symbols": [
     {
@@ -36,6 +36,15 @@
       "kind": "method",
       "module": "app",
       "location": "app/src/main/java/navapp/impact/Constructors.kt:9",
+      "visibility": "public",
+      "overrides": [],
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.pager.PagesAdapter.getItemCount",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/pager/Pager.kt:17",
       "visibility": "public",
       "overrides": [],
       "synthetic": false

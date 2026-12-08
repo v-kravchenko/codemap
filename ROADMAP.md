@@ -6,20 +6,12 @@ itself.
 
 ## Next
 
-- **More fixture scenarios in `testdata/navapp`.** Golden tests cover one screen set per
-  navigation preset, XML nav graphs/dialogs/Activity intents, `LiveData` events
-  (`events/LiveEvents.kt`), a project's own route base and nested graph (`custom/Pages.kt`) and
-  dagger-android screens with Dagger's generated glue (`injected/Payments.kt`); still missing: a
-  `ViewPager`/`ViewPager2` host (`createFragment`) to make the known gap (see
-  `docs/limitations.md`) visible as a documented "No way"/`outside` case rather than a silent miss.
+- **The host of a fragment made in code** (a transaction, a `ViewPager2` adapter's page): `nav-path`
+  reaches it, but its `host` and `screens --host` come from XML navigation graphs only; the screen
+  whose code makes the fragment would be its host.
 
 ## Later
 
-- **ViewPager/`FragmentContainerView` dynamic hosts as screen hosts.** Recognize
-  `adapter.createFragment(position)` and a code-set `FragmentContainerView android:name` as
-  valid hosts in `nav-path`/`impact --nav`, closing one of the two known navigation gaps
-  (the other is DI-multibinding routes, below). Not prioritized yet because XML-declared,
-  static hosting is far more common across real projects and already works.
 - **A narrower impact for a widely-implemented, non-generic base contract** (many classes
   implement the same interface/base class, and the true caller only reaches one concrete
   implementation per call site through a DI binding that isn't expressed as a Java generic).
