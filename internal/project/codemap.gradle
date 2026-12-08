@@ -186,6 +186,14 @@ gradle.projectsEvaluated {
                     it.hasProperty('path') ? it.path : it.dependencyProject.path // Gradle 8.11 added path
                 }.findAll { it != p.path }.unique().sort()
             }
+            // the modules its tests compile and run with: what `codemap modules` reaches only the
+            // tests of this module through, never its dependents
+            def testConfs = module.type == 'jvm' ? ['testCompileClasspath', 'testRuntimeClasspath'] :
+                    ["${name}UnitTestCompileClasspath", "${name}UnitTestRuntimeClasspath",
+                     "${name}AndroidTestCompileClasspath", "${name}AndroidTestRuntimeClasspath"]
+            v.test_deps = testConfs.collect { p.configurations.findByName(it) }.findAll { it != null }.collectMany { c ->
+                c.allDependencies.withType(ProjectDependency).collect { it.hasProperty('path') ? it.path : it.dependencyProject.path }
+            }.findAll { it != p.path }.unique().sort()
             def sources = [], res = [], manifests = []
             v.source_sets.each { s ->
                 def set = module.type == 'jvm' ? p.sourceSets.findByName(s) : p.android.sourceSets.findByName(s)

@@ -103,6 +103,8 @@ func main() {
 		os.Exit(project.WrapperCmd(args, query.ToolVersion))
 	case "config":
 		os.Exit(config.ConfigCmd(args))
+	case "modules":
+		os.Exit(query.Modules(args))
 	case "used-by", "uses", "impact", "find", "changes", "diff", "crash", "nav-path", "graph", "screens":
 		os.Exit(query.Query(cmd, args))
 	default:

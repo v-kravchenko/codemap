@@ -9,6 +9,12 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Added
 
+- `modules`: the modules a change reaches through the declared project dependencies of the Gradle
+  model, from git, a diff, a list of files or modules named, each with its way; a test dependency
+  reaches only the tests of its module, a changed build file every module. It reads no map, so CI
+  can choose the modules to test before compiling (schema 5.2.0, error kind `model`). The model now
+  has the dependencies of each module's tests: run `codemap wrapper` to update the hook's copy.
+
 - `screens`, `nav-path`, `impact`: a fragment or dialog no navigation graph hosts gets as its host the
   Activity whose code makes it (a transaction, a `ViewPager2` page, a dialog a hosted fragment shows),
   when only one does; `screens --host` lists it.

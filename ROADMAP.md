@@ -26,11 +26,12 @@ itself.
   Only a literal constant or a straightforward string template right before a
   register/open call resolves today; broadening this needs real data-flow tracking, not just
   a wider regex.
-- **Classpath of library dependencies and a module dependency graph.** Needed before a call
-  into a library's internals, or a "which modules does this change ripple through" query, can
-  be answered; `codemap init`'s Gradle model has the declared project dependencies of each
-  variant (0024, used for the missing modules), not yet the resolved classpath, and no query
-  reads the module graph.
+- **Classpath of library dependencies.** Needed before a call into a library's internals can be
+  answered; `codemap init`'s Gradle model has the declared project dependencies of each variant
+  (0024, read by `modules`, 0039), not yet the resolved classpath.
+- **`modules` narrowed by the code**: a dependent whose code uses nothing the change touched (by the
+  map's edges) left out of what to test. Unsafe for a change of ABI or resources, so an option on
+  top of the declared graph, never in its place.
 - **Split `internal/query` into sub-packages** (one per command: impact, nav-path, graph,
   changes): it's ~7,500 lines all on one `*Graph` type, a file per command since the split of
   cli.go and nav.go; packages would mean exporting the ~80 `Graph` helpers the commands share —

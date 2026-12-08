@@ -21,7 +21,7 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   screen registered solely through a `NavDeepLink` URI pattern shows no opener.
 - No classpath of library `.jar`/`.aar` dependencies: edges stop at the project's own compiled
   classes, so a call into a library's internals (not just the library's public API your code
-  calls) is invisible, and no query reads the module dependency graph.
+  calls) is invisible.
 - A component is a class of the map: a library's service or provider in a module's manifest
   (`FileProvider`) is not one, and a worker extends a base in `components.worker_bases` through
   the project's own classes only (a library base not listed there hides its workers). Of a
@@ -191,8 +191,12 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 - `codemap init`'s project model (`codemap.model.json`) has the modules, class directories, source
   sets, resources, manifests and the declared project dependencies of each variant (0024), but not
   the resolved classpath of library dependencies, so nothing can tell which library class backs an
-  interface; and only the missing modules read the module graph, no query answers which modules a
-  change ripples through.
+  interface.
+- `modules` follows the declared project dependencies (0039): a dependent is affected though its code
+  uses nothing the change touched, a dependency a plugin adds outside the classpath configurations
+  is not seen, and a model the hook's older script wrote has no dependencies of the tests (a warning:
+  run `codemap wrapper`). A file outside every module that is no build file (docs, CI scripts) reaches
+  none; `--head` compares with a commit but reads the model on disk.
 
 ## Tooling
 

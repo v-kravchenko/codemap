@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -60,6 +61,8 @@ type ModelVariant struct {
 	// hook's older copy): every module then counts
 	CompileDeps []string `json:"compile_deps"`
 	RuntimeDeps []string `json:"runtime_deps"`
+	// of its unit and instrumented tests; nil in a model of a script before them
+	TestDeps []string `json:"test_deps"`
 }
 
 func LoadModel(root string) (*ProjectModel, error) {
@@ -159,6 +162,26 @@ func buildFiles(root string) []string {
 	walk(root, false)
 	slices.Sort(paths)
 	return paths
+}
+
+// ModelStale: whether a build file changed since the model was written.
+func ModelStale(root string, m *ProjectModel) bool {
+	return m.Generated.InputsSha1 != buildFilesSha1(root)
+}
+
+// BuildWide: whether a file outside every module (rel, with /) decides the build of all of them:
+// settings, a build script, a version catalog, gradle.properties, the wrapper, or any file of an
+// included build (build-logic, buildSrc), as buildFiles finds them.
+func BuildWide(root, rel string) bool {
+	if buildFile(path.Base(rel)) || strings.HasPrefix(rel, "gradle/wrapper/") {
+		return true
+	}
+	for d := path.Dir(rel); d != "." && d != "/"; d = path.Dir(d) {
+		if path.Base(d) == "buildSrc" || hasSettings(filepath.Join(root, filepath.FromSlash(d))) {
+			return true
+		}
+	}
+	return false
 }
 
 func hasSettings(dir string) bool {

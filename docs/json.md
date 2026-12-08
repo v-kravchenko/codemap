@@ -1,7 +1,7 @@
 # --json contract
 
 Every query command (`used-by`, `uses`, `impact`, `changes`, `diff`, `crash`, `nav-path`, `graph`,
-`screens`, `find`, `build --info`) accepts `--json` and writes one JSON object to stdout, indented two spaces,
+`screens`, `find`, `build --info`) and `modules` accept `--json` and writes one JSON object to stdout, indented two spaces,
 with keys in a fixed order (`internal/query/json.go`: `writeJSON`, object keys keep insertion
 order, never alphabetized by a generic marshaler). The examples below are trimmed from
 `testdata/golden/*.json`, which hold the exact output **without** the `meta` block (the golden test
@@ -11,7 +11,7 @@ strips it since `meta.run` is never reproducible).
 
 ```json
 {
-  "schema_version": "5.1.0",
+  "schema_version": "5.2.0",
   "command": "impact",
   "meta": {
     "tool_version": "0.3.0",
@@ -33,10 +33,11 @@ strips it since `meta.run` is never reproducible).
 }
 ```
 
-- `schema_version` — the shape of the JSON output (`"5.1.0"`, `internal/query/cli.go`). Independent
+- `schema_version` — the shape of the JSON output (`"5.2.0"`, `internal/query/cli.go`). Independent
   of `tool_version`.
 - `command` — the command name that produced the result (`"used-by"`, `"uses"`, `"impact"`,
-  `"changes"`, `"diff"`, `"crash"`, `"nav-path"`, `"graph"`, `"screens"`, `"find"`, `"build"`).
+  `"changes"`, `"diff"`, `"crash"`, `"nav-path"`, `"graph"`, `"screens"`, `"find"`, `"build"`,
+  `"modules"`).
 - `meta.tool_version` — the codemap binary's own version (`"0.3.0"`, `codemap version`): the release's
   tag without `v`, `dev` for a build from a checkout.
 - `meta.index.version` — the index version the map was built with (`index_version`,
@@ -71,8 +72,8 @@ strips it since `meta.run` is never reproducible).
   With the dependencies in the model, only the modules an application or dynamic-feature module
   depends on (transitively, test dependencies left out) count: a test helper misses nothing.
   A query warns of them on stderr; since 3.7.0.
-- `meta.refs` — `null` for most commands; for `changes`, the resolved input/base/head (see
-  `changes` below).
+- `meta.refs` — `null` for most commands; for `changes` and `modules`, the resolved input/base/head
+  (see `changes` and `modules` below).
 - `meta.run.started_at` — UTC timestamp the process started, `started_at` format
   `2006-01-02T15:04:05Z`.
 - `meta.run.duration_s` — wall time since process start, seconds, rounded to 2 decimals.
@@ -102,7 +103,7 @@ stdout, an envelope with no `meta` (the map may not have loaded) and an `error` 
 
 ```json
 {
-  "schema_version": "5.1.0",
+  "schema_version": "5.2.0",
   "command": "impact",
   "error": {
     "kind": "not_found",
@@ -115,13 +116,14 @@ stdout, an envelope with no `meta` (the map may not have loaded) and an `error` 
 
 - `kind` — what failed: `usage` (the arguments), `map` (no code map, one of another tool version, or
   `changes --head` of another commit than the map's), `input` (a file that cannot be read, no stack
-  trace in it), `git` (git failed, no base), `not_found` (the symbol or file names nothing of the
+  trace in it), `git` (git failed, no base), `model` (`modules`: no `codemap.model.json`, no variant
+  of that name in it, or one without the modules' dependencies; since 5.2.0), `not_found` (the symbol or file names nothing of the
   map), `ambiguous` (it names several symbols: give a qualified name or `--all`), `not_reached` (no
   screen runs it, as far as the map sees: `nav-path`, `graph`).
 - `reason` — for `not_found` only, else `null`: `not_compiled` (a file of a module not compiled when
   the map was built: `meta.index.missing_modules`), `not_input` (a file that is no source, resource
   or manifest of the variant: a test, a generated source), `no_module` (`--module` matches no
-  module), `not_in_map` (anything else; the message says when the map misses modules it may be in).
+  module, or `modules` names none of the model), `not_in_map` (anything else; the message says when the map misses modules it may be in).
 - `module` — the module of `not_compiled`, else `null`.
 - `message` — the stderr line without `error: `, for people: its text is not part of the contract.
 
@@ -219,7 +221,7 @@ Result fields:
 
 ```json
 {
-  "schema_version": "5.1.0",
+  "schema_version": "5.2.0",
   "command": "used-by",
   "symbols": ["navapp.impact.DefaultsKt.defaultLabel"],
   "items": [
@@ -306,7 +308,7 @@ Result fields (full `impact`, no `--to`):
 
 ```json
 {
-  "schema_version": "5.1.0",
+  "schema_version": "5.2.0",
   "command": "impact",
   "changed": [
     {
@@ -407,7 +409,7 @@ a dirty tree or of another variant than the head's adds and removes what the cha
 
 ```json
 {
-  "schema_version": "5.1.0",
+  "schema_version": "5.2.0",
   "command": "changes",
   "changed": [
     { "symbol": "@navigation/views_graph", "kind": "resource", "module": "app",
@@ -432,7 +434,7 @@ the diff gives), then `not_covered` and `warnings` as without `--to` (schema 5.1
 
 ```json
 {
-  "schema_version": "5.1.0",
+  "schema_version": "5.2.0",
   "command": "changes",
   "to": "LoudActivity",
   "changed": ["navapp.impact.Session.listen"],
@@ -478,7 +480,7 @@ Result: `screens`, `entries` and `opens`, each `{added, removed}`: `added` what 
 
 ```json
 {
-  "schema_version": "5.1.0",
+  "schema_version": "5.2.0",
   "command": "diff",
   "screens": {
     "added": [{ "name": "LinkActivity", "kind": "activity", "module": "app",
@@ -537,7 +539,7 @@ Result:
 
 ```json
 {
-  "schema_version": "5.1.0",
+  "schema_version": "5.2.0",
   "command": "crash",
   "exceptions": [{ "class": "java.lang.IllegalArgumentException", "message": "negative amount: -1" }],
   "crashed_at": { "frame": 0, "symbol": "navapp.crash.Money.format", "module": "app",
@@ -615,7 +617,7 @@ Result fields:
 
 ```json
 {
-  "schema_version": "5.1.0", "command": "nav-path",
+  "schema_version": "5.2.0", "command": "nav-path",
   "targets": [{ "name": "Login", "kind": "route", "module": "app",
     "location": "app/src/main/java/navapp/typed/TypedApp.kt", "host": null, "hosts": [] }],
   "screens": [
@@ -739,7 +741,7 @@ Every node has the same keys:
 
 ```json
 {
-  "schema_version": "5.1.0", "command": "graph",
+  "schema_version": "5.2.0", "command": "graph",
   "walk": "all",
   "nodes": [
     { "id": "navapp.graph.FlowTwoActivity", "name": "FlowTwoActivity", "kind": "activity",
@@ -812,7 +814,7 @@ where the walk back ends, as in `nav-path` (`{name, kind, module, location, host
 
 ```json
 {
-  "schema_version": "5.1.0", "command": "screens",
+  "schema_version": "5.2.0", "command": "screens",
   "screens": [
     { "kind": "activity", "module": "app", "name": "AvatarActivity",
       "target": "navapp.impact.AvatarActivity", "host": null, "hosts": [],
@@ -861,7 +863,7 @@ separate symbols; `hidden_by_module` — with `--module` only:
 
 ```json
 {
-  "schema_version": "5.1.0", "command": "find", "pattern": "Activity",
+  "schema_version": "5.2.0", "command": "find", "pattern": "Activity",
   "total": 15, "synthetic": 0,
   "symbols": [
     { "symbol": "navapp.MainActivity", "kind": "class", "module": "app",
@@ -870,6 +872,74 @@ separate symbols; `hidden_by_module` — with `--module` only:
     { "symbol": "@layout/activity_views", "kind": "resource", "module": "app",
       "location": "app/src/main/res/layout/activity_views.xml" }
   ]
+}
+```
+
+## modules
+
+```
+codemap modules [MODULE...] [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--variant VARIANT] [--strict] [--json]
+```
+
+The modules a change reaches through the declared project dependencies of the variant in the Gradle
+model (`codemap.model.json`, written by `codemap init` or the build hook), not through the code map:
+it needs no compiled class and no map (docs/decisions/0039). A JVM module counts by its one variant,
+`main`. The change is the files of `git diff` against the base, `--diff` or `--files`, as in
+`changes` (a moved file by its old path too; `--base` and `--head` only with git), or the modules named
+(`MODULE`: a directory, `feature/cart`, or a Gradle path, `:feature:cart`; not with the other
+inputs). `--head` compares with
+that commit; the model is the one on disk.
+
+A file belongs to the module whose directory holds it, the innermost; a file of the module's test
+source sets (`src/test*`, `src/androidTest*`, not `src/testFixtures`) changes its tests only. A
+module's own code reaches the modules depending on it by compile or runtime dependencies, step after
+step; a test dependency reaches only the tests of the module declaring it, never its dependents; a
+change to tests alone reaches only the module itself. A build-wide file outside every module
+(settings, a build script, a version catalog, `gradle.properties`, `gradle/wrapper/`, a file of an
+included build or `buildSrc`) reaches every module.
+
+Result fields:
+
+- `changed` — the modules the change is in, by directory: `{module, path, type, files, tests_only}`;
+  `path` is the Gradle path, `type` the model's (`application`, `library`, `dynamic-feature`, `test`,
+  `jvm`), `files` the changed files in it, sorted (`[]` for a module named), `tests_only` whether
+  they are all of its tests.
+- `affected` — every module reached, the changed ones included, sorted by `depth`, then module:
+  `{module, path, type, kind, depth, via, tests_only}`. `kind`: `changed`, `build` (a build-wide
+  file), or the dependency the way ends with: `compile`, `runtime` (runtime only) or `test` (of its
+  tests only); `depth` the dependencies on the way (0 for `changed` and `build`); `via` the modules
+  from a changed one up to the one before it, the fewest steps, the first by directory on a tie;
+  `tests_only` whether only its tests are reached (a `test` way, or a change to its tests alone). A
+  module changed in its tests that the code of another change reaches is listed by that way.
+- `build_files` — the build-wide files changed, sorted; every module is then affected.
+- `not_covered` — `{path, reason}` of each file in no module and not build-wide (`no_module`:
+  docs, CI scripts).
+- `warnings` — a model older than the build files (`meta.model.stale`; with `--strict` exit 3, no
+  answer), or one written by a script before the tests' dependencies (a module whose tests alone use
+  a changed one is left out: run `codemap init`, or `codemap wrapper` for the hook).
+
+`meta` has `model: {variant, gradle, inputs_sha1, stale}` (the Gradle version and hash of the build
+files the model was written from, and whether those changed since) in place of `index`, and `refs:
+{input, base, head}` as `changes` (`input` `"modules"` for modules named, its `base` and `head`
+`null`). Since 5.2.0.
+
+```json
+{
+  "schema_version": "5.2.0",
+  "command": "modules",
+  "changed": [
+    { "module": "core", "path": ":core", "type": "jvm", "files": ["core/src/main/kotlin/Clock.kt"],
+      "tests_only": false }
+  ],
+  "affected": [
+    { "module": "core", "path": ":core", "type": "jvm", "kind": "changed", "depth": 0, "via": [],
+      "tests_only": false },
+    { "module": "feature", "path": ":feature", "type": "library", "kind": "compile", "depth": 1,
+      "via": ["core"], "tests_only": false },
+    { "module": "app", "path": ":app", "type": "application", "kind": "runtime", "depth": 2,
+      "via": ["core", "feature"], "tests_only": false }
+  ],
+  "build_files": [], "not_covered": [], "warnings": []
 }
 ```
 

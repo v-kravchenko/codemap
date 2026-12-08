@@ -10,6 +10,7 @@ codemap init [--gradle CMD]                        # once, and after build files
 codemap wrapper [--version V]                      # codemapw and the build hook for the project
 codemap build [--variant V] [--out SNAPSHOT] [--jobs N] [--force]  # default: <variant>.snap in snapshot_dir
 codemap used-by|uses|impact|changes|diff|crash|nav-path|graph|screens|find|build --info ... [--variant V] [--json]
+codemap modules [MODULE...] [--base REF] [--json]  # the modules a change reaches, from the Gradle model
 codemap COMMAND --help                             # its options; one it does not take is an error
 codemap version                                    # the release, or dev for a build from a checkout
 ```
@@ -39,6 +40,16 @@ codemap.yml), from a diff (`--diff`) or from a list of files (`--files`).
 `impact --to X` and `changes --to X` give the whole way from the change to one screen or symbol,
 each step with its kind and line: why the change reaches it.
 
+### modules
+
+`modules` takes the change as `changes` does, or the modules named, and lists the modules it
+reaches through the declared project dependencies in `codemap.model.json`: the changed ones and
+those depending on them, each with the way (`app compile <- feature/cart <- core/network`). It reads
+no map and needs nothing compiled, so CI can choose which modules to test before building. A test
+dependency reaches only the tests of the module declaring it, a change to tests alone only its
+module, and a changed build file outside the modules (settings, a version catalog, build-logic)
+every module ([decisions/0039](decisions/0039-modules-by-the-gradle-model.md)).
+
 ### Narrowing an answer
 
 `--module GLOB` keeps the answer of `impact`, `changes`, `used-by`, `uses`, `screens` and `find` to
@@ -67,8 +78,8 @@ and the other has not: two variants, or two revisions.
 
 `build` skips a map built by the same binary from the same inputs (`--force` rebuilds it). Queries
 check whether the map is older than the sources and warn of modules not compiled when it was built
-(`--strict`: exit 3 when the answer touches a changed file or modules are missing). `changes` needs
-git; nothing else does (`build` records HEAD when there is one).
+(`--strict`: exit 3 when the answer touches a changed file or modules are missing). `changes` and
+`modules` without `--diff`/`--files` need git; nothing else does (`build` records HEAD when there is one).
 
 ## The wrapper and the build hook
 
@@ -98,7 +109,8 @@ branch: the [README](../README.md#in-ci) has the GitHub Actions steps. Check out
 branch's history (`fetch-depth: 0`), or `git merge-base` finds no base. Pin a release with
 `CODEMAP_VERSION=X.Y.Z` before `sh`, so a new codemap does not change the answers under a running
 pipeline. The `--json` follows [json.md](json.md): a comment on the pull request, labels or a gate
-are a few lines of `jq` over it.
+are a few lines of `jq` over it. `modules --json` gives the modules to test or lint from the Gradle
+model alone, before the compile: `jq -r '.affected[].path'`.
 
 ## Install options
 

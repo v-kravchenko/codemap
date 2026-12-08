@@ -23,7 +23,7 @@ import (
 )
 
 const (
-	schemaVersion = "5.1.0"
+	schemaVersion = "5.2.0"
 	exitOK        = 0
 	exitError     = 2
 )
@@ -183,18 +183,7 @@ func (o *opts) check(spec *command) {
 func Query(cmd string, args []string) (code int) {
 	defer func() {
 		if r := recover(); r != nil {
-			e, ok := r.(queryError)
-			if msg, usage := r.(util.UserError); usage {
-				e, ok = queryErr("usage", string(msg)), true
-			}
-			if !ok {
-				panic(r)
-			}
-			fmt.Fprintln(os.Stderr, "error: "+e.msg)
-			if slices.Contains(args, "--json") { // a script tells what failed without parsing the message
-				printError(cmd, e)
-			}
-			code = exitError
+			code = failed(cmd, args, r)
 		}
 	}()
 	defer util.Profile()()
@@ -244,6 +233,22 @@ func Query(cmd string, args []string) (code int) {
 		code = g.reportMissing(o.strict, code)
 	}
 	return g.reportStale(o.strict, code)
+}
+
+// failed: the exit of a command that panicked with a user error; any other panic goes on.
+func failed(cmd string, args []string, r any) int {
+	e, ok := r.(queryError)
+	if msg, usage := r.(util.UserError); usage {
+		e, ok = queryErr("usage", string(msg)), true
+	}
+	if !ok {
+		panic(r)
+	}
+	fmt.Fprintln(os.Stderr, "error: "+e.msg)
+	if slices.Contains(args, "--json") { // a script tells what failed without parsing the message
+		printError(cmd, e)
+	}
+	return exitError
 }
 
 // loadMap: the map at path and the settings it was built with; rebuild is the command that makes it.

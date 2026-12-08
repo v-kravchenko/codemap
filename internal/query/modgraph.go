@@ -1,0 +1,402 @@
+package query
+
+// modules: the modules a change reaches through the declared project dependencies of the Gradle
+// model (codemap.model.json), not through the code map: it answers before anything is compiled, for
+// every module of the variant, compiled or not (docs/decisions/0039).
+
+import (
+	"bufio"
+	"cmp"
+	"fmt"
+	"os"
+	"slices"
+	"strings"
+	"time"
+
+	"github.com/v-kravchenko/codemap/internal/config"
+	"github.com/v-kravchenko/codemap/internal/project"
+	"github.com/v-kravchenko/codemap/internal/util"
+)
+
+// modNode: a module of the variant; deps are Gradle paths of other modules of the model.
+type modNode struct {
+	dir, path, typ             string
+	compile, runtime, testDeps []string
+}
+
+// modChange: the files of a change in one module; tests: all of them are of its tests.
+type modChange struct {
+	files []string
+	tests bool
+}
+
+// modReach: how a module is affected: kind is changed, build, compile, runtime or test; via the
+// modules from a changed one up to it, not itself; tests: only its tests are.
+type modReach struct {
+	kind  string
+	depth int
+	via   []string
+	tests bool
+}
+
+func Modules(args []string) (code int) {
+	defer func() {
+		if r := recover(); r != nil {
+			code = failed("modules", args, r)
+		}
+	}()
+	o := parseOpts("modules", args)
+	if o.diff != "" && o.files != "" {
+		panic(util.UserError("--diff and --files cannot be combined"))
+	}
+	// changes reads old values at --base and checks a diff against --head; modules needs only the paths
+	if (o.base != "" || o.head != "") && (o.diff != "" || o.files != "") {
+		panic(util.UserError("arguments --base and --head: not with --diff or --files"))
+	}
+	if len(o.pos) > 0 && (o.base != "" || o.head != "" || o.diff != "" || o.files != "") {
+		panic(util.UserError("argument MODULE: not with --base, --head, --diff or --files"))
+	}
+	checkRef("--base", o.base)
+	checkRef("--head", o.head)
+	root := util.FindRoot()
+	c, err := config.LoadConfig(root)
+	if err != nil {
+		panic(util.UserError(err.Error()))
+	}
+	config.ApplyConfig(c)
+	variant := cmp.Or(o.variant, c.Variant, "debug")
+	if err := config.CheckVariant(variant); err != nil {
+		panic(util.UserError(err.Error()))
+	}
+	m, err := project.LoadModel(root)
+	if os.IsNotExist(err) {
+		panic(queryErr("model", "No codemap.model.json: run `codemap init` (or a Gradle build with the hook of `codemap wrapper`)."))
+	} else if err != nil {
+		panic(queryErr("model", err.Error()))
+	}
+	if !slices.Contains(m.Variants, variant) {
+		panic(queryErr("model", fmt.Sprintf("No variant %q in codemap.model.json (variants: %s).", variant, strings.Join(m.Variants, ", "))))
+	}
+	var warnings []string
+	stale := project.ModelStale(root, m)
+	if stale {
+		msg := "the build files changed since codemap.model.json was written: the dependencies may not be the build's; run `codemap init`"
+		if o.strict {
+			fmt.Fprintln(os.Stderr, "error: "+msg)
+			return exitStale
+		}
+		warnings = append(warnings, msg)
+	}
+	nodes, noTests := modNodes(m, variant)
+	if noTests {
+		warnings = append(warnings, "codemap.model.json has no dependencies of the tests (written by an older script): "+
+			"a module whose tests alone use a changed one is left out; run `codemap init`, or `codemap wrapper` for the hook")
+	}
+
+	g := &Graph{root: root} // the helpers of changes for git and the inputs, no map
+	changed := map[string]*modChange{}
+	var buildFiles []string
+	var nc []notCovered
+	if len(o.pos) > 0 {
+		g.refs = obj{{"input", "modules"}, {"base", nil}, {"head", nil}}
+		for _, a := range o.pos {
+			n := modNamed(nodes, a)
+			if n == nil {
+				panic(queryError{kind: "not_found", reason: "no_module", msg: fmt.Sprintf("No module %s of the %s variant in codemap.model.json", a, variant)})
+			}
+			changed[n.dir] = &modChange{files: []string{}}
+		}
+	} else {
+		for _, p := range g.changedPaths(o) {
+			n := modOwning(nodes, p)
+			if n == nil && !project.BuildWide(root, p) {
+				n = modNamed(nodes, "") // the root project's module, if it is one
+			}
+			switch {
+			case n == nil && project.BuildWide(root, p):
+				buildFiles = append(buildFiles, p)
+			case n == nil:
+				nc = append(nc, notCovered{p, "no_module"})
+			default:
+				ch := changed[n.dir]
+				if ch == nil {
+					ch = &modChange{tests: true}
+					changed[n.dir] = ch
+				}
+				ch.files = append(ch.files, p)
+				rel := p
+				if n.dir != "" {
+					rel = strings.TrimPrefix(p, n.dir+"/")
+				}
+				ch.tests = ch.tests && testSource(rel)
+			}
+		}
+	}
+	reach := modReachOf(nodes, changed, len(buildFiles) > 0)
+
+	byDir := map[string]*modNode{}
+	for _, n := range nodes {
+		byDir[n.dir] = n
+	}
+	order := util.SortedKeys(reach)
+	slices.SortStableFunc(order, func(a, b string) int { return reach[a].depth - reach[b].depth })
+	if o.json {
+		chJSON := []any{}
+		for _, d := range util.SortedKeys(changed) {
+			n, ch := byDir[d], changed[d]
+			chJSON = append(chJSON, obj{{"module", d}, {"path", n.path}, {"type", n.typ}, {"files", strs(ch.files)}, {"tests_only", ch.tests}})
+		}
+		affected := []any{}
+		for _, d := range order {
+			n, r := byDir[d], reach[d]
+			affected = append(affected, obj{{"module", d}, {"path", n.path}, {"type", n.typ}, {"kind", r.kind},
+				{"depth", r.depth}, {"via", strs(r.via)}, {"tests_only", r.tests}})
+		}
+		ncJSON := []any{}
+		for _, x := range nc {
+			ncJSON = append(ncJSON, obj{{"path", x.path}, {"reason", x.reason}})
+		}
+		printModulesJSON(m, variant, stale, g.refs, obj{{"changed", chJSON}, {"affected", affected},
+			{"build_files", strs(buildFiles)}, {"not_covered", ncJSON}, {"warnings", strs(warnings)}})
+		return exitOK
+	}
+	for _, w := range warnings {
+		fmt.Fprintln(os.Stderr, "warning: "+w)
+	}
+	b := bufio.NewWriter(os.Stdout)
+	defer b.Flush()
+	fmt.Fprintf(b, "Changed modules: %d\n", len(changed))
+	for _, d := range util.SortedKeys(changed) {
+		ch := changed[d]
+		note := ""
+		if len(ch.files) > 0 {
+			note = fmt.Sprintf("%d files", len(ch.files))
+			if len(ch.files) == 1 {
+				note = "1 file"
+			}
+		}
+		if ch.tests && len(ch.files) > 0 {
+			note += ", tests only"
+		}
+		fmt.Fprintf(b, "  %-40s %s\n", d, note)
+	}
+	if len(buildFiles) > 0 {
+		fmt.Fprintf(b, "Build files changed, every module is affected: %s\n", strings.Join(buildFiles, ", "))
+	}
+	fmt.Fprintf(b, "Affected modules: %d\n", len(reach))
+	for _, d := range order {
+		r := reach[d]
+		line := r.kind
+		for i := len(r.via) - 1; i >= 0; i-- {
+			line += " <- " + r.via[i]
+		}
+		if r.tests && r.kind != "changed" {
+			line += " (tests only)"
+		}
+		fmt.Fprintf(b, "  %-40s %s\n", d, line)
+	}
+	if len(nc) > 0 {
+		var paths []string
+		for _, x := range nc {
+			paths = append(paths, x.path)
+		}
+		fmt.Fprintf(b, "Not in a module: %s\n", strings.Join(paths, ", "))
+	}
+	return exitOK
+}
+
+// modNodes: the modules of the variant, a JVM module by its one variant (main); noTests when the
+// model was written by a script before the tests' dependencies.
+func modNodes(m *project.ProjectModel, variant string) ([]*modNode, bool) {
+	var out []*modNode
+	noTests := false
+	for _, mm := range m.Modules {
+		v, ok := mm.Variants[variant]
+		if !ok && mm.Type == "jvm" {
+			v, ok = mm.Variants["main"]
+		}
+		if !ok {
+			continue
+		}
+		if v.CompileDeps == nil || v.RuntimeDeps == nil {
+			panic(queryErr("model", "codemap.model.json has no dependencies of the modules (written by an older script): run `codemap init`, or `codemap wrapper` for the hook."))
+		}
+		noTests = noTests || v.TestDeps == nil
+		out = append(out, &modNode{dir: mm.Dir, path: mm.Path, typ: mm.Type, compile: v.CompileDeps, runtime: v.RuntimeDeps, testDeps: v.TestDeps})
+	}
+	slices.SortFunc(out, func(a, b *modNode) int { return strings.Compare(a.dir, b.dir) })
+	return out, noTests
+}
+
+// modNamed: the module of a directory (feature/cart) or a Gradle path (:feature:cart).
+func modNamed(nodes []*modNode, name string) *modNode {
+	for _, n := range nodes {
+		if name == n.path || strings.Trim(name, "/") == n.dir {
+			return n
+		}
+	}
+	return nil
+}
+
+// modOwning: the module whose directory holds the file, the innermost; nil for a file outside them
+// all, which the root project's module (dir "") holds only when it is no build-wide file.
+func modOwning(nodes []*modNode, path string) *modNode {
+	var own *modNode
+	for _, n := range nodes {
+		if n.dir != "" && strings.HasPrefix(path, n.dir+"/") && (own == nil || len(n.dir) > len(own.dir)) {
+			own = n
+		}
+	}
+	return own
+}
+
+// testSource: a path within a module in a source set of its tests (src/test, src/androidTestDebug);
+// testFixtures are code other modules' tests use, as main code.
+func testSource(rel string) bool {
+	set, ok := strings.CutPrefix(rel, "src/")
+	return ok && (strings.HasPrefix(set, "androidTest") || strings.HasPrefix(set, "test") && !strings.HasPrefix(set, "testFixtures"))
+}
+
+// modReachOf: the changed modules and every one depending on them, by the fewest steps, the first
+// directory first on a tie. A module's own code reaches its dependents through compile and runtime
+// dependencies, step after step; a test dependency reaches only the tests of the module declaring
+// it, and a change to tests alone only the module itself. all: a build-wide file changed, every
+// module is affected.
+func modReachOf(nodes []*modNode, changed map[string]*modChange, all bool) map[string]modReach {
+	byPath := map[string]*modNode{}
+	for _, n := range nodes {
+		byPath[n.path] = n
+	}
+	// users: path -> the modules depending on it, by directory, with the kind of the dependency
+	type user struct {
+		n    *modNode
+		kind string
+	}
+	users, testUsers := map[string][]user{}, map[string][]*modNode{}
+	for _, n := range nodes {
+		for _, d := range n.compile {
+			users[d] = append(users[d], user{n, "compile"})
+		}
+		for _, d := range n.runtime {
+			if !slices.Contains(n.compile, d) {
+				users[d] = append(users[d], user{n, "runtime"})
+			}
+		}
+		for _, d := range n.testDeps {
+			if !slices.Contains(n.compile, d) && !slices.Contains(n.runtime, d) {
+				testUsers[d] = append(testUsers[d], n)
+			}
+		}
+	}
+	reach := map[string]modReach{}
+	var queue []*modNode
+	for _, n := range nodes { // in directory order: a tie goes to the first
+		if ch := changed[n.dir]; ch != nil {
+			reach[n.dir] = modReach{kind: "changed", via: []string{}, tests: ch.tests}
+			if !ch.tests {
+				queue = append(queue, n)
+			}
+		}
+	}
+	var byCode []*modNode // reached by code, in the order of the walk
+	for len(queue) > 0 {
+		x := queue[0]
+		queue = queue[1:]
+		byCode = append(byCode, x)
+		via := append(slices.Clone(reach[x.dir].via), x.dir)
+		for _, u := range users[x.path] {
+			if r, ok := reach[u.n.dir]; ok && !r.tests { // a module changed in its tests alone goes on by code
+				continue
+			}
+			reach[u.n.dir] = modReach{kind: u.kind, depth: reach[x.dir].depth + 1, via: via}
+			queue = append(queue, u.n)
+		}
+	}
+	for _, x := range byCode {
+		via := append(slices.Clone(reach[x.dir].via), x.dir)
+		for _, u := range testUsers[x.path] {
+			if _, ok := reach[u.dir]; !ok {
+				reach[u.dir] = modReach{kind: "test", depth: reach[x.dir].depth + 1, via: via, tests: true}
+			}
+		}
+	}
+	if all {
+		for _, n := range nodes {
+			if r, ok := reach[n.dir]; !ok || r.tests {
+				reach[n.dir] = modReach{kind: "build", via: []string{}}
+			}
+		}
+	}
+	return reach
+}
+
+// changedPaths: the files of the change as changes reads it (git against the base, --diff or
+// --files), old paths of moved ones too, sorted; sets g.refs.
+func (g *Graph) changedPaths(o opts) []string {
+	set := map[string]bool{}
+	add := func(d diffInput) {
+		for p := range d.lines {
+			set[p] = true
+		}
+		for p := range d.deleted {
+			set[p] = true
+		}
+		for _, p := range d.moved {
+			set[p] = true
+		}
+	}
+	head := ""
+	if o.head != "" {
+		head = strings.TrimSpace(g.git("rev-parse", o.head))
+	}
+	headRef := cmp.Or(head, "WORKTREE")
+	switch {
+	case o.diff != "":
+		add(g.parseDiff(readInput(o.diff)))
+		g.refs = obj{{"input", "diff"}, {"base", nil}, {"head", headRef}}
+	case o.files != "":
+		for p := range g.parseFileList(readInput(o.files)) {
+			set[p] = true
+		}
+		g.refs = obj{{"input", "files"}, {"base", nil}, {"head", headRef}}
+	default:
+		ref := ""
+		if o.base != "" {
+			ref = g.mergeBase(o.base, head)
+		} else {
+			ref = g.defaultBase(head)
+		}
+		base := strings.TrimSpace(g.git("rev-parse", ref))
+		args := []string{"diff", "-M", "-U0", base}
+		if head != "" {
+			args = append(args, head)
+		}
+		add(g.parseDiff(g.git(append(args, "--")...)))
+		if head == "" {
+			for _, f := range splitLines(g.git("ls-files", "--others", "--exclude-standard")) {
+				set[f] = true
+			}
+		}
+		g.refs = obj{{"input", "git"}, {"base", base}, {"head", headRef}}
+	}
+	return util.SortedKeys(set)
+}
+
+// printModulesJSON: the envelope of the other commands, with the model in place of the map's index.
+func printModulesJSON(m *project.ProjectModel, variant string, stale bool, refs any, result obj) {
+	duration := float64(time.Since(started).Milliseconds()/10) / 100
+	data := obj{
+		{"schema_version", schemaVersion},
+		{"command", "modules"},
+		{"meta", obj{
+			{"tool_version", ToolVersion},
+			{"model", obj{{"variant", variant}, {"gradle", m.Generated.Gradle}, {"inputs_sha1", m.Generated.InputsSha1}, {"stale", stale}}},
+			{"refs", refs},
+			{"run", obj{{"started_at", started.UTC().Format("2006-01-02T15:04:05Z")}, {"duration_s", duration}}},
+		}},
+	}
+	b := bufio.NewWriter(os.Stdout)
+	writeJSON(b, append(data, result...), 0)
+	b.WriteString("\n")
+	b.Flush()
+}

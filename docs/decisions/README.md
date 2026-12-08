@@ -70,3 +70,4 @@ a stale file path) may be fixed directly in place; a changed decision gets a new
 | [0036](0036-map-columns-by-name.md) | The map's columns by name: an older or a newer map still reads | accepted |
 | [0037](0037-navigators-by-dominators.md) | Navigators by dominators for graph and impact; nav-path keeps its hubs | accepted |
 | [0038](0038-a-step-a-screen-takes-by-itself.md) | A step a screen takes by itself costs more in nav-path | accepted |
+| [0039](0039-modules-by-the-gradle-model.md) | The modules a change reaches: by the Gradle model, not the code map | accepted |

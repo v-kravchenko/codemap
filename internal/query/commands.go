@@ -71,6 +71,16 @@ var commands = []command{
 			{name: "files", arg: "-|FILE", help: "lines of path, path:N or path:N-M instead of a diff"},
 			{name: "to", arg: "TARGET", help: "only the shortest way from the change to this screen or symbol"},
 			optNav, optDepth, optKind, optNoPrev, optDirect, optNoPaths, optModule, optAll}},
+	{name: "modules", args: "[MODULE...]", about: "The modules a change reaches through the dependencies of the Gradle model, not the code map: changed by git against the base branch, a diff, a list of files, or named.",
+		flags: []flagSpec{
+			{name: "base", arg: "REF", help: "the base to compare with (default: the first of changes.base in codemap.yml that resolves)"},
+			{name: "head", arg: "REF", help: "the commit to compare instead of the working tree"},
+			{name: "diff", arg: "-|FILE", help: "a unified diff from stdin or a file instead of git diff"},
+			{name: "files", arg: "-|FILE", help: "lines of path, path:N or path:N-M instead of a diff"},
+			{name: "variant", arg: "VARIANT", help: "the dependencies of this build variant (default: variant in codemap.yml)"},
+			optJSON,
+			{name: "strict", help: "exit 3 when the build files changed since codemap.model.json was written"},
+		}},
 	{name: "crash", args: "[-|FILE]", query: true, about: "Where a crash's stack trace ran, and the screens and components it ran for.",
 		flags: []flagSpec{
 			{name: "mapping", arg: "FILE", help: "the R8/ProGuard mapping.txt of the build, for an obfuscated trace"},
