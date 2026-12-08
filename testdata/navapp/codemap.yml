@@ -2,6 +2,12 @@ version: 1
 extends: [android, nav2-compose, nav2-compose-strings, nav3]
 build:
   class_dirs: [classes]
+navigation:
+  # the project's own route classes and registration (navapp.custom)
+  route_bases: [navapp.custom.Page]
+  child_bases: [navapp.custom.Section]
+  register: [navapp.custom.PagesKt.page]
+  graph: [navapp.custom.PagesKt.section]
 nav_path:
   push_markers: [routePush]
 screens:

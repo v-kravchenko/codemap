@@ -5,6 +5,21 @@
     {
       "kind": "route",
       "module": "app",
+      "name": "CardList",
+      "target": "navapp.custom.CardList",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "location": "app/src/main/java/navapp/custom/Pages.kt",
+      "content": [
+        "PagesKt.CardListScreen()"
+      ],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
       "name": "Contacts",
       "target": "navapp.actions.Contacts",
       "host": "MainActivity",
@@ -87,6 +102,21 @@
       "location": "app/src/main/java/navapp/tabs/Tabs.kt",
       "content": [
         "TabsKt.TabHomeScreen()"
+      ],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "Wallet",
+      "target": "navapp.custom.Wallet",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "location": "app/src/main/java/navapp/custom/Pages.kt",
+      "content": [
+        "PagesKt.WalletScreen()"
       ],
       "previews": []
     }

@@ -37,8 +37,10 @@ var (
 
 var skipDirs = util.Set("build", "src", "node_modules")
 
+// opensRoute: a call handed a route opens it, unless it registers a destination or a nested graph
+// (the project's own `section(Cards) { ... }` takes the graph's route without opening it).
 func opensRoute(owner, name, caller string) bool {
-	if config.RouteRegistration.MatchString(owner + "." + name) {
+	if full := owner + "." + name; config.RouteRegistration.MatchString(full) || config.RouteGraph.MatchString(full) {
 		return false
 	}
 	return !config.RouteReadOnly.MatchString(name) || name == "getRoute" && caller == config.StartDestination

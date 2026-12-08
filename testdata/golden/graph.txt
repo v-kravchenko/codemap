@@ -7,6 +7,7 @@ navapp.MainActivity -> navapp.auto.NestedWaitActivity  direct onCreate
 navapp.MainActivity -> navapp.auto.OrdersActivity  direct onCreate
 navapp.MainActivity -> navapp.auto.TapWaitActivity  direct onCreate
 navapp.MainActivity -> navapp.auto.WaitActivity  direct onCreate
+navapp.MainActivity -> navapp.custom.Wallet  direct PagesApp
 navapp.MainActivity -> navapp.events.Shop  direct ShopApp
 navapp.MainActivity -> navapp.nav3dsl.Inbox  direct Nav3DslApp
 navapp.MainActivity -> navapp.nav3when.Catalog  direct Nav3WhenApp
@@ -24,6 +25,8 @@ navapp.auto.OrderDetailsActivity -> navapp.auto.ReadyActivity  direct onCreate
 navapp.auto.OrdersActivity -> navapp.auto.OrderDetailsActivity  direct onCreate
 navapp.auto.TapWaitActivity -> navapp.auto.PreparedActivity  direct <init>
 navapp.auto.WaitActivity -> navapp.auto.ReadyActivity  direct WaitViewModel
+navapp.custom.CardList -> navapp.custom.CardLimits  direct PagesApp
+navapp.custom.Wallet -> navapp.custom.CardList  direct PagesApp
 navapp.events.Shop -> navapp.events.Basket  direct onBasket
 navapp.events.Shop -> navapp.events.Checkout  direct onCheckout
 navapp.graph.FlowEightActivity -> navapp.graph.HelpActivity  opener openHelp
@@ -81,4 +84,4 @@ navapp.watch.WatchedTwoActivity -> navapp.watch.SignOutActivity  opener signOut
 post/{id} -> comments/{postId}  direct StringApp
 signin -> feed  direct StringApp
 10 screens of navapp.graph.BaseFlowActivity -> 1 screens  base
-(99 screens, 82 ways, 3 navigators, 1 bases, 3 entries)
+(102 screens, 85 ways, 3 navigators, 1 bases, 3 entries)

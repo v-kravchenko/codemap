@@ -67,6 +67,7 @@ var goldenCalls = [][]string{
 	{"nav-path", "PickAllActivity"}, // a top-level contract `object`
 	{"nav-path", "TabNewsActivity"}, // from a ViewModel only the tab's composable names
 	{"nav-path", "Checkout"},        // a route a ViewModel posts on LiveData (nav-events)
+	{"nav-path", "CardLimits"},      // the project's own route base, in its own nested graph
 	{"nav-path", "InfoDialog"},
 	{"nav-path", "Login"},
 	{"nav-path", "comments/{postId}"},

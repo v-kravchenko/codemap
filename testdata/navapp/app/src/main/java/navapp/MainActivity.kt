@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import navapp.custom.PagesApp
 import navapp.events.ShopApp
 import navapp.nav3dsl.Nav3DslApp
 import navapp.nav3when.Nav3WhenApp
@@ -31,6 +32,7 @@ class MainActivity : ComponentActivity() {
                 10 -> startActivity(Intent(this, navapp.auto.TapWaitActivity::class.java))
                 11 -> startActivity(Intent(this, navapp.auto.InboxActivity::class.java))
                 12 -> ShopApp()
+                13 -> PagesApp()
                 else -> startActivity(Intent(this, ViewsActivity::class.java))
             }
         }

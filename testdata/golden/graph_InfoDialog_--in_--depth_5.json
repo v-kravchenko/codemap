@@ -78,13 +78,14 @@
       "name": "MainActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/MainActivity.kt:16",
+      "location": "app/src/main/java/navapp/MainActivity.kt:17",
       "host": null,
       "hosts": [],
       "content": [
         "LiveEventsKt.ShopApp()",
         "Nav3DslAppKt.Nav3DslApp()",
         "Nav3WhenAppKt.Nav3WhenApp()",
+        "PagesKt.PagesApp()",
         "SectionsAppKt.SectionsApp()",
         "StringAppKt.StringApp()",
         "TabsKt.TabsApp()",
@@ -162,8 +163,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:34",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:34"
+      "location": "app/src/main/java/navapp/MainActivity.kt:36",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:36"
     }
   ],
   "more": {},

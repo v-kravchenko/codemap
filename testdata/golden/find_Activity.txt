@@ -1,4 +1,4 @@
-C     navapp.MainActivity                                                    app                          app/src/main/java/navapp/MainActivity.kt:16
+C     navapp.MainActivity                                                    app                          app/src/main/java/navapp/MainActivity.kt:17
 R     @layout/activity_views                                                 app                          app/src/main/res/layout/activity_views.xml
 C     navapp.via.SlowActivity                                                app                          app/src/main/java/navapp/via/Via.kt:52
 C     navapp.auto.WaitActivity                                               app                          app/src/main/java/navapp/auto/Auto.kt:18

@@ -57,6 +57,11 @@ func TestNavigationPresets(t *testing.T) {
 		"Shop":     {"events/LiveEventsKt.ShopApp"},
 		"Basket":   {"events/ShopViewModel.onBasket"},
 		"Checkout": {"events/ShopViewModel.onCheckout"},
+		// route_bases and child_bases: the project's own Page objects, opening the Section Cards
+		// opens its first page; registering Cards in section() opens nothing
+		"Wallet":     {"custom/PagesKt.PagesApp"},
+		"CardList":   {"custom/PagesKt.PagesApp$lambda$0$0$0$0$0"},
+		"CardLimits": {"custom/PagesKt.PagesApp$lambda$0$0$1$0$0$0"},
 		// nav2-compose-strings: {id} and $id match any segment, the query is left out; "account" is a
 		// nested graph that opens signin
 		"feed":              {"strings/StringAppKt.StringApp", "strings/StringAppKt.StringApp$lambda$0$0$3$0$0$0"},

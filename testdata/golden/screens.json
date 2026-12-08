@@ -409,11 +409,12 @@
       "target": "navapp.MainActivity",
       "host": null,
       "hosts": [],
-      "location": "app/src/main/java/navapp/MainActivity.kt:16",
+      "location": "app/src/main/java/navapp/MainActivity.kt:17",
       "content": [
         "LiveEventsKt.ShopApp()",
         "Nav3DslAppKt.Nav3DslApp()",
         "Nav3WhenAppKt.Nav3WhenApp()",
+        "PagesKt.PagesApp()",
         "SectionsAppKt.SectionsApp()",
         "StringAppKt.StringApp()",
         "TabsKt.TabsApp()",
@@ -887,6 +888,34 @@
     {
       "kind": "route",
       "module": "app",
+      "name": "CardLimits",
+      "target": "navapp.custom.CardLimits",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "location": "app/src/main/java/navapp/custom/Pages.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "CardList",
+      "target": "navapp.custom.CardList",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "location": "app/src/main/java/navapp/custom/Pages.kt",
+      "content": [
+        "PagesKt.CardListScreen()"
+      ],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
       "name": "Catalog",
       "target": "navapp.nav3when.Catalog",
       "host": "MainActivity",
@@ -1128,6 +1157,21 @@
         "navapp.sections.SectionsAppKt.TermsScreenPreview",
         "navapp.sections.TermsPreviewsKt.ScreenPreview"
       ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "Wallet",
+      "target": "navapp.custom.Wallet",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "location": "app/src/main/java/navapp/custom/Pages.kt",
+      "content": [
+        "PagesKt.WalletScreen()"
+      ],
+      "previews": []
     },
     {
       "kind": "route",

@@ -7,6 +7,12 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Fixed
+
+- `nav-path`, `graph` and `screens --unreachable`: a project's own function in `navigation.graph`
+  (`section(Cards) { ... }`) no longer opens the graph it registers, which made the graph's first
+  screen look reachable from the host itself.
+
 ## [0.16.0] - 2026-12-08
 
 ### Added

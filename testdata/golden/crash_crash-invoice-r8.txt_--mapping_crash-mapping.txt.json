@@ -39,7 +39,7 @@
       "file": "Crash.kt",
       "line": 19,
       "obfuscated": {
-        "class": "tg0",
+        "class": "yg0",
         "method": "a",
         "file": "SourceFile",
         "line": 40
@@ -57,7 +57,7 @@
       "file": "Crash.kt",
       "line": 28,
       "obfuscated": {
-        "class": "p80$a",
+        "class": "u80$a",
         "method": "r",
         "file": "SourceFile",
         "line": 17

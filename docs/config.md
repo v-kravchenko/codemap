@@ -265,7 +265,9 @@ navigation:
 
 Type: array of `Class.member` globs, add up. Calls that register a nested graph from its start
 route and its own route; opening the graph opens its start route (`navigation.start_destination`
-names the method that returns it).
+names the method that returns it). A call listed here opens nothing, so the project's own function that
+registers a nested graph (`section(Cards) { ... }`) goes here, not in `navigation.register`: there
+it would make the pages registered in its lambda the content of the graph's route, with no host.
 
 ### navigation.not_opening
 

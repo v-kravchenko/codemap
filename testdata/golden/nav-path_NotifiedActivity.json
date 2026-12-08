@@ -38,7 +38,7 @@
       "name": "MainActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/MainActivity.kt:16",
+      "location": "app/src/main/java/navapp/MainActivity.kt:17",
       "host": null,
       "hosts": [],
       "depth": 2,
@@ -59,7 +59,7 @@
       "name": "MainActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/MainActivity.kt:16",
+      "location": "app/src/main/java/navapp/MainActivity.kt:17",
       "host": null,
       "hosts": [],
       "entry": [
