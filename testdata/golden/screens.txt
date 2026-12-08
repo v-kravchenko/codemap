@@ -38,8 +38,8 @@ Activities (65)
   LimitActivity                                      app                          app/src/main/java/navapp/impact/Constants.kt:10
   LinkActivity                                       app                          app/src/main/java/navapp/views/ViewsActivity.kt:63
   LoudActivity                                       app                          app/src/main/java/navapp/impact/Overrides.kt:20
-  MainActivity                                       app                          app/src/main/java/navapp/MainActivity.kt:15
-      content Nav3DslAppKt.Nav3DslApp(), Nav3WhenAppKt.Nav3WhenApp(), SectionsAppKt.SectionsApp(), StringAppKt.StringApp(), TabsKt.TabsApp(), TypedAppKt.TypedApp()
+  MainActivity                                       app                          app/src/main/java/navapp/MainActivity.kt:16
+      content LiveEventsKt.ShopApp(), Nav3DslAppKt.Nav3DslApp(), Nav3WhenAppKt.Nav3WhenApp(), SectionsAppKt.SectionsApp(), StringAppKt.StringApp(), TabsKt.TabsApp(), TypedAppKt.TypedApp()
   MessageActivity                                    app                          app/src/main/java/navapp/via/Via.kt:34
   NestedWaitActivity                                 app                          app/src/main/java/navapp/auto/Auto.kt:56
   NicknameActivity                                   app                          app/src/main/java/navapp/impact/DataClasses.kt:11
@@ -85,11 +85,13 @@ Fragments (9)
 Dialog fragments (1)
   InfoDialog                                         app                          app/src/main/java/navapp/views/ViewsActivity.kt:58  host ViewsActivity
 
-Compose routes (21)
+Compose routes (24)
   About                                              app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity
       content SectionsAppKt.AboutScreen()
       previews navapp.sections.AboutPreviewsKt.AboutPreview, navapp.sections.AboutScreenPreviewsKt.AboutPreview
+  Basket                                             app                          app/src/main/java/navapp/events/LiveEvents.kt  host MainActivity
   Catalog                                            app                          app/src/main/java/navapp/nav3when/Nav3WhenApp.kt  host MainActivity
+  Checkout                                           app                          app/src/main/java/navapp/events/LiveEvents.kt  host MainActivity
   Compose                                            app                          app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt  host MainActivity
   Confirm                                            app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
   Contacts                                           app                          app/src/main/java/navapp/actions/Actions.kt  host MainActivity
@@ -110,6 +112,8 @@ Compose routes (21)
   Profile                                            app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
       content TypedAppKt.ProfileScreen()
   Settings                                           app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
+  Shop                                               app                          app/src/main/java/navapp/events/LiveEvents.kt  host MainActivity
+      content LiveEventsKt.ShopScreen()
   TabHome                                            app                          app/src/main/java/navapp/tabs/Tabs.kt
       content TabsKt.TabHomeScreen()
   Terms                                              app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity

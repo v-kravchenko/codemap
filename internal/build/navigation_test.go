@@ -53,6 +53,10 @@ func TestNavigationPresets(t *testing.T) {
 		"Login":    {"typed/TypedAppKt.TypedApp$lambda$0$0$0$2$0"},
 		"Contacts": {"typed/TypedAppKt.TypedApp$lambda$0$0$0$3$0"},
 		"TabHome":  {"tabs/TabsKt.TabsApp"}, // the start of a host whose graph DI fills
+		// nav-events: a route set or posted on LiveData
+		"Shop":     {"events/LiveEventsKt.ShopApp"},
+		"Basket":   {"events/ShopViewModel.onBasket"},
+		"Checkout": {"events/ShopViewModel.onCheckout"},
 		// nav2-compose-strings: {id} and $id match any segment, the query is left out; "account" is a
 		// nested graph that opens signin
 		"feed":              {"strings/StringAppKt.StringApp", "strings/StringAppKt.StringApp$lambda$0$0$3$0$0$0"},

@@ -66,6 +66,7 @@ var goldenCalls = [][]string{
 	{"nav-path", "ScanActivity"},    // a contract `object` nested in the Activity it opens
 	{"nav-path", "PickAllActivity"}, // a top-level contract `object`
 	{"nav-path", "TabNewsActivity"}, // from a ViewModel only the tab's composable names
+	{"nav-path", "Checkout"},        // a route a ViewModel posts on LiveData (nav-events)
 	{"nav-path", "InfoDialog"},
 	{"nav-path", "Login"},
 	{"nav-path", "comments/{postId}"},

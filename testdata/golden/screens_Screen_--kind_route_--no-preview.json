@@ -65,6 +65,21 @@
     {
       "kind": "route",
       "module": "app",
+      "name": "Shop",
+      "target": "navapp.events.Shop",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "location": "app/src/main/java/navapp/events/LiveEvents.kt",
+      "content": [
+        "LiveEventsKt.ShopScreen()"
+      ],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
       "name": "TabHome",
       "target": "navapp.tabs.TabHome",
       "host": null,

@@ -7,12 +7,12 @@ itself.
 ## Next
 
 - **More fixture scenarios in `testdata/navapp`.** Golden tests currently cover one screen set
-  per navigation preset plus XML nav graphs/dialogs/Activity intents; still missing: a
+  per navigation preset plus XML nav graphs/dialogs/Activity intents and `LiveData` events
+  (`events/LiveEvents.kt`); still missing: a
   dagger-android screen base (abstract base + generated `Dagger*`/`*_MembersInjector` glue, to
   regression-test the DI-glue filter beyond unit tests), a custom non-built-in base route class
-  (to prove `route_bases`/`child_bases` config generalizes beyond the built-in presets), a
-  `LiveData`-events navigation path (the `nav-events` preset exists but has no dedicated
-  fixture), and a `ViewPager`/`ViewPager2` host (`createFragment`) to make the known gap
+  (to prove `route_bases`/`child_bases` config generalizes beyond the built-in presets), and a
+  `ViewPager`/`ViewPager2` host (`createFragment`) to make the known gap
   (see `docs/limitations.md`) visible as a documented "No way"/`outside` case rather than a
   silent miss.
 

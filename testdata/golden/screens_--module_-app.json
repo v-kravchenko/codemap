@@ -409,8 +409,9 @@
       "target": "navapp.MainActivity",
       "host": null,
       "hosts": [],
-      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "location": "app/src/main/java/navapp/MainActivity.kt:16",
       "content": [
+        "LiveEventsKt.ShopApp()",
         "Nav3DslAppKt.Nav3DslApp()",
         "Nav3WhenAppKt.Nav3WhenApp()",
         "SectionsAppKt.SectionsApp()",
@@ -873,6 +874,19 @@
     {
       "kind": "route",
       "module": "app",
+      "name": "Basket",
+      "target": "navapp.events.Basket",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "location": "app/src/main/java/navapp/events/LiveEvents.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
       "name": "Catalog",
       "target": "navapp.nav3when.Catalog",
       "host": "MainActivity",
@@ -880,6 +894,19 @@
         "MainActivity"
       ],
       "location": "app/src/main/java/navapp/nav3when/Nav3WhenApp.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "Checkout",
+      "target": "navapp.events.Checkout",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "location": "app/src/main/java/navapp/events/LiveEvents.kt",
       "content": [],
       "previews": []
     },
@@ -1053,6 +1080,21 @@
       ],
       "location": "app/src/main/java/navapp/typed/TypedApp.kt",
       "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "Shop",
+      "target": "navapp.events.Shop",
+      "host": "MainActivity",
+      "hosts": [
+        "MainActivity"
+      ],
+      "location": "app/src/main/java/navapp/events/LiveEvents.kt",
+      "content": [
+        "LiveEventsKt.ShopScreen()"
+      ],
       "previews": []
     },
     {

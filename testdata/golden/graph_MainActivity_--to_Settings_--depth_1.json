@@ -14,10 +14,11 @@
       "name": "MainActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "location": "app/src/main/java/navapp/MainActivity.kt:16",
       "host": null,
       "hosts": [],
       "content": [
+        "LiveEventsKt.ShopApp()",
         "Nav3DslAppKt.Nav3DslApp()",
         "Nav3WhenAppKt.Nav3WhenApp()",
         "SectionsAppKt.SectionsApp()",
