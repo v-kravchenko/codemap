@@ -92,7 +92,7 @@ func TestRefLines(t *testing.T) {
 		for _, m := range c.Methods {
 			for _, r := range m.Refs {
 				if r.Kind == RCall && r.Name == "WelcomeScreen" {
-					welcome = append(welcome, r.Line)
+					welcome = append(welcome, int(r.Line))
 				}
 			}
 		}

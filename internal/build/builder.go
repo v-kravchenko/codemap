@@ -497,6 +497,7 @@ func (b *Builder) Build() {
 			})
 		}
 	}
+	strs := classfile.NewStrings()
 	parallel(len(files), b.Jobs, func(i int) {
 		r := &files[i]
 		st, data, err := readStamp(r.path)
@@ -505,7 +506,7 @@ func (b *Builder) Build() {
 			return
 		}
 		r.stamp = st
-		r.cls, r.err = classfile.Parse(data)
+		r.cls, r.err = strs.Parse(data)
 	})
 	b.Inputs = map[string]Stamp{}
 	b.parsed = map[string]Parsed{}
@@ -801,7 +802,7 @@ func (b *Builder) edgesAll() {
 		for _, m := range b.parsed[n].C.Methods {
 			for _, r := range m.Refs {
 				if r.Kind == classfile.RTableSet {
-					ts = append(ts, tableSet{[3]string{r.Owner, r.Name, r.Desc}, r.Index})
+					ts = append(ts, tableSet{[3]string{r.Owner, r.Name, r.Desc}, int(r.Index)})
 				}
 			}
 		}
@@ -1136,21 +1137,21 @@ func (c *classEdges) method(m *classfile.Method) {
 		}
 		// a line of this class's file, through the SMAP for code an inline function copied (a lambda
 		// of `screen {}`); else, inlined from another file, the line of the inline call stays
-		if cls, l := c.info.SourceLine(ref.Line); ref.Line > 0 && outerClass(cls) == outerClass(name) {
+		if cls, l := c.info.SourceLine(int(ref.Line)); ref.Line > 0 && outerClass(cls) == outerClass(name) {
 			c.line = int32(l)
 		}
-		s.ref(ref)
+		s.ref(ref, i)
 	}
 	c.line = 0
 	s.finish()
 }
 
-func (s *methodEdges) ref(ref *classfile.Ref) {
+func (s *methodEdges) ref(ref *classfile.Ref, i int) {
 	switch ref.Kind {
 	case classfile.RString:
 		s.strs = append(s.strs, ref.Owner)
 	case classfile.RTableRead:
-		s.tableRead(ref)
+		s.tableRead(ref, s.m.Cases[i])
 	case classfile.RType, classfile.RClassLit:
 		s.typeRef(ref)
 	case classfile.RLambda:
@@ -1185,7 +1186,7 @@ func (s *methodEdges) finish() {
 }
 
 // tableRead: a `when` over an enum reads the constants of its cases.
-func (s *methodEdges) tableRead(ref *classfile.Ref) {
+func (s *methodEdges) tableRead(ref *classfile.Ref, cases []int32) {
 	tm := s.b.tables[[2]string{ref.Owner, ref.Name}]
 	if tm == nil {
 		return
@@ -1194,7 +1195,7 @@ func (s *methodEdges) tableRead(ref *classfile.Ref) {
 		index := tm.index[k]
 		target := s.b.resolveMember(k[0], k[1], k[2], true)
 		in := false
-		for _, c := range ref.Cases {
+		for _, c := range cases {
 			if int(c) == index {
 				in = true
 			}
@@ -2281,7 +2282,7 @@ func (b *Builder) ownComposableCalls(methods []int64, from map[int]bool) []int64
 					!strings.HasSuffix(r.Desc, ")V") {
 					continue // not a composable, or one returning a value
 				}
-				if src := cls.SourceOf(r.Line); src != cls.Name {
+				if src := cls.SourceOf(int(r.Line)); src != cls.Name {
 					if id, ok := b.classID[src]; !ok || src == cls.SmapOrigin || !from[b.Nodes[id].File] {
 						continue
 					}

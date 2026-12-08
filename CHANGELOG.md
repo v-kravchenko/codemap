@@ -17,9 +17,10 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Changed
 
-- `build` takes a third less memory at its peak (2.7 to 1.8 GB on a 34,500-class project, 0.2 s
-  slower): it lets go of the parsed classes once the map is made and leaves the collector at Go's
-  default. `GOGC=400` in the environment trades the memory back for the time.
+- `build` takes half the memory at its peak (2.7 to 1.3 GB on a 34,000-class project, as fast): it
+  keeps one copy of the names classes share, smaller references of method code, lets go of the
+  parsed classes once the map is made and leaves the collector at Go's default. `GOGC=400` in the
+  environment trades memory for a little time.
 - `nav-path` charges a step a screen takes by itself: its ViewModel, made when the screen is, starts
   a coroutine or a flow collector that opens the next screen (a status poll, a task queue run at
   start). Such a step costs `nav_path.costs.auto` (10) more, so the way a user taps through wins

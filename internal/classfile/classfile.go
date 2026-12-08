@@ -1,11 +1,14 @@
 package classfile
 
 import (
+	"bytes"
 	"encoding/binary"
 	"errors"
+	"hash/maphash"
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 )
 
 const (
@@ -27,14 +30,15 @@ type Arg struct {
 	V           int
 }
 
+// Ref: 88 bytes, a million and more of them on a large project: int32 fields, a table read's cases
+// in its Method.
 type Ref struct {
-	Kind              uint8
 	Owner, Name, Desc string
 	Args              []Arg
-	Cases             []int32
-	Param             int
-	Index             int
-	Line              int // 0: no LineNumberTable
+	Param             int32
+	Index             int32
+	Line              int32 // 0: no LineNumberTable
+	Kind              uint8
 }
 
 type Guard struct{ End, Param, Bit int }
@@ -54,6 +58,7 @@ type Method struct {
 	Lines       []int
 	Refs        []Ref
 	Guards      map[int][]Guard
+	Cases       map[int][]int32 // ref index of a table read -> the ordinals its `when` matches
 }
 
 type Class struct {
@@ -74,7 +79,45 @@ type Class struct {
 type cpe struct {
 	tag  byte
 	a, b uint16
+	n    uint16 // the length of a Utf8 entry at `at`, made a string when first read
+	at   int32
 	s    string
+}
+
+// Strings gives the classes of one build one copy of each name they share: an owner, a
+// descriptor appears in thousands of classes, a tenth of what they hold apart.
+type Strings struct {
+	seed   maphash.Seed
+	shards [64]struct {
+		mu sync.Mutex
+		m  map[string]string
+	}
+}
+
+func NewStrings() *Strings {
+	s := &Strings{seed: maphash.MakeSeed()}
+	for i := range s.shards {
+		s.shards[i].m = map[string]string{}
+	}
+	return s
+}
+
+// Parse a class, its names shared with the classes parsed before.
+func (s *Strings) Parse(data []byte) (*Class, error) { return parse(data, s) }
+
+func (s *Strings) of(b []byte) string {
+	if s == nil || len(b) > 512 { // a long one (Kotlin metadata, a literal) is rarely shared
+		return string(b)
+	}
+	sh := &s.shards[maphash.Bytes(s.seed, b)&63]
+	sh.mu.Lock()
+	v, ok := sh.m[string(b)]
+	if !ok {
+		v = string(b)
+		sh.m[v] = v
+	}
+	sh.mu.Unlock()
+	return v
 }
 
 var opLen [256]int8
@@ -103,14 +146,22 @@ var errBad = errors.New("bad class file")
 
 type parser struct {
 	d      []byte
+	strs   *Strings
+	refs   []Ref // the refs of the method being read: its own slice gets them at their size
 	cp     []cpe
 	concat map[int]string // bootstrap method -> its string template recipe
 }
 
-func (p *parser) u16(i int) int        { return int(binary.BigEndian.Uint16(p.d[i:])) }
-func (p *parser) u32(i int) int        { return int(binary.BigEndian.Uint32(p.d[i:])) }
-func (p *parser) i32(i int) int        { return int(int32(binary.BigEndian.Uint32(p.d[i:]))) }
-func (p *parser) utf(k int) string     { return p.cp[k].s }
+func (p *parser) u16(i int) int { return int(binary.BigEndian.Uint16(p.d[i:])) }
+func (p *parser) u32(i int) int { return int(binary.BigEndian.Uint32(p.d[i:])) }
+func (p *parser) i32(i int) int { return int(int32(binary.BigEndian.Uint32(p.d[i:]))) }
+func (p *parser) utf(k int) string {
+	e := &p.cp[k]
+	if e.s == "" && e.n > 0 {
+		e.s = p.strs.of(p.d[e.at : e.at+int32(e.n)])
+	}
+	return e.s
+}
 func (p *parser) classAt(k int) string { return p.utf(int(p.cp[k].a)) }
 func (p *parser) memberAt(k int) (string, string, string) {
 	e := p.cp[k]
@@ -189,7 +240,10 @@ func (p *parser) annotations(q int) []string {
 	return out
 }
 
-func Parse(d []byte) (c *Class, err error) {
+// Parse a class on its own.
+func Parse(d []byte) (*Class, error) { return parse(d, nil) }
+
+func parse(d []byte, strs *Strings) (c *Class, err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			c, err = nil, errBad
@@ -198,7 +252,7 @@ func Parse(d []byte) (c *Class, err error) {
 	if len(d) < 10 || binary.BigEndian.Uint32(d) != 0xCAFEBABE {
 		return nil, errBad
 	}
-	p := &parser{d: d}
+	p := &parser{d: d, strs: strs}
 	count := p.u16(8)
 	p.cp = make([]cpe, count)
 	q := 10
@@ -207,7 +261,10 @@ func Parse(d []byte) (c *Class, err error) {
 		switch tag {
 		case 1:
 			ln := p.u16(q + 1)
-			p.cp[i] = cpe{tag: 1, s: string(d[q+3 : q+3+ln])}
+			if q+3+ln > len(d) {
+				return nil, errBad
+			}
+			p.cp[i] = cpe{tag: 1, n: uint16(ln), at: int32(q + 3)}
 			q += 3 + ln
 		case 3, 4:
 			q += 5
@@ -321,9 +378,9 @@ func Parse(d []byte) (c *Class, err error) {
 		}
 	}
 	if smap == "" {
-		for _, e := range p.cp {
-			if e.tag == 1 && strings.HasPrefix(e.s, "SMAP\n") {
-				smap = e.s
+		for k, e := range p.cp {
+			if e.tag == 1 && bytes.HasPrefix(p.d[e.at:e.at+int32(e.n)], []byte("SMAP\n")) {
+				smap = p.utf(k)
 				break
 			}
 		}
@@ -529,6 +586,14 @@ func (p *parser) code(pos int, bootstrap [][][3]string, m *Method) {
 		panic(errBad)
 	}
 	end := c0 + codeLen
+	m.Refs = p.refs[:0]
+	defer func() {
+		p.refs = m.Refs
+		m.Refs = nil
+		if len(p.refs) > 0 {
+			m.Refs = slices.Clone(p.refs)
+		}
+	}()
 	slots := map[int]int{}
 	slot := 0
 	if m.Flags&0x8 == 0 {
@@ -667,7 +732,7 @@ func (p *parser) code(pos int, bootstrap [][][3]string, m *Method) {
 			r := recent[len(recent)-4:]
 			if (r[0].op == 0x19 || (r[0].op >= 0x2A && r[0].op <= 0x2D) || r[0].op == 0xB2) && r[1].op == 0xB2 && r[1].kind == 'f' &&
 				r[2].op == 0xB6 && r[2].n == "ordinal" && r[3].kind == 'i' {
-				m.Refs = append(m.Refs, Ref{Kind: RTableSet, Owner: r[1].o, Name: r[1].n, Desc: r[1].d, Index: r[3].v})
+				m.Refs = append(m.Refs, Ref{Kind: RTableSet, Owner: r[1].o, Name: r[1].n, Desc: r[1].d, Index: int32(r[3].v)})
 			}
 		case op == 0xBA:
 			bi := int(p.cp[p.u16(c+1)].a)
@@ -683,7 +748,7 @@ func (p *parser) code(pos int, bootstrap [][][3]string, m *Method) {
 				nm = ClassOfDesc(nm)
 			}
 			if nm != "" {
-				m.Refs = append(m.Refs, Ref{Kind: RType, Owner: nm, Index: op})
+				m.Refs = append(m.Refs, Ref{Kind: RType, Owner: nm, Index: int32(op)})
 			}
 		case op == 0x12 || op == 0x13:
 			k := int(d[c+1])
@@ -734,7 +799,13 @@ func (p *parser) code(pos int, bootstrap [][][3]string, m *Method) {
 				c = b + 8 + 8*pairs
 			}
 			if table != "" && ordinal != "" {
-				m.Refs = append(m.Refs, Ref{Kind: RTableRead, Owner: table, Name: ordinal, Cases: cases, Param: ordParam})
+				if cases != nil {
+					if m.Cases == nil {
+						m.Cases = map[int][]int32{}
+					}
+					m.Cases[len(m.Refs)] = cases
+				}
+				m.Refs = append(m.Refs, Ref{Kind: RTableRead, Owner: table, Name: ordinal, Param: int32(ordParam)})
 				table, ordinal, ordParam = "", "", -1
 			}
 		}
@@ -790,7 +861,7 @@ func (p *parser) code(pos int, bootstrap [][][3]string, m *Method) {
 			slices.SortStableFunc(lnt, func(x, y [2]int) int { return x[0] - y[0] })
 			for i, pc := range pcs {
 				if k, _ := slices.BinarySearchFunc(lnt, pc+1, func(e [2]int, t int) int { return e[0] - t }); k > 0 {
-					m.Refs[i].Line = lnt[k-1][1]
+					m.Refs[i].Line = int32(lnt[k-1][1])
 				}
 			}
 		case "LocalVariableTable":

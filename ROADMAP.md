@@ -50,12 +50,12 @@ itself.
   changes): it's ~7,500 lines all on one `*Graph` type, a file per command since the split of
   cli.go and nav.go; packages would mean exporting the ~80 `Graph` helpers the commands share —
   tech debt, not a feature.
-- **Less memory in `build`.** A 34,500-class project builds in 2.7s at 1.8 GB peak RSS for an
-  86 MB map (2.7 GB before the parsed classes were released after the build and the Go default
-  `GOGC` replaced 400). The peak is now while the edges are made: the parsed classes (~420 MB live,
-  most of it the references of method code) and the builder's maps together. Next: smaller
-  `classfile.Ref` (int32 fields, no slack in `Refs`) or dropping a class's references once the
-  last stage reading them (the screens) is done with it.
+- **Less memory in `build`.** A 34,000-class project builds in 2.9s at 1.3 GB peak RSS for an
+  86 MB map (2.7 GB before: shared names, 88-byte `classfile.Ref`, the parsed classes released
+  after the build, Go's default `GOGC` instead of 400). The live peak, ~540 MB while the edges are
+  made, is now the builder's own maps (~170 MB, sized for the nodes and edges they get) and the
+  references of method code (~120 MB, three strings each); next would be references holding indexes
+  into a table of names instead of strings, a change through all of `internal/build`.
 - **Move config off package-level globals** (`internal/config`'s `applyConfig`-set package
   vars) to a value threaded through `Graph`/`Builder` — needed before two configs (two
   variants, or two projects) could ever be loaded in one process; not needed for anything on
