@@ -29,6 +29,12 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Fixed
 
+- `nav-path`, `graph` and `screens --unreachable` missed three ways a screen opens another: through
+  an `ActivityResultContract` that is an `object` (nested in the Activity it opens or not), from a
+  ViewModel only the route's composable names (`XScreen(viewModel: XViewModel)`, the route
+  registered in a DI module or a graph builder), and from a lambda that captures nothing, which
+  Kotlin makes a singleton (`flow.collect { ... }` in a ViewModel). On a large project unreachable
+  screens fall from 22 to 17. They read it from the map, which `build` redoes for a new codemap.
 - `impact --to` a method, a field or a nested class gave a way to any other code of its file: a
   sibling method or top-level function counted as the target. Now the way ends at the symbol, and
   a class target at its own code (its nested classes and lambdas included).

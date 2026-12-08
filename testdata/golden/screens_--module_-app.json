@@ -365,7 +365,7 @@
       "target": "navapp.views.LicensesActivity",
       "host": null,
       "hosts": [],
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:56",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:60",
       "content": [],
       "previews": []
     },
@@ -387,7 +387,7 @@
       "target": "navapp.views.LinkActivity",
       "host": null,
       "hosts": [],
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:59",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:63",
       "content": [],
       "previews": []
     },
@@ -511,6 +511,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "PickAllActivity",
+      "target": "navapp.views.PickAllActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/views/Contracts.kt:35",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "PlainCopyActivity",
       "target": "navapp.impact.PlainCopyActivity",
       "host": null,
@@ -566,6 +577,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "ScanActivity",
+      "target": "navapp.views.ScanActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/views/Contracts.kt:20",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "SecondActivity",
       "target": "navapp.impact.SecondActivity",
       "host": null,
@@ -615,6 +637,17 @@
       "host": null,
       "hosts": [],
       "location": "app/src/main/java/navapp/via/Via.kt:52",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "TabNewsActivity",
+      "target": "navapp.tabs.TabNewsActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:62",
       "content": [],
       "previews": []
     },
@@ -704,7 +737,7 @@
       "hosts": [
         "ViewsActivity"
       ],
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:54",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:58",
       "content": [],
       "previews": []
     },
@@ -717,7 +750,7 @@
       "hosts": [
         "ViewsActivity"
       ],
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:46",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:50",
       "content": [],
       "previews": []
     },

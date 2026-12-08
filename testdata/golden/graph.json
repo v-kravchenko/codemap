@@ -745,6 +745,18 @@
       "debug": false
     },
     {
+      "id": "navapp.tabs.TabNewsActivity",
+      "name": "TabNewsActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:62",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.typed.Confirm",
       "name": "Confirm",
       "kind": "route",
@@ -921,7 +933,7 @@
       "name": "AboutFragment",
       "kind": "fragment",
       "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:46",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:50",
       "host": "ViewsActivity",
       "hosts": [
         "ViewsActivity"
@@ -949,7 +961,7 @@
       "name": "InfoDialog",
       "kind": "dialog",
       "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:54",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:58",
       "host": "ViewsActivity",
       "hosts": [
         "ViewsActivity"
@@ -963,7 +975,7 @@
       "name": "LicensesActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:56",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:60",
       "host": null,
       "hosts": [],
       "content": [],
@@ -975,7 +987,7 @@
       "name": "LinkActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:59",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:63",
       "host": null,
       "hosts": [],
       "content": [],
@@ -1002,6 +1014,30 @@
       "kind": "activity",
       "module": "app",
       "location": "app/src/main/java/navapp/views/Contracts.kt:16",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.views.PickAllActivity",
+      "name": "PickAllActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/views/Contracts.kt:35",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.views.ScanActivity",
+      "name": "ScanActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/views/Contracts.kt:20",
       "host": null,
       "hosts": [],
       "content": [],
@@ -1427,7 +1463,7 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/tabs/Tabs.kt:31",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:36",
       "source_location": "app/src/main/java/navapp/MainActivity.kt:25"
     },
     {
@@ -1841,8 +1877,22 @@
       "shared": [],
       "host": null,
       "host_module": null,
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:67",
+      "source_location": "app/src/main/java/navapp/tabs/Tabs.kt:46"
+    },
+    {
+      "from": "navapp.tabs.TabHome",
+      "to": "navapp.tabs.TabNewsActivity",
+      "label": "TabHomeViewModel",
+      "hint": "TabsModule.provideHomeTab > TabHomeViewModel",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
       "location": "app/src/main/java/navapp/tabs/Tabs.kt:52",
-      "source_location": "app/src/main/java/navapp/tabs/Tabs.kt:41"
+      "source_location": "app/src/main/java/navapp/tabs/Tabs.kt:52"
     },
     {
       "from": "navapp.typed.Home",
@@ -2101,8 +2151,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:49",
-      "source_location": "app/src/main/java/navapp/views/ViewsActivity.kt:49"
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:53",
+      "source_location": "app/src/main/java/navapp/views/ViewsActivity.kt:53"
     },
     {
       "from": "navapp.views.DetailFragment",
@@ -2143,8 +2193,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:62",
-      "source_location": "app/src/main/java/navapp/views/ViewsActivity.kt:62"
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:66",
+      "source_location": "app/src/main/java/navapp/views/ViewsActivity.kt:66"
     },
     {
       "from": "navapp.views.ListFragment",
@@ -2171,8 +2221,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:38",
-      "source_location": "app/src/main/java/navapp/views/ViewsActivity.kt:38"
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:40",
+      "source_location": "app/src/main/java/navapp/views/ViewsActivity.kt:40"
     },
     {
       "from": "navapp.views.SettingsFragment",
@@ -2187,6 +2237,34 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/views/Contracts.kt:11",
       "source_location": "app/src/main/java/navapp/views/ViewsActivity.kt:35"
+    },
+    {
+      "from": "navapp.views.SettingsFragment",
+      "to": "navapp.views.PickAllActivity",
+      "label": "createIntent",
+      "hint": "PickAllContract.createIntent",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/views/Contracts.kt:30",
+      "source_location": "app/src/main/java/navapp/views/Contracts.kt:30"
+    },
+    {
+      "from": "navapp.views.SettingsFragment",
+      "to": "navapp.views.ScanActivity",
+      "label": "<init>",
+      "hint": "SettingsFragment.<init>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:36",
+      "source_location": "app/src/main/java/navapp/views/ViewsActivity.kt:36"
     },
     {
       "from": "navapp.views.ViewsActivity",
@@ -2565,7 +2643,7 @@
       "screen": "navapp.views.LinkActivity",
       "kind": "deeplink",
       "detail": "https://navapp.example/views",
-      "location": "app/src/main/AndroidManifest.xml:15"
+      "location": "app/src/main/AndroidManifest.xml:18"
     }
   ]
 }

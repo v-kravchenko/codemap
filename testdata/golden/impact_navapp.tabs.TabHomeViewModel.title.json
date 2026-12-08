@@ -6,7 +6,7 @@
       "symbol": "navapp.tabs.TabHomeViewModel.title",
       "kind": "method",
       "module": "app",
-      "location": "app/src/main/java/navapp/tabs/Tabs.kt:46"
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:55"
     }
   ],
   "affected": [
@@ -14,7 +14,7 @@
       "symbol": "navapp.tabs.TabsKt.TabHomeScreen$lambda$1",
       "kind": "method",
       "module": "app",
-      "location": "app/src/main/java/navapp/tabs/Tabs.kt:52",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:67",
       "depth": 1,
       "path": [
         "navapp.tabs.TabHomeViewModel.title",
@@ -25,7 +25,7 @@
       "symbol": "navapp.tabs.TabsKt.TabHomeScreen",
       "kind": "method",
       "module": "app",
-      "location": "app/src/main/java/navapp/tabs/Tabs.kt:50",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:65",
       "depth": 2,
       "path": [
         "navapp.tabs.TabHomeViewModel.title",
@@ -50,7 +50,7 @@
       "symbol": "navapp.tabs.TabsModule.provideHomeTab$lambda$0$0",
       "kind": "method",
       "module": "app",
-      "location": "app/src/main/java/navapp/tabs/Tabs.kt:41",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:46",
       "depth": 3,
       "path": [
         "navapp.tabs.TabHomeViewModel.title",

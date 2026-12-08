@@ -2,7 +2,7 @@
   "schema_version": "5.1.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 69,
+  "total": 73,
   "synthetic": 14,
   "symbols": [
     {
@@ -87,7 +87,7 @@
       "symbol": "navapp.views.LinkActivity",
       "kind": "class",
       "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:59",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:63",
       "visibility": "public",
       "synthetic": false
     },
@@ -96,6 +96,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/views/Contracts.kt:16",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.views.ScanActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/views/Contracts.kt:20",
       "visibility": "public",
       "synthetic": false
     },
@@ -196,6 +204,14 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.tabs.TabNewsActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:62",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.auto.NotifiedActivity",
       "kind": "class",
       "module": "app",
@@ -272,6 +288,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/sections/HelpActivity.kt:10",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.views.PickAllActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/views/Contracts.kt:35",
       "visibility": "public",
       "synthetic": false
     },
@@ -367,7 +391,7 @@
       "symbol": "navapp.views.LicensesActivity",
       "kind": "class",
       "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:56",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:60",
       "visibility": "public",
       "synthetic": false
     },
@@ -536,6 +560,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/impact/Defaults.kt:23",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.views.ScanActivity.Contract",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/views/Contracts.kt:21",
       "visibility": "public",
       "synthetic": false
     },

@@ -11,7 +11,7 @@
       "hosts": [
         "ViewsActivity"
       ],
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:54",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:58",
       "content": [],
       "previews": []
     },
@@ -24,7 +24,7 @@
       "hosts": [
         "ViewsActivity"
       ],
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:46",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:50",
       "content": [],
       "previews": []
     },

@@ -84,6 +84,23 @@ func (g *Graph) openers(sid int32) []int32 {
 				for _, u := range g.users(src, snapshot.CALL, snapshot.LAMBDA, snapshot.INLINE) {
 					found = append(found, u.N)
 				}
+			} else if g.kind(src) == "M" && cls != own {
+				// a nested class's method (an ActivityResultContract's createIntent the framework calls
+				// back): who calls it, makes the object or reads the `object`'s INSTANCE opens the screen
+				for _, u := range g.users(src, snapshot.CALL, snapshot.LAMBDA, snapshot.INLINE) {
+					found = append(found, u.N)
+				}
+				for _, m := range g.members(g.owner(src)) {
+					if g.kind(m) == "M" && g.name(m) == "<init>" {
+						for _, u := range g.users(m, snapshot.CALL) {
+							found = append(found, u.N)
+						}
+					} else if g.kind(m) == "F" && g.name(m) == "INSTANCE" && g.flags(m)&accStatic != 0 {
+						for _, u := range g.users(m, snapshot.READ) {
+							found = append(found, u.N)
+						}
+					}
+				}
 			}
 			continue
 		}

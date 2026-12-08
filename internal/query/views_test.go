@@ -59,6 +59,9 @@ func TestViewsNavigation(t *testing.T) {
 		"LicensesActivity": {"AboutFragment > AboutFragment.onViewCreated{λ}"},
 		// the framework calls createIntent on the contract SettingsFragment makes
 		"PickActivity": {"SettingsFragment > PickContract.createIntent() > PickContract > SettingsFragment.<init>()"},
+		// a contract `object`: who reads its INSTANCE, nested in the Activity or not
+		"PickAllActivity": {"SettingsFragment > PickAllContract.createIntent() > PickAllContract > SettingsFragment.<init>()"},
+		"ScanActivity":    {"SettingsFragment > SettingsFragment.<init>()"},
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("opened by\n got %q\nwant %q", got, want)

@@ -541,7 +541,7 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/tabs/Tabs.kt:31",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:36",
       "source_location": "app/src/main/java/navapp/MainActivity.kt:25"
     },
     {

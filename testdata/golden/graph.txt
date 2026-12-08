@@ -39,6 +39,7 @@ navapp.nav3when.Catalog -> navapp.nav3when.Item  direct Nav3WhenApp
 navapp.sections.GuideActivity -> navapp.sections.DocsGuide  direct onCreate
 navapp.sections.GuideActivity -> navapp.sections.PhotoGuide  direct onCreate
 navapp.tabs.TabHome -> navapp.sections.HelpActivity  direct provideHomeTab
+navapp.tabs.TabHome -> navapp.tabs.TabNewsActivity  direct TabHomeViewModel
 navapp.typed.Home -> navapp.actions.Contacts  direct TypedApp
 navapp.typed.Home -> navapp.typed.Login  direct TypedApp
 navapp.typed.Home -> navapp.typed.Profile  direct TypedApp
@@ -59,6 +60,8 @@ navapp.views.LinkActivity -> navapp.views.ViewsActivity  direct onCreate
 navapp.views.ListFragment -> navapp.views.DetailFragment  direct onViewCreated
 navapp.views.SettingsFragment -> navapp.views.AboutFragment  direct onViewCreated
 navapp.views.SettingsFragment -> navapp.views.PickActivity  direct createIntent
+navapp.views.SettingsFragment -> navapp.views.PickAllActivity  direct createIntent
+navapp.views.SettingsFragment -> navapp.views.ScanActivity  direct <init>
 navapp.views.ViewsActivity -> navapp.views.ListFragment  direct @navigation/views_graph
 navapp.watch.FormEightActivity -> navapp.watch.SignOutActivity  opener observe
 navapp.watch.FormFiveActivity -> navapp.watch.SignOutActivity  opener observe
@@ -75,4 +78,4 @@ navapp.watch.WatchedTwoActivity -> navapp.watch.SignOutActivity  opener signOut
 post/{id} -> comments/{postId}  direct StringApp
 signin -> feed  direct StringApp
 10 screens of navapp.graph.BaseFlowActivity -> 1 screens  base
-(93 screens, 76 ways, 3 navigators, 1 bases, 3 entries)
+(96 screens, 79 ways, 3 navigators, 1 bases, 3 entries)

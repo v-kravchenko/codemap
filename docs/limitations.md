@@ -112,6 +112,10 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 - A ViewModel is a class that it or a superclass in the repo declares `androidx.lifecycle.ViewModel`
   as its supertype; one extending `AndroidViewModel` or another library base is not, and a screen
   that only names its type (`by viewModels()`) is not seen opening what that ViewModel opens.
+- What a ViewModel opens reaches the screens whose class names its type or whose composable takes
+  it as a parameter (`XScreen(viewModel: XViewModel)`); a ViewModel only a helper outside both
+  names (a factory, a holder the composable gets it from) leaves what it opens `outside`. An
+  `outside` way does not name the code it ends in: `impact` on the opening code shows it.
 - Back-navigation and results (`popBackStack`, `Activity.finish`, `setResult`, a
   `NavResultItem`-style callback) are not modeled at all; `nav-path` only answers how to reach
   a screen going forward, never what a screen returns to.

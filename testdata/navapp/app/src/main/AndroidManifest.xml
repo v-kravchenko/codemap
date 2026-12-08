@@ -12,6 +12,9 @@
         <activity android:name=".sections.HelpActivity" />
         <activity android:name=".views.LicensesActivity" />
         <activity android:name=".views.PickActivity" />
+        <activity android:name=".views.ScanActivity" />
+        <activity android:name=".views.PickAllActivity" />
+        <activity android:name=".tabs.TabNewsActivity" />
         <activity android:name=".views.LinkActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

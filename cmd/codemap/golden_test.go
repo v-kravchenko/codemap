@@ -62,7 +62,10 @@ var goldenCalls = [][]string{
 	{"nav-path", "AlertActivity"}, // opened only by a service taking a push
 	{"nav-path", "Terms"},         // registered in a section an inline navigation wrapper runs
 	{"nav-path", "LicensesActivity"},
-	{"nav-path", "PickActivity"}, // through the ActivityResultContract SettingsFragment makes
+	{"nav-path", "PickActivity"},    // through the ActivityResultContract SettingsFragment makes
+	{"nav-path", "ScanActivity"},    // a contract `object` nested in the Activity it opens
+	{"nav-path", "PickAllActivity"}, // a top-level contract `object`
+	{"nav-path", "TabNewsActivity"}, // from a ViewModel only the tab's composable names
 	{"nav-path", "InfoDialog"},
 	{"nav-path", "Login"},
 	{"nav-path", "comments/{postId}"},

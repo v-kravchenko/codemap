@@ -1,0 +1,95 @@
+{
+  "schema_version": "5.1.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "TabNewsActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:62",
+      "host": null,
+      "hosts": []
+    }
+  ],
+  "screens": [
+    {
+      "name": "TabHome",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 1,
+      "hosted_in": null,
+      "opens": "TabNewsActivity",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "TabsModule.provideHomeTab > TabHomeViewModel",
+      "via": [
+        "navapp.tabs.TabHomeViewModel.1.1.emit",
+        "navapp.tabs.TabHomeViewModel.<init>",
+        "navapp.tabs.TabHomeViewModel",
+        "navapp.tabs.TabsModule.provideHomeTab$lambda$0$0",
+        "route TabHome"
+      ]
+    },
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "cost": 2,
+      "hosted_in": null,
+      "opens": "TabHome",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "TabsKt.TabsApp",
+      "via": [
+        "navapp.tabs.TabsKt.TabsApp",
+        "navapp.MainActivity.onCreate$lambda$0"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "launcher",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "MainActivity",
+      "TabHome",
+      "TabNewsActivity"
+    ]
+  ],
+  "branches": [
+    {
+      "entry": "MainActivity",
+      "through": "TabHome",
+      "cost": 2,
+      "shared": null,
+      "path": [
+        "MainActivity",
+        "TabHome",
+        "TabNewsActivity"
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
       "name": "InfoDialog",
       "kind": "dialog",
       "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:54",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:58",
       "host": "ViewsActivity",
       "hosts": [
         "ViewsActivity"
@@ -83,7 +83,7 @@
       "name": "LinkActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:59",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:63",
       "host": null,
       "hosts": [],
       "depth": 4,
@@ -104,7 +104,7 @@
       "name": "LinkActivity",
       "kind": "activity",
       "module": "app",
-      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:59",
+      "location": "app/src/main/java/navapp/views/ViewsActivity.kt:63",
       "host": null,
       "hosts": [],
       "entry": [

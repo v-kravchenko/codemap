@@ -393,6 +393,18 @@
       "debug": false
     },
     {
+      "id": "navapp.tabs.TabNewsActivity",
+      "name": "TabNewsActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:62",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "feed: StringAppKt.StringApp",
       "name": "feed: StringAppKt.StringApp",
       "kind": "action",
@@ -697,7 +709,7 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/tabs/Tabs.kt:31",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:36",
       "source_location": "app/src/main/java/navapp/MainActivity.kt:25"
     },
     {
@@ -851,8 +863,22 @@
       "shared": [],
       "host": null,
       "host_module": null,
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt:67",
+      "source_location": "app/src/main/java/navapp/tabs/Tabs.kt:46"
+    },
+    {
+      "from": "navapp.tabs.TabHome",
+      "to": "navapp.tabs.TabNewsActivity",
+      "label": "TabHomeViewModel",
+      "hint": "TabsModule.provideHomeTab > TabHomeViewModel",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
       "location": "app/src/main/java/navapp/tabs/Tabs.kt:52",
-      "source_location": "app/src/main/java/navapp/tabs/Tabs.kt:41"
+      "source_location": "app/src/main/java/navapp/tabs/Tabs.kt:52"
     },
     {
       "from": "feed",

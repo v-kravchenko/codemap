@@ -823,6 +823,18 @@ func (wk *walker) class(s *step) {
 	if wk.bases != nil && !lambda && s.aff.Why == "framework callback" && !g.screenTops[nid] {
 		wk.creatorsOfCallback(s)
 	}
+	if lambda { // a lambda capturing nothing is a singleton: who reads its INSTANCE hands it over
+		for _, m := range g.members(nid) {
+			if g.kind(m) == "F" && g.name(m) == "INSTANCE" && g.flags(m)&snapshot.AccStatic != 0 {
+				for _, u := range g.users(m, snapshot.READ) {
+					if len(g.users(u.N, snapshot.INLINE)) > 0 {
+						continue // an inline function's own body never runs: its copies in the callers do
+					}
+					wk.push(g.key(u.N, Ctx{g.callerCtx(u.N, lambdaCtx), ""}), s.nd, key, edgeKinds[u.Kind])
+				}
+			}
+		}
+	}
 	base := wk.bases != nil && g.subclassCount(nid) >= config.HubMin
 	if base { // a base of many classes: listed, its subclasses not walked
 		wk.bases[nid] = true
@@ -831,7 +843,7 @@ func (wk *walker) class(s *step) {
 		if base && (u.Kind == snapshot.EXTENDS || u.Kind == snapshot.IMPLEMENTS) {
 			continue
 		}
-		if wk.bases != nil && u.Kind == snapshot.TYPE && !lambda && !(g.screenTops[g.topOf(u.N)] && g.isViewModel(nid)) {
+		if wk.bases != nil && u.Kind == snapshot.TYPE && !lambda && !(g.isViewModel(nid) && (g.screenTops[g.topOf(u.N)] || g.drawsWith(u.N, nid))) {
 			continue // who opens: code that runs it, not code naming its type
 		}
 		if len(s.runs) > 0 && u.Kind == snapshot.EXTENDS { // a subclass inherits the callback: unless it overrides
@@ -844,15 +856,27 @@ func (wk *walker) class(s *step) {
 	}
 }
 
+// drawsWith: whether n is a composable taking the ViewModel vm (`XScreen(viewModel: XViewModel)`): the
+// screen drawing it, wherever its route is registered (a DI module, a graph builder), has vm.
+func (g *Graph) drawsWith(n, vm int32) bool {
+	d := g.desc(n)
+	return g.kind(n) == "M" && strings.Contains(d, "Landroidx/compose/runtime/Composer;") &&
+		strings.Contains(d[:max(strings.IndexByte(d, ')'), 0)], "L"+g.name(vm)+";")
+}
+
 // creatorsOfCallback: the framework calls back an object the code makes (an ActivityResultContract's
-// createIntent): who makes it runs the callback; a subclass's super() makes no object.
+// createIntent): who makes it runs the callback; a subclass's super() makes no object. A Kotlin
+// `object` makes itself: who reads its INSTANCE hands it over.
 func (wk *walker) creatorsOfCallback(s *step) {
 	g, nid := wk.g, s.key.N
 	for _, m := range g.members(nid) {
-		if g.name(m) != "<init>" {
+		kind := int32(snapshot.CALL)
+		if g.kind(m) == "F" && g.name(m) == "INSTANCE" && g.flags(m)&snapshot.AccStatic != 0 {
+			kind = snapshot.READ
+		} else if g.name(m) != "<init>" {
 			continue
 		}
-		for _, u := range g.users(m, snapshot.CALL) {
+		for _, u := range g.users(m, kind) {
 			if g.topOf(u.N) != g.topOf(nid) && !g.diGlue[g.topOf(u.N)] && !g.isSubtype(g.callerClass(u.N), nid) {
 				wk.push(g.key(u.N, noCtx), s.nd, &s.key, "creates "+g.label(nid))
 			}

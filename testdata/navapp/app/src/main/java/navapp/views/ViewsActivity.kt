@@ -33,11 +33,15 @@ class DetailFragment : Fragment(R.layout.fragment_list) {
 
 class SettingsFragment : Fragment(R.layout.fragment_list) {
     private val pick = registerForActivityResult(PickContract()) {}
+    private val scan = registerForActivityResult(ScanActivity.Contract) {}
+    private val pickAll = registerForActivityResult(PickAllContract) {}
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         view.setOnClickListener { findNavController().navigate(R.id.action_settings_to_about) }
         view.setOnLongClickListener {
             pick.launch(Unit)
+            scan.launch(Unit)
+            pickAll.launch(Unit)
             true
         }
     }
