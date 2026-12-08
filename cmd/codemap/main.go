@@ -121,7 +121,7 @@ func buildCmd(args []string) {
 	fs.Parse(args)
 	abs, _ := filepath.Abs(*root)
 	defer util.Profile()()
-	// No SetGCPercent(400) as the queries: on 34,000 classes it took the peak from 1.8 to 2.7 GB for
+	// No SetGCPercent(400), unlike the queries: on 34,000 classes it took the peak from 1.8 to 2.7 GB for
 	// 0.2 s. GOGC=400 in the environment buys the time back where memory is plenty.
 	t0 := time.Now()
 	c, err := config.LoadConfig(abs)
