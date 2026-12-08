@@ -516,7 +516,7 @@ func (g *Graph) navCheapest(targets []int32, r *navResult, branchWays []branchWa
 		parts := strings.Split(arrows(root.st), " ")
 		fmt.Printf("  %s also from %s: %s\n", bestJoin, text, strings.Join(parts[:min(2*bestN+1, len(parts))], " "))
 	}
-	fmt.Printf("(%.1fs; ~push~>: only for a notification or a deep link; every way and the code of each step: --verbose)\n",
+	fmt.Printf("(%.1fs; ~push~>: only for a notification or a deep link; ~auto~>: the screen opens it by itself; every way and the code of each step: --verbose)\n",
 		elapsed.Seconds())
 }
 
@@ -558,8 +558,9 @@ func (g *Graph) navVerbose(o opts, targets []int32, r *navResult, branchWays []b
 	fmt.Println("  entry kinds: launcher, deeplink, intent (manifest); push: the code of a service taking a push\n" +
 		"  opens it; base: only a base class of many screens opens it; outside: opened from code that is not\n" +
 		"  a screen; unknown: the map\n" +
-		"  sees nothing that opens it. ~push~>: the step goes through push or deep link handling; (in M): a shared\n" +
-		"  screen, this way only when a screen of module M hosts it")
+		"  sees nothing that opens it. ~push~>: the step goes through push or deep link handling; ~auto~>: the\n" +
+		"  screen opens it by itself (nav_path.costs.auto); (in M): a shared screen, this way only when a screen\n" +
+		"  of module M hosts it")
 	if len(branchWays) > 0 {
 		fmt.Println("\nThe cheapest way through each branch of the launcher (cost, way):")
 		var lines []string
@@ -663,6 +664,8 @@ func stepWay(s *navStep) string {
 	}
 	if s.push {
 		out = "push " + out
+	} else if s.auto {
+		out = "auto " + out
 	}
 	return out
 }
@@ -699,11 +702,7 @@ func (g *Graph) wayNames(steps []wayStep) []string {
 func (g *Graph) wayArrows(steps []wayStep) string {
 	out := []string{g.screenName(steps[0].st.sid)}
 	for i, w := range steps[1:] {
-		arrow := "-> "
-		if steps[i].step.push {
-			arrow = "~push~> "
-		}
-		out = append(out, arrow+g.screenName(w.st.sid))
+		out = append(out, steps[i].step.arrow()+g.screenName(w.st.sid))
 	}
 	return strings.Join(out, " ")
 }
@@ -719,10 +718,7 @@ func (g *Graph) printWay(steps []wayStep) {
 	for i, w := range steps {
 		arrow := ""
 		if i > 0 {
-			arrow = "-> "
-			if steps[i-1].step.push {
-				arrow = "~push~> "
-			}
+			arrow = steps[i-1].step.arrow()
 		}
 		hint := ""
 		if w.step != nil {
@@ -769,7 +765,7 @@ func (g *Graph) navViaReport(o opts, targets []int32, w navWay, elapsed time.Dur
 	}
 	fmt.Printf("Cheapest way to %s%s:\n", to, g.entrySuffix(w.steps[0].st.sid, w.how))
 	g.printWay(w.steps)
-	fmt.Printf("(%.1fs; cost %d; ~push~>: only for a notification or a deep link)\n", elapsed.Seconds(), w.cost())
+	fmt.Printf("(%.1fs; cost %d; ~push~>: only for a notification or a deep link; ~auto~>: the screen opens it by itself)\n", elapsed.Seconds(), w.cost())
 }
 
 // navWaysReport: nav-path --ways: the cheapest way through each screen that opens the fork.

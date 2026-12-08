@@ -314,6 +314,7 @@ type navStep struct {
 	via   []int32
 	hub   int32
 	push  bool
+	auto  bool // the screen takes it by itself (autoWay); never with push
 }
 
 type navRoot struct {
@@ -568,14 +569,14 @@ func (nw *navWalker) way(st navState, c int, w srcWay) {
 		need = noHost
 	}
 	nst := navState{src, need}
-	push := g.pushWay(w.Via)
+	push, auto := g.pushWay(w.Via), false
 	sc := c + config.StepOwn
 	if w.Hub >= 0 {
 		sc = c + config.StepShared
 	}
 	if push {
 		sc += config.StepPush
-	} else if g.autoWay(w.Via) {
+	} else if auto = g.autoWay(w.Via); auto {
 		sc += config.StepAuto
 	}
 	key := sid
@@ -597,7 +598,7 @@ func (nw *navWalker) way(st navState, c int, w srcWay) {
 	if _, ok := r.step[nst]; !ok {
 		r.stepOrder = append(r.stepOrder, nst)
 	}
-	r.step[nst] = &navStep{st, w.Via, w.Hub, push}
+	r.step[nst] = &navStep{st, w.Via, w.Hub, push, auto}
 	heap.Push(nw.h, heapItem{sc, g.screenName(src), src, g.hostStr(need), need})
 }
 
@@ -651,15 +652,22 @@ func (g *Graph) chainNames(r *navResult, st navState) []string {
 	return out
 }
 
+// arrow: the step in text: through push handling, taken by the screen itself, or a tap.
+func (s *navStep) arrow() string {
+	switch {
+	case s.push:
+		return "~push~> "
+	case s.auto:
+		return "~auto~> "
+	}
+	return "-> "
+}
+
 func (g *Graph) navArrows(r *navResult, st navState) string {
 	out := []string{g.screenName(st.sid)}
 	ch := r.chain(st)
 	for _, x := range ch[:len(ch)-1] {
-		arrow := "-> "
-		if r.step[x].push {
-			arrow = "~push~> "
-		}
-		out = append(out, arrow+g.screenName(r.step[x].opens.sid))
+		out = append(out, r.step[x].arrow()+g.screenName(r.step[x].opens.sid))
 	}
 	return strings.Join(out, " ")
 }

@@ -15,7 +15,7 @@ navapp.MainActivity -> navapp.tabs.TabHome  direct TabsApp
 navapp.MainActivity -> navapp.typed.Confirm  direct TypedApp
 navapp.MainActivity -> navapp.typed.Home  direct TypedApp
 navapp.MainActivity -> navapp.views.ViewsActivity  direct onCreate
-navapp.auto.BusWaitActivity -> navapp.auto.NotifiedActivity  direct _init_
+navapp.auto.BusWaitActivity -> navapp.auto.NotifiedActivity  direct init
 navapp.auto.NestedWaitActivity -> navapp.auto.PolledActivity  direct StatusViewModel
 navapp.auto.OrderDetailsActivity -> navapp.auto.ReadyActivity  direct onCreate
 navapp.auto.OrdersActivity -> navapp.auto.OrderDetailsActivity  direct onCreate

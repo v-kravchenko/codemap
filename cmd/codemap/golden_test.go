@@ -115,6 +115,7 @@ var goldenText = [][]string{
 	{"nav-path", "InfoDialog", "--ways"},
 	{"nav-path", "InfoDialog", "--verbose"},
 	{"nav-path", "Settings", "--via", "Profile"},
+	{"nav-path", "NotifiedActivity"}, // a step the screen takes by itself
 	{"graph", "MainActivity", "--to", "InfoDialog"},
 	{"graph"},
 	{"changes", "--files", "changed.txt"},

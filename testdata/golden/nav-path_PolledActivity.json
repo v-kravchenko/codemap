@@ -23,7 +23,7 @@
       "cost": 11,
       "hosted_in": null,
       "opens": "PolledActivity",
-      "way": "own",
+      "way": "auto own",
       "shared": null,
       "hint": "Poll.StatusViewModel",
       "via": [

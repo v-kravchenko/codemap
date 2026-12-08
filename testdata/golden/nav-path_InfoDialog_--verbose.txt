@@ -8,8 +8,9 @@ Ways from entry screens, cheapest first:
   entry kinds: launcher, deeplink, intent (manifest); push: the code of a service taking a push
   opens it; base: only a base class of many screens opens it; outside: opened from code that is not
   a screen; unknown: the map
-  sees nothing that opens it. ~push~>: the step goes through push or deep link handling; (in M): a shared
-  screen, this way only when a screen of module M hosts it
+  sees nothing that opens it. ~push~>: the step goes through push or deep link handling; ~auto~>: the
+  screen opens it by itself (nav_path.costs.auto); (in M): a shared screen, this way only when a screen
+  of module M hosts it
 
 The cheapest way through each branch of the launcher (cost, way):
   4   MainActivity -> ViewsActivity -> ListFragment -> DetailFragment -> InfoDialog

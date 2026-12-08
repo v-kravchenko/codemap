@@ -3,4 +3,4 @@ Cheapest way to Settings via Profile (launcher):
   -> Home                 TypedAppKt.TypedApp
   -> Profile              TypedAppKt.TypedApp
   -> Settings
-(N.Ns; cost 3; ~push~>: only for a notification or a deep link)
+(N.Ns; cost 3; ~push~>: only for a notification or a deep link; ~auto~>: the screen opens it by itself)

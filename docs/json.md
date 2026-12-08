@@ -594,7 +594,8 @@ Result fields:
 - `screens` — every screen on a reported way (the cheapest paths, plus the kept branch ways; all of
   them with `--verbose`), each `{name, kind, module, location, host, hosts, depth, cost, hosted_in,
   opens, way, shared, hint, via}`. `cost` is the walk cost in `nav_path.costs` units; `way` is
-  `"own"`/`"shared"`, prefixed `"push "` when the step goes through push/deep-link handling;
+  `"own"`/`"shared"`, prefixed `"push "` when the step goes through push/deep-link handling, else
+  `"auto "` when the screen takes it by itself (`nav_path.costs.auto`, docs/decisions/0038; 5.1.0);
   `shared` is the qualified name of the shared "hub" code when `way` is shared, else `null`;
   `hint` is the step's human label (`stepHint`); `via` is the qualified code path of the step.
 - `entries` — how the target is first reached: screen object plus `entry`, an array of

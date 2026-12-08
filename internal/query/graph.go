@@ -323,6 +323,9 @@ func (g *Graph) makeLabel(n int32) string {
 		}
 		name := syntheticSuffix.ReplaceAllString(strings.TrimPrefix(g.sname(n), "access$"), "")
 		if mm := lambdaName.FindStringSubmatch(name); mm != nil {
+			if mm[1] == "_init_" { // Kotlin 2's lambda of an init block, as `special` of a class's
+				mm[1] = "init"
+			}
 			return dottedShort(outer) + "." + strings.ReplaceAll(mm[1], "$", ".") + "{λ}"
 		}
 		if len(name) > 1 {

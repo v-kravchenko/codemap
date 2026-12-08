@@ -21,7 +21,8 @@ notes from its section here (`tools/release-notes.sh`).
   a coroutine or a flow collector that opens the next screen (a status poll, a task queue run at
   start). Such a step costs `nav_path.costs.auto` (10) more, so the way a user taps through wins
   without a `push_markers` entry for each such method. On a large project 86 ways leave a task
-  queue for the flows users take; projects without such steps are unchanged.
+  queue for the flows users take; projects without such steps are unchanged. Such a step is
+  `~auto~>` in the text and its `way` is `auto own` or `auto shared` (schema 5.1.0).
 
 ### Fixed
 
@@ -29,6 +30,8 @@ notes from its section here (`tools/release-notes.sh`).
   sibling method or top-level function counted as the target. Now the way ends at the symbol, and
   a class target at its own code (its nested classes and lambdas included).
 - `changes` warned that a file saved in the second the map was built had been edited after it.
+- A lambda of an init block compiled by Kotlin 2 was named `_init_` in `nav-path` and `graph` hints;
+  now `init`, as from earlier Kotlin.
 
 ## [0.15.2] - 2026-12-07
 

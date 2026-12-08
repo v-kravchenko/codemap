@@ -1,0 +1,5 @@
+Cheapest way to NotifiedActivity (launcher):
+  MainActivity                MainActivity.onCreate
+  -> BusWaitActivity          BusViewModel.init
+  ~auto~> NotifiedActivity
+(N.Ns; ~push~>: only for a notification or a deep link; ~auto~>: the screen opens it by itself; every way and the code of each step: --verbose)

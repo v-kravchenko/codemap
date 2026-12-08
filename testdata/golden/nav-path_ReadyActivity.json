@@ -77,7 +77,7 @@
       "cost": 11,
       "hosted_in": null,
       "opens": "ReadyActivity",
-      "way": "own",
+      "way": "auto own",
       "shared": null,
       "hint": "WaitViewModel",
       "via": [

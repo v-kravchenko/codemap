@@ -23,9 +23,9 @@
       "cost": 11,
       "hosted_in": null,
       "opens": "NotifiedActivity",
-      "way": "own",
+      "way": "auto own",
       "shared": null,
-      "hint": "BusViewModel._init_",
+      "hint": "BusViewModel.init",
       "via": [
         "navapp.auto.BusViewModel._init_$lambda$0",
         "navapp.auto.BusViewModel.<init>",

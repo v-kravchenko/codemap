@@ -1437,8 +1437,8 @@
     {
       "from": "navapp.auto.BusWaitActivity",
       "to": "navapp.auto.NotifiedActivity",
-      "label": "_init_",
-      "hint": "BusViewModel._init_",
+      "label": "init",
+      "hint": "BusViewModel.init",
       "via": "direct",
       "hub": null,
       "base": null,

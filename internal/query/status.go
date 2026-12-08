@@ -55,6 +55,9 @@ func memberName(sname string) string {
 		name = strings.TrimSuffix(m[1], "_delegate") // the lambda of `by lazy {}`
 	}
 	name, _, _ = strings.Cut(name, "$")
+	if name == "_init_" { // Kotlin 2's lambda of an init block
+		return "init"
+	}
 	for _, p := range []string{"get", "set", "is"} {
 		if rest, found := strings.CutPrefix(name, p); found && rest != "" && rest[:1] == strings.ToUpper(rest[:1]) {
 			return strings.ToLower(rest[:1]) + rest[1:]

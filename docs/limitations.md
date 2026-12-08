@@ -108,8 +108,7 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   ViewModel (the way runs through the composable, not a constructor). Any lambda the ViewModel's
   constructor makes counts as the callback, so one it only keeps for a tap (a field
   `val onTap = { ... }`, a click listener it sets) or its own click events it subscribes to are
-  charged, though a user taps. The charge is not shown: such a step has `way` `own` and a higher
-  `cost`, nothing names it.
+  charged, though a user taps.
 - A ViewModel is a class that it or a superclass in the repo declares `androidx.lifecycle.ViewModel`
   as its supertype; one extending `AndroidViewModel` or another library base is not, and a screen
   that only names its type (`by viewModels()`) is not seen opening what that ViewModel opens.

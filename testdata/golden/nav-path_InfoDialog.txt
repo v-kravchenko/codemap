@@ -5,4 +5,4 @@ Cheapest way to InfoDialog (launcher):
   -> DetailFragment         DetailFragment.onViewCreated
   -> InfoDialog
   ViewsActivity also from deeplink https://navapp.example/views: LinkActivity -> ViewsActivity
-(N.Ns; ~push~>: only for a notification or a deep link; every way and the code of each step: --verbose)
+(N.Ns; ~push~>: only for a notification or a deep link; ~auto~>: the screen opens it by itself; every way and the code of each step: --verbose)
