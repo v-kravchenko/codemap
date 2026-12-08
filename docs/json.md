@@ -879,6 +879,7 @@ separate symbols; `hidden_by_module` — with `--module` only:
 
 ```
 codemap modules [MODULE...] [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--variant VARIANT] [--strict] [--json]
+codemap modules --graph [MODULE...] [--in] [--depth N] [--tests] [--reduce] [--direction LR|RL|TB|TD|BT] [--variant VARIANT] [--strict] [--json]
 ```
 
 The modules a change reaches through the declared project dependencies of the variant in the Gradle
@@ -940,6 +941,50 @@ files the model was written from, and whether those changed since) in place of `
       "via": ["core", "feature"], "tests_only": false }
   ],
   "build_files": [], "not_covered": [], "warnings": []
+}
+```
+
+### modules --graph
+
+The declared dependencies between the modules instead of a change, as a Mermaid flowchart
+(docs/decisions/0040): without `MODULE` every module of the variant; with it the modules named and
+what they depend on, transitively, or with `--in` what depends on them, up to `--depth` steps
+(default: no limit). Every dependency declared between two modules shown is an edge, the build's
+own and none merged; `--tests` adds those of the modules' tests. In the flowchart a compile
+dependency is `-->`, a runtime-only one `-.->`, a test one `-. test .->`; a module named is
+`(["..."])`, an application or dynamic feature `[["..."]]`; it runs top down (`--direction`). It
+draws up to `graph.max_edges` arrows and says how many it left out; `--reduce` leaves out the
+dependencies another way implies (the transitive reduction), what a large project's graph needs to
+be read. `--in`, `--depth`, `--tests`, `--reduce` and `--direction` need `--graph`; `--graph` takes
+no change (`--base`, `--head`, `--diff`, `--files`).
+
+Result fields, with `meta` as above and `refs` `null`:
+
+- `roots` — the modules named, by directory, in the order given; `[]` without.
+- `walk` — `"all"` (no `MODULE`), `"out"` (what they depend on) or `"in"` (`--in`).
+- `nodes` — the modules shown, `{module, path, type}`, sorted by module.
+- `edges` — every dependency between two of them, never cut, sorted by `from`, `to`:
+  `{from, to, kind, implied}`; `kind` `compile` (in its compile classpath), `runtime` (in its runtime
+  classpath only) or `test` (of its tests only, with `--tests`); `implied` whether another way of
+  two or more of these edges leads from `from` to `to` (through a test edge only as its first), the
+  edges `--reduce` leaves out of the flowchart.
+
+```json
+{
+  "schema_version": "5.2.0",
+  "command": "modules",
+  "roots": [], "walk": "all",
+  "nodes": [
+    { "module": "app", "path": ":app", "type": "application" },
+    { "module": "core", "path": ":core", "type": "jvm" },
+    { "module": "feature", "path": ":feature", "type": "library" }
+  ],
+  "edges": [
+    { "from": "app", "to": "core", "kind": "runtime", "implied": true },
+    { "from": "app", "to": "feature", "kind": "compile", "implied": false },
+    { "from": "feature", "to": "core", "kind": "compile", "implied": false }
+  ],
+  "warnings": []
 }
 ```
 

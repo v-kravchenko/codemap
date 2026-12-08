@@ -120,7 +120,7 @@ download and the wrapper: [docs/usage.md](docs/usage.md).
 | `find PATTERN` | classes, members, resources and routes whose name matches a regexp |
 | `crash [-\|FILE]` | where a stack trace ran, and the screens and components it ran for |
 | `diff` | what one map has and another has not: two variants, or two revisions |
-| `modules [MODULE...]` | the modules a change reaches through the Gradle dependencies: which to test in a merge request |
+| `modules [MODULE...]` | the modules a change reaches through the Gradle dependencies: which to test in a merge request; `--graph` draws the module graph |
 | `build`, `init`, `wrapper`, `config` | the map, the project model, the wrapper, `codemap.yml` |
 
 `codemap COMMAND --help` lists the options; [docs/usage.md](docs/usage.md) goes through them.

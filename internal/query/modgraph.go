@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -53,7 +54,20 @@ func Modules(args []string) (code int) {
 	if (o.base != "" || o.head != "") && (o.diff != "" || o.files != "") {
 		panic(util.UserError("arguments --base and --head: not with --diff or --files"))
 	}
-	if len(o.pos) > 0 && (o.base != "" || o.head != "" || o.diff != "" || o.files != "") {
+	if o.graph && (o.base != "" || o.head != "" || o.diff != "" || o.files != "") {
+		panic(util.UserError("argument --graph: not with --base, --head, --diff or --files"))
+	}
+	if !o.graph {
+		for _, f := range []struct {
+			flag string
+			set  bool
+		}{{"in", o.in}, {"depth", o.depth >= 0}, {"tests", o.tests}, {"reduce", o.reduce}, {"direction", o.direction != ""}} {
+			if f.set {
+				panic(util.UserError("argument --" + f.flag + ": only with --graph"))
+			}
+		}
+	}
+	if len(o.pos) > 0 && !o.graph && (o.base != "" || o.head != "" || o.diff != "" || o.files != "") {
 		panic(util.UserError("argument MODULE: not with --base, --head, --diff or --files"))
 	}
 	checkRef("--base", o.base)
@@ -88,9 +102,12 @@ func Modules(args []string) (code int) {
 		warnings = append(warnings, msg)
 	}
 	nodes, noTests := modNodes(m, variant)
-	if noTests {
+	if noTests && (!o.graph || o.tests) {
 		warnings = append(warnings, "codemap.model.json has no dependencies of the tests (written by an older script): "+
 			"a module whose tests alone use a changed one is left out; run `codemap init`, or `codemap wrapper` for the hook")
+	}
+	if o.graph {
+		return modulesGraph(o, m, variant, stale, nodes, warnings)
 	}
 
 	g := &Graph{root: root} // the helpers of changes for git and the inputs, no map
@@ -399,4 +416,200 @@ func printModulesJSON(m *project.ProjectModel, variant string, stale bool, refs 
 	writeJSON(b, append(data, result...), 0)
 	b.WriteString("\n")
 	b.Flush()
+}
+
+// modEdge: a declared dependency of from on to; kind compile, runtime (runtime only) or test (of
+// its tests only); implied: another way through the graph leads there too.
+type modEdge struct {
+	from, to *modNode
+	kind     string
+	implied  bool
+}
+
+// modulesGraph: the declared dependencies between the modules as a flowchart: every module, or the
+// MODULEs and what they depend on (--in: what depends on them), up to --depth. Every declared edge is
+// drawn, as Gradle has it; --reduce leaves out those another way implies, the transitive reduction
+// a graph of a large project needs to be read at all.
+func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, nodes []*modNode, warnings []string) int {
+	byPath := map[string]*modNode{}
+	for _, n := range nodes {
+		byPath[n.path] = n
+	}
+	var edges []*modEdge
+	out, in := map[*modNode][]*modEdge{}, map[*modNode][]*modEdge{}
+	for _, n := range nodes {
+		seen := map[string]bool{}
+		add := func(deps []string, kind string) {
+			for _, d := range deps {
+				if to := byPath[d]; to != nil && !seen[d] {
+					seen[d] = true
+					e := &modEdge{from: n, to: to, kind: kind}
+					edges = append(edges, e)
+					out[n], in[to] = append(out[n], e), append(in[to], e)
+				}
+			}
+		}
+		add(n.compile, "compile")
+		add(n.runtime, "runtime")
+		if o.tests {
+			add(n.testDeps, "test")
+		}
+	}
+	var roots []*modNode
+	for _, a := range o.pos {
+		n := modNamed(nodes, a)
+		if n == nil {
+			panic(queryError{kind: "not_found", reason: "no_module", msg: fmt.Sprintf("No module %s of the %s variant in codemap.model.json", a, variant)})
+		}
+		if !slices.Contains(roots, n) {
+			roots = append(roots, n)
+		}
+	}
+	walk, keep := "all", map[*modNode]bool{}
+	if len(roots) == 0 {
+		for _, n := range nodes {
+			keep[n] = true
+		}
+	} else {
+		walk = "out"
+		next := func(n *modNode) []*modNode {
+			var ns []*modNode
+			for _, e := range out[n] {
+				ns = append(ns, e.to)
+			}
+			return ns
+		}
+		if o.in {
+			walk = "in"
+			next = func(n *modNode) []*modNode {
+				var ns []*modNode
+				for _, e := range in[n] {
+					ns = append(ns, e.from)
+				}
+				return ns
+			}
+		}
+		level := roots
+		for _, r := range roots {
+			keep[r] = true
+		}
+		for step := 0; len(level) > 0 && (o.depth < 0 || step < o.depth); step++ {
+			var nxt []*modNode
+			for _, n := range level {
+				for _, x := range next(n) {
+					if !keep[x] {
+						keep[x] = true
+						nxt = append(nxt, x)
+					}
+				}
+			}
+			level = nxt
+		}
+	}
+	var drawn []*modEdge
+	for _, e := range edges {
+		if keep[e.from] && keep[e.to] {
+			drawn = append(drawn, e)
+		}
+	}
+	slices.SortFunc(drawn, func(a, b *modEdge) int {
+		return cmp.Or(strings.Compare(a.from.dir, b.from.dir), strings.Compare(a.to.dir, b.to.dir))
+	})
+	// implied: a way of two or more drawn dependencies from `from` to `to`; past its first step only
+	// by code, since the tests' dependencies of a module are on no one else's classpath
+	for _, e := range drawn {
+		seen := map[*modNode]bool{}
+		var queue []*modNode
+		for _, f := range out[e.from] {
+			if f != e && keep[f.to] && (f.kind != "test" || e.kind == "test") {
+				queue = append(queue, f.to)
+			}
+		}
+		for len(queue) > 0 && !e.implied {
+			x := queue[0]
+			queue = queue[1:]
+			if x == e.to {
+				e.implied = true
+			} else if !seen[x] {
+				seen[x] = true
+				for _, f := range out[x] {
+					if f.kind != "test" && keep[f.to] {
+						queue = append(queue, f.to)
+					}
+				}
+			}
+		}
+	}
+	var shown []*modNode
+	for _, n := range nodes {
+		if keep[n] {
+			shown = append(shown, n)
+		}
+	}
+	rootDirs := []string{}
+	for _, r := range roots {
+		rootDirs = append(rootDirs, r.dir)
+	}
+	if o.json {
+		ns, es := []any{}, []any{}
+		for _, n := range shown {
+			ns = append(ns, obj{{"module", n.dir}, {"path", n.path}, {"type", n.typ}})
+		}
+		for _, e := range drawn {
+			es = append(es, obj{{"from", e.from.dir}, {"to", e.to.dir}, {"kind", e.kind}, {"implied", e.implied}})
+		}
+		printModulesJSON(m, variant, stale, nil, obj{{"roots", strs(rootDirs)}, {"walk", walk}, {"nodes", ns},
+			{"edges", es}, {"warnings", strs(warnings)}})
+		return exitOK
+	}
+	for _, w := range warnings {
+		fmt.Fprintln(os.Stderr, "warning: "+w)
+	}
+	b := bufio.NewWriter(os.Stdout)
+	defer b.Flush()
+	fmt.Fprintln(b, "flowchart "+cmp.Or(o.direction, "TB")) // a module graph reads from the app down
+	ids := map[*modNode]string{}
+	for i, n := range shown {
+		ids[n] = "n" + strconv.Itoa(i+1)
+		shape := `["%s"]`
+		switch {
+		case slices.Contains(roots, n):
+			shape = `(["%s"])`
+		case n.typ == "application" || n.typ == "dynamic-feature":
+			shape = `[["%s"]]`
+		}
+		fmt.Fprintf(b, "  %s"+shape+"\n", ids[n], strings.ReplaceAll(n.dir, `"`, "#quot;"))
+	}
+	implied, cut := 0, 0
+	lines := []string{}
+	for _, e := range drawn {
+		if o.reduce && e.implied {
+			implied++
+			continue
+		}
+		arrow := map[string]string{"compile": "-->", "runtime": "-.->", "test": "-. test .->"}[e.kind]
+		lines = append(lines, fmt.Sprintf("  %s %s %s", ids[e.from], arrow, ids[e.to]))
+	}
+	if len(lines) > config.GraphEdges { // what Mermaid draws; the JSON keeps every edge
+		cut = len(lines) - config.GraphEdges
+		lines = lines[:config.GraphEdges]
+	}
+	for _, l := range lines {
+		fmt.Fprintln(b, l)
+	}
+	if implied > 0 {
+		what := "dependencies"
+		if implied == 1 {
+			what = "dependency"
+		}
+		fmt.Fprintf(b, "  %%%% %d %s left out: another way implies it (--reduce)\n", implied, what)
+	}
+	if cut > 0 {
+		hint := ""
+		if !o.reduce {
+			hint = "; --reduce leaves out those another way implies"
+		}
+		fmt.Fprintf(b, "  %%%% %d more edges left out (Mermaid draws up to %d)%s\n", cut, config.GraphEdges, hint)
+	}
+	return exitOK
 }

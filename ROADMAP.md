@@ -32,6 +32,9 @@ itself.
 - **`modules` narrowed by the code**: a dependent whose code uses nothing the change touched (by the
   map's edges) left out of what to test. Unsafe for a change of ABI or resources, so an option on
   top of the declared graph, never in its place.
+- **Layer rules over the module graph** (a feature module never depends on another, a domain
+  module on no data one), checked in CI from `modules --graph --json`'s edges: the rules would be
+  the project's, in `codemap.yml`, so a check needs a schema for them first (0040).
 - **Split `internal/query` into sub-packages** (one per command: impact, nav-path, graph,
   changes): it's ~7,500 lines all on one `*Graph` type, a file per command since the split of
   cli.go and nav.go; packages would mean exporting the ~80 `Graph` helpers the commands share —

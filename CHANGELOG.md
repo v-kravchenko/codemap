@@ -14,6 +14,11 @@ notes from its section here (`tools/release-notes.sh`).
   reaches only the tests of its module, a changed build file every module. It reads no map, so CI
   can choose the modules to test before compiling (schema 5.2.0, error kind `model`). The model now
   has the dependencies of each module's tests: run `codemap wrapper` to update the hook's copy.
+- `modules --graph [MODULE...]`: the declared dependencies between the modules as a Mermaid
+  flowchart, every module or what the ones named depend on (`--in`: what depends on them, `--depth`),
+  compile, runtime-only and, with `--tests`, test dependencies drawn apart; `--reduce` leaves out
+  those another way implies, which a large project's graph needs to be read. Its `--json` has every
+  edge with `implied`.
 
 - `screens`, `nav-path`, `impact`: a fragment or dialog no navigation graph hosts gets as its host the
   Activity whose code makes it (a transaction, a `ViewPager2` page, a dialog a hosted fragment shows),

@@ -11,6 +11,7 @@ codemap wrapper [--version V]                      # codemapw and the build hook
 codemap build [--variant V] [--out SNAPSHOT] [--jobs N] [--force]  # default: <variant>.snap in snapshot_dir
 codemap used-by|uses|impact|changes|diff|crash|nav-path|graph|screens|find|build --info ... [--variant V] [--json]
 codemap modules [MODULE...] [--base REF] [--json]  # the modules a change reaches, from the Gradle model
+codemap modules --graph [MODULE...] [--reduce]     # the module dependency graph, as a Mermaid flowchart
 codemap COMMAND --help                             # its options; one it does not take is an error
 codemap version                                    # the release, or dev for a build from a checkout
 ```
@@ -49,6 +50,11 @@ no map and needs nothing compiled, so CI can choose which modules to test before
 dependency reaches only the tests of the module declaring it, a change to tests alone only its
 module, and a changed build file outside the modules (settings, a version catalog, build-logic)
 every module ([decisions/0039](decisions/0039-modules-by-the-gradle-model.md)).
+
+`modules --graph` draws the declared dependencies between the modules as a Mermaid flowchart: every
+module, or what the modules named depend on (`--in`: what depends on them, `--depth N` steps). It
+draws every dependency the build declares; on a large project `--reduce` leaves out those another
+way implies, so the graph reads ([decisions/0040](decisions/0040-module-graph-declared-edges.md)).
 
 ### Narrowing an answer
 

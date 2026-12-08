@@ -14,7 +14,7 @@ import (
 func TestModules(t *testing.T) {
 	root := t.TempDir()
 	model := `{"version": 1, "variants": ["debug"], "modules": [
-	  {"path": ":app", "dir": "app", "type": "application", "variants": {"debug": {"compile_deps": [":feature"], "runtime_deps": [":feature"], "test_deps": [":feature"]}}},
+	  {"path": ":app", "dir": "app", "type": "application", "variants": {"debug": {"compile_deps": [":feature"], "runtime_deps": [":core", ":feature"], "test_deps": [":feature"]}}},
 	  {"path": ":core", "dir": "core", "type": "jvm", "variants": {"main": {"compile_deps": [], "runtime_deps": [], "test_deps": []}}},
 	  {"path": ":feature", "dir": "feature", "type": "library", "variants": {"debug": {"compile_deps": [":core"], "runtime_deps": [":core"], "test_deps": [":core", ":testkit"]}}},
 	  {"path": ":testkit", "dir": "testkit", "type": "library", "variants": {"debug": {"compile_deps": [], "runtime_deps": [], "test_deps": []}}}]}`
@@ -72,8 +72,8 @@ func TestModules(t *testing.T) {
 		return strings.Join(parts, " ")
 	}
 
-	// a JVM module by its one variant; app by way of feature
-	if got, want := affected(ask("", ":core")), "core:changed: feature:compile:core app:compile:core>feature"; got != want {
+	// a JVM module by its one variant; app by its runtime dependency, the fewest steps
+	if got, want := affected(ask("", ":core")), "core:changed: app:runtime:core feature:compile:core"; got != want {
 		t.Errorf(":core: %s, want %s", got, want)
 	}
 	a := ask("core/src/test/kotlin/T.kt\ntestkit/src/main/kotlin/K.kt\nREADME.md\n", "--files", "-")
@@ -87,6 +87,57 @@ func TestModules(t *testing.T) {
 	a = ask("gradle/libs.versions.toml\n", "--files", "-")
 	if len(a.Affected) != 4 || a.Affected[0].Kind != "build" || len(a.BuildFiles) != 1 {
 		t.Errorf("a version catalog: %+v", a)
+	}
+
+	// the graph: every declared edge, app -> core implied by app -> feature -> core
+	type graph struct {
+		Roots []string
+		Walk  string
+		Nodes []struct{ Module string }
+		Edges []struct {
+			From, To, Kind string
+			Implied        bool
+		}
+	}
+	draw := func(args ...string) string {
+		t.Helper()
+		out, code := run("", append(append([]string{"modules", "--graph"}, args...), "--json")...)
+		var gr graph
+		if err := json.Unmarshal([]byte(out), &gr); err != nil || code != 0 {
+			t.Fatalf("modules --graph %s: exit %d, %v\n%s", strings.Join(args, " "), code, err, out)
+		}
+		parts := []string{gr.Walk + ":" + strings.Join(gr.Roots, ",")}
+		for _, n := range gr.Nodes {
+			parts = append(parts, n.Module)
+		}
+		for _, e := range gr.Edges {
+			x := e.From + ">" + e.To + ":" + e.Kind
+			if e.Implied {
+				x += ":implied"
+			}
+			parts = append(parts, x)
+		}
+		return strings.Join(parts, " ")
+	}
+	for _, c := range []struct{ args, want string }{
+		{"", "all: app core feature testkit app>core:runtime:implied app>feature:compile feature>core:compile"},
+		{"--tests", "all: app core feature testkit app>core:runtime:implied app>feature:compile feature>core:compile feature>testkit:test"},
+		{"--tests feature", "out:feature core feature testkit feature>core:compile feature>testkit:test"},
+		{"core --in --depth 1", "in:core app core feature app>core:runtime:implied app>feature:compile feature>core:compile"},
+		{"feature --in", "in:feature app feature app>feature:compile"},
+	} {
+		if got := draw(strings.Fields(c.args)...); got != c.want {
+			t.Errorf("--graph %s:\n got %s\nwant %s", c.args, got, c.want)
+		}
+	}
+	if out, _ := run("", "modules", "--graph", "--reduce"); out != "flowchart TB\n  n1[[\"app\"]]\n  n2[\"core\"]\n  n3[\"feature\"]\n  n4[\"testkit\"]\n"+
+		"  n1 --> n3\n  n3 --> n2\n  %% 1 dependency left out: another way implies it (--reduce)\n" {
+		t.Errorf("--graph --reduce:\n%s", out)
+	}
+	for _, args := range []string{"modules --in", "modules --graph --files -", "modules --graph nope"} {
+		if _, code := run("", strings.Fields(args)...); code != 2 {
+			t.Errorf("%s: exit %d, want 2", args, code)
+		}
 	}
 
 	// a build file changed since the model: a warning, with --strict exit 3 and no answer
