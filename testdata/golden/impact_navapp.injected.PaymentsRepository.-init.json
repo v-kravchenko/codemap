@@ -1,0 +1,149 @@
+{
+  "schema_version": "5.1.0",
+  "command": "impact",
+  "changed": [
+    {
+      "symbol": "navapp.injected.PaymentsRepository.<init>",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:18"
+    }
+  ],
+  "affected": [
+    {
+      "symbol": "navapp.injected.DaggerPaymentsComponent.PaymentsFragmentSubcomponentImpl.injectPaymentsFragment",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 1,
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.DaggerPaymentsComponent.PaymentsFragmentSubcomponentImpl.injectPaymentsFragment"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsRepository",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:18",
+      "depth": 1,
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.PaymentsRepository"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsRepository_Factory.newInstance",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 1,
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.PaymentsRepository_Factory.newInstance"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment.getPayments",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:25",
+      "depth": 2,
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.PaymentsRepository",
+        "navapp.injected.PaymentsFragment.getPayments"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment.payments",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt",
+      "depth": 2,
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.PaymentsRepository",
+        "navapp.injected.PaymentsFragment.payments"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment.setPayments",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:25",
+      "depth": 2,
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.PaymentsRepository",
+        "navapp.injected.PaymentsFragment.setPayments"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment_MembersInjector.injectMembers",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 2,
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.PaymentsRepository",
+        "navapp.injected.PaymentsFragment_MembersInjector.injectMembers"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment_MembersInjector.injectPayments",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 2,
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.PaymentsRepository",
+        "navapp.injected.PaymentsFragment_MembersInjector.injectPayments"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsRepository_Factory.get",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 2,
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.PaymentsRepository",
+        "navapp.injected.PaymentsRepository_Factory.get"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "kind": "fragment",
+      "name": "PaymentsFragment",
+      "target": "navapp.injected.PaymentsFragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:24",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "via": "direct",
+      "opened_from": [],
+      "previews": [],
+      "path": [
+        "navapp.injected.PaymentsRepository.<init>",
+        "navapp.injected.PaymentsRepository",
+        "navapp.injected.PaymentsFragment.getPayments"
+      ]
+    }
+  ],
+  "components": [],
+  "hidden": {},
+  "modules": {
+    "app": 10
+  },
+  "packages": {
+    "navapp.injected": 10
+  },
+  "not_covered": [],
+  "warnings": []
+}

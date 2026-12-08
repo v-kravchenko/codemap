@@ -1,0 +1,149 @@
+{
+  "schema_version": "5.1.0",
+  "command": "used-by",
+  "symbols": [
+    "navapp.injected.PaymentsRepository"
+  ],
+  "items": [
+    {
+      "symbol": "navapp.injected.DaggerPaymentsComponent.PaymentsFragmentSubcomponentImpl.injectPaymentsFragment",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "edges": [
+        "call <init>() (generated DI)",
+        "type (generated DI)"
+      ],
+      "target": "navapp.injected.PaymentsRepository",
+      "source": "navapp.injected.DaggerPaymentsComponent.PaymentsFragmentSubcomponentImpl.injectPaymentsFragment",
+      "constructor": false,
+      "supertype": false,
+      "screens": []
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment.getPayments",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:25",
+      "edges": [
+        "type"
+      ],
+      "target": "navapp.injected.PaymentsRepository",
+      "source": "navapp.injected.PaymentsFragment.getPayments",
+      "constructor": false,
+      "supertype": false,
+      "screens": [
+        {
+          "kind": "fragment",
+          "name": "PaymentsFragment"
+        }
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment.onViewCreated",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:28",
+      "edges": [
+        "call load()"
+      ],
+      "target": "navapp.injected.PaymentsRepository",
+      "source": "navapp.injected.PaymentsFragment.onViewCreated",
+      "constructor": false,
+      "supertype": false,
+      "screens": [
+        {
+          "kind": "fragment",
+          "name": "PaymentsFragment"
+        }
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment.payments",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt",
+      "edges": [
+        "type"
+      ],
+      "target": "navapp.injected.PaymentsRepository"
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment.setPayments",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:25",
+      "edges": [
+        "type"
+      ],
+      "target": "navapp.injected.PaymentsRepository",
+      "source": "navapp.injected.PaymentsFragment.setPayments",
+      "constructor": false,
+      "supertype": false,
+      "screens": [
+        {
+          "kind": "fragment",
+          "name": "PaymentsFragment"
+        }
+      ]
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment_MembersInjector.injectMembers",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "edges": [
+        "type (generated DI)"
+      ],
+      "target": "navapp.injected.PaymentsRepository",
+      "source": "navapp.injected.PaymentsFragment_MembersInjector.injectMembers",
+      "constructor": false,
+      "supertype": false,
+      "screens": []
+    },
+    {
+      "symbol": "navapp.injected.PaymentsFragment_MembersInjector.injectPayments",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "edges": [
+        "type (generated DI)"
+      ],
+      "target": "navapp.injected.PaymentsRepository",
+      "source": "navapp.injected.PaymentsFragment_MembersInjector.injectPayments",
+      "constructor": false,
+      "supertype": false,
+      "screens": []
+    },
+    {
+      "symbol": "navapp.injected.PaymentsRepository_Factory.get",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "edges": [
+        "type (generated DI)"
+      ],
+      "target": "navapp.injected.PaymentsRepository",
+      "source": "navapp.injected.PaymentsRepository_Factory.get",
+      "constructor": false,
+      "supertype": false,
+      "screens": []
+    },
+    {
+      "symbol": "navapp.injected.PaymentsRepository_Factory.newInstance",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "edges": [
+        "call <init>() (generated DI)",
+        "type (generated DI)"
+      ],
+      "target": "navapp.injected.PaymentsRepository",
+      "source": "navapp.injected.PaymentsRepository_Factory.newInstance",
+      "constructor": false,
+      "supertype": false,
+      "screens": []
+    }
+  ],
+  "generated_di": 5
+}

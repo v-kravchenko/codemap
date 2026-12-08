@@ -1,0 +1,90 @@
+{
+  "schema_version": "5.1.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "PaymentsFragment",
+      "kind": "fragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:24",
+      "host": null,
+      "hosts": []
+    }
+  ],
+  "screens": [
+    {
+      "name": "PaymentsActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:33",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 1,
+      "hosted_in": null,
+      "opens": "PaymentsFragment",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "PaymentsActivity.onCreate",
+      "via": [
+        "navapp.injected.PaymentsActivity.onCreate"
+      ]
+    },
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:17",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "cost": 2,
+      "hosted_in": null,
+      "opens": "PaymentsActivity",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "MainActivity.onCreate",
+      "via": [
+        "navapp.MainActivity.onCreate$lambda$0"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:17",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "launcher",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "MainActivity",
+      "PaymentsActivity",
+      "PaymentsFragment"
+    ]
+  ],
+  "branches": [
+    {
+      "entry": "MainActivity",
+      "through": "PaymentsActivity",
+      "cost": 2,
+      "shared": null,
+      "path": [
+        "MainActivity",
+        "PaymentsActivity",
+        "PaymentsFragment"
+      ]
+    }
+  ]
+}

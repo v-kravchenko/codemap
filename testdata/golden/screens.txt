@@ -1,5 +1,5 @@
 
-Activities (65)
+Activities (66)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -47,6 +47,7 @@ Activities (65)
   NotifiedActivity                                   app                          app/src/main/java/navapp/auto/Auto.kt:92
   OrderDetailsActivity                               app                          app/src/main/java/navapp/auto/Auto.kt:44
   OrdersActivity                                     app                          app/src/main/java/navapp/auto/Auto.kt:35
+  PaymentsActivity                                   app                          app/src/main/java/navapp/injected/Payments.kt:33
   PickActivity                                       app                          app/src/main/java/navapp/views/Contracts.kt:16
   PickAllActivity                                    app                          app/src/main/java/navapp/views/Contracts.kt:35
   PlainCopyActivity                                  app                          app/src/main/java/navapp/impact/Defaults.kt:16
@@ -69,7 +70,7 @@ Activities (65)
   WatchedOneActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:5
   WatchedTwoActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:12
 
-Fragments (9)
+Fragments (10)
   AboutFragment                                      app                          app/src/main/java/navapp/views/ViewsActivity.kt:50  host ViewsActivity
   CartFragment                                       app                          app/src/main/java/navapp/impact/GenericDi.kt:29
   ContactsFragment                                   app                          app/src/main/java/navapp/sections/ContactsFragment.kt:22
@@ -79,6 +80,7 @@ Fragments (9)
   InvoiceFragment                                    app                          app/src/main/java/navapp/crash/Crash.kt:32
   ListFragment                                       app                          app/src/main/java/navapp/views/ViewsActivity.kt:18  host ViewsActivity
   OrdersFragment                                     app                          app/src/main/java/navapp/impact/GenericDi.kt:38
+  PaymentsFragment                                   app                          app/src/main/java/navapp/injected/Payments.kt:24
   ReceiptFragment                                    app                          app/src/main/java/navapp/crash/Crash.kt:38
   SettingsFragment                                   app                          app/src/main/java/navapp/views/ViewsActivity.kt:34  host ViewsActivity
 

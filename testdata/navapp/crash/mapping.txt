@@ -3,11 +3,11 @@
 # min_api: 24
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: be5f79d104337406a67b04ba2d5bc793986883358dc3ebafc0a1654571e40f10
-# pg_map_hash: SHA-256 be5f79d104337406a67b04ba2d5bc793986883358dc3ebafc0a1654571e40f10
+# pg_map_id: 99dd86d6fac4dc7cfbf6ca47747fd9d21c3ab11c9bca5beab34e4b586794653b
+# pg_map_hash: SHA-256 99dd86d6fac4dc7cfbf6ca47747fd9d21c3ab11c9bca5beab34e4b586794653b
 navapp.MainActivity -> navapp.MainActivity:
 # {"id":"sourceFile","fileName":"MainActivity.kt"}
-    int $r8$clinit -> y
+    int $r8$clinit -> z
       # {"id":"com.android.tools.r8.synthesized"}
     1:4:void <init>():17:17 -> <init>
     1:3:void onCreate(android.os.Bundle):19:19 -> onCreate
@@ -15,48 +15,48 @@ navapp.MainActivity -> navapp.MainActivity:
     10:18:androidx.compose.runtime.internal.ComposableLambda androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance(int,boolean,java.lang.Object):1373:1373 -> onCreate
     10:18:void onCreate(android.os.Bundle):20 -> onCreate
     19:22:void onCreate(android.os.Bundle):20:20 -> onCreate
-navapp.actions.ActionsKt$$ExternalSyntheticLambda0 -> y1:
+navapp.actions.ActionsKt$$ExternalSyntheticLambda0 -> t2:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int ActionsKt$$ExternalSyntheticLambda0.$r8$classId -> d
+    int ActionsKt$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    navapp.actions.ContactsViewModel navapp.actions.ActionsKt$$InternalSyntheticLambda$5$ae18ac905fa450f161c91ad5b49c1e7b75e7797cbb0327b5d303fb00a9c0d383$0.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljl;"}
+    navapp.actions.ContactsViewModel navapp.actions.ActionsKt$$InternalSyntheticLambda$5$ae18ac905fa450f161c91ad5b49c1e7b75e7797cbb0327b5d303fb00a9c0d383$0.f$0 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lbp;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void ActionsKt$$ExternalSyntheticLambda0.<init>(ContactsViewModel,int,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljl;II)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lbp;II)V"}
     18:25:kotlin.Unit navapp.actions.ActionsKt.ContactsHeader$lambda$1(navapp.actions.ContactsViewModel,int,androidx.compose.runtime.Composer,int):0:0 -> g
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"}
     26:34:kotlin.Unit navapp.actions.ActionsKt.ContactsScreen$lambda$1(navapp.actions.ContactsViewModel,int,androidx.compose.runtime.Composer,int):0:0 -> g
-navapp.actions.ActionsKt$$ExternalSyntheticLambda4 -> z1:
+navapp.actions.ActionsKt$$ExternalSyntheticLambda4 -> u2:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int ActionsKt$$ExternalSyntheticLambda4.$r8$classId -> d
+    int ActionsKt$$ExternalSyntheticLambda4.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    kotlin.jvm.functions.Function1 navapp.actions.ActionsKt$$InternalSyntheticLambda$6$fdf831bacfd8ec7ee2c069e90da2eb4202a204f6065e6ca035fb507cf4f057c8$1.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lh10;"}
+    kotlin.jvm.functions.Function1 navapp.actions.ActionsKt$$InternalSyntheticLambda$6$fdf831bacfd8ec7ee2c069e90da2eb4202a204f6065e6ca035fb507cf4f057c8$1.f$0 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lw50;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:9:void ActionsKt$$ExternalSyntheticLambda4.<init>(Function110):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lh10;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lw50;)V"}
     10:10:void ActionsKt$$ExternalSyntheticLambda4.<init>(Function110,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lh10;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lw50;I)V"}
     12:15:kotlin.Unit androidx.compose.runtime.Updater.reconcile_impl$lambda$0(kotlin.jvm.functions.Function1,java.lang.Object,kotlin.Unit):1296:1296 -> g
     12:15:java.lang.Object ActionsKt$$ExternalSyntheticLambda4.invoke(java.lang.Object,java.lang.Object):0 -> g
       # {"id":"com.android.tools.r8.synthesized"}
     16:23:java.lang.Object ActionsKt$$ExternalSyntheticLambda4.invoke(java.lang.Object,java.lang.Object):0:0 -> g
     24:32:kotlin.Unit navapp.actions.ActionsKt.ContactsContent$lambda$1(kotlin.jvm.functions.Function1,int,androidx.compose.runtime.Composer,int):0:0 -> g
     24:32:java.lang.Object ActionsKt$$ExternalSyntheticLambda4.invoke(java.lang.Object,java.lang.Object):0 -> g
-navapp.actions.ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0 -> ci:
+navapp.actions.ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0 -> tl:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.$r8$classId -> d
+    int ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.<init>(Item):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lw80;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lwd0;)V"}
     9:9:void ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.<init>(int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
     25:31:kotlin.Unit navapp.nav3when.Nav3WhenAppKt.Nav3WhenApp$lambda$2$0$1(java.lang.Object,java.lang.Object,androidx.compose.runtime.Composer,int):0:0 -> f
@@ -138,12 +138,12 @@ navapp.actions.ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0 -> ci:
     1427:1464:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
     1465:1492:kotlin.Unit navapp.actions.ComposableSingletons$ActionsKt.lambda_1682717683$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):25:25 -> f
     1465:1492:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-navapp.actions.Contacts -> il:
+navapp.actions.Contacts -> ap:
 # {"id":"sourceFile","fileName":"Actions.kt"}
     navapp.actions.Contacts INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lil;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lap;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():15:15 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -152,12 +152,12 @@ navapp.actions.Contacts -> il:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():15:15 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():15 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.actions.ContactsViewModel -> jl:
+navapp.actions.ContactsViewModel -> bp:
 # {"id":"sourceFile","fileName":"Actions.kt"}
     kotlinx.coroutines.flow.MutableStateFlow items -> b
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lo81;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lcg1;"}
     1:3:void <init>():33:33 -> <init>
     4:11:void <init>():34:34 -> <init>
     12:27:void <init>():37:37 -> <init>
@@ -171,14 +171,14 @@ navapp.actions.ContactsViewModel -> jl:
     42:47:void search(java.lang.String):41:41 -> g
     48:51:void kotlinx.coroutines.flow.StateFlowImpl.setValue(java.lang.Object):321:321 -> g
     48:51:void search(java.lang.String):41 -> g
-navapp.auto.AppContext -> R8$$REMOVED$$CLASS$$550:
+navapp.auto.AppContext -> R8$$REMOVED$$CLASS$$588:
 # {"id":"sourceFile","fileName":"Auto.kt"}
-navapp.auto.Bus -> tb:
+navapp.auto.Bus -> ef:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     java.util.List listeners -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/util/ArrayList;"}
     1:8:void <clinit>():80:80 -> <clinit>
-navapp.auto.BusViewModel -> ub:
+navapp.auto.BusViewModel -> ff:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:3:void <init>():86:86 -> <init>
     4:9:void <init>():88:88 -> <init>
@@ -209,7 +209,7 @@ navapp.auto.NotifiedActivity -> navapp.auto.NotifiedActivity:
     1:4:void <init>():92:92 -> <init>
 navapp.auto.OrderDetailsActivity -> navapp.auto.OrderDetailsActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
-    int $r8$clinit -> D
+    int $r8$clinit -> E
       # {"id":"com.android.tools.r8.synthesized"}
     1:4:void <init>():44:44 -> <init>
     1:3:void onCreate(android.os.Bundle):46:46 -> onCreate
@@ -218,14 +218,14 @@ navapp.auto.OrderDetailsActivity -> navapp.auto.OrderDetailsActivity:
     18:21:void onCreate(android.os.Bundle):49:49 -> onCreate
 navapp.auto.OrdersActivity -> navapp.auto.OrdersActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
-    int $r8$clinit -> D
+    int $r8$clinit -> E
       # {"id":"com.android.tools.r8.synthesized"}
     1:4:void <init>():35:35 -> <init>
     1:3:void onCreate(android.os.Bundle):37:37 -> onCreate
     4:8:void onCreate(android.os.Bundle):38:38 -> onCreate
     9:17:void onCreate(android.os.Bundle):39:39 -> onCreate
     18:21:void onCreate(android.os.Bundle):40:40 -> onCreate
-navapp.auto.Poll$StatusViewModel -> yt0:
+navapp.auto.Poll$StatusViewModel -> k01:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:3:void <init>():61:61 -> <init>
     4:12:void <init>():63:63 -> <init>
@@ -238,12 +238,12 @@ navapp.auto.PolledActivity -> navapp.auto.PolledActivity:
 navapp.auto.PreparedActivity -> navapp.auto.PreparedActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:4:void <init>():110:110 -> <init>
-navapp.auto.PushRouter -> R8$$REMOVED$$CLASS$$551:
+navapp.auto.PushRouter -> R8$$REMOVED$$CLASS$$589:
 # {"id":"sourceFile","fileName":"Auto.kt"}
 navapp.auto.ReadyActivity -> navapp.auto.ReadyActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:4:void <init>():53:53 -> <init>
-navapp.auto.TapViewModel -> nb1:
+navapp.auto.TapViewModel -> kj1:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:3:void <init>():105:105 -> <init>
     4:5:void <init>():106:106 -> <init>
@@ -251,8 +251,8 @@ navapp.auto.TapViewModel -> nb1:
     6:12:void <init>():106 -> <init>
 navapp.auto.TapWaitActivity -> navapp.auto.TapWaitActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
-    kotlin.Lazy vm$delegate -> D
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lg9;"}
+    kotlin.Lazy vm$delegate -> E
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsc;"}
     1:3:void <init>():95:95 -> <init>
     4:9:kotlin.Lazy androidx.activity.ActivityViewModelLazyKt.viewModels$default(androidx.activity.ComponentActivity,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,int,java.lang.Object):74:74 -> <init>
     4:9:void <init>():96 -> <init>
@@ -269,11 +269,11 @@ navapp.auto.TapWaitActivity -> navapp.auto.TapWaitActivity:
     4:8:void onCreate(android.os.Bundle):99:99 -> onCreate
     9:17:void onCreate(android.os.Bundle):100:100 -> onCreate
     18:21:void onCreate(android.os.Bundle):101:101 -> onCreate
-navapp.auto.TapWaitActivity$special$$inlined$viewModels$default$1 -> ob1:
+navapp.auto.TapWaitActivity$special$$inlined$viewModels$default$1 -> lj1:
 # {"id":"sourceFile","fileName":"ActivityViewModelLazy.kt"}
-    int TapWaitActivity$special$$inlined$viewModels$default$1.$r8$classId -> d
+    int TapWaitActivity$special$$inlined$viewModels$default$1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    androidx.activity.ComponentActivity $this_viewModels -> e
+    androidx.activity.ComponentActivity $this_viewModels -> f
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lnavapp/auto/TapWaitActivity;"}
     1:8:void TapWaitActivity$special$$inlined$viewModels$default$1.<init>(navapp.auto.TapWaitActivity,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
@@ -288,7 +288,7 @@ navapp.auto.WaitActivity -> navapp.auto.WaitActivity:
     1:3:void <init>():18:18 -> <init>
     4:9:kotlin.Lazy androidx.activity.ActivityViewModelLazyKt.viewModels$default(androidx.activity.ComponentActivity,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,int,java.lang.Object):76:76 -> <init>
     4:9:void <init>():19 -> <init>
-navapp.auto.WaitViewModel -> qj1:
+navapp.auto.WaitViewModel -> qs1:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:3:void <init>():22:22 -> <init>
     4:11:void <init>():24:24 -> <init>
@@ -298,7 +298,7 @@ navapp.auto.WaitViewModel -> qj1:
 navapp.components.AlertActivity -> navapp.components.AlertActivity:
 # {"id":"sourceFile","fileName":"Components.kt"}
     1:4:void <init>():84:84 -> <init>
-navapp.components.Alerts -> R8$$REMOVED$$CLASS$$552:
+navapp.components.Alerts -> R8$$REMOVED$$CLASS$$590:
 # {"id":"sourceFile","fileName":"Components.kt"}
 navapp.components.BootReceiver -> navapp.components.BootReceiver:
 # {"id":"sourceFile","fileName":"Components.kt"}
@@ -337,17 +337,17 @@ navapp.components.SyncService -> navapp.components.SyncService:
     1:2:int onStartCommand(android.content.Intent,int,int):37:37 -> onStartCommand
     3:9:void navapp.components.Tracker.track(java.lang.String):23:23 -> onStartCommand
     3:9:int onStartCommand(android.content.Intent,int,int):37 -> onStartCommand
-navapp.components.Tracker -> R8$$REMOVED$$CLASS$$553:
+navapp.components.Tracker -> R8$$REMOVED$$CLASS$$591:
 # {"id":"sourceFile","fileName":"Components.kt"}
-navapp.crash.InvoiceFragment -> t80:
+navapp.crash.InvoiceFragment -> td0:
 # {"id":"sourceFile","fileName":"Crash.kt"}
-    navapp.crash.InvoiceViewModel viewModel -> p0
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu80;"}
-    int $stable -> q0
+    navapp.crash.InvoiceViewModel viewModel -> q0
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lud0;"}
+    int $stable -> r0
     1:3:void <init>():32:32 -> <init>
     4:11:void <init>():33:33 -> <init>
     4:11:void onViewCreated(android.view.View,android.os.Bundle):35:35 -> d1
-navapp.crash.InvoiceViewModel -> u80:
+navapp.crash.InvoiceViewModel -> ud0:
 # {"id":"sourceFile","fileName":"Crash.kt"}
     java.lang.String total -> b
     int $stable -> c
@@ -356,32 +356,32 @@ navapp.crash.InvoiceViewModel -> u80:
     1:3:java.lang.String getTotal():25:25 -> g
     1:15:void load(long):28:28 -> h
     4:6:void setTotal(java.lang.String):25:25 -> i
-navapp.crash.InvoiceViewModel$load$1 -> u80$a:
+navapp.crash.InvoiceViewModel$load$1 -> ud0$a:
 # {"id":"sourceFile","fileName":"Crash.kt"}
-    int label -> h
-    navapp.crash.InvoiceViewModel this$0 -> i
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu80;"}
-    long $cents -> j
+    int label -> i
+    navapp.crash.InvoiceViewModel this$0 -> j
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lud0;"}
+    long $cents -> k
     1:9:void <init>(navapp.crash.InvoiceViewModel,long,kotlin.coroutines.Continuation):0:0 -> <init>
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lu80;JLzl;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lud0;JLwp;)V"}
     1:9:java.lang.Object invoke(java.lang.Object,java.lang.Object):0:0 -> g
     1:10:kotlin.coroutines.Continuation create(java.lang.Object,kotlin.coroutines.Continuation):0:0 -> n
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;Lzl;)Lzl;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;Lwp;)Lwp;"}
     1:30:java.lang.Object invokeSuspend(java.lang.Object):28:28 -> r
     1:13:java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation):0:0 -> u
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lom;Lzl;)Ljava/lang/Object;"}
-navapp.crash.Money -> yg0:
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Llq;Lwp;)Ljava/lang/Object;"}
+navapp.crash.Money -> bn0:
 # {"id":"sourceFile","fileName":"Crash.kt"}
     navapp.crash.Money INSTANCE -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lyg0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lbn0;"}
     int $stable -> b
     1:8:void <clinit>():0:0 -> <clinit>
     1:4:void <init>():17:17 -> <init>
     9:32:java.lang.String format(long):20:20 -> a
     33:56:java.lang.String format(long):19:19 -> a
-navapp.crash.ReceiptFragment -> nw0:
+navapp.crash.ReceiptFragment -> c31:
 # {"id":"sourceFile","fileName":"Crash.kt"}
-    int $stable -> p0
+    int $stable -> q0
     1:4:void <init>():38:38 -> <init>
     4:15:void onViewCreated(android.view.View,android.os.Bundle):40:40 -> d1
 navapp.crash.ReportWorker -> navapp.crash.ReportWorker:
@@ -389,77 +389,77 @@ navapp.crash.ReportWorker -> navapp.crash.ReportWorker:
     int $stable -> g
     7:10:void <init>(android.content.Context,androidx.work.WorkerParameters):44:44 -> <init>
     1:7:java.lang.Object doWork(kotlin.coroutines.Continuation):46:46 -> v
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lzl;)Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lwp;)Ljava/lang/Object;"}
     8:13:androidx.work.ListenableWorker$Result androidx.work.ListenableWorker$Result.success():366:366 -> v
     8:13:java.lang.Object doWork(kotlin.coroutines.Continuation):47 -> v
-navapp.custom.CardLimits -> hd:
+navapp.custom.CardLimits -> tg:
 # {"id":"sourceFile","fileName":"Pages.kt"}
-navapp.custom.CardList -> id:
+navapp.custom.CardList -> ug:
 # {"id":"sourceFile","fileName":"Pages.kt"}
-navapp.custom.Cards -> jd:
+navapp.custom.Cards -> vg:
 # {"id":"sourceFile","fileName":"Pages.kt"}
-    androidx.navigation3.ui.NavDisplay$PredictivePopTransitionKey androidx.navigation3.ui.NavDisplay$PredictivePopTransitionKey.INSTANCE -> A
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.runtime.NeverEqualPolicy androidx.compose.runtime.NeverEqualPolicy.INSTANCE -> B
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.material3.internal.ParentSemanticsNodeKey androidx.compose.material3.internal.ParentSemanticsNodeKey.INSTANCE -> C
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.runtime.ReferentialEqualityPolicy androidx.compose.runtime.ReferentialEqualityPolicy.INSTANCE -> D
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.runtime.StructuralEqualityPolicy androidx.compose.runtime.StructuralEqualityPolicy.INSTANCE -> E
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.navigation3.scene.TitleMetadataKey androidx.navigation3.scene.TitleMetadataKey.INSTANCE -> F
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.navigation3.scene.UrlMetadataKey androidx.navigation3.scene.UrlMetadataKey.INSTANCE -> G
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.ui.platform.WindowRecomposerFactory androidx.compose.ui.platform.WindowRecomposerFactory$Companion.LifecycleAware -> H
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lql1;"}
-    int Cards.$r8$classId -> d
+    kotlinx.coroutines.scheduling.NanoTimeSource kotlinx.coroutines.scheduling.NanoTimeSource.INSTANCE -> A
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.navigation3.ui.NavDisplay$PredictivePopTransitionKey androidx.navigation3.ui.NavDisplay$PredictivePopTransitionKey.INSTANCE -> B
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.runtime.NeverEqualPolicy androidx.compose.runtime.NeverEqualPolicy.INSTANCE -> C
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.material3.internal.ParentSemanticsNodeKey androidx.compose.material3.internal.ParentSemanticsNodeKey.INSTANCE -> D
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.runtime.ReferentialEqualityPolicy androidx.compose.runtime.ReferentialEqualityPolicy.INSTANCE -> E
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.runtime.StructuralEqualityPolicy androidx.compose.runtime.StructuralEqualityPolicy.INSTANCE -> F
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.navigation3.scene.TitleMetadataKey androidx.navigation3.scene.TitleMetadataKey.INSTANCE -> G
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.navigation3.scene.UrlMetadataKey androidx.navigation3.scene.UrlMetadataKey.INSTANCE -> H
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.ui.platform.WindowRecomposerFactory androidx.compose.ui.platform.WindowRecomposerFactory$Companion.LifecycleAware -> I
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsu1;"}
+    int Cards.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    navapp.custom.Cards INSTANCE -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.TopStart -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lea;"}
-    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.TopCenter -> g
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lea;"}
-    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.TopEnd -> h
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lea;"}
-    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.CenterStart -> i
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lea;"}
-    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.Center -> j
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lea;"}
-    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.CenterEnd -> k
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lea;"}
-    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.BottomStart -> l
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lea;"}
-    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.BottomCenter -> m
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lea;"}
-    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.BottomEnd -> n
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lea;"}
-    androidx.compose.ui.Alignment$Vertical androidx.compose.ui.Alignment$Companion.Top -> o
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lda;"}
-    androidx.compose.ui.Alignment$Vertical androidx.compose.ui.Alignment$Companion.CenterVertically -> p
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lda;"}
-    androidx.window.layout.util.BoundsHelperApi28Impl androidx.window.layout.util.BoundsHelperApi28Impl.INSTANCE -> q
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.runtime.CancellationHandle androidx.compose.runtime.CancellationHandle$Companion.Empty -> r
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ls8;"}
-    kotlin.coroutines.ContinuationInterceptor$Key kotlin.coroutines.ContinuationInterceptor$Key.$$INSTANCE -> s
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.foundation.DefaultDebugIndication androidx.compose.foundation.DefaultDebugIndication.INSTANCE -> t
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.ui.draganddrop.DragAndDropNode$Companion$DragAndDropTraversableKey androidx.compose.ui.draganddrop.DragAndDropNode$Companion$DragAndDropTraversableKey.INSTANCE -> u
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.ui.geometry.Rect androidx.compose.ui.focus.FocusProperties$Companion.UnsetFocusRect -> v
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lcx0;"}
-    androidx.compose.ui.graphics.layer.GraphicsLayerImpl$Companion androidx.compose.ui.graphics.layer.GraphicsLayerImpl$Companion.$$INSTANCE -> w
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    kotlinx.coroutines.Job$Key kotlinx.coroutines.Job$Key.$$INSTANCE -> x
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    androidx.compose.ui.MotionDurationScale$Key androidx.compose.ui.MotionDurationScale$Key.$$INSTANCE -> y
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
-    kotlinx.coroutines.scheduling.NanoTimeSource kotlinx.coroutines.scheduling.NanoTimeSource.INSTANCE -> z
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
+    navapp.custom.Cards INSTANCE -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.TopStart -> g
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqd;"}
+    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.TopCenter -> h
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqd;"}
+    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.TopEnd -> i
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqd;"}
+    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.CenterStart -> j
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqd;"}
+    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.Center -> k
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqd;"}
+    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.CenterEnd -> l
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqd;"}
+    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.BottomStart -> m
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqd;"}
+    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.BottomCenter -> n
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqd;"}
+    androidx.compose.ui.Alignment androidx.compose.ui.Alignment$Companion.BottomEnd -> o
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqd;"}
+    androidx.compose.ui.Alignment$Vertical androidx.compose.ui.Alignment$Companion.Top -> p
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lpd;"}
+    androidx.compose.ui.Alignment$Vertical androidx.compose.ui.Alignment$Companion.CenterVertically -> q
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lpd;"}
+    androidx.window.layout.util.BoundsHelperApi28Impl androidx.window.layout.util.BoundsHelperApi28Impl.INSTANCE -> r
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.runtime.CancellationHandle androidx.compose.runtime.CancellationHandle$Companion.Empty -> s
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lbc;"}
+    kotlin.coroutines.ContinuationInterceptor$Key kotlin.coroutines.ContinuationInterceptor$Key.$$INSTANCE -> t
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.foundation.DefaultDebugIndication androidx.compose.foundation.DefaultDebugIndication.INSTANCE -> u
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.ui.draganddrop.DragAndDropNode$Companion$DragAndDropTraversableKey androidx.compose.ui.draganddrop.DragAndDropNode$Companion$DragAndDropTraversableKey.INSTANCE -> v
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.ui.geometry.Rect androidx.compose.ui.focus.FocusProperties$Companion.UnsetFocusRect -> w
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lq31;"}
+    androidx.compose.ui.graphics.layer.GraphicsLayerImpl$Companion androidx.compose.ui.graphics.layer.GraphicsLayerImpl$Companion.$$INSTANCE -> x
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    kotlinx.coroutines.Job$Key kotlinx.coroutines.Job$Key.$$INSTANCE -> y
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
+    androidx.compose.ui.MotionDurationScale$Key androidx.compose.ui.MotionDurationScale$Key.$$INSTANCE -> z
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg;"}
     4:6:void navapp.custom.Section.<init>(navapp.custom.Page):21:21 -> <clinit>
     4:6:void <init>():32 -> <clinit>
     4:6:void <clinit>():0 -> <clinit>
@@ -598,165 +598,167 @@ navapp.custom.Cards -> jd:
     23:23:void Cards.<init>(int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
     24:25:void androidx.compose.ui.platform.AndroidComposeView$pointerIconService$1.<init>(androidx.compose.ui.platform.AndroidComposeView):3273:3274 -> <init>
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lu3;)V"}
-    1:6:androidx.compose.ui.node.DelegatableNode androidx.compose.foundation.DefaultDebugIndication.create(androidx.compose.foundation.interaction.InteractionSource):211:211 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lzh0;)Lzo;"}
-    6:18:boolean androidx.compose.runtime.StructuralEqualityPolicy.equivalent(java.lang.Object,java.lang.Object):90:90 -> b
-    3:6:android.content.pm.Signature[] androidx.emoji2.text.DefaultEmojiCompatConfig$DefaultEmojiCompatConfigHelper.getSigningSignatures(android.content.pm.PackageManager,java.lang.String):265:265 -> c
-    7:9:android.content.pm.Signature[] androidx.emoji2.text.DefaultEmojiCompatConfig$DefaultEmojiCompatConfigHelper.getSigningSignatures(android.content.pm.PackageManager,java.lang.String):267:267 -> c
-    1:5:void androidx.compose.foundation.layout.Arrangement$Center$1.arrange(androidx.compose.ui.unit.Density,int,int[],androidx.compose.ui.unit.LayoutDirection,int[]):190:190 -> d
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(I[ILja0;[I)V"}
-    6:10:void androidx.compose.foundation.layout.Arrangement$Center$1.arrange(androidx.compose.ui.unit.Density,int,int[],androidx.compose.ui.unit.LayoutDirection,int[]):191:191 -> d
-    11:14:void androidx.compose.foundation.layout.Arrangement$Center$1.arrange(androidx.compose.ui.unit.Density,int,int[],androidx.compose.ui.unit.LayoutDirection,int[]):193:193 -> d
-    3:7:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):136:136 -> e
-    8:17:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):137:137 -> e
-    18:25:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):140:140 -> e
-    26:28:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):141:141 -> e
-    29:32:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):142:142 -> e
-    33:38:boolean androidx.window.layout.util.ActivityCompatHelperApi24.isInMultiWindowMode(android.app.Activity):26:26 -> e
-    33:38:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):147 -> e
-    39:48:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):148:148 -> e
-    49:63:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):149:149 -> e
-    64:73:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):151:151 -> e
-    74:86:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):152:152 -> e
-    87:90:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):156:156 -> e
-    91:94:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):157:157 -> e
-    95:98:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):158:158 -> e
-    99:103:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):159:159 -> e
-    104:104:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):163:163 -> e
-    105:112:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):160:160 -> e
-    113:120:void androidx.window.layout.util.BoundsHelperKt.getRectSizeFromDisplay(android.app.Activity,android.graphics.Rect):317:317 -> e
-    113:120:void androidx.window.layout.util.BoundsHelperKt.access$getRectSizeFromDisplay(android.app.Activity,android.graphics.Rect):1 -> e
-    113:120:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):161 -> e
-    121:123:void androidx.window.layout.util.BoundsHelperKt.getRectSizeFromDisplay(android.app.Activity,android.graphics.Rect):320:320 -> e
-    121:123:void androidx.window.layout.util.BoundsHelperKt.access$getRectSizeFromDisplay(android.app.Activity,android.graphics.Rect):1 -> e
-    121:123:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):161 -> e
-    124:127:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):167:167 -> e
-    128:131:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):171:171 -> e
-    132:136:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):172:172 -> e
-    137:139:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):173:173 -> e
-    140:146:boolean androidx.window.layout.util.ActivityCompatHelperApi24.isInMultiWindowMode(android.app.Activity):26:26 -> e
-    140:146:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):175 -> e
-    147:150:int androidx.window.layout.util.BoundsHelperKt.getNavigationBarHeight(android.content.Context):307:307 -> e
-    147:150:int androidx.window.layout.util.BoundsHelperKt.access$getNavigationBarHeight(android.content.Context):1 -> e
-    147:150:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):179 -> e
-    151:162:int androidx.window.layout.util.BoundsHelperKt.getNavigationBarHeight(android.content.Context):308:308 -> e
-    151:162:int androidx.window.layout.util.BoundsHelperKt.access$getNavigationBarHeight(android.content.Context):1 -> e
-    151:162:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):179 -> e
-    163:168:int androidx.window.layout.util.BoundsHelperKt.getNavigationBarHeight(android.content.Context):310:310 -> e
-    163:168:int androidx.window.layout.util.BoundsHelperKt.access$getNavigationBarHeight(android.content.Context):1 -> e
-    163:168:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):179 -> e
-    169:175:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):180:180 -> e
-    176:178:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):181:181 -> e
-    179:185:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):182:182 -> e
-    186:188:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):183:183 -> e
-    189:192:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):184:184 -> e
-    193:194:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):185:185 -> e
-    195:210:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):189:189 -> e
-    211:216:boolean androidx.window.layout.util.ActivityCompatHelperApi24.isInMultiWindowMode(android.app.Activity):26:26 -> e
-    211:216:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):190 -> e
-    217:222:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):334:334 -> e
-    217:222:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    217:222:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    223:226:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):335:335 -> e
-    223:226:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    223:226:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    227:229:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):336:336 -> e
-    227:229:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    227:229:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    230:233:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):337:337 -> e
-    230:233:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    230:233:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    234:251:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):339:339 -> e
-    234:251:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    234:251:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    252:254:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):340:340 -> e
-    252:254:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    252:254:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    255:261:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):341:341 -> e
-    255:261:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    255:261:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    262:271:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):342:342 -> e
-    262:271:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    262:271:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    272:274:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):343:343 -> e
-    272:274:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    272:274:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    275:278:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):344:344 -> e
-    275:278:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    275:278:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    279:284:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):345:345 -> e
-    279:284:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    279:284:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    285:290:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):346:346 -> e
-    285:290:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    285:290:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    291:294:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):350:350 -> e
-    291:294:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    291:294:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    295:298:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):351:351 -> e
-    295:298:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    295:298:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    299:302:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):352:352 -> e
-    299:302:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    299:302:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    303:306:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):353:353 -> e
-    303:306:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    303:306:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    307:310:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):354:354 -> e
-    307:310:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    307:310:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    311:315:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):355:355 -> e
-    311:315:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    311:315:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    316:316:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):358:358 -> e
-    316:316:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    316:316:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    317:326:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):356:356 -> e
-    317:326:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> e
-    317:326:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> e
-    327:328:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):198:198 -> e
-    329:334:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetLeft(android.view.DisplayCutout):27:27 -> e
-    329:334:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):198 -> e
-    335:336:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):199:199 -> e
-    337:341:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):201:201 -> e
-    342:347:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetRight(android.view.DisplayCutout):35:35 -> e
-    342:347:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):201 -> e
-    348:349:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):202:202 -> e
-    350:354:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetRight(android.view.DisplayCutout):35:35 -> e
-    350:354:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):202 -> e
-    355:356:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):202:202 -> e
-    357:358:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):204:204 -> e
-    359:364:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetTop(android.view.DisplayCutout):31:31 -> e
-    359:364:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):204 -> e
-    365:366:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):205:205 -> e
-    367:371:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):207:207 -> e
-    372:377:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetBottom(android.view.DisplayCutout):39:39 -> e
-    372:377:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):207 -> e
-    378:379:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):208:208 -> e
-    380:384:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetBottom(android.view.DisplayCutout):39:39 -> e
-    380:384:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):208 -> e
-    385:387:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):208:208 -> e
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ly4;)V"}
+    1:1:void androidx.appcompat.widget.ActionMenuView$ActionMenuPresenterCallback.onCloseMenu(androidx.appcompat.view.menu.MenuBuilder,boolean):797:797 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lml0;Z)V"}
+    1:6:androidx.compose.ui.node.DelegatableNode androidx.compose.foundation.DefaultDebugIndication.create(androidx.compose.foundation.interaction.InteractionSource):211:211 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lco0;)Lbt;"}
+    6:18:boolean androidx.compose.runtime.StructuralEqualityPolicy.equivalent(java.lang.Object,java.lang.Object):90:90 -> c
+    1:5:void androidx.compose.foundation.layout.Arrangement$Center$1.arrange(androidx.compose.ui.unit.Density,int,int[],androidx.compose.ui.unit.LayoutDirection,int[]):190:190 -> e
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(I[ILgf0;[I)V"}
+    6:10:void androidx.compose.foundation.layout.Arrangement$Center$1.arrange(androidx.compose.ui.unit.Density,int,int[],androidx.compose.ui.unit.LayoutDirection,int[]):191:191 -> e
+    11:14:void androidx.compose.foundation.layout.Arrangement$Center$1.arrange(androidx.compose.ui.unit.Density,int,int[],androidx.compose.ui.unit.LayoutDirection,int[]):193:193 -> e
     1:16:boolean Cards.equals(java.lang.Object):0:0 -> equals
       # {"id":"com.android.tools.r8.synthesized"}
+    3:7:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):136:136 -> f
+    8:17:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):137:137 -> f
+    18:25:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):140:140 -> f
+    26:28:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):141:141 -> f
+    29:32:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):142:142 -> f
+    33:38:boolean androidx.window.layout.util.ActivityCompatHelperApi24.isInMultiWindowMode(android.app.Activity):26:26 -> f
+    33:38:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):147 -> f
+    39:48:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):148:148 -> f
+    49:63:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):149:149 -> f
+    64:73:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):151:151 -> f
+    74:86:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):152:152 -> f
+    87:90:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):156:156 -> f
+    91:94:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):157:157 -> f
+    95:98:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):158:158 -> f
+    99:103:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):159:159 -> f
+    104:104:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):163:163 -> f
+    105:112:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):160:160 -> f
+    113:120:void androidx.window.layout.util.BoundsHelperKt.getRectSizeFromDisplay(android.app.Activity,android.graphics.Rect):317:317 -> f
+    113:120:void androidx.window.layout.util.BoundsHelperKt.access$getRectSizeFromDisplay(android.app.Activity,android.graphics.Rect):1 -> f
+    113:120:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):161 -> f
+    121:123:void androidx.window.layout.util.BoundsHelperKt.getRectSizeFromDisplay(android.app.Activity,android.graphics.Rect):320:320 -> f
+    121:123:void androidx.window.layout.util.BoundsHelperKt.access$getRectSizeFromDisplay(android.app.Activity,android.graphics.Rect):1 -> f
+    121:123:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):161 -> f
+    124:127:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):167:167 -> f
+    128:131:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):171:171 -> f
+    132:136:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):172:172 -> f
+    137:139:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):173:173 -> f
+    140:146:boolean androidx.window.layout.util.ActivityCompatHelperApi24.isInMultiWindowMode(android.app.Activity):26:26 -> f
+    140:146:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):175 -> f
+    147:150:int androidx.window.layout.util.BoundsHelperKt.getNavigationBarHeight(android.content.Context):307:307 -> f
+    147:150:int androidx.window.layout.util.BoundsHelperKt.access$getNavigationBarHeight(android.content.Context):1 -> f
+    147:150:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):179 -> f
+    151:162:int androidx.window.layout.util.BoundsHelperKt.getNavigationBarHeight(android.content.Context):308:308 -> f
+    151:162:int androidx.window.layout.util.BoundsHelperKt.access$getNavigationBarHeight(android.content.Context):1 -> f
+    151:162:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):179 -> f
+    163:168:int androidx.window.layout.util.BoundsHelperKt.getNavigationBarHeight(android.content.Context):310:310 -> f
+    163:168:int androidx.window.layout.util.BoundsHelperKt.access$getNavigationBarHeight(android.content.Context):1 -> f
+    163:168:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):179 -> f
+    169:175:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):180:180 -> f
+    176:178:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):181:181 -> f
+    179:185:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):182:182 -> f
+    186:188:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):183:183 -> f
+    189:192:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):184:184 -> f
+    193:194:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):185:185 -> f
+    195:210:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):189:189 -> f
+    211:216:boolean androidx.window.layout.util.ActivityCompatHelperApi24.isInMultiWindowMode(android.app.Activity):26:26 -> f
+    211:216:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):190 -> f
+    217:222:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):334:334 -> f
+    217:222:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    217:222:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    223:226:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):335:335 -> f
+    223:226:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    223:226:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    227:229:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):336:336 -> f
+    227:229:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    227:229:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    230:233:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):337:337 -> f
+    230:233:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    230:233:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    234:251:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):339:339 -> f
+    234:251:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    234:251:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    252:254:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):340:340 -> f
+    252:254:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    252:254:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    255:261:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):341:341 -> f
+    255:261:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    255:261:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    262:271:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):342:342 -> f
+    262:271:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    262:271:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    272:274:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):343:343 -> f
+    272:274:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    272:274:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    275:278:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):344:344 -> f
+    275:278:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    275:278:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    279:284:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):345:345 -> f
+    279:284:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    279:284:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    285:290:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):346:346 -> f
+    285:290:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    285:290:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    291:294:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):350:350 -> f
+    291:294:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    291:294:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    295:298:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):351:351 -> f
+    295:298:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    295:298:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    299:302:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):352:352 -> f
+    299:302:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    299:302:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    303:306:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):353:353 -> f
+    303:306:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    303:306:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    307:310:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):354:354 -> f
+    307:310:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    307:310:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    311:315:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):355:355 -> f
+    311:315:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    311:315:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    316:316:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):358:358 -> f
+    316:316:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    316:316:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    317:326:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.getCutoutForDisplay(android.view.Display):356:356 -> f
+    317:326:android.view.DisplayCutout androidx.window.layout.util.BoundsHelperKt.access$getCutoutForDisplay(android.view.Display):1 -> f
+    317:326:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):196 -> f
+    327:328:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):198:198 -> f
+    329:334:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetLeft(android.view.DisplayCutout):27:27 -> f
+    329:334:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):198 -> f
+    335:336:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):199:199 -> f
+    337:341:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):201:201 -> f
+    342:347:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetRight(android.view.DisplayCutout):35:35 -> f
+    342:347:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):201 -> f
+    348:349:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):202:202 -> f
+    350:354:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetRight(android.view.DisplayCutout):35:35 -> f
+    350:354:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):202 -> f
+    355:356:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):202:202 -> f
+    357:358:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):204:204 -> f
+    359:364:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetTop(android.view.DisplayCutout):31:31 -> f
+    359:364:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):204 -> f
+    365:366:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):205:205 -> f
+    367:371:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):207:207 -> f
+    372:377:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetBottom(android.view.DisplayCutout):39:39 -> f
+    372:377:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):207 -> f
+    378:379:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):208:208 -> f
+    380:384:int androidx.window.layout.util.DisplayCompatHelperApi28.safeInsetBottom(android.view.DisplayCutout):39:39 -> f
+    380:384:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):208 -> f
+    385:387:android.graphics.Rect androidx.window.layout.util.BoundsHelperApi28Impl.currentWindowBounds(android.app.Activity):208:208 -> f
     1:12:int Cards.hashCode():0:0 -> hashCode
       # {"id":"com.android.tools.r8.synthesized"}
+    1:2:boolean androidx.appcompat.widget.ActionMenuView$ActionMenuPresenterCallback.onOpenSubMenu(androidx.appcompat.view.menu.MenuBuilder):801:801 -> l
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lml0;)Z"}
     11:13:java.lang.String androidx.compose.runtime.Composer$Companion$Empty$1.toString():944:944 -> toString
     14:16:java.lang.String androidx.compose.foundation.layout.Arrangement$Center$1.toString():199:199 -> toString
     17:19:java.lang.String androidx.compose.runtime.StructuralEqualityPolicy.toString():92:92 -> toString
     20:22:java.lang.String androidx.compose.runtime.ReferentialEqualityPolicy.toString():75:75 -> toString
     23:26:java.lang.String androidx.compose.runtime.NeverEqualPolicy.toString():109:109 -> toString
-navapp.custom.PagesKt$$ExternalSyntheticLambda2 -> ir0:
+navapp.custom.PagesKt$$ExternalSyntheticLambda2 -> tx0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int PagesKt$$ExternalSyntheticLambda2.$r8$classId -> d
+    int PagesKt$$ExternalSyntheticLambda2.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    androidx.navigation.NavHostController navapp.custom.PagesKt$$InternalSyntheticLambda$3$bee5017a5ac234a38dddcb2162aa49d3f9a614c161e20dff4a4f6ca7df909a00$0.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lcl0;"}
+    androidx.navigation.NavHostController navapp.custom.PagesKt$$InternalSyntheticLambda$3$bee5017a5ac234a38dddcb2162aa49d3f9a614c161e20dff4a4f6ca7df909a00$0.f$0 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lfr0;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void PagesKt$$ExternalSyntheticLambda2.<init>(NavHostController,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcl0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lfr0;I)V"}
     31:36:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$1$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):0:0 -> g
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"}
     37:40:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$1$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):48:48 -> g
@@ -770,28 +772,28 @@ navapp.custom.PagesKt$$ExternalSyntheticLambda2 -> ir0:
     94:98:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):46:46 -> g
     99:101:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):79:79 -> g
     102:112:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):46:46 -> g
-navapp.custom.PagesKt$$ExternalSyntheticLambda7 -> jr0:
+navapp.custom.PagesKt$$ExternalSyntheticLambda7 -> ux0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int PagesKt$$ExternalSyntheticLambda7.$r8$classId -> d
+    int PagesKt$$ExternalSyntheticLambda7.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    kotlin.jvm.functions.Function0 navapp.custom.PagesKt$$InternalSyntheticLambda$5$97a028a1f900d93c32aab37538867b48dcaa714882624dcb6625f762fbd67af5$0.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf10;"}
+    kotlin.jvm.functions.Function0 navapp.custom.PagesKt$$InternalSyntheticLambda$5$97a028a1f900d93c32aab37538867b48dcaa714882624dcb6625f762fbd67af5$0.f$0 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu50;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void PagesKt$$ExternalSyntheticLambda7.<init>(Function0,int,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lf10;II)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lu50;II)V"}
     18:25:kotlin.Unit navapp.custom.PagesKt.CardListScreen$lambda$0(kotlin.jvm.functions.Function0,int,androidx.compose.runtime.Composer,int):0:0 -> g
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"}
     26:34:kotlin.Unit navapp.custom.PagesKt.WalletScreen$lambda$0(kotlin.jvm.functions.Function0,int,androidx.compose.runtime.Composer,int):0:0 -> g
-navapp.custom.Wallet -> vj1:
+navapp.custom.Wallet -> vs1:
 # {"id":"sourceFile","fileName":"Pages.kt"}
-navapp.events.Basket -> x9:
+navapp.events.Basket -> jd:
 # {"id":"sourceFile","fileName":"LiveEvents.kt"}
     navapp.events.Basket INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lx9;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljd;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():21:21 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -800,14 +802,14 @@ navapp.events.Basket -> x9:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():21:21 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():21 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.events.Checkout -> bf:
+navapp.events.Checkout -> qi:
 # {"id":"sourceFile","fileName":"LiveEvents.kt"}
     navapp.events.Checkout INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lbf;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqi;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():23:23 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -816,19 +818,19 @@ navapp.events.Checkout -> bf:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():23:23 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():23 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.events.LiveEventsKt$$ExternalSyntheticLambda0 -> gd0:
+navapp.events.LiveEventsKt$$ExternalSyntheticLambda0 -> ni0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int LiveEventsKt$$ExternalSyntheticLambda0.$r8$classId -> d
+    int LiveEventsKt$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    androidx.navigation.NavHostController navapp.events.LiveEventsKt$$InternalSyntheticLambda$2$e9945df57000ffe0bc4e5b70986044d2ac540e958aa8496fe18e06704392499c$0.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lcl0;"}
+    androidx.navigation.NavHostController navapp.events.LiveEventsKt$$InternalSyntheticLambda$2$e9945df57000ffe0bc4e5b70986044d2ac540e958aa8496fe18e06704392499c$0.f$0 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lfr0;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void LiveEventsKt$$ExternalSyntheticLambda0.<init>(NavHostController,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcl0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lfr0;I)V"}
     27:29:kotlin.Unit navapp.typed.TypedAppKt.TypedApp$lambda$0$0(androidx.navigation.NavHostController,androidx.navigation.NavGraphBuilder):0:0 -> i
     27:29:java.lang.Object LiveEventsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object):0 -> i
       # {"id":"com.android.tools.r8.synthesized"}
@@ -1079,17 +1081,17 @@ navapp.events.LiveEventsKt$$ExternalSyntheticLambda0 -> gd0:
     467:468:java.lang.Object LiveEventsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object):0 -> i
     469:478:kotlin.Unit navapp.events.LiveEventsKt.ShopApp$lambda$0$0(androidx.navigation.NavHostController,androidx.navigation.NavGraphBuilder):188:188 -> i
     469:478:java.lang.Object LiveEventsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object):0 -> i
-navapp.events.LiveEventsKt$$ExternalSyntheticLambda2 -> hd0:
+navapp.events.LiveEventsKt$$ExternalSyntheticLambda2 -> oi0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int LiveEventsKt$$ExternalSyntheticLambda2.$r8$classId -> d
+    int LiveEventsKt$$ExternalSyntheticLambda2.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    androidx.navigation.NavHostController navapp.events.LiveEventsKt$$InternalSyntheticLambda$3$cea5bd293158302d43dafa85b1badd19be74380022f9e3b987e01aeebd877835$0.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lcl0;"}
+    androidx.navigation.NavHostController navapp.events.LiveEventsKt$$InternalSyntheticLambda$3$cea5bd293158302d43dafa85b1badd19be74380022f9e3b987e01aeebd877835$0.f$0 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lfr0;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void LiveEventsKt$$ExternalSyntheticLambda2.<init>(NavHostController,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcl0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lfr0;I)V"}
     37:42:kotlin.Unit navapp.typed.TypedAppKt.TypedApp$lambda$0$0$1(androidx.navigation.NavHostController,androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):158:158 -> l
     37:42:java.lang.Object LiveEventsKt$$ExternalSyntheticLambda2.invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):0 -> l
       # {"id":"com.android.tools.r8.synthesized"}
@@ -1279,24 +1281,24 @@ navapp.events.LiveEventsKt$$ExternalSyntheticLambda2 -> hd0:
     582:584:java.lang.Object LiveEventsKt$$ExternalSyntheticLambda2.invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):0 -> l
     585:590:kotlin.Unit navapp.events.LiveEventsKt.ShopApp$lambda$0$0$0(androidx.navigation.NavHostController,androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):42:42 -> l
     585:590:java.lang.Object LiveEventsKt$$ExternalSyntheticLambda2.invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):0 -> l
-navapp.events.LiveEventsKt$$ExternalSyntheticLambda6 -> id0:
+navapp.events.LiveEventsKt$$ExternalSyntheticLambda6 -> pi0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function1 navapp.events.LiveEventsKt$$InternalSyntheticLambda$6$8b71991d78deaf9dc03c6c4a5bc2b01bdab0f05b4988c1ca0689f52c54e7ce12$0.f$0 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lh10;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lw50;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:6:void LiveEventsKt$$ExternalSyntheticLambda6.<init>(Function110):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lh10;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lw50;)V"}
     1:3:void navapp.events.LiveEventsKt.ShopScreen$lambda$0$0$0(kotlin.jvm.functions.Function1,java.lang.Object):0:0 -> b
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;)V"}
     4:9:void navapp.events.LiveEventsKt.ShopScreen$lambda$0$0$0(kotlin.jvm.functions.Function1,java.lang.Object):51:51 -> b
-navapp.events.Shop -> v51:
+navapp.events.Shop -> gd1:
 # {"id":"sourceFile","fileName":"LiveEvents.kt"}
     navapp.events.Shop INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lv51;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lgd1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():19:19 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1305,23 +1307,84 @@ navapp.events.Shop -> v51:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():19:19 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():19 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.events.ShopViewModel -> w51:
+navapp.events.ShopViewModel -> hd1:
 # {"id":"sourceFile","fileName":"LiveEvents.kt"}
     androidx.lifecycle.MutableLiveData _events -> b
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lai0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ldo0;"}
     1:3:void <init>():25:25 -> <init>
     4:5:void <init>():26:26 -> <init>
     6:8:void androidx.lifecycle.MutableLiveData.<init>():40:40 -> <init>
     6:8:void <init>():26 -> <init>
     9:11:void <init>():26:26 -> <init>
-navapp.nav3dsl.Compose -> gi:
+navapp.injected.InjectedFragment -> ra0:
+# {"id":"sourceFile","fileName":"Payments.kt"}
+    1:4:void <init>():22:22 -> <init>
+navapp.injected.PaymentsActivity -> navapp.injected.PaymentsActivity:
+# {"id":"sourceFile","fileName":"Payments.kt"}
+    1:3:void androidx.appcompat.app.AppCompatActivity.<init>():94:94 -> <init>
+    1:3:void dagger.android.support.DaggerAppCompatActivity.<init>():42 -> <init>
+    1:3:void <init>():33 -> <init>
+    4:5:androidx.savedstate.SavedStateRegistry androidx.activity.ComponentActivity.getSavedStateRegistry():678:678 -> <init>
+    4:5:void androidx.appcompat.app.AppCompatActivity.initDelegate():116 -> <init>
+    4:5:void androidx.appcompat.app.AppCompatActivity.<init>():95 -> <init>
+    4:5:void dagger.android.support.DaggerAppCompatActivity.<init>():42 -> <init>
+    4:5:void <init>():33 -> <init>
+    6:7:androidx.savedstate.SavedStateRegistry androidx.savedstate.SavedStateRegistryController.getSavedStateRegistry():24:24 -> <init>
+    6:7:androidx.savedstate.SavedStateRegistry androidx.activity.ComponentActivity.getSavedStateRegistry():678 -> <init>
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    6:7:void androidx.appcompat.app.AppCompatActivity.initDelegate():116 -> <init>
+    6:7:void androidx.appcompat.app.AppCompatActivity.<init>():95 -> <init>
+    6:7:void dagger.android.support.DaggerAppCompatActivity.<init>():42 -> <init>
+    6:7:void <init>():33 -> <init>
+    8:17:void androidx.appcompat.app.AppCompatActivity.initDelegate():116:116 -> <init>
+    8:17:void androidx.appcompat.app.AppCompatActivity.<init>():95 -> <init>
+    8:17:void dagger.android.support.DaggerAppCompatActivity.<init>():42 -> <init>
+    8:17:void <init>():33 -> <init>
+    18:26:void androidx.appcompat.app.AppCompatActivity.initDelegate():126:126 -> <init>
+    18:26:void androidx.appcompat.app.AppCompatActivity.<init>():95 -> <init>
+    18:26:void dagger.android.support.DaggerAppCompatActivity.<init>():42 -> <init>
+    18:26:void <init>():33 -> <init>
+    1:4:void dagger.android.AndroidInjection.inject(android.app.Activity):46:46 -> A
+    1:4:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    5:8:void dagger.android.AndroidInjection.inject(android.app.Activity):47:47 -> A
+    5:8:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    9:10:void dagger.android.AndroidInjection.inject(android.app.Activity):48:48 -> A
+    9:10:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    11:20:void dagger.android.AndroidInjection.inject(android.app.Activity):51:51 -> A
+    11:20:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    21:24:void dagger.android.AndroidInjection.inject(android.app.Activity):52:52 -> A
+    21:24:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    25:32:void dagger.android.AndroidInjection.inject(android.app.Activity):49:49 -> A
+    25:32:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    33:34:void dagger.android.AndroidInjection.inject(android.app.Activity):48:48 -> A
+    33:34:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    35:48:void dagger.android.AndroidInjection.inject(android.app.Activity):49:49 -> A
+    35:48:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    49:50:void dagger.android.AndroidInjection.inject(android.app.Activity):55:55 -> A
+    49:50:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    51:53:void dagger.android.AndroidInjection.inject(java.lang.Object,dagger.android.HasAndroidInjector):177:177 -> A
+    51:53:void dagger.android.AndroidInjection.inject(android.app.Activity):55 -> A
+    51:53:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    54:57:void dagger.android.AndroidInjection.inject(java.lang.Object,dagger.android.HasAndroidInjector):179:179 -> A
+    54:57:void dagger.android.AndroidInjection.inject(android.app.Activity):55 -> A
+    54:57:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    58:62:void dagger.android.AndroidInjection.inject(java.lang.Object,dagger.android.HasAndroidInjector):178:178 -> A
+    58:62:void dagger.android.AndroidInjection.inject(android.app.Activity):55 -> A
+    58:62:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> A
+    1:5:void onCreate(android.os.Bundle):35:35 -> onCreate
+navapp.injected.PaymentsFragment -> py0:
+# {"id":"sourceFile","fileName":"Payments.kt"}
+    1:4:void <init>():24:24 -> <init>
+    4:10:navapp.injected.PaymentsRepository getPayments():25:25 -> d1
+    4:10:void onViewCreated(android.view.View,android.os.Bundle):29 -> d1
+navapp.nav3dsl.Compose -> xl:
 # {"id":"sourceFile","fileName":"Nav3DslApp.kt"}
     navapp.nav3dsl.Compose INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lgi;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lxl;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():18:18 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1330,14 +1393,14 @@ navapp.nav3dsl.Compose -> gi:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():18:18 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():18 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.nav3dsl.Inbox -> f50:
+navapp.nav3dsl.Inbox -> v90:
 # {"id":"sourceFile","fileName":"Nav3DslApp.kt"}
     navapp.nav3dsl.Inbox INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf50;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lv90;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():14:14 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1346,12 +1409,12 @@ navapp.nav3dsl.Inbox -> f50:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():14:14 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():14 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.nav3dsl.Message -> fg0:
+navapp.nav3dsl.Message -> hm0:
 # {"id":"sourceFile","fileName":"Nav3DslApp.kt"}
     navapp.nav3dsl.Message$Companion Companion -> Companion
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Leg0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lgm0;"}
     int id -> a
     3:5:void navapp.nav3dsl.Message$Companion.<init>():16:16 -> <clinit>
     3:5:void navapp.nav3dsl.Message$Companion.<init>(kotlin.jvm.internal.DefaultConstructorMarker):0 -> <clinit>
@@ -1366,60 +1429,60 @@ navapp.nav3dsl.Message -> fg0:
     5:11:java.lang.String toString():0:0 -> toString
     5:11:java.lang.String Message.toString():0 -> toString
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.outlineCallsite","positions":{"1":12,"3":14,"6":17,"9":21,"12":26},"outline":"Lsq0;j(ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;"}
+      # {"id":"com.android.tools.r8.outlineCallsite","positions":{"1":12,"3":14,"6":17,"9":21,"12":26},"outline":"Ldx0;j(ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;"}
     12:12:java.lang.String toString():0:0 -> toString
     14:14:java.lang.String toString():0:0 -> toString
     17:17:java.lang.String toString():0:0 -> toString
     21:21:java.lang.String toString():0:0 -> toString
     26:26:java.lang.String toString():0:0 -> toString
-navapp.nav3dsl.Message$$serializer -> dg0:
+navapp.nav3dsl.Message$$serializer -> fm0:
 # {"id":"sourceFile","fileName":"Nav3DslApp.kt"}
     navapp.nav3dsl.Message$$serializer INSTANCE -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ldg0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lfm0;"}
     kotlinx.serialization.descriptors.SerialDescriptor descriptor -> descriptor
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lj41;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ltb1;"}
     3:5:void <init>():16:16 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
     8:23:void <clinit>():16:16 -> <clinit>
-    1:5:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16:16 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lj80;Ljava/lang/Object;)V"}
-    6:11:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16:16 -> a
-    6:11:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> a
-    12:14:void navapp.nav3dsl.Message.write$Self$app(navapp.nav3dsl.Message,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):16:16 -> a
-    12:14:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16 -> a
-    12:14:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> a
-    15:21:void kotlinx.serialization.encoding.AbstractEncoder.encodeIntElement(kotlinx.serialization.descriptors.SerialDescriptor,int,int):60:60 -> a
-    15:21:void navapp.nav3dsl.Message.write$Self$app(navapp.nav3dsl.Message,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):16 -> a
-    15:21:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16 -> a
-    15:21:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> a
-    2:9:kotlinx.serialization.KSerializer[] childSerializers():16:16 -> b
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()[Lt90;"}
-    1:22:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16:16 -> d
-    1:22:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> d
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lmn;)Ljava/lang/Object;"}
-    23:28:int kotlinx.serialization.encoding.AbstractDecoder.decodeIntElement(kotlinx.serialization.descriptors.SerialDescriptor,int):53:53 -> d
-    23:28:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16 -> d
-    23:28:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> d
-    29:42:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16:16 -> d
-    29:42:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> d
+    2:9:kotlinx.serialization.KSerializer[] childSerializers():16:16 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()[Lqe0;"}
+    1:22:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16:16 -> c
+    1:22:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcl0;)Ljava/lang/Object;"}
+    23:28:int kotlinx.serialization.encoding.AbstractDecoder.decodeIntElement(kotlinx.serialization.descriptors.SerialDescriptor,int):53:53 -> c
+    23:28:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16 -> c
+    23:28:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> c
+    29:42:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16:16 -> c
+    29:42:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> c
+    1:5:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16:16 -> d
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lyn1;Ljava/lang/Object;)V"}
+    6:11:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16:16 -> d
+    6:11:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> d
+    12:14:void navapp.nav3dsl.Message.write$Self$app(navapp.nav3dsl.Message,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):16:16 -> d
+    12:14:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16 -> d
+    12:14:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> d
+    15:21:void kotlinx.serialization.encoding.AbstractEncoder.encodeIntElement(kotlinx.serialization.descriptors.SerialDescriptor,int,int):60:60 -> d
+    15:21:void navapp.nav3dsl.Message.write$Self$app(navapp.nav3dsl.Message,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):16 -> d
+    15:21:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16 -> d
+    15:21:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> d
     1:3:kotlinx.serialization.descriptors.SerialDescriptor getDescriptor():0:0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lj41;"}
-navapp.nav3dsl.Message$Companion -> eg0:
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Ltb1;"}
+navapp.nav3dsl.Message$Companion -> gm0:
 # {"id":"sourceFile","fileName":"Nav3DslApp.kt"}
     1:3:kotlinx.serialization.KSerializer serializer():16:16 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
-navapp.nav3dsl.Nav3DslAppKt$$ExternalSyntheticLambda0 -> kj0:
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
+navapp.nav3dsl.Nav3DslAppKt$$ExternalSyntheticLambda0 -> np0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int Nav3DslAppKt$$ExternalSyntheticLambda0.$r8$classId -> d
+    int Nav3DslAppKt$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    androidx.navigation3.runtime.NavBackStack navapp.nav3dsl.Nav3DslAppKt$$InternalSyntheticLambda$2$6b1e0a18b7ea7e1d8ff042e0ef43217301523c2c988f7e5acc4fcd9bcc810c65$0.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsj0;"}
+    androidx.navigation3.runtime.NavBackStack navapp.nav3dsl.Nav3DslAppKt$$InternalSyntheticLambda$2$6b1e0a18b7ea7e1d8ff042e0ef43217301523c2c988f7e5acc4fcd9bcc810c65$0.f$0 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvp0;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void Nav3DslAppKt$$ExternalSyntheticLambda0.<init>(NavBackStack,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lsj0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lvp0;I)V"}
     10:11:kotlin.Unit navapp.nav3dsl.Nav3DslAppKt.Nav3DslApp$lambda$1$1$0$0(androidx.navigation3.runtime.NavBackStack):32:32 -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Ljava/lang/Object;"}
     12:17:boolean androidx.navigation3.runtime.NavBackStack.add(androidx.navigation3.runtime.NavKey):0:0 -> a
@@ -1428,17 +1491,17 @@ navapp.nav3dsl.Nav3DslAppKt$$ExternalSyntheticLambda0 -> kj0:
     23:28:boolean androidx.navigation3.runtime.NavBackStack.add(androidx.navigation3.runtime.NavKey):0:0 -> a
     23:28:kotlin.Unit navapp.nav3dsl.Nav3DslAppKt.Nav3DslApp$lambda$1$0$0$0(androidx.navigation3.runtime.NavBackStack):29 -> a
     29:32:kotlin.Unit navapp.nav3dsl.Nav3DslAppKt.Nav3DslApp$lambda$0$0(androidx.navigation3.runtime.NavBackStack):25:25 -> a
-navapp.nav3dsl.Nav3DslAppKt$$ExternalSyntheticLambda1 -> lj0:
+navapp.nav3dsl.Nav3DslAppKt$$ExternalSyntheticLambda1 -> op0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int Nav3DslAppKt$$ExternalSyntheticLambda1.$r8$classId -> d
+    int Nav3DslAppKt$$ExternalSyntheticLambda1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    androidx.navigation3.runtime.NavBackStack navapp.nav3dsl.Nav3DslAppKt$$InternalSyntheticLambda$2$6b1e0a18b7ea7e1d8ff042e0ef43217301523c2c988f7e5acc4fcd9bcc810c65$1.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsj0;"}
+    androidx.navigation3.runtime.NavBackStack navapp.nav3dsl.Nav3DslAppKt$$InternalSyntheticLambda$2$6b1e0a18b7ea7e1d8ff042e0ef43217301523c2c988f7e5acc4fcd9bcc810c65$1.f$0 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvp0;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void Nav3DslAppKt$$ExternalSyntheticLambda1.<init>(NavBackStack,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lsj0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lvp0;I)V"}
     32:64:kotlin.Unit navapp.nav3dsl.Nav3DslAppKt.Nav3DslApp$lambda$1$1(androidx.navigation3.runtime.NavBackStack,navapp.nav3dsl.Message,androidx.compose.runtime.Composer,int):0:0 -> f
     32:64:java.lang.Object Nav3DslAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
       # {"id":"com.android.tools.r8.synthesized"}
@@ -1469,34 +1532,34 @@ navapp.nav3dsl.Nav3DslAppKt$$ExternalSyntheticLambda1 -> lj0:
     170:186:java.lang.Object Nav3DslAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
     187:190:kotlin.Unit navapp.nav3dsl.Nav3DslAppKt.Nav3DslApp$lambda$1$0(androidx.navigation3.runtime.NavBackStack,navapp.nav3dsl.Inbox,androidx.compose.runtime.Composer,int):28:28 -> f
     187:190:java.lang.Object Nav3DslAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-navapp.nav3dsl.Nav3DslAppKt$Nav3DslApp$$inlined$entryProvider$default$1 -> R8$$REMOVED$$CLASS$$554:
+navapp.nav3dsl.Nav3DslAppKt$Nav3DslApp$$inlined$entryProvider$default$1 -> R8$$REMOVED$$CLASS$$592:
 # {"id":"sourceFile","fileName":"EntryProvider.kt"}
-navapp.nav3when.Catalog -> kd:
+navapp.nav3when.Catalog -> zg:
 # {"id":"sourceFile","fileName":"Nav3WhenApp.kt"}
     navapp.nav3when.Catalog INSTANCE -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lkd;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lzg;"}
     3:5:void <init>():13:13 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:8:void <clinit>():0:0 -> <clinit>
     5:11:boolean equals(java.lang.Object):0:0 -> equals
     1:4:int hashCode():0:0 -> hashCode
     1:3:java.lang.String toString():0:0 -> toString
-navapp.nav3when.Item -> w80:
+navapp.nav3when.Item -> wd0:
 # {"id":"sourceFile","fileName":"Nav3WhenApp.kt"}
     5:11:boolean equals(java.lang.Object):0:0 -> equals
     2:6:int hashCode():0:0 -> hashCode
     1:3:java.lang.String toString():0:0 -> toString
-navapp.nav3when.Nav3WhenAppKt$$ExternalSyntheticLambda0 -> mj0:
+navapp.nav3when.Nav3WhenAppKt$$ExternalSyntheticLambda0 -> pp0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int Nav3WhenAppKt$$ExternalSyntheticLambda0.$r8$classId -> d
+    int Nav3WhenAppKt$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    androidx.compose.runtime.snapshots.SnapshotStateList navapp.nav3when.Nav3WhenAppKt$$InternalSyntheticLambda$2$5f66c7598d260a06769b5cda5b06f7a9a14c91cdb3a21fbdbf9a10dea4f1f236$0.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Li71;"}
+    androidx.compose.runtime.snapshots.SnapshotStateList navapp.nav3when.Nav3WhenAppKt$$InternalSyntheticLambda$2$5f66c7598d260a06769b5cda5b06f7a9a14c91cdb3a21fbdbf9a10dea4f1f236$0.f$0 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lue1;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void Nav3WhenAppKt$$ExternalSyntheticLambda0.<init>(SnapshotStateList,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Li71;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lue1;I)V"}
     10:11:kotlin.Unit navapp.nav3when.Nav3WhenAppKt.Nav3WhenApp$lambda$2$0$0$0$0(androidx.compose.runtime.snapshots.SnapshotStateList):27:27 -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Ljava/lang/Object;"}
     12:14:void navapp.nav3when.Item.<init>(int):15:15 -> a
@@ -1508,7 +1571,7 @@ navapp.sections.About -> c:
     navapp.sections.About INSTANCE -> INSTANCE
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lc;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():22:22 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1517,21 +1580,21 @@ navapp.sections.About -> c:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():22:22 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():22 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
 navapp.sections.About$$ExternalSyntheticLambda0 -> b:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int About$$ExternalSyntheticLambda0.$r8$classId -> d
+    int About$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     1:7:void About$$ExternalSyntheticLambda0.<init>(BrushKt$ShaderBrush$1,long):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lhb;J)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lse;J)V"}
     8:8:void About$$ExternalSyntheticLambda0.<init>(int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
     9:9:void About$$ExternalSyntheticLambda0.<init>(InvalidationTracker,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ls80;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lrd0;I)V"}
     11:18:androidx.compose.ui.unit.Dp androidx.compose.ui.unit.Dp.box-impl(float):0:0 -> a
     11:18:androidx.compose.ui.unit.Dp androidx.compose.material3.InteractiveComponentSizeKt.LocalMinimumInteractiveComponentSize$lambda$0():269 -> a
     11:18:java.lang.Object About$$ExternalSyntheticLambda0.invoke():0 -> a
@@ -1629,12 +1692,12 @@ navapp.sections.About$$ExternalSyntheticLambda0 -> b:
     278:282:java.lang.Object About$$ExternalSyntheticLambda0.invoke():0 -> a
     283:294:kotlinx.serialization.KSerializer navapp.sections.About._init_$_anonymous_():22:22 -> a
     283:294:java.lang.Object About$$ExternalSyntheticLambda0.invoke():0 -> a
-navapp.sections.DocsGuide -> tr:
+navapp.sections.DocsGuide -> yv:
 # {"id":"sourceFile","fileName":"GuideActivity.kt"}
     navapp.sections.DocsGuide INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ltr;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lyv;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():13:13 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1643,11 +1706,11 @@ navapp.sections.DocsGuide -> tr:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():13:13 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():13 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
 navapp.sections.GuideActivity -> navapp.sections.GuideActivity:
 # {"id":"sourceFile","fileName":"GuideActivity.kt"}
-    int $r8$clinit -> y
+    int $r8$clinit -> z
       # {"id":"com.android.tools.r8.synthesized"}
     1:4:void <init>():18:18 -> <init>
     1:3:void onCreate(android.os.Bundle):20:20 -> onCreate
@@ -1655,7 +1718,7 @@ navapp.sections.GuideActivity -> navapp.sections.GuideActivity:
     10:18:androidx.compose.runtime.internal.ComposableLambda androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance(int,boolean,java.lang.Object):1373:1373 -> onCreate
     10:18:void onCreate(android.os.Bundle):21 -> onCreate
     19:22:void onCreate(android.os.Bundle):21:21 -> onCreate
-navapp.sections.GuideActivity$onCreate$lambda$0$0$0$$inlined$screen$1 -> w30:
+navapp.sections.GuideActivity$onCreate$lambda$0$0$0$$inlined$screen$1 -> l80:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     1:17:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25:25 -> l
     18:20:void invoke(androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):25:25 -> l
@@ -1666,14 +1729,14 @@ navapp.sections.GuideActivity$onCreate$lambda$0$0$0$$inlined$screen$1 -> w30:
     27:34:void invoke(androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):25:25 -> l
     27:34:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25 -> l
     35:37:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25:25 -> l
-navapp.sections.GuideBodyKt$$ExternalSyntheticLambda0 -> x30:
+navapp.sections.GuideBodyKt$$ExternalSyntheticLambda0 -> m80:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int GuideBodyKt$$ExternalSyntheticLambda0.$r8$classId -> d
+    int GuideBodyKt$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    int navapp.sections.GuideBodyKt$$InternalSyntheticLambda$3$8ae61b1df970fa152e1c2d5cbce287b10d1d7482e8cc8fb8d8404bffdb9cde31$0.f$1 -> e
+    int navapp.sections.GuideBodyKt$$InternalSyntheticLambda$3$8ae61b1df970fa152e1c2d5cbce287b10d1d7482e8cc8fb8d8404bffdb9cde31$0.f$1 -> f
       # {"id":"com.android.tools.r8.synthesized"}
-    java.lang.String navapp.sections.GuideBodyKt$$InternalSyntheticLambda$3$8ae61b1df970fa152e1c2d5cbce287b10d1d7482e8cc8fb8d8404bffdb9cde31$0.f$0 -> f
+    java.lang.String navapp.sections.GuideBodyKt$$InternalSyntheticLambda$3$8ae61b1df970fa152e1c2d5cbce287b10d1d7482e8cc8fb8d8404bffdb9cde31$0.f$0 -> g
       # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:10:void GuideBodyKt$$ExternalSyntheticLambda0.<init>(int,int,java.lang.Object):0:0 -> <init>
@@ -1692,12 +1755,12 @@ navapp.sections.HelpActivity -> navapp.sections.HelpActivity:
     1:4:void <init>():10:10 -> <init>
     1:3:void onCreate(android.os.Bundle):12:12 -> onCreate
     4:9:void onCreate(android.os.Bundle):13:13 -> onCreate
-navapp.sections.Onboarding -> ep0:
+navapp.sections.Onboarding -> pv0:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     navapp.sections.Onboarding INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lep0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lpv0;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():16:16 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1706,14 +1769,14 @@ navapp.sections.Onboarding -> ep0:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():16:16 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():16 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.sections.PhotoGuide -> ws0:
+navapp.sections.PhotoGuide -> iz0:
 # {"id":"sourceFile","fileName":"GuideActivity.kt"}
     navapp.sections.PhotoGuide INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lws0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Liz0;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():11:11 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1722,12 +1785,12 @@ navapp.sections.PhotoGuide -> ws0:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():11:11 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():11 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.sections.SectionsAppKt$$ExternalSyntheticLambda1 -> s21:
+navapp.sections.SectionsAppKt$$ExternalSyntheticLambda1 -> ca1:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int SectionsAppKt$$ExternalSyntheticLambda1.$r8$classId -> d
+    int SectionsAppKt$$ExternalSyntheticLambda1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     1:6:void SectionsAppKt$$ExternalSyntheticLambda1.<init>(int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
@@ -1787,43 +1850,43 @@ navapp.sections.SectionsAppKt$$ExternalSyntheticLambda1 -> s21:
     213:219:java.lang.Object SectionsAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object):0:0 -> g
     220:228:kotlin.Unit navapp.sections.SectionsAppKt.SectionsApp$lambda$1(int,androidx.compose.runtime.Composer,int):0:0 -> g
     220:228:java.lang.Object SectionsAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object):0 -> g
-navapp.sections.SectionsAppKt$SectionsApp$1$1$1$1 -> t21:
+navapp.sections.SectionsAppKt$SectionsApp$1$1$1$1 -> da1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
-    int SectionsAppKt$SectionsApp$1$1$1$1.$r8$classId -> d
+    int SectionsAppKt$SectionsApp$1$1$1$1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    androidx.navigation.NavHostController $nav -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lcl0;"}
+    androidx.navigation.NavHostController $nav -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lfr0;"}
     1:8:void SectionsAppKt$SectionsApp$1$1$1$1.<init>(NavHostController,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcl0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lfr0;I)V"}
     10:15:void navapp.sections.SectionsAppKt$SectionsApp$1$1$1$2.invoke():40:40 -> a
     10:15:java.lang.Object navapp.sections.SectionsAppKt$SectionsApp$1$1$1$2.invoke():40 -> a
     16:22:void invoke():40:40 -> a
     16:22:java.lang.Object invoke():40 -> a
-navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1 -> v21:
+navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1 -> fa1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
-    int SectionsAppKt$onboardingSteps$$inlined$screen$1.$r8$classId -> d
+    int SectionsAppKt$onboardingSteps$$inlined$screen$1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    kotlin.jvm.functions.Function0 $onNext$inlined -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf10;"}
+    kotlin.jvm.functions.Function0 $onNext$inlined -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu50;"}
     1:8:void SectionsAppKt$onboardingSteps$$inlined$screen$1.<init>(int,Function0):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILf10;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILu50;)V"}
     14:30:java.lang.Object navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2.invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25:25 -> l
     31:46:void navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2.invoke(androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):25:25 -> l
     31:46:java.lang.Object navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2.invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25 -> l
     47:63:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25:25 -> l
     64:80:void invoke(androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):25:25 -> l
     64:80:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25 -> l
-navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1$1 -> u21:
+navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1$1 -> ea1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
-    int SectionsAppKt$onboardingSteps$$inlined$screen$1$1.$r8$classId -> d
+    int SectionsAppKt$onboardingSteps$$inlined$screen$1$1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    kotlin.jvm.functions.Function0 $onNext$inlined -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf10;"}
+    kotlin.jvm.functions.Function0 $onNext$inlined -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu50;"}
     1:8:void SectionsAppKt$onboardingSteps$$inlined$screen$1$1.<init>(int,Function0):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILf10;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILu50;)V"}
     13:28:java.lang.Object navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2$1.invoke(java.lang.Object,java.lang.Object):25:25 -> g
     29:37:void navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2$1.invoke(androidx.compose.runtime.Composer,int):0:0 -> g
     29:37:java.lang.Object navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2$1.invoke(java.lang.Object,java.lang.Object):25 -> g
@@ -1846,12 +1909,12 @@ navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1$1 -> u21:
     87:90:java.lang.Object invoke(java.lang.Object,java.lang.Object):25 -> g
     91:94:void invoke(androidx.compose.runtime.Composer,int):25:25 -> g
     91:94:java.lang.Object invoke(java.lang.Object,java.lang.Object):25 -> g
-navapp.sections.Terms -> ub1:
+navapp.sections.Terms -> sj1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     navapp.sections.Terms INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lub1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsj1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():20:20 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1860,14 +1923,14 @@ navapp.sections.Terms -> ub1:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():20:20 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():20 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.sections.Welcome -> ak1:
+navapp.sections.Welcome -> zs1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     navapp.sections.Welcome INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lak1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lzs1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():18:18 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1876,14 +1939,14 @@ navapp.sections.Welcome -> ak1:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():18:18 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():18 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.tabs.TabHome -> db1:
+navapp.tabs.TabHome -> aj1:
 # {"id":"sourceFile","fileName":"Tabs.kt"}
     navapp.tabs.TabHome INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ldb1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Laj1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():26:26 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -1892,15 +1955,15 @@ navapp.tabs.TabHome -> db1:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():26:26 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():26 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
 navapp.tabs.TabNewsActivity -> navapp.tabs.TabNewsActivity:
 # {"id":"sourceFile","fileName":"Tabs.kt"}
     1:4:void <init>():62:62 -> <init>
-navapp.tabs.TabsKt$$ExternalSyntheticLambda0 -> ib1:
+navapp.tabs.TabsKt$$ExternalSyntheticLambda0 -> fj1:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int TabsKt$$ExternalSyntheticLambda0.$r8$classId -> d
+    int TabsKt$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     1:6:void TabsKt$$ExternalSyntheticLambda0.<init>(int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
@@ -2627,12 +2690,12 @@ navapp.tabs.TabsKt$$ExternalSyntheticLambda0 -> ib1:
     2051:2066:java.lang.Object TabsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object):0:0 -> i
     2067:2070:kotlin.Unit navapp.tabs.TabsKt.TabsApp$lambda$0$0(androidx.navigation.NavGraphBuilder):0:0 -> i
     2067:2070:java.lang.Object TabsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object):0 -> i
-navapp.typed.AuthGraph -> v8:
+navapp.typed.AuthGraph -> ec:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.AuthGraph INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lv8;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lec;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():31:31 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -2641,14 +2704,14 @@ navapp.typed.AuthGraph -> v8:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():31:31 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():31 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.typed.Confirm -> yj:
+navapp.typed.Confirm -> pn:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Confirm INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lyj;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lpn;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():29:29 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -2657,14 +2720,14 @@ navapp.typed.Confirm -> yj:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():29:29 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():29 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.typed.Home -> l40:
+navapp.typed.Home -> b90:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Home INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ll40;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lb90;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():23:23 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -2673,14 +2736,14 @@ navapp.typed.Home -> l40:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():23:23 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():23 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.typed.Login -> fe0:
+navapp.typed.Login -> mj0:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Login INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lfe0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lmj0;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():33:33 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -2689,12 +2752,12 @@ navapp.typed.Login -> fe0:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():33:33 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():33 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.typed.Profile -> sv0:
+navapp.typed.Profile -> g21:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Profile$Companion Companion -> Companion
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lrv0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf21;"}
     java.lang.String id -> a
     3:5:void navapp.typed.Profile$Companion.<init>():25:25 -> <clinit>
     3:5:void navapp.typed.Profile$Companion.<init>(kotlin.jvm.internal.DefaultConstructorMarker):0 -> <clinit>
@@ -2709,51 +2772,51 @@ navapp.typed.Profile -> sv0:
     5:11:java.lang.String toString():0:0 -> toString
     5:11:java.lang.String Profile.toString():0 -> toString
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.outlineCallsite","positions":{"1":12,"3":14,"6":17,"9":21,"12":26},"outline":"Lsq0;m(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"}
+      # {"id":"com.android.tools.r8.outlineCallsite","positions":{"1":12,"3":14,"6":17,"9":21,"12":26},"outline":"Ldx0;m(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"}
     12:12:java.lang.String toString():0:0 -> toString
     14:14:java.lang.String toString():0:0 -> toString
     17:17:java.lang.String toString():0:0 -> toString
     21:21:java.lang.String toString():0:0 -> toString
     26:26:java.lang.String toString():0:0 -> toString
-navapp.typed.Profile$$serializer -> qv0:
+navapp.typed.Profile$$serializer -> e21:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Profile$$serializer INSTANCE -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lqv0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Le21;"}
     kotlinx.serialization.descriptors.SerialDescriptor descriptor -> descriptor
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lj41;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ltb1;"}
     3:5:void <init>():25:25 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
     8:23:void <clinit>():25:25 -> <clinit>
-    1:5:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25:25 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lj80;Ljava/lang/Object;)V"}
-    6:11:void serialize(kotlinx.serialization.encoding.Encoder,navapp.typed.Profile):25:25 -> a
-    6:11:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25 -> a
-    12:17:void navapp.typed.Profile.write$Self$app(navapp.typed.Profile,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):25:25 -> a
-    12:17:void serialize(kotlinx.serialization.encoding.Encoder,navapp.typed.Profile):25 -> a
-    12:17:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25 -> a
-    2:9:kotlinx.serialization.KSerializer[] childSerializers():25:25 -> b
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()[Lt90;"}
-    1:22:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25:25 -> d
-    1:22:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> d
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lmn;)Ljava/lang/Object;"}
-    23:28:java.lang.String kotlinx.serialization.encoding.AbstractDecoder.decodeStringElement(kotlinx.serialization.descriptors.SerialDescriptor,int):58:58 -> d
-    23:28:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25 -> d
-    23:28:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> d
-    29:42:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25:25 -> d
-    29:42:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> d
+    2:9:kotlinx.serialization.KSerializer[] childSerializers():25:25 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()[Lqe0;"}
+    1:22:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25:25 -> c
+    1:22:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcl0;)Ljava/lang/Object;"}
+    23:28:java.lang.String kotlinx.serialization.encoding.AbstractDecoder.decodeStringElement(kotlinx.serialization.descriptors.SerialDescriptor,int):58:58 -> c
+    23:28:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25 -> c
+    23:28:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> c
+    29:42:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25:25 -> c
+    29:42:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> c
+    1:5:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25:25 -> d
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lyn1;Ljava/lang/Object;)V"}
+    6:11:void serialize(kotlinx.serialization.encoding.Encoder,navapp.typed.Profile):25:25 -> d
+    6:11:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25 -> d
+    12:17:void navapp.typed.Profile.write$Self$app(navapp.typed.Profile,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):25:25 -> d
+    12:17:void serialize(kotlinx.serialization.encoding.Encoder,navapp.typed.Profile):25 -> d
+    12:17:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25 -> d
     1:3:kotlinx.serialization.descriptors.SerialDescriptor getDescriptor():0:0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lj41;"}
-navapp.typed.Profile$Companion -> rv0:
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Ltb1;"}
+navapp.typed.Profile$Companion -> f21:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     1:3:kotlinx.serialization.KSerializer serializer():25:25 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
-navapp.typed.Settings -> z41:
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
+navapp.typed.Settings -> jc1:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Settings INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lz41;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljc1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lya0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvf0;"}
     3:5:void <init>():27:27 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
@@ -2762,26 +2825,26 @@ navapp.typed.Settings -> z41:
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():27:27 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():27 -> serializer
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lt90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lqe0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.typed.TypedAppKt$$ExternalSyntheticLambda13 -> lf1:
+navapp.typed.TypedAppKt$$ExternalSyntheticLambda13 -> ao1:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$0 -> d
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf10;"}
+    kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$0 -> e
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu50;"}
       # {"id":"com.android.tools.r8.synthesized"}
-    kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$1 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf10;"}
+    kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$1 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu50;"}
       # {"id":"com.android.tools.r8.synthesized"}
-    kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$2 -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf10;"}
+    kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$2 -> g
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu50;"}
       # {"id":"com.android.tools.r8.synthesized"}
-    kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$3 -> g
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf10;"}
+    kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$3 -> h
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu50;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:12:void TypedAppKt$$ExternalSyntheticLambda13.<init>(Function0,Function0,Function0,Function0,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lf10;Lf10;Lf10;Lf10;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lu50;Lu50;Lu50;Lu50;I)V"}
     10:27:kotlin.Unit navapp.typed.TypedAppKt.HomeScreen$lambda$0(kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,int,androidx.compose.runtime.Composer,int):0:0 -> g
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"}
 navapp.views.AboutFragment -> navapp.views.AboutFragment:
@@ -2791,9 +2854,9 @@ navapp.views.AboutFragment -> navapp.views.AboutFragment:
 navapp.views.AboutFragment$$ExternalSyntheticLambda0 -> d:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int AboutFragment$$ExternalSyntheticLambda0.$r8$classId -> a
+    int AboutFragment$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    navapp.views.AboutFragment navapp.views.AboutFragment$$InternalSyntheticLambda$1$a6b2d1b434d8a5b6a07e4f8221eec847583159b8a8dbb9ed2629dab8b725428a$0.f$0 -> b
+    navapp.views.AboutFragment navapp.views.AboutFragment$$InternalSyntheticLambda$1$a6b2d1b434d8a5b6a07e4f8221eec847583159b8a8dbb9ed2629dab8b725428a$0.f$0 -> f
       # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void AboutFragment$$ExternalSyntheticLambda0.<init>(int,java.lang.Object):0:0 -> <init>
@@ -2833,12 +2896,12 @@ navapp.views.DetailFragment -> navapp.views.DetailFragment:
     2:5:void <init>():24:24 -> <init>
     4:12:void onViewCreated(android.view.View,android.os.Bundle):26:26 -> d1
     13:22:void onViewCreated(android.view.View,android.os.Bundle):27:27 -> d1
-navapp.views.DetailFragment$$ExternalSyntheticLambda1 -> vp:
+navapp.views.DetailFragment$$ExternalSyntheticLambda1 -> zt:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int DetailFragment$$ExternalSyntheticLambda1.$r8$classId -> a
+    int DetailFragment$$ExternalSyntheticLambda1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
-    navapp.views.DetailFragment navapp.views.DetailFragment$$InternalSyntheticLambda$1$a4015a589d34ddfb057144ecb407967bc8c3651997b23e0f07cde351dfa282b8$1.f$0 -> b
+    navapp.views.DetailFragment navapp.views.DetailFragment$$InternalSyntheticLambda$1$a4015a589d34ddfb057144ecb407967bc8c3651997b23e0f07cde351dfa282b8$1.f$0 -> f
       # {"id":"com.android.tools.r8.residualsignature","signature":"Landroidx/fragment/app/m;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void DetailFragment$$ExternalSyntheticLambda1.<init>(androidx.fragment.app.Fragment,int):0:0 -> <init>
@@ -2887,14 +2950,14 @@ navapp.views.PickActivity -> navapp.views.PickActivity:
 navapp.views.PickAllActivity -> navapp.views.PickAllActivity:
 # {"id":"sourceFile","fileName":"Contracts.kt"}
     1:4:void <init>():35:35 -> <init>
-navapp.views.PickAllContract -> xs0:
+navapp.views.PickAllContract -> jz0:
 # {"id":"sourceFile","fileName":"Contracts.kt"}
     int PickAllContract.$r8$classId -> a
       # {"id":"com.android.tools.r8.synthesized"}
     navapp.views.PickAllContract INSTANCE -> b
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lxs0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljz0;"}
     navapp.views.ScanActivity$Contract navapp.views.ScanActivity$Contract.INSTANCE -> c
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lxs0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljz0;"}
     4:6:void androidx.activity.result.contract.ActivityResultContract.<init>():29:29 -> <clinit>
     4:6:void <init>():29 -> <clinit>
     4:6:void <clinit>():0 -> <clinit>
@@ -2969,7 +3032,7 @@ navapp.views.PickAllContract -> xs0:
     146:154:android.content.Intent createIntent(android.content.Context,kotlin.Unit):30:30 -> a
     146:154:android.content.Intent createIntent(android.content.Context,java.lang.Object):29 -> a
     11:12:androidx.activity.result.contract.ActivityResultContract$SynchronousResult androidx.activity.result.contract.ActivityResultContracts$RequestMultiplePermissions.getSynchronousResult(android.content.Context,java.lang.Object):136:136 -> b
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/content/Context;Ljava/lang/Object;)Ln1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/content/Context;Ljava/lang/Object;)Lq1;"}
     13:15:androidx.activity.result.contract.ActivityResultContract$SynchronousResult androidx.activity.result.contract.ActivityResultContracts$RequestMultiplePermissions.getSynchronousResult(android.content.Context,java.lang.String[]):0:0 -> b
     13:15:androidx.activity.result.contract.ActivityResultContract$SynchronousResult androidx.activity.result.contract.ActivityResultContracts$RequestMultiplePermissions.getSynchronousResult(android.content.Context,java.lang.Object):136 -> b
     16:18:androidx.activity.result.contract.ActivityResultContract$SynchronousResult androidx.activity.result.contract.ActivityResultContracts$RequestMultiplePermissions.getSynchronousResult(android.content.Context,java.lang.String[]):185:185 -> b
@@ -3071,20 +3134,20 @@ navapp.views.ScanActivity -> navapp.views.ScanActivity:
     1:4:void <init>():20:20 -> <init>
 navapp.views.SettingsFragment -> navapp.views.SettingsFragment:
 # {"id":"sourceFile","fileName":"ViewsActivity.kt"}
-    androidx.activity.result.ActivityResultLauncher pick -> p0
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Li2;"}
-    androidx.activity.result.ActivityResultLauncher scan -> q0
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Li2;"}
-    androidx.activity.result.ActivityResultLauncher pickAll -> r0
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Li2;"}
+    androidx.activity.result.ActivityResultLauncher pick -> q0
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf3;"}
+    androidx.activity.result.ActivityResultLauncher scan -> r0
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf3;"}
+    androidx.activity.result.ActivityResultLauncher pickAll -> s0
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lf3;"}
     2:4:void <init>():34:34 -> <init>
     5:7:void <init>():35:35 -> <init>
     8:10:void androidx.activity.result.contract.ActivityResultContract.<init>():29:29 -> <init>
     8:10:void navapp.views.PickContract.<init>():10 -> <init>
     8:10:void <init>():35 -> <init>
-    11:24:void <init>():35:35 -> <init>
-    25:40:void <init>():36:36 -> <init>
-    41:57:void <init>():37:37 -> <init>
+    11:25:void <init>():35:35 -> <init>
+    26:41:void <init>():36:36 -> <init>
+    42:58:void <init>():37:37 -> <init>
     4:12:void onViewCreated(android.view.View,android.os.Bundle):40:40 -> d1
     13:22:void onViewCreated(android.view.View,android.os.Bundle):41:41 -> d1
 navapp.views.ViewsActivity -> navapp.views.ViewsActivity:

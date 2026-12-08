@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -34,4 +35,9 @@ dependencies {
     implementation("androidx.navigation3:navigation3-ui:1.3.0-alpha02")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
     implementation("androidx.work:work-runtime-ktx:2.11.2")
+    // dagger-android: its screen bases live in the library, its generated glue in the app's classes
+    implementation("com.google.dagger:dagger:2.60.1")
+    implementation("com.google.dagger:dagger-android-support:2.60.1")
+    ksp("com.google.dagger:dagger-compiler:2.60.1")
+    ksp("com.google.dagger:dagger-android-processor:2.60.1")
 }

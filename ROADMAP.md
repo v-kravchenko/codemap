@@ -6,15 +6,12 @@ itself.
 
 ## Next
 
-- **More fixture scenarios in `testdata/navapp`.** Golden tests currently cover one screen set
-  per navigation preset plus XML nav graphs/dialogs/Activity intents and `LiveData` events
-  (`events/LiveEvents.kt`) and a project's own route base and nested graph (`custom/Pages.kt`,
-  `route_bases`/`child_bases`/`graph`); still missing: a
-  dagger-android screen base (abstract base + generated `Dagger*`/`*_MembersInjector` glue, to
-  regression-test the DI-glue filter beyond unit tests) and a
-  `ViewPager`/`ViewPager2` host (`createFragment`) to make the known gap
-  (see `docs/limitations.md`) visible as a documented "No way"/`outside` case rather than a
-  silent miss.
+- **More fixture scenarios in `testdata/navapp`.** Golden tests cover one screen set per
+  navigation preset, XML nav graphs/dialogs/Activity intents, `LiveData` events
+  (`events/LiveEvents.kt`), a project's own route base and nested graph (`custom/Pages.kt`) and
+  dagger-android screens with Dagger's generated glue (`injected/Payments.kt`); still missing: a
+  `ViewPager`/`ViewPager2` host (`createFragment`) to make the known gap (see
+  `docs/limitations.md`) visible as a documented "No way"/`outside` case rather than a silent miss.
 
 ## Later
 

@@ -67,8 +67,13 @@ C     navapp.via.SecondOpenerActivity                                        app
 C     navapp.watch.WatchedOneActivity                                        app                          app/src/main/java/navapp/watch/Screens.kt:5
 C     navapp.watch.WatchedTwoActivity                                        app                          app/src/main/java/navapp/watch/Screens.kt:12
 C     navapp.auto.OrderDetailsActivity                                       app                          app/src/main/java/navapp/auto/Auto.kt:44
+C     navapp.injected.PaymentsActivity                                       app                          app/src/main/java/navapp/injected/Payments.kt:33
 C     navapp.impact.LabelledCopyActivity                                     app                          app/src/main/java/navapp/impact/Defaults.kt:23
 C     navapp.views.ScanActivity.Contract                                     app                          app/src/main/java/navapp/views/Contracts.kt:21
+C     navapp.injected.PaymentsScreens_PaymentsActivity                       app                          
+M     navapp.injected.PaymentsScreens.paymentsActivity                       app                          app/src/main/java/navapp/injected/Payments.kt
 C     navapp.sections.ComposableSingletons.HelpActivityKt                    app                          app/src/main/java/navapp/sections/HelpActivity.kt:13
 C     navapp.sections.ComposableSingletons.GuideActivityKt                   app                          app/src/main/java/navapp/sections/GuideActivity.kt:24
-(14 synthetic hidden: Hilt glue, lambdas, DefaultImpls; --all shows them)
+C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent app                          
+C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory app                          
+(19 synthetic hidden: Hilt glue, lambdas, DefaultImpls; --all shows them)

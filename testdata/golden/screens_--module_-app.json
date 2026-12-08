@@ -502,6 +502,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "PaymentsActivity",
+      "target": "navapp.injected.PaymentsActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/injected/Payments.kt:33",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "PickActivity",
       "target": "navapp.views.PickActivity",
       "host": null,
@@ -827,6 +838,17 @@
       "host": null,
       "hosts": [],
       "location": "app/src/main/java/navapp/impact/GenericDi.kt:38",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "fragment",
+      "module": "app",
+      "name": "PaymentsFragment",
+      "target": "navapp.injected.PaymentsFragment",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/injected/Payments.kt:24",
       "content": [],
       "previews": []
     },

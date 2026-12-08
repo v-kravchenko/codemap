@@ -30,6 +30,11 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 
 ## Impact precision
 
+- Generated DI code is known by its name (`*_Factory`, `*_MembersInjector`, `Dagger*`, Hilt's
+  `*_HiltModules`, ...), which `impact` passes through, `used-by` marks and `find` hides. The classes
+  dagger-android generates for `@ContributesAndroidInjector` (`ScreensModule_PaymentsFragment` and its
+  nested `Subcomponent`, `Factory`) have no such name nor a `@DaggerGenerated`, so `find` lists them
+  (with no source location); `impact` and `nav-path` do not reach them.
 - A non-abstract base `Activity`/`Fragment` is itself a screen (any concrete subclass of
   `android.app.Activity`/`androidx.fragment.app.Fragment` that isn't itself `abstract` or an
   interface counts), so the impact walk reaching that base class stops there instead of

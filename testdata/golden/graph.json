@@ -615,6 +615,30 @@
       "debug": false
     },
     {
+      "id": "navapp.injected.PaymentsActivity",
+      "name": "PaymentsActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:33",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.injected.PaymentsFragment",
+      "name": "PaymentsFragment",
+      "kind": "fragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:24",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.nav3dsl.Compose",
       "name": "Compose",
       "kind": "route",
@@ -1504,6 +1528,20 @@
     },
     {
       "from": "navapp.MainActivity",
+      "to": "navapp.injected.PaymentsActivity",
+      "label": "onCreate",
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:36",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:36"
+    },
+    {
+      "from": "navapp.MainActivity",
       "to": "navapp.nav3dsl.Inbox",
       "label": "Nav3DslApp",
       "hint": "Nav3DslAppKt.Nav3DslApp",
@@ -1625,8 +1663,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:36",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:36"
+      "location": "app/src/main/java/navapp/MainActivity.kt:37",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:37"
     },
     {
       "from": "navapp.auto.BusWaitActivity",
@@ -1971,6 +2009,20 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/graph/Flows.kt:13",
       "source_location": "app/src/main/java/navapp/graph/Flows.kt:39"
+    },
+    {
+      "from": "navapp.injected.PaymentsActivity",
+      "to": "navapp.injected.PaymentsFragment",
+      "label": "onCreate",
+      "hint": "PaymentsActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/injected/Payments.kt:36",
+      "source_location": "app/src/main/java/navapp/injected/Payments.kt:36"
     },
     {
       "from": "navapp.nav3dsl.Inbox",
@@ -2819,7 +2871,7 @@
       "screen": "navapp.views.LinkActivity",
       "kind": "deeplink",
       "detail": "https://navapp.example/views",
-      "location": "app/src/main/AndroidManifest.xml:18"
+      "location": "app/src/main/AndroidManifest.xml:19"
     }
   ]
 }

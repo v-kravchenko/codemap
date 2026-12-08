@@ -97,8 +97,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:36",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:36"
+      "location": "app/src/main/java/navapp/MainActivity.kt:37",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:37"
     },
     {
       "from": "navapp.views.ViewsActivity",

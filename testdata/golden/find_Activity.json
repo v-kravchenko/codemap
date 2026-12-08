@@ -2,8 +2,8 @@
   "schema_version": "5.1.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 73,
-  "synthetic": 14,
+  "total": 78,
+  "synthetic": 19,
   "symbols": [
     {
       "symbol": "navapp.MainActivity",
@@ -556,6 +556,14 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.injected.PaymentsActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:33",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.impact.LabelledCopyActivity",
       "kind": "class",
       "module": "app",
@@ -572,6 +580,23 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.injected.PaymentsScreens_PaymentsActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.injected.PaymentsScreens.paymentsActivity",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt",
+      "visibility": "public",
+      "overrides": [],
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.sections.ComposableSingletons.HelpActivityKt",
       "kind": "class",
       "module": "app",
@@ -584,6 +609,22 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/sections/GuideActivity.kt:24",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent",
+      "kind": "class",
+      "module": "app",
+      "location": "",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory",
+      "kind": "class",
+      "module": "app",
+      "location": "",
       "visibility": "public",
       "synthetic": false
     }

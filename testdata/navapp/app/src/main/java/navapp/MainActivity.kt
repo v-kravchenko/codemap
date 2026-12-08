@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
                 11 -> startActivity(Intent(this, navapp.auto.InboxActivity::class.java))
                 12 -> ShopApp()
                 13 -> PagesApp()
+                14 -> startActivity(Intent(this, navapp.injected.PaymentsActivity::class.java))
                 else -> startActivity(Intent(this, ViewsActivity::class.java))
             }
         }

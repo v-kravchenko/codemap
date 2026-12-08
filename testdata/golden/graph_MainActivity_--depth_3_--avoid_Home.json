@@ -159,6 +159,18 @@
       "debug": false
     },
     {
+      "id": "navapp.injected.PaymentsActivity",
+      "name": "PaymentsActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:33",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.auto.TapWaitActivity",
       "name": "TapWaitActivity",
       "kind": "activity",
@@ -338,6 +350,18 @@
       "kind": "activity",
       "module": "app",
       "location": "app/src/main/java/navapp/auto/Auto.kt:44",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.injected.PaymentsFragment",
+      "name": "PaymentsFragment",
+      "kind": "fragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Payments.kt:24",
       "host": null,
       "hosts": [],
       "content": [],
@@ -708,6 +732,20 @@
     },
     {
       "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.injected.PaymentsActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:36",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:36"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
       "to": "navapp.auto.TapWaitActivity",
       "label": null,
       "hint": "MainActivity.onCreate",
@@ -731,8 +769,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:36",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:36"
+      "location": "app/src/main/java/navapp/MainActivity.kt:37",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:37"
     },
     {
       "from": "navapp.MainActivity: MainActivity.onCreate",
@@ -901,6 +939,20 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/auto/Auto.kt:39",
       "source_location": "app/src/main/java/navapp/auto/Auto.kt:39"
+    },
+    {
+      "from": "navapp.injected.PaymentsActivity",
+      "to": "navapp.injected.PaymentsFragment",
+      "label": "onCreate",
+      "hint": "PaymentsActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/injected/Payments.kt:36",
+      "source_location": "app/src/main/java/navapp/injected/Payments.kt:36"
     },
     {
       "from": "navapp.auto.TapWaitActivity",

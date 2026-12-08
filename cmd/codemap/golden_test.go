@@ -44,6 +44,8 @@ var goldenCalls = [][]string{
 	{"impact", "navapp.watch.SessionNavigator.signOut"},                         // one navigator calling another crosses it
 	{"impact", "navapp.sections.ContactsFragment.ContactsRow", "--kind", "all"}, // the preview in the screen's class
 	{"impact", "navapp.tabs.TabHomeViewModel.title"},                            // a tab registered in a hand-written DI module
+	{"impact", "navapp.injected.PaymentsRepository.<init>"},                     // made only by Dagger's glue: its injected screen
+	{"used-by", "navapp.injected.PaymentsRepository"},                           // Dagger's glue marked generated
 	{"used-by", "navapp.sections.ContactsFragment.ContactsScreen"},              // its preview is not the screen's code
 	{"used-by", "navapp.impact.defaultLabel"},
 	{"used-by", "navapp.impact.defaultLabel", "--module", "!app"},
@@ -62,12 +64,13 @@ var goldenCalls = [][]string{
 	{"nav-path", "AlertActivity"}, // opened only by a service taking a push
 	{"nav-path", "Terms"},         // registered in a section an inline navigation wrapper runs
 	{"nav-path", "LicensesActivity"},
-	{"nav-path", "PickActivity"},    // through the ActivityResultContract SettingsFragment makes
-	{"nav-path", "ScanActivity"},    // a contract `object` nested in the Activity it opens
-	{"nav-path", "PickAllActivity"}, // a top-level contract `object`
-	{"nav-path", "TabNewsActivity"}, // from a ViewModel only the tab's composable names
-	{"nav-path", "Checkout"},        // a route a ViewModel posts on LiveData (nav-events)
-	{"nav-path", "CardLimits"},      // the project's own route base, in its own nested graph
+	{"nav-path", "PickActivity"},     // through the ActivityResultContract SettingsFragment makes
+	{"nav-path", "ScanActivity"},     // a contract `object` nested in the Activity it opens
+	{"nav-path", "PickAllActivity"},  // a top-level contract `object`
+	{"nav-path", "TabNewsActivity"},  // from a ViewModel only the tab's composable names
+	{"nav-path", "Checkout"},         // a route a ViewModel posts on LiveData (nav-events)
+	{"nav-path", "CardLimits"},       // the project's own route base, in its own nested graph
+	{"nav-path", "PaymentsFragment"}, // dagger-android screens: their bases in the library
 	{"nav-path", "InfoDialog"},
 	{"nav-path", "Login"},
 	{"nav-path", "comments/{postId}"},
