@@ -423,6 +423,28 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "OrderDetailsActivity",
+      "target": "navapp.auto.OrderDetailsActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:44",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "OrdersActivity",
+      "target": "navapp.auto.OrdersActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:35",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "PickActivity",
       "target": "navapp.views.PickActivity",
       "host": null,
@@ -450,6 +472,17 @@
       "host": null,
       "hosts": [],
       "location": "app/src/main/java/navapp/impact/Overrides.kt:22",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "ReadyActivity",
+      "target": "navapp.auto.ReadyActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:53",
       "content": [],
       "previews": []
     },
@@ -538,6 +571,17 @@
       "host": null,
       "hosts": [],
       "location": "app/src/main/java/navapp/views/ViewsActivity.kt:16",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "WaitActivity",
+      "target": "navapp.auto.WaitActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:18",
       "content": [],
       "previews": []
     },

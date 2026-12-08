@@ -2,8 +2,8 @@
   "schema_version": "5.0.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 57,
-  "synthetic": 2,
+  "total": 61,
+  "synthetic": 5,
   "symbols": [
     {
       "symbol": "navapp.MainActivity",
@@ -28,6 +28,14 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.auto.WaitActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:18",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.via.EntryActivity",
       "kind": "class",
       "module": "app",
@@ -40,6 +48,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/via/Via.kt:27",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.ReadyActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:53",
       "visibility": "public",
       "synthetic": false
     },
@@ -72,6 +88,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/views/Contracts.kt:16",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.OrdersActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:35",
       "visibility": "public",
       "synthetic": false
     },
@@ -432,6 +456,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/watch/Screens.kt:12",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.OrderDetailsActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:44",
       "visibility": "public",
       "synthetic": false
     },

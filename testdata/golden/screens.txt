@@ -1,5 +1,5 @@
 
-Activities (50)
+Activities (54)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -40,9 +40,12 @@ Activities (50)
       content Nav3DslAppKt.Nav3DslApp(), Nav3WhenAppKt.Nav3WhenApp(), SectionsAppKt.SectionsApp(), StringAppKt.StringApp(), TabsKt.TabsApp(), TypedAppKt.TypedApp()
   MessageActivity                                    app                          app/src/main/java/navapp/via/Via.kt:34
   NicknameActivity                                   app                          app/src/main/java/navapp/impact/DataClasses.kt:11
+  OrderDetailsActivity                               app                          app/src/main/java/navapp/auto/Auto.kt:44
+  OrdersActivity                                     app                          app/src/main/java/navapp/auto/Auto.kt:35
   PickActivity                                       app                          app/src/main/java/navapp/views/Contracts.kt:16
   PlainCopyActivity                                  app                          app/src/main/java/navapp/impact/Defaults.kt:16
   QuietActivity                                      app                          app/src/main/java/navapp/impact/Overrides.kt:22
+  ReadyActivity                                      app                          app/src/main/java/navapp/auto/Auto.kt:53
   SecondActivity                                     app                          app/src/main/java/navapp/impact/Constructors.kt:18
   SecondOpenerActivity                               app                          app/src/main/java/navapp/via/Via.kt:61
   SessionActivity                                    app                          app/src/main/java/navapp/graph/Flows.kt:27
@@ -51,6 +54,7 @@ Activities (50)
   TargetActivity                                     app                          app/src/main/java/navapp/via/Via.kt:45
   ThirdOpenerActivity                                app                          app/src/main/java/navapp/via/Via.kt:68
   ViewsActivity                                      app                          app/src/main/java/navapp/views/ViewsActivity.kt:16
+  WaitActivity                                       app                          app/src/main/java/navapp/auto/Auto.kt:18
   WatchedOneActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:5
   WatchedTwoActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:12
 

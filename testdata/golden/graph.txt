@@ -1,6 +1,8 @@
 feed -> post/{id}  direct StringApp
 feed -> signin  direct StringApp
 navapp.MainActivity -> feed  direct StringApp
+navapp.MainActivity -> navapp.auto.OrdersActivity  direct onCreate
+navapp.MainActivity -> navapp.auto.WaitActivity  direct onCreate
 navapp.MainActivity -> navapp.nav3dsl.Inbox  direct Nav3DslApp
 navapp.MainActivity -> navapp.nav3when.Catalog  direct Nav3WhenApp
 navapp.MainActivity -> navapp.sections.About  direct SectionsApp
@@ -10,6 +12,9 @@ navapp.MainActivity -> navapp.tabs.TabHome  direct TabsApp
 navapp.MainActivity -> navapp.typed.Confirm  direct TypedApp
 navapp.MainActivity -> navapp.typed.Home  direct TypedApp
 navapp.MainActivity -> navapp.views.ViewsActivity  direct onCreate
+navapp.auto.OrderDetailsActivity -> navapp.auto.ReadyActivity  direct onCreate
+navapp.auto.OrdersActivity -> navapp.auto.OrderDetailsActivity  direct onCreate
+navapp.auto.WaitActivity -> navapp.auto.ReadyActivity  direct WaitViewModel
 navapp.graph.FlowEightActivity -> navapp.graph.HelpActivity  opener openHelp
 navapp.graph.FlowFiveActivity -> navapp.graph.HelpActivity  opener openHelp
 navapp.graph.FlowFourActivity -> navapp.graph.HelpActivity  opener openHelp
@@ -62,4 +67,4 @@ navapp.watch.WatchedTwoActivity -> navapp.watch.SignOutActivity  opener signOut
 post/{id} -> comments/{postId}  direct StringApp
 signin -> feed  direct StringApp
 10 screens of navapp.graph.BaseFlowActivity -> 1 screens  base
-(81 screens, 63 ways, 3 navigators, 1 bases, 3 entries)
+(85 screens, 68 ways, 3 navigators, 1 bases, 3 entries)

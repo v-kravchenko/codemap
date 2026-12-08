@@ -45,7 +45,7 @@ preset itself extends).
 
 | Preset | Adds | Use when |
 |---|---|---|
-| `android` | Activity/Fragment/DialogFragment base classes (AndroidX, AppCompat, Material, plain `android.app.Activity`); AGP 8/9 class dirs for `built_in_kotlinc` and `javac`; `main`/`{variant}` source sets; `changes.base: [origin/main, main]`; nav-path costs (`own:1 shared:3 push:30`, `branch_slack:4`, `path_limit:64`, `hub_min:10`); `impact.hub_subtypes:20`, `impact.base_subclasses:10`; `graph.fanout:15`, `graph.max_edges:400` | Always — the default base screen/build settings for an Android app |
+| `android` | Activity/Fragment/DialogFragment base classes (AndroidX, AppCompat, Material, plain `android.app.Activity`); AGP 8/9 class dirs for `built_in_kotlinc` and `javac`; `main`/`{variant}` source sets; `changes.base: [origin/main, main]`; nav-path costs (`own:1 shared:3 push:30 auto:10`, `branch_slack:4`, `path_limit:64`, `hub_min:10`); `impact.hub_subtypes:20`, `impact.base_subclasses:10`; `graph.fanout:15`, `graph.max_edges:400` | Always — the default base screen/build settings for an Android app |
 | `dagger-android` | Activity/Fragment/DialogFragment bases from the `dagger.android(.support)` package | The app still uses `dagger-android`'s own Activity/Fragment base classes |
 | `nav-events` | `navigation.open`: emitting on a `MutableSharedFlow`/`MutableStateFlow`/`MutableLiveData` opens the route it carries | Automatically pulled in by every `nav2-compose*`/`nav3` preset — a ViewModel's one-shot navigation event, collected by the screen, counts as opening the route |
 | `nav2-compose` | `navigation.typed_routes: true`; registers `composable<T>`/`dialog<T>`/the Compose `NavGraphBuilder` destination builders; `navigation<T>(startDestination = S)` and `NavGraphBuilder.<init>` as nested-graph registration; `navigate(Route)` and `NavHost` as open | Navigation Compose 2.8+ with type-safe (`@Serializable` class) routes |
@@ -334,7 +334,8 @@ Type: array of strings, add up. Parts of method names that mark push/deep-link h
 `Push` does not mark `SomePushExecutor.start` or `pushNextTask`. A screen a server task opens on
 its own (a queue of tasks run when the app starts) is no way a user takes either: a marker for
 the queue's method keeps `nav-path` off it, as a short way through it otherwise wins over the
-flow a user taps through.
+flow a user taps through. A queue a screen's ViewModel starts from its constructor needs no marker
+(`nav_path.costs.auto`).
 
 ### nav_path.push_actions
 
@@ -347,17 +348,20 @@ Type: array of intent filter actions, add up. A service or receiver of a manifes
 filter taking one of these takes a push: a screen its code opens (with no screen on the way) gets a
 `push` entry in `nav-path`, which `--entry push` starts from.
 
-### nav_path.costs.own / nav_path.costs.shared / nav_path.costs.push
+### nav_path.costs.own / nav_path.costs.shared / nav_path.costs.push / nav_path.costs.auto
 
 ```yaml
 nav_path:
-  costs: { own: 1, shared: 3, push: 30 }
+  costs: { own: 1, shared: 3, push: 30, auto: 10 }
 ```
 
-Type: integer, ≥ 1, default `own: 1`, `shared: 3`, `push: 30` (falls back to these when `0`/unset,
-`ApplyConfig`'s `pick`). Cost of one `nav-path` step through the screen's own code (`own`), through
-shared code such as a navigator many screens call (`shared`), or added for a step through push/deep
-link handling (`push`, on top of `own`/`shared`).
+Type: integer, ≥ 1, default `own: 1`, `shared: 3`, `push: 30`, `auto: 10` (falls back to these when
+`0`/unset, `ApplyConfig`'s `pick`). Cost of one `nav-path` step through the screen's own code
+(`own`), through shared code such as a navigator many screens call (`shared`), added for a step
+through push/deep link handling (`push`, on top of `own`/`shared`), or added for a step the screen
+takes by itself (`auto`): its constructor makes its ViewModel, whose constructor starts a callback
+(a coroutine, a flow collector) that opens the next screen, as a status poll or a task queue does
+(docs/decisions/0038). A push step is not charged `auto` too.
 
 ### nav_path.branch_slack
 

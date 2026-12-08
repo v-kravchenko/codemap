@@ -237,6 +237,11 @@
               "type": "integer",
               "minimum": 1,
               "description": "Added for a step through push handling."
+            },
+            "auto": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Added for a step a screen takes by itself: its ViewModel opens the next screen from a callback its constructor starts."
             }
           }
         },

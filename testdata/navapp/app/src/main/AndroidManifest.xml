@@ -27,6 +27,10 @@
             </intent-filter>
         </service>
         <activity android:name=".components.AlertActivity" />
+        <activity android:name=".auto.WaitActivity" />
+        <activity android:name=".auto.OrdersActivity" />
+        <activity android:name=".auto.OrderDetailsActivity" />
+        <activity android:name=".auto.ReadyActivity" />
         <receiver android:name=".components.BootReceiver" android:exported="false" />
         <provider android:name=".components.NotesProvider" android:authorities="navapp.notes" android:exported="false" />
     </application>

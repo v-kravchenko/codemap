@@ -6,6 +6,7 @@ package query
 import (
 	"container/heap"
 	"fmt"
+	"regexp"
 	"slices"
 	"sort"
 	"strconv"
@@ -192,6 +193,33 @@ func (g *Graph) pushWay(via []int32) bool {
 			}
 		}
 		if g.pushes[n] == 2 {
+			return true
+		}
+	}
+	return false
+}
+
+// madeClass: a class the compiler makes for a lambda or an anonymous class (Foo$1, Foo$lambda$2).
+var madeClass = regexp.MustCompile(`\$(\d|lambda)`)
+
+// autoWay: whether the screen opens the next one by itself: the opener's constructor makes an
+// object (its ViewModel) whose constructor starts a callback (a coroutine, a flow collector) that
+// opens it, as a status poll or a task queue does. The callback is what tells it from a field the
+// constructor sets and a tap reads later (via: opener last).
+func (g *Graph) autoWay(via []int32) bool {
+	n := len(via)
+	if n < 4 || g.kind(via[n-1]) != "M" || g.sname(via[n-1]) != "<init>" || g.kind(via[n-2]) != "C" ||
+		g.kind(via[n-3]) != "M" || g.sname(via[n-3]) != "<init>" || g.topOf(via[n-3]) != via[n-2] {
+		return false
+	}
+	for _, x := range via[:n-3] {
+		if g.made[x] == 0 {
+			g.made[x] = 1
+			if g.kind(x) == "M" && (madeClass.MatchString(g.name(g.owner(x))) || strings.HasPrefix(g.sname(x), "lambda$")) {
+				g.made[x] = 2
+			}
+		}
+		if g.made[x] == 2 {
 			return true
 		}
 	}
@@ -542,6 +570,8 @@ func (nw *navWalker) way(st navState, c int, w srcWay) {
 	}
 	if push {
 		sc += config.StepPush
+	} else if g.autoWay(w.Via) {
+		sc += config.StepAuto
 	}
 	key := sid
 	if w.Hub >= 0 {

@@ -7,6 +7,14 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Changed
+
+- `nav-path` charges a step a screen takes by itself: its ViewModel, made when the screen is, starts
+  a coroutine or a flow collector that opens the next screen (a status poll, a task queue run at
+  start). Such a step costs `nav_path.costs.auto` (10) more, so the way a user taps through wins
+  without a `push_markers` entry for each such method. On a large project 86 ways leave a task
+  queue for the flows users take; projects without such steps are unchanged.
+
 ## [0.15.2] - 2026-12-07
 
 ### Fixed

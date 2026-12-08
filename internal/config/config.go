@@ -79,6 +79,7 @@ type Config struct {
 			Own    int `yaml:"own,omitempty" json:"own,omitempty"`
 			Shared int `yaml:"shared,omitempty" json:"shared,omitempty"`
 			Push   int `yaml:"push,omitempty" json:"push,omitempty"`
+			Auto   int `yaml:"auto,omitempty" json:"auto,omitempty"`
 		} `yaml:"costs,omitempty" json:"costs"`
 		BranchSlack int `yaml:"branch_slack,omitempty" json:"branch_slack,omitempty"`
 		PathLimit   int `yaml:"path_limit,omitempty" json:"path_limit,omitempty"`
@@ -416,6 +417,7 @@ func ApplyConfig(c *Config) {
 	}
 	n := c.NavPath
 	StepOwn, StepShared, StepPush = pick(n.Costs.Own, 1), pick(n.Costs.Shared, 3), pick(n.Costs.Push, 30)
+	StepAuto = pick(n.Costs.Auto, 10)
 	BranchSlack, PathLimit, HubMin = pick(n.BranchSlack, 4), pick(n.PathLimit, 64), pick(n.HubMin, 10)
 	GraphFanout, GraphEdges = pick(c.Graph.Fanout, 15), pick(c.Graph.MaxEdges, 400)
 	HubSubtypes, BaseSubclasses = pick(c.Impact.HubSubtypes, 20), pick(c.Impact.BaseSubclasses, 10)
@@ -474,10 +476,12 @@ var (
 
 // Set by applyConfig. nav-path step costs: a screen opens the next one through code of its own,
 // through shared code (a navigator many screens call), or through push or deep link handling (only
-// for a notification or a link); branchSlack: the other branches of the launcher shown, up to this
-// much dearer.
+// for a notification or a link), plus StepAuto for a step the screen takes by itself (its ViewModel
+// opens the next one from a callback its constructor starts); branchSlack: the other branches of
+// the launcher shown, up to this much dearer.
 var (
 	StepOwn, StepShared, StepPush int
+	StepAuto                      int
 	BranchSlack                   int
 	GraphFanout, GraphEdges       int
 	PathLimit                     int // the shortest ways opened_by tries for one pair

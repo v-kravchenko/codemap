@@ -23,6 +23,8 @@ class MainActivity : ComponentActivity() {
                 3 -> Nav3WhenApp()
                 4 -> SectionsApp()
                 5 -> TabsApp()
+                6 -> startActivity(Intent(this, navapp.auto.WaitActivity::class.java))
+                7 -> startActivity(Intent(this, navapp.auto.OrdersActivity::class.java))
                 else -> startActivity(Intent(this, ViewsActivity::class.java))
             }
         }

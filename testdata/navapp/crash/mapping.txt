@@ -3,8 +3,8 @@
 # min_api: 24
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: 5daca1301a4cd8fb523ac965a11fea2276d8483a19190ff6151545592a8c18f6
-# pg_map_hash: SHA-256 5daca1301a4cd8fb523ac965a11fea2276d8483a19190ff6151545592a8c18f6
+# pg_map_id: 39152058dfddea3c0600a6760b2a4b2900a355a70a43503982d1906714719f20
+# pg_map_hash: SHA-256 39152058dfddea3c0600a6760b2a4b2900a355a70a43503982d1906714719f20
 navapp.MainActivity -> navapp.MainActivity:
 # {"id":"sourceFile","fileName":"MainActivity.kt"}
     int $r8$clinit -> x
@@ -159,10 +159,45 @@ navapp.actions.ContactsViewModel -> cl:
     42:47:void search(java.lang.String):41:41 -> g
     48:51:void kotlinx.coroutines.flow.StateFlowImpl.setValue(java.lang.Object):321:321 -> g
     48:51:void search(java.lang.String):41 -> g
+navapp.auto.AppContext -> R8$$REMOVED$$CLASS$$550:
+# {"id":"sourceFile","fileName":"Auto.kt"}
+navapp.auto.OrderDetailsActivity -> navapp.auto.OrderDetailsActivity:
+# {"id":"sourceFile","fileName":"Auto.kt"}
+    int $r8$clinit -> C
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void <init>():44:44 -> <init>
+    1:3:void onCreate(android.os.Bundle):46:46 -> onCreate
+    4:8:void onCreate(android.os.Bundle):47:47 -> onCreate
+    9:17:void onCreate(android.os.Bundle):48:48 -> onCreate
+    18:21:void onCreate(android.os.Bundle):49:49 -> onCreate
+navapp.auto.OrdersActivity -> navapp.auto.OrdersActivity:
+# {"id":"sourceFile","fileName":"Auto.kt"}
+    int $r8$clinit -> C
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void <init>():35:35 -> <init>
+    1:3:void onCreate(android.os.Bundle):37:37 -> onCreate
+    4:8:void onCreate(android.os.Bundle):38:38 -> onCreate
+    9:17:void onCreate(android.os.Bundle):39:39 -> onCreate
+    18:21:void onCreate(android.os.Bundle):40:40 -> onCreate
+navapp.auto.ReadyActivity -> navapp.auto.ReadyActivity:
+# {"id":"sourceFile","fileName":"Auto.kt"}
+    1:4:void <init>():53:53 -> <init>
+navapp.auto.WaitActivity -> navapp.auto.WaitActivity:
+# {"id":"sourceFile","fileName":"Auto.kt"}
+    1:3:void <init>():18:18 -> <init>
+    4:9:kotlin.Lazy androidx.activity.ActivityViewModelLazyKt.viewModels$default(androidx.activity.ComponentActivity,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,int,java.lang.Object):76:76 -> <init>
+    4:9:void <init>():19 -> <init>
+navapp.auto.WaitViewModel -> zi1:
+# {"id":"sourceFile","fileName":"Auto.kt"}
+    1:3:void <init>():22:22 -> <init>
+    4:12:void <init>():24:24 -> <init>
+    13:16:void navapp.auto.WaitViewModel$1.<init>(kotlin.coroutines.Continuation):0:0 -> <init>
+    13:16:void <init>():24 -> <init>
+    17:20:void <init>():24:24 -> <init>
 navapp.components.AlertActivity -> navapp.components.AlertActivity:
 # {"id":"sourceFile","fileName":"Components.kt"}
     1:4:void <init>():84:84 -> <init>
-navapp.components.Alerts -> R8$$REMOVED$$CLASS$$549:
+navapp.components.Alerts -> R8$$REMOVED$$CLASS$$551:
 # {"id":"sourceFile","fileName":"Components.kt"}
 navapp.components.BootReceiver -> navapp.components.BootReceiver:
 # {"id":"sourceFile","fileName":"Components.kt"}
@@ -201,7 +236,7 @@ navapp.components.SyncService -> navapp.components.SyncService:
     1:2:int onStartCommand(android.content.Intent,int,int):37:37 -> onStartCommand
     3:9:void navapp.components.Tracker.track(java.lang.String):23:23 -> onStartCommand
     3:9:int onStartCommand(android.content.Intent,int,int):37 -> onStartCommand
-navapp.components.Tracker -> R8$$REMOVED$$CLASS$$550:
+navapp.components.Tracker -> R8$$REMOVED$$CLASS$$552:
 # {"id":"sourceFile","fileName":"Components.kt"}
 navapp.crash.InvoiceFragment -> k80:
 # {"id":"sourceFile","fileName":"Crash.kt"}
@@ -324,7 +359,7 @@ navapp.nav3dsl.Message$$serializer -> sf0:
     8:23:void <clinit>():16:16 -> <clinit>
     1:22:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16:16 -> a
     1:22:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lfn1;)Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lgn1;)Ljava/lang/Object;"}
     23:28:int kotlinx.serialization.encoding.AbstractDecoder.decodeIntElement(kotlinx.serialization.descriptors.SerialDescriptor,int):53:53 -> a
     23:28:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16 -> a
     23:28:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> a
@@ -409,7 +444,7 @@ navapp.nav3dsl.Nav3DslAppKt$$ExternalSyntheticLambda1 -> aj0:
     170:186:java.lang.Object Nav3DslAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
     187:190:kotlin.Unit navapp.nav3dsl.Nav3DslAppKt.Nav3DslApp$lambda$1$0(androidx.navigation3.runtime.NavBackStack,navapp.nav3dsl.Inbox,androidx.compose.runtime.Composer,int):28:28 -> f
     187:190:java.lang.Object Nav3DslAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-navapp.nav3dsl.Nav3DslAppKt$Nav3DslApp$$inlined$entryProvider$default$1 -> R8$$REMOVED$$CLASS$$551:
+navapp.nav3dsl.Nav3DslAppKt$Nav3DslApp$$inlined$entryProvider$default$1 -> R8$$REMOVED$$CLASS$$553:
 # {"id":"sourceFile","fileName":"EntryProvider.kt"}
 navapp.nav3when.Catalog -> ed:
 # {"id":"sourceFile","fileName":"Nav3WhenApp.kt"}
@@ -908,10 +943,10 @@ navapp.sections.Terms$$ExternalSyntheticLambda0 -> db1:
     42:44:java.lang.Object Terms$$ExternalSyntheticLambda0.invoke():0 -> a
     45:56:kotlinx.serialization.KSerializer navapp.sections.Terms._init_$_anonymous_():20:20 -> a
     45:56:java.lang.Object Terms$$ExternalSyntheticLambda0.invoke():0 -> a
-navapp.sections.Welcome -> hj1:
+navapp.sections.Welcome -> ij1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     navapp.sections.Welcome INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lhj1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lij1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lqa0;"}
     3:5:void <init>():18:18 -> <clinit>
@@ -1959,7 +1994,7 @@ navapp.typed.Profile$$serializer -> zu0:
     8:23:void <clinit>():25:25 -> <clinit>
     1:22:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25:25 -> a
     1:22:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lfn1;)Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lgn1;)Ljava/lang/Object;"}
     23:28:java.lang.String kotlinx.serialization.encoding.AbstractDecoder.decodeStringElement(kotlinx.serialization.descriptors.SerialDescriptor,int):58:58 -> a
     23:28:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25 -> a
     23:28:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> a
@@ -2026,23 +2061,28 @@ navapp.views.AboutFragment$$ExternalSyntheticLambda0 -> d:
     int AboutFragment$$ExternalSyntheticLambda0.$r8$classId -> a
       # {"id":"com.android.tools.r8.synthesized"}
     navapp.views.AboutFragment navapp.views.AboutFragment$$InternalSyntheticLambda$1$a6b2d1b434d8a5b6a07e4f8221eec847583159b8a8dbb9ed2629dab8b725428a$0.f$0 -> b
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Landroidx/fragment/app/m;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
       # {"id":"com.android.tools.r8.synthesized"}
-    1:8:void AboutFragment$$ExternalSyntheticLambda0.<init>(androidx.fragment.app.Fragment,int):0:0 -> <init>
+    1:8:void AboutFragment$$ExternalSyntheticLambda0.<init>(int,java.lang.Object):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroidx/fragment/app/m;I)V"}
     10:20:void navapp.views.SettingsFragment.onViewCreated$lambda$0(navapp.views.SettingsFragment,android.view.View):38:38 -> onClick
     10:20:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
       # {"id":"com.android.tools.r8.synthesized"}
-    21:22:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    23:33:void navapp.views.ListFragment.onViewCreated$lambda$0(navapp.views.ListFragment,android.view.View):20:20 -> onClick
-    23:33:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    34:35:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    36:46:void navapp.views.DetailFragment.onViewCreated$lambda$0(navapp.views.DetailFragment,android.view.View):26:26 -> onClick
-    36:46:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    47:48:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    49:64:void navapp.views.AboutFragment.onViewCreated$lambda$0(navapp.views.AboutFragment,android.view.View):49:49 -> onClick
-    49:64:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    21:24:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    25:35:void navapp.auto.OrdersActivity.onCreate$lambda$0(navapp.auto.OrdersActivity,android.view.View):39:39 -> onClick
+    25:35:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    36:39:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    40:50:void navapp.auto.OrderDetailsActivity.onCreate$lambda$0(navapp.auto.OrderDetailsActivity,android.view.View):48:48 -> onClick
+    40:50:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    51:52:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    53:63:void navapp.views.ListFragment.onViewCreated$lambda$0(navapp.views.ListFragment,android.view.View):20:20 -> onClick
+    53:63:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    64:65:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    66:76:void navapp.views.DetailFragment.onViewCreated$lambda$0(navapp.views.DetailFragment,android.view.View):26:26 -> onClick
+    66:76:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    77:78:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    79:94:void navapp.views.AboutFragment.onViewCreated$lambda$0(navapp.views.AboutFragment,android.view.View):49:49 -> onClick
+    79:94:void AboutFragment$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
 navapp.views.DetailFragment -> navapp.views.DetailFragment:
 # {"id":"sourceFile","fileName":"ViewsActivity.kt"}
     2:5:void <init>():24:24 -> <init>

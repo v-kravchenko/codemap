@@ -68,6 +68,7 @@ var goldenCalls = [][]string{
 	{"nav-path", "comments/{postId}"},
 	{"nav-path", "Message"},
 	{"nav-path", "Item"},
+	{"nav-path", "ReadyActivity"}, // by hand, not through WaitActivity opening it by itself (nav_path.costs.auto)
 	{"nav-path", "Settings", "--via", "Profile"},
 	{"nav-path", "Settings", "--via", "Login"},
 	{"nav-path", "InfoDialog", "--ways"},

@@ -167,16 +167,26 @@
       "debug": false
     },
     {
-      "id": "navapp.tabs.TabHome",
-      "name": "TabHome",
-      "kind": "route",
+      "id": "navapp.MainActivity: MainActivity.onCreate",
+      "name": "MainActivity: MainActivity.onCreate",
+      "kind": "action",
       "module": "app",
-      "location": "app/src/main/java/navapp/tabs/Tabs.kt",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
       "host": null,
       "hosts": [],
-      "content": [
-        "TabsKt.TabHomeScreen()"
-      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.auto.OrdersActivity",
+      "name": "OrdersActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:35",
+      "host": null,
+      "hosts": [],
+      "content": [],
       "previews": [],
       "debug": false
     },
@@ -189,6 +199,32 @@
       "host": null,
       "hosts": [],
       "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.auto.WaitActivity",
+      "name": "WaitActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:18",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.tabs.TabHome",
+      "name": "TabHome",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tabs/Tabs.kt",
+      "host": null,
+      "hosts": [],
+      "content": [
+        "TabsKt.TabHomeScreen()"
+      ],
       "previews": [],
       "debug": false
     },
@@ -336,6 +372,62 @@
     },
     {
       "from": "navapp.MainActivity",
+      "to": "navapp.MainActivity: MainActivity.onCreate",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": null,
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": null,
+      "source_location": null
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.auto.OrdersActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:27",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:27"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.views.ViewsActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:28",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:28"
+    },
+    {
+      "from": "navapp.MainActivity: MainActivity.onCreate",
+      "to": "navapp.auto.WaitActivity",
+      "label": null,
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:26",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:26"
+    },
+    {
+      "from": "navapp.MainActivity",
       "to": "navapp.tabs.TabHome",
       "label": "TabsApp",
       "hint": "TabsKt.TabsApp",
@@ -347,20 +439,6 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/tabs/Tabs.kt:31",
       "source_location": "app/src/main/java/navapp/MainActivity.kt:25"
-    },
-    {
-      "from": "navapp.MainActivity",
-      "to": "navapp.views.ViewsActivity",
-      "label": "onCreate",
-      "hint": "MainActivity.onCreate",
-      "via": "direct",
-      "hub": null,
-      "base": null,
-      "shared": [],
-      "host": null,
-      "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:26",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:26"
     },
     {
       "from": "navapp.MainActivity",

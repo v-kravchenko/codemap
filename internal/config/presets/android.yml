@@ -31,7 +31,7 @@ components:
     - androidx.work.rxjava3.RxWorker
 nav_path:
   push_actions: [com.google.firebase.MESSAGING_EVENT]
-  costs: { own: 1, shared: 3, push: 30 }
+  costs: { own: 1, shared: 3, push: 30, auto: 10 }
   branch_slack: 4
   path_limit: 64
   hub_min: 10

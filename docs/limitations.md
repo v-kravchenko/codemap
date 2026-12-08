@@ -98,6 +98,16 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   is the cheapest way through that state, not always the cheapest way through the screen.
 - `nav-path --ways` finds the fork on the cheapest way only: openers of a screen past the fork, or on
   a costlier way, show up only through `--via`.
+- `nav-path` charges a step a screen takes by itself (`nav_path.costs.auto`) only when the screen's
+  constructor names its ViewModel's type (`by viewModels()`, a DI delegate) and the ViewModel's
+  constructor starts the callback that opens the next screen. A ViewModel the screen makes by
+  calling its constructor, one codemap does not see as a ViewModel (below), or a screen opened from a Compose
+  `LaunchedEffect` is costed as a tap; telling a `LaunchedEffect` from a click needs operand stack
+  tracking, and most `LaunchedEffect`s collect events a click emits. A ViewModel that subscribes in
+  its constructor to its own click events is charged, though a user taps.
+- A ViewModel is a class that it or a superclass in the repo declares `androidx.lifecycle.ViewModel`
+  as its supertype; one extending `AndroidViewModel` or another library base is not, and a screen
+  that only names its type (`by viewModels()`) is not seen opening what that ViewModel opens.
 - Back-navigation and results (`popBackStack`, `Activity.finish`, `setResult`, a
   `NavResultItem`-style callback) are not modeled at all; `nav-path` only answers how to reach
   a screen going forward, never what a screen returns to.
