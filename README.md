@@ -14,7 +14,7 @@ codemap reads the compiled classes, resources and manifests of an Android projec
 a code review, a QA plan or a CI job asks: which screens a change touches, how a user gets to a
 screen, what a screen opens. One static binary, no Gradle plugin, answers in ~50 ms.
 
-```
+```console
 $ codemap impact CartViewModel.total
 Changed:
   CartViewModel.total()  app  app/src/main/java/navapp/impact/GenericDi.kt:22
@@ -30,7 +30,7 @@ Fragments
 GitLab render:
 
 ```mermaid
-flowchart LR
+flowchart TB
   n1(["MainActivity"])
   n2["ViewsActivity"]
   n3["ListFragment"]
@@ -58,30 +58,54 @@ flowchart LR
 
 ## Quick start
 
+**1. Install** (Linux, macOS; Windows and other ways below)
+
 ```sh
 curl -fsSL https://raw.githubusercontent.com/v-kravchenko/codemap/main/install.sh | sh
-cd my-android-app
-./gradlew assembleDebug                  # codemap reads the compiled classes
-codemap build                            # writes build/codemap/debug.snap
-codemap screens                          # the screens it found
-codemap impact CheckoutViewModel.submit  # what a change to it reaches
-codemap changes --base origin/main       # the screens your branch touches
 ```
 
-> [!NOTE]
-> codemap reads `.class` files, not sources: compile the variant first. A query warns when the map
-> is older than the sources or some modules were not compiled.
+**2. Compile the app**: codemap reads the compiled classes
+
+```sh
+./gradlew assembleDebug
+```
+
+**3. Build the map** (`build/codemap/debug.snap`, ~3 s on a large app)
+
+```sh
+codemap build
+```
+
+**4. Ask**
+
+```sh
+codemap screens                           # the screens it found
+codemap impact CheckoutViewModel.submit   # what a change to it reaches
+codemap changes --base origin/main        # the screens your branch touches
+```
+
+> [!TIP]
+> Rebuild the map after each compile, or let `codemap wrapper`'s Gradle hook do it. A query warns
+> when the map is older than the sources or some modules were not compiled.
 
 ## Install
 
-| Way | Command |
-|---|---|
-| Linux, macOS, CI | `curl -fsSL https://raw.githubusercontent.com/v-kravchenko/codemap/main/install.sh \| sh` |
-| Go | `go install github.com/v-kravchenko/codemap/cmd/codemap@latest` |
-| Binaries | Linux, macOS and Windows on [Releases](https://github.com/v-kravchenko/codemap/releases/latest) |
-| In a project | `codemap wrapper`: a committed `codemapw` and a Gradle hook that keeps the map fresh |
+Linux and macOS, in CI too:
 
-Pinning a version, verifying the download and the wrapper: [docs/usage.md](docs/usage.md).
+```sh
+curl -fsSL https://raw.githubusercontent.com/v-kravchenko/codemap/main/install.sh | sh
+```
+
+With Go:
+
+```sh
+go install github.com/v-kravchenko/codemap/cmd/codemap@latest
+```
+
+Binaries for Linux, macOS and Windows are on
+[Releases](https://github.com/v-kravchenko/codemap/releases/latest). `codemap wrapper` adds a
+committed `codemapw` and a Gradle hook that keeps the map fresh. Pinning a version, verifying the
+download and the wrapper: [docs/usage.md](docs/usage.md).
 
 ## Commands
 
@@ -143,15 +167,13 @@ LiveData; `codemap config print` shows the settings in effect. Every setting:
 
 ## Documentation
 
-| | |
-|---|---|
-| [docs/usage.md](docs/usage.md) | the commands in depth, the wrapper and build hook, CI |
-| [docs/config.md](docs/config.md) | every setting of `codemap.yml`, the presets, `codemap init` |
-| [docs/json.md](docs/json.md) | the `--json` contract of each command, exit codes |
-| [docs/limitations.md](docs/limitations.md) | what the map does not see or gets wrong |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | the parts, the data flow, the rules of the walks |
-| [docs/decisions](docs/decisions) | why it is built this way (ADRs) |
-| [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md) | what changed, what is planned |
+- [**Usage**](docs/usage.md): the commands in depth, the wrapper and build hook, CI
+- [**Configuration**](docs/config.md): every setting of `codemap.yml`, the presets, `codemap init`
+- [**JSON output**](docs/json.md): the `--json` contract of each command, exit codes
+- [**Limitations**](docs/limitations.md): what the map does not see or gets wrong
+- [**Architecture**](ARCHITECTURE.md): the parts, the data flow, the rules of the walks
+- [**Decisions**](docs/decisions): why it is built this way (ADRs)
+- [**Changelog**](CHANGELOG.md) and [**Roadmap**](ROADMAP.md): what changed, what is planned
 
 ## Contributing
 

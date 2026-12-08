@@ -5,7 +5,7 @@ Settings are in [config.md](config.md), the `--json` of each command in [json.md
 
 ## Commands
 
-```
+```sh
 codemap init [--gradle CMD]                        # once, and after build files change
 codemap wrapper [--version V]                      # codemapw and the build hook for the project
 codemap build [--variant V] [--out SNAPSHOT] [--jobs N] [--force]  # default: <variant>.snap in snapshot_dir
@@ -109,7 +109,7 @@ v-kravchenko/codemap` checks it was built by this repository.
 
 ## Profiling
 
-```
+```sh
 CODEMAP_TIMES=1 codemap build                      # time of each stage on stderr
 CODEMAP_PROFILE=/tmp/cpu.prof codemap impact X     # CPU profile of a build or a query
 GOGC=400 codemap build                             # faster, about twice the memory
