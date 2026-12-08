@@ -9,6 +9,8 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Added
 
+- docs/usage.md: the commands in depth, the wrapper and build hook, codemap in CI; the README keeps
+  the pitch, a quick start, the commands and the GitHub Actions steps.
 - `changes --to TARGET`, as `impact --to`: the whole way from a diff to one screen or symbol, each
   step with its kind and line, so a reader asking why a merge request reaches a screen gets it in one
   query, not one `impact --to` per changed symbol. Its `--json` has `to`, `changed` and `steps`, then
