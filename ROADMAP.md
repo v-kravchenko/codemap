@@ -6,17 +6,7 @@ itself.
 
 ## Next
 
-- **Zones, with owners and a sensitive-zone exit code.** Group packages into named zones (e.g.
-  "payments", "auth") with an owning team, a `zones check` that fails CI when a package has no
-  zone or zones overlap, and a distinct exit code when a change touches a zone marked
-  sensitive — so a security- or compliance-relevant change can be gated in CI the same way a
-  test failure is, instead of relying on a reviewer noticing.
-- **Renderers: Markdown and CI labels, applied idempotently.** A Markdown renderer for an MR
-  comment and a label renderer for GitLab, both driven by the existing stable `--json`; label
-  application must remove labels from a previous run that no longer apply (diff
-  `--current` against the new set) so a merge request doesn't accumulate stale `zone::*`
-  labels from earlier pushes.
-- **`--explain`.** Show why a specific affected screen/zone was included — the full edge chain
+- **`--explain`.** Show why a specific affected screen was included — the full edge chain
   from the change to that screen, not the collapsed one `impact`/`changes` prints by default.
   Needed for anyone to trust a CI gate built on this data; without it, a false positive erodes
   confidence in the tool silently.
@@ -78,8 +68,6 @@ itself.
 - **MCP wrapper over the stable CLI.** Expose `used-by`/`impact`/`nav-path`/`graph`/`changes`
   as MCP tools for an AI agent, as a thin adapter over the existing `--json` contract — no
   changes to the CLI itself, which is exactly the point of keeping the JSON contract stable.
-- **`zones export`.** A `zone -> screens -> packages -> owners` catalog for onboarding, a
-  portal, or a TMS — depends on zones (Next) existing first.
 - **A dependency-free NDJSON export of the map.** The binary snapshot is only readable by the
   CLI's own code today; an NDJSON export of nodes/edges would let someone run ad-hoc queries
   with something like DuckDB without needing a SQLite export (removed earlier) or a new CLI
@@ -87,6 +75,9 @@ itself.
 - **CI index cache keyed by commit SHA.** A merge request in CI currently rebuilds the map from
   scratch; caching the built map by the commit it was built from would make incremental CI runs
   (base already built, only head changes) much cheaper.
-- **Per-zone "widely affected" threshold** (in `codemap.yml`), so a
-  CI gate can flag "this change reaches an unusually large fraction of a zone" rather than only
-  "this change reaches zone X at all" — depends on zones (Next) existing first.
+
+## Out of scope
+
+- **What an integration does with the answers**: a merge request comment, labels, zones of
+  packages with owning teams and a CI gate on them. These read the stable `--json` and know the
+  team and its CI; codemap answers about the code and stays free of both.
