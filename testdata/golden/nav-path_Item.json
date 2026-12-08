@@ -28,6 +28,7 @@
       "hosted_in": null,
       "opens": "Item",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "Nav3WhenAppKt.Nav3WhenApp",
       "via": [
@@ -47,6 +48,7 @@
       "hosted_in": null,
       "opens": "Catalog",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "Nav3WhenAppKt.Nav3WhenApp",
       "via": [

@@ -2,7 +2,7 @@
   "schema_version": "5.1.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 67,
+  "total": 69,
   "synthetic": 14,
   "symbols": [
     {
@@ -52,6 +52,14 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.auto.InboxActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:114",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.auto.ReadyActivity",
       "kind": "class",
       "module": "app",
@@ -88,6 +96,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/views/Contracts.kt:16",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.NoticeActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:127",
       "visibility": "public",
       "synthetic": false
     },

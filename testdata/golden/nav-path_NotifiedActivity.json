@@ -24,6 +24,7 @@
       "hosted_in": null,
       "opens": "NotifiedActivity",
       "way": "auto own",
+      "marker": null,
       "shared": null,
       "hint": "BusViewModel.init",
       "via": [
@@ -45,6 +46,7 @@
       "hosted_in": null,
       "opens": "BusWaitActivity",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "MainActivity.onCreate",
       "via": [

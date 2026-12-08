@@ -79,11 +79,35 @@
       "debug": false
     },
     {
+      "id": "navapp.auto.InboxActivity",
+      "name": "InboxActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:114",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.auto.NestedWaitActivity",
       "name": "NestedWaitActivity",
       "kind": "activity",
       "module": "app",
       "location": "app/src/main/java/navapp/auto/Auto.kt:56",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.auto.NoticeActivity",
+      "name": "NoticeActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:127",
       "host": null,
       "hosts": [],
       "content": [],
@@ -1254,6 +1278,20 @@
     },
     {
       "from": "navapp.MainActivity",
+      "to": "navapp.auto.InboxActivity",
+      "label": "onCreate",
+      "hint": "MainActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/MainActivity.kt:31",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:31"
+    },
+    {
+      "from": "navapp.MainActivity",
       "to": "navapp.auto.NestedWaitActivity",
       "label": "onCreate",
       "hint": "MainActivity.onCreate",
@@ -1431,8 +1469,8 @@
       "shared": [],
       "host": null,
       "host_module": null,
-      "location": "app/src/main/java/navapp/MainActivity.kt:31",
-      "source_location": "app/src/main/java/navapp/MainActivity.kt:31"
+      "location": "app/src/main/java/navapp/MainActivity.kt:32",
+      "source_location": "app/src/main/java/navapp/MainActivity.kt:32"
     },
     {
       "from": "navapp.auto.BusWaitActivity",
@@ -1447,6 +1485,20 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/auto/Auto.kt:88",
       "source_location": "app/src/main/java/navapp/auto/Auto.kt:76"
+    },
+    {
+      "from": "navapp.auto.InboxActivity",
+      "to": "navapp.auto.NoticeActivity",
+      "label": "routePush",
+      "hint": "PushRouter.routePush",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/auto/Auto.kt:123",
+      "source_location": "app/src/main/java/navapp/auto/Auto.kt:117"
     },
     {
       "from": "navapp.auto.NestedWaitActivity",

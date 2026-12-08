@@ -1,0 +1,5 @@
+Cheapest way to NoticeActivity (launcher):
+  MainActivity              MainActivity.onCreate
+  -> InboxActivity          PushRouter.routePush  (push marker routePush)
+  ~push~> NoticeActivity
+(N.Ns; ~push~>: only for a notification or a deep link; ~auto~>: the screen opens it by itself; every way and the code of each step: --verbose)

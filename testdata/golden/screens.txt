@@ -1,5 +1,5 @@
 
-Activities (60)
+Activities (62)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -31,6 +31,7 @@ Activities (60)
   HelpActivity                                       app                          app/src/main/java/navapp/sections/HelpActivity.kt:10
       content HelpScreenKt.HelpScreen()
       previews navapp.sections.HelpActivityKt.HelpPreview
+  InboxActivity                                      app                          app/src/main/java/navapp/auto/Auto.kt:114
   InboxActivity                                      app                          app/src/main/java/navapp/via/Via.kt:27
   LabelledCopyActivity                               app                          app/src/main/java/navapp/impact/Defaults.kt:23
   LicensesActivity                                   app                          app/src/main/java/navapp/views/ViewsActivity.kt:56
@@ -42,6 +43,7 @@ Activities (60)
   MessageActivity                                    app                          app/src/main/java/navapp/via/Via.kt:34
   NestedWaitActivity                                 app                          app/src/main/java/navapp/auto/Auto.kt:56
   NicknameActivity                                   app                          app/src/main/java/navapp/impact/DataClasses.kt:11
+  NoticeActivity                                     app                          app/src/main/java/navapp/auto/Auto.kt:127
   NotifiedActivity                                   app                          app/src/main/java/navapp/auto/Auto.kt:92
   OrderDetailsActivity                               app                          app/src/main/java/navapp/auto/Auto.kt:44
   OrdersActivity                                     app                          app/src/main/java/navapp/auto/Auto.kt:35

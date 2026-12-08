@@ -23,6 +23,9 @@ notes from its section here (`tools/release-notes.sh`).
   without a `push_markers` entry for each such method. On a large project 86 ways leave a task
   queue for the flows users take; projects without such steps are unchanged. Such a step is
   `~auto~>` in the text and its `way` is `auto own` or `auto shared` (schema 5.1.0).
+- A push step of `nav-path` names the `nav_path.push_markers` entry it goes through: `marker` in
+  `--json`, `(push marker X)` in the text, so a project marking more than pushes (a task queue, a
+  server-shown button) sees which (schema 5.1.0).
 
 ### Fixed
 
@@ -30,6 +33,10 @@ notes from its section here (`tools/release-notes.sh`).
   sibling method or top-level function counted as the target. Now the way ends at the symbol, and
   a class target at its own code (its nested classes and lambdas included).
 - `changes` warned that a file saved in the second the map was built had been edited after it.
+- `impact --to` and `changes --to` with two screens of the target's name took the nearest; now an
+  `ambiguous` error lists them (`--all`: the nearest). Options of the full report (`--kind`, `--nav`,
+  `--direct`, `--no-paths`, `--no-preview`) are refused with `--to` instead of ignored, and an empty
+  value (`--to ""`) is an error, not the option left out.
 - A lambda of an init block compiled by Kotlin 2 was named `_init_` in `nav-path` and `graph` hints;
   now `init`, as from earlier Kotlin.
 

@@ -183,20 +183,24 @@ func sortedInts(s []int32) []int32 {
 	return s
 }
 
-// pushWay: whether the code from the opener to the screen goes through push or deep link handling.
-func (g *Graph) pushWay(via []int32) bool {
+// pushMarker: the entry of nav_path.push_markers the code from the opener to the screen goes
+// through (push or deep link handling, or what a project marks as such), "" for none.
+func (g *Graph) pushMarker(via []int32) string {
+	markers := config.Cfg.NavPath.PushMarkers
 	for _, n := range via[:max(len(via)-1, 0)] {
 		if g.pushes[n] == 0 { // asked on every step of every walk
 			g.pushes[n] = 1
-			if g.kind(n) == "M" && slices.ContainsFunc(config.Cfg.NavPath.PushMarkers, func(s string) bool { return strings.Contains(g.name(n), s) }) {
-				g.pushes[n] = 2
+			if g.kind(n) == "M" {
+				if i := slices.IndexFunc(markers, func(s string) bool { return strings.Contains(g.name(n), s) }); i >= 0 {
+					g.pushes[n] = int16(i + 2)
+				}
 			}
 		}
-		if g.pushes[n] == 2 {
-			return true
+		if g.pushes[n] >= 2 {
+			return markers[g.pushes[n]-2]
 		}
 	}
-	return false
+	return ""
 }
 
 // madeClass: a class the compiler makes for a lambda or an anonymous class (Foo$1, Foo$lambda$2);
@@ -310,11 +314,12 @@ type navState struct {
 }
 
 type navStep struct {
-	opens navState
-	via   []int32
-	hub   int32
-	push  bool
-	auto  bool // the screen takes it by itself (autoWay); never with push
+	opens  navState
+	via    []int32
+	hub    int32
+	push   bool
+	auto   bool   // the screen takes it by itself (autoWay); never with push
+	marker string // the push_markers entry of a push step
 }
 
 type navRoot struct {
@@ -569,7 +574,8 @@ func (nw *navWalker) way(st navState, c int, w srcWay) {
 		need = noHost
 	}
 	nst := navState{src, need}
-	push, auto := g.pushWay(w.Via), false
+	marker, auto := g.pushMarker(w.Via), false
+	push := marker != ""
 	sc := c + config.StepOwn
 	if w.Hub >= 0 {
 		sc = c + config.StepShared
@@ -598,7 +604,7 @@ func (nw *navWalker) way(st navState, c int, w srcWay) {
 	if _, ok := r.step[nst]; !ok {
 		r.stepOrder = append(r.stepOrder, nst)
 	}
-	r.step[nst] = &navStep{st, w.Via, w.Hub, push, auto}
+	r.step[nst] = &navStep{st, w.Via, w.Hub, push, auto, marker}
 	heap.Push(nw.h, heapItem{sc, g.screenName(src), src, g.hostStr(need), need})
 }
 

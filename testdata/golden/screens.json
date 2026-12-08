@@ -329,6 +329,17 @@
       "kind": "activity",
       "module": "app",
       "name": "InboxActivity",
+      "target": "navapp.auto.InboxActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:114",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "InboxActivity",
       "target": "navapp.via.InboxActivity",
       "host": null,
       "hosts": [],
@@ -439,6 +450,17 @@
       "host": null,
       "hosts": [],
       "location": "app/src/main/java/navapp/impact/DataClasses.kt:11",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "NoticeActivity",
+      "target": "navapp.auto.NoticeActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/auto/Auto.kt:127",
       "content": [],
       "previews": []
     },

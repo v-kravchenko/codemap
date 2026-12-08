@@ -28,6 +28,7 @@
       "hosted_in": null,
       "opens": "comments/{postId}",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "StringAppKt.StringApp",
       "via": [
@@ -49,6 +50,7 @@
       "hosted_in": null,
       "opens": "post/{id}",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "StringAppKt.StringApp",
       "via": [
@@ -68,6 +70,7 @@
       "hosted_in": null,
       "opens": "feed",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "StringAppKt.StringApp",
       "via": [

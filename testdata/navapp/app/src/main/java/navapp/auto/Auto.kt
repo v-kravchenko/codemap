@@ -108,3 +108,20 @@ class TapViewModel : ViewModel() {
 }
 
 class PreparedActivity : FragmentActivity()
+
+// A step through push handling: InboxActivity hands a notification's extras to PushRouter.routePush,
+// which codemap.yml lists in nav_path.push_markers, and it opens NoticeActivity; a user does not tap it.
+class InboxActivity : FragmentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        PushRouter.routePush(this, intent)
+    }
+}
+
+object PushRouter {
+    fun routePush(context: Context, extras: Intent) {
+        if (extras.hasExtra("notice")) context.startActivity(Intent(context, NoticeActivity::class.java))
+    }
+}
+
+class NoticeActivity : FragmentActivity()

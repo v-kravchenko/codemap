@@ -1,0 +1,91 @@
+{
+  "schema_version": "5.1.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "NoticeActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:127",
+      "host": null,
+      "hosts": []
+    }
+  ],
+  "screens": [
+    {
+      "name": "InboxActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt:114",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 31,
+      "hosted_in": null,
+      "opens": "NoticeActivity",
+      "way": "push own",
+      "marker": "routePush",
+      "shared": null,
+      "hint": "PushRouter.routePush",
+      "via": [
+        "navapp.auto.PushRouter.routePush",
+        "navapp.auto.InboxActivity.onCreate"
+      ]
+    },
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "cost": 32,
+      "hosted_in": null,
+      "opens": "InboxActivity",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "MainActivity.onCreate",
+      "via": [
+        "navapp.MainActivity.onCreate$lambda$0"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "MainActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/MainActivity.kt:15",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "launcher",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "MainActivity",
+      "InboxActivity",
+      "NoticeActivity"
+    ]
+  ],
+  "branches": [
+    {
+      "entry": "MainActivity",
+      "through": "InboxActivity",
+      "cost": 32,
+      "shared": null,
+      "path": [
+        "MainActivity",
+        "InboxActivity",
+        "NoticeActivity"
+      ]
+    }
+  ]
+}

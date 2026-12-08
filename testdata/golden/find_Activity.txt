@@ -4,11 +4,13 @@ C     navapp.via.SlowActivity                                                app
 C     navapp.auto.WaitActivity                                               app                          app/src/main/java/navapp/auto/Auto.kt:18
 C     navapp.via.EntryActivity                                               app                          app/src/main/java/navapp/via/Via.kt:75
 C     navapp.via.InboxActivity                                               app                          app/src/main/java/navapp/via/Via.kt:27
+C     navapp.auto.InboxActivity                                              app                          app/src/main/java/navapp/auto/Auto.kt:114
 C     navapp.auto.ReadyActivity                                              app                          app/src/main/java/navapp/auto/Auto.kt:53
 C     navapp.graph.HelpActivity                                              app                          app/src/main/java/navapp/graph/Flows.kt:25
 C     navapp.via.TargetActivity                                              app                          app/src/main/java/navapp/via/Via.kt:45
 C     navapp.views.LinkActivity                                              app                          app/src/main/java/navapp/views/ViewsActivity.kt:59
 C     navapp.views.PickActivity                                              app                          app/src/main/java/navapp/views/Contracts.kt:16
+C     navapp.auto.NoticeActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:127
 C     navapp.auto.OrdersActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:35
 C     navapp.auto.PolledActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:71
 C     navapp.impact.BaseActivity                                             app                          app/src/main/java/navapp/impact/Overrides.kt:9

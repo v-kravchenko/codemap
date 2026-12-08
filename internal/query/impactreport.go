@@ -36,9 +36,6 @@ func (g *Graph) cmdImpact(o opts) int {
 		seeds = append(seeds, g.resolveOne(s, o.all)...)
 	}
 	if o.to != "" {
-		if len(o.modules) > 0 {
-			panic(util.UserError("argument --module: not allowed with argument --to"))
-		}
 		return g.impactTo(seeds, o, "impact", nil, nil)
 	}
 	return g.reportImpact(seeds, o, "impact")
@@ -611,6 +608,13 @@ func (g *Graph) impactTo(seeds []Seed, o opts, command string, nc []notCovered, 
 		if o.to == r.Label || o.to == r.Target {
 			named = append(named, n)
 		}
+	}
+	if len(named) > 1 && !o.all { // as an ambiguous symbol: say which, not take the nearest
+		lines := []string{fmt.Sprintf("Ambiguous: %d screens are named %s, give the class or --all (the nearest):", len(named), o.to)}
+		for _, n := range named {
+			lines = append(lines, fmt.Sprintf("  %-60s %s", g.screens[n][0].Target, g.location(n)))
+		}
+		panic(queryErr("ambiguous", strings.Join(lines, "\n")))
 	}
 	var hit *Key
 	if len(named) > 0 {

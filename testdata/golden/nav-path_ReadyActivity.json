@@ -24,6 +24,7 @@
       "hosted_in": null,
       "opens": "ReadyActivity",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "OrderDetailsActivity.onCreate",
       "via": [
@@ -42,6 +43,7 @@
       "hosted_in": null,
       "opens": "OrderDetailsActivity",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "OrdersActivity.onCreate",
       "via": [
@@ -60,6 +62,7 @@
       "hosted_in": null,
       "opens": "OrdersActivity",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "MainActivity.onCreate",
       "via": [
@@ -78,6 +81,7 @@
       "hosted_in": null,
       "opens": "ReadyActivity",
       "way": "auto own",
+      "marker": null,
       "shared": null,
       "hint": "WaitViewModel",
       "via": [

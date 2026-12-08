@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"os/exec"
@@ -20,7 +21,8 @@ func TestVia(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	data = append(data, "nav_path: { hub_min: 3 }\nimpact: { hub_subtypes: 3, base_subclasses: 2 }\n"...)
+	data = append(bytes.Replace(data, []byte("nav_path:\n"), []byte("nav_path:\n  hub_min: 3\n"), 1),
+		"impact: { hub_subtypes: 3, base_subclasses: 2 }\n"...)
 	if err := os.WriteFile(cfg, data, 0o644); err != nil {
 		t.Fatal(err)
 	}

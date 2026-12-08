@@ -319,12 +319,6 @@ func (g *Graph) cmdChanges(o opts) int {
 	if o.diff != "" && o.files != "" {
 		panic(util.UserError("--diff and --files cannot be combined"))
 	}
-	if o.to != "" && len(o.modules) > 0 {
-		panic(util.UserError("argument --module: not allowed with argument --to"))
-	}
-	if o.to != "" && o.baseDB != "" { // the way to one target has no added or removed to tell
-		panic(util.UserError("argument --base-db: not allowed with argument --to"))
-	}
 	checkRef("--base", o.base)
 	checkRef("--head", o.head)
 	head := ""

@@ -26,6 +26,7 @@
       "hosted_in": null,
       "opens": "LicensesActivity",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "AboutFragment.onViewCreated",
       "via": [
@@ -46,6 +47,7 @@
       "hosted_in": null,
       "opens": "AboutFragment",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "SettingsFragment.onViewCreated",
       "via": [
@@ -67,6 +69,7 @@
       "hosted_in": null,
       "opens": "SettingsFragment",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "DetailFragment.onViewCreated",
       "via": [
@@ -88,6 +91,7 @@
       "hosted_in": null,
       "opens": "DetailFragment",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "ListFragment.onViewCreated",
       "via": [
@@ -107,6 +111,7 @@
       "hosted_in": null,
       "opens": "ListFragment",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "@navigation/views_graph",
       "via": [
@@ -127,6 +132,7 @@
       "hosted_in": null,
       "opens": "ViewsActivity",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "LinkActivity.onCreate",
       "via": [
@@ -145,6 +151,7 @@
       "hosted_in": null,
       "opens": "ViewsActivity",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "MainActivity.onCreate",
       "via": [

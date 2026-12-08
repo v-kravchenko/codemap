@@ -28,6 +28,7 @@
       "hosted_in": null,
       "opens": "Login",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "TypedAppKt.TypedApp",
       "via": [
@@ -47,6 +48,7 @@
       "hosted_in": null,
       "opens": "Home",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "TypedAppKt.TypedApp",
       "via": [

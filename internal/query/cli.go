@@ -103,9 +103,9 @@ func parseOpts(cmd string, args []string) opts {
 		if p, ok := switches[name]; ok {
 			*p = true
 		} else if p, ok := values[name]; ok {
-			*p = value(&i, name)
+			*p = nonEmpty(value(&i, name), name)
 		} else if p, ok := lists[name]; ok {
-			*p = append(*p, value(&i, name))
+			*p = append(*p, nonEmpty(value(&i, name), name))
 		} else if p, ok := numbers[name]; ok {
 			*p = nonNegative(value(&i, name), name)
 		} else {
@@ -121,6 +121,14 @@ func parseOpts(cmd string, args []string) opts {
 	}
 	o.check(spec)
 	return o
+}
+
+// nonEmpty: an empty value (`--to ""`) is an error, not the option left out.
+func nonEmpty(s, name string) string {
+	if s == "" {
+		panic(util.UserError("argument --" + name + ": expected a value, got ''"))
+	}
+	return s
 }
 
 func nonNegative(s, name string) int {
@@ -153,6 +161,17 @@ func (o *opts) check(spec *command) {
 	}
 	for _, t := range o.types {
 		choice("type", t, findTypes)
+	}
+	if o.to != "" && (spec.name == "impact" || spec.name == "changes") { // they shape the report of screens, added and removed, which --to has not
+		for _, f := range []struct {
+			flag string
+			set  bool
+		}{{"module", len(o.modules) > 0}, {"kind", len(o.kinds) > 0}, {"nav", o.nav}, {"direct", o.direct},
+			{"no-paths", o.noPaths}, {"no-preview", o.noPreview}, {"base-db", o.baseDB != ""}} {
+			if f.set {
+				panic(util.UserError("argument --" + f.flag + ": not allowed with argument --to"))
+			}
+		}
 	}
 	for _, k := range o.kinds {
 		if k != "all" && !slices.ContainsFunc(config.ScreenTitles, func(t [2]string) bool { return t[0] == k }) {

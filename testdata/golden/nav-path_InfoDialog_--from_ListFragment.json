@@ -28,6 +28,7 @@
       "hosted_in": null,
       "opens": "InfoDialog",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "DetailFragment.onViewCreated",
       "via": [
@@ -49,6 +50,7 @@
       "hosted_in": null,
       "opens": "DetailFragment",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "ListFragment.onViewCreated",
       "via": [

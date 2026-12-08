@@ -657,6 +657,13 @@ func (g *Graph) entrySuffix(sid int32, how []navEntry) string {
 	return " (" + entryText(how[0]) + ")"
 }
 
+func markerJSON(m string) any {
+	if m == "" {
+		return nil
+	}
+	return m
+}
+
 func stepWay(s *navStep) string {
 	out := "own"
 	if s.hub >= 0 {
@@ -674,7 +681,7 @@ func stepWay(s *navStep) string {
 func (g *Graph) stepJSON(w wayStep) obj {
 	s := w.step
 	return append(g.navScreenJSON(w.st.sid), kv{"depth", w.depth}, kv{"cost", w.cost}, kv{"hosted_in", g.hosted(w.st.host)},
-		kv{"opens", g.screenName(s.opens.sid)}, kv{"way", stepWay(s)}, kv{"shared", g.qualifiedOrNil(s.hub)},
+		kv{"opens", g.screenName(s.opens.sid)}, kv{"way", stepWay(s)}, kv{"marker", markerJSON(s.marker)}, kv{"shared", g.qualifiedOrNil(s.hub)},
 		kv{"hint", g.stepHint(s.via)}, kv{"via", g.qualifiedList(s.via)})
 }
 
@@ -723,6 +730,9 @@ func (g *Graph) printWay(steps []wayStep) {
 		hint := ""
 		if w.step != nil {
 			hint = g.stepHint(w.step.via)
+			if w.step.marker != "" {
+				hint += "  (push marker " + w.step.marker + ")"
+			}
 		}
 		fmt.Println(strings.TrimRight(fmt.Sprintf("  %-*s %s", width+8, arrow+names[i], hint), " "))
 	}

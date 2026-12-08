@@ -47,6 +47,7 @@ func TestErrorJSON(t *testing.T) {
 		{"screens --module :nope", "not_found", "no_module", ""},
 		{"impact navapp.Nope --bogus", "usage", "", ""},
 		{"changes --files nope.txt --to MainActivity --base-db base.snap", "usage", "", ""},
+		{"impact navapp.impact.Session.listen --to HelpActivity", "ambiguous", "", ""}, // two screens of that name
 		{"screens --db nope.snap", "map", "", ""},
 	} {
 		out, code := run(append(strings.Fields(c.args), "--json")...)

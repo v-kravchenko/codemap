@@ -3,8 +3,8 @@
 # min_api: 24
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: c82c23c89531554069ed780cc402abb5b06dc77dcf8c7da0f52fc32c6389c5c1
-# pg_map_hash: SHA-256 c82c23c89531554069ed780cc402abb5b06dc77dcf8c7da0f52fc32c6389c5c1
+# pg_map_id: 14492051a10b51b64e61996a400d46b62aff19361200179541ab000dd21807b5
+# pg_map_hash: SHA-256 14492051a10b51b64e61996a400d46b62aff19361200179541ab000dd21807b5
 navapp.MainActivity -> navapp.MainActivity:
 # {"id":"sourceFile","fileName":"MainActivity.kt"}
     int $r8$clinit -> y
@@ -177,11 +177,21 @@ navapp.auto.BusWaitActivity -> navapp.auto.BusWaitActivity:
     1:3:void <init>():75:75 -> <init>
     4:9:kotlin.Lazy androidx.activity.ActivityViewModelLazyKt.viewModels$default(androidx.activity.ComponentActivity,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,int,java.lang.Object):76:76 -> <init>
     4:9:void <init>():76 -> <init>
+navapp.auto.InboxActivity -> navapp.auto.InboxActivity:
+# {"id":"sourceFile","fileName":"Auto.kt"}
+    1:4:void <init>():114:114 -> <init>
+    1:3:void onCreate(android.os.Bundle):116:116 -> onCreate
+    4:10:void onCreate(android.os.Bundle):117:117 -> onCreate
+    11:29:void navapp.auto.PushRouter.routePush(android.content.Context,android.content.Intent):123:123 -> onCreate
+    11:29:void onCreate(android.os.Bundle):117 -> onCreate
 navapp.auto.NestedWaitActivity -> navapp.auto.NestedWaitActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:3:void <init>():56:56 -> <init>
     4:9:kotlin.Lazy androidx.activity.ActivityViewModelLazyKt.viewModels$default(androidx.activity.ComponentActivity,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,int,java.lang.Object):76:76 -> <init>
     4:9:void <init>():57 -> <init>
+navapp.auto.NoticeActivity -> navapp.auto.NoticeActivity:
+# {"id":"sourceFile","fileName":"Auto.kt"}
+    1:4:void <init>():127:127 -> <init>
 navapp.auto.NotifiedActivity -> navapp.auto.NotifiedActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:4:void <init>():92:92 -> <init>
@@ -216,6 +226,8 @@ navapp.auto.PolledActivity -> navapp.auto.PolledActivity:
 navapp.auto.PreparedActivity -> navapp.auto.PreparedActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:4:void <init>():110:110 -> <init>
+navapp.auto.PushRouter -> R8$$REMOVED$$CLASS$$551:
+# {"id":"sourceFile","fileName":"Auto.kt"}
 navapp.auto.ReadyActivity -> navapp.auto.ReadyActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:4:void <init>():53:53 -> <init>
@@ -274,7 +286,7 @@ navapp.auto.WaitViewModel -> ej1:
 navapp.components.AlertActivity -> navapp.components.AlertActivity:
 # {"id":"sourceFile","fileName":"Components.kt"}
     1:4:void <init>():84:84 -> <init>
-navapp.components.Alerts -> R8$$REMOVED$$CLASS$$551:
+navapp.components.Alerts -> R8$$REMOVED$$CLASS$$552:
 # {"id":"sourceFile","fileName":"Components.kt"}
 navapp.components.BootReceiver -> navapp.components.BootReceiver:
 # {"id":"sourceFile","fileName":"Components.kt"}
@@ -313,7 +325,7 @@ navapp.components.SyncService -> navapp.components.SyncService:
     1:2:int onStartCommand(android.content.Intent,int,int):37:37 -> onStartCommand
     3:9:void navapp.components.Tracker.track(java.lang.String):23:23 -> onStartCommand
     3:9:int onStartCommand(android.content.Intent,int,int):37 -> onStartCommand
-navapp.components.Tracker -> R8$$REMOVED$$CLASS$$552:
+navapp.components.Tracker -> R8$$REMOVED$$CLASS$$553:
 # {"id":"sourceFile","fileName":"Components.kt"}
 navapp.crash.InvoiceFragment -> m80:
 # {"id":"sourceFile","fileName":"Crash.kt"}
@@ -521,7 +533,7 @@ navapp.nav3dsl.Nav3DslAppKt$$ExternalSyntheticLambda1 -> cj0:
     170:186:java.lang.Object Nav3DslAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
     187:190:kotlin.Unit navapp.nav3dsl.Nav3DslAppKt.Nav3DslApp$lambda$1$0(androidx.navigation3.runtime.NavBackStack,navapp.nav3dsl.Inbox,androidx.compose.runtime.Composer,int):28:28 -> f
     187:190:java.lang.Object Nav3DslAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-navapp.nav3dsl.Nav3DslAppKt$Nav3DslApp$$inlined$entryProvider$default$1 -> R8$$REMOVED$$CLASS$$553:
+navapp.nav3dsl.Nav3DslAppKt$Nav3DslApp$$inlined$entryProvider$default$1 -> R8$$REMOVED$$CLASS$$554:
 # {"id":"sourceFile","fileName":"EntryProvider.kt"}
 navapp.nav3when.Catalog -> gd:
 # {"id":"sourceFile","fileName":"Nav3WhenApp.kt"}

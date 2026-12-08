@@ -72,6 +72,7 @@ var goldenCalls = [][]string{
 	{"nav-path", "PolledActivity"},   // by itself, from a nested ViewModel
 	{"nav-path", "NotifiedActivity"}, // by itself, from a lambda Kotlin 2 makes a method
 	{"nav-path", "PreparedActivity"}, // a tap: the ViewModel's constructor only makes the intent
+	{"nav-path", "NoticeActivity"},   // through push handling, the push marker named
 	{"nav-path", "Settings", "--via", "Profile"},
 	{"nav-path", "Settings", "--via", "Login"},
 	{"nav-path", "InfoDialog", "--ways"},
@@ -116,6 +117,7 @@ var goldenText = [][]string{
 	{"nav-path", "InfoDialog", "--verbose"},
 	{"nav-path", "Settings", "--via", "Profile"},
 	{"nav-path", "NotifiedActivity"}, // a step the screen takes by itself
+	{"nav-path", "NoticeActivity"},   // a push marker
 	{"graph", "MainActivity", "--to", "InfoDialog"},
 	{"graph"},
 	{"changes", "--files", "changed.txt"},

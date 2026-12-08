@@ -28,6 +28,7 @@
       "hosted_in": null,
       "opens": "Message",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "Nav3DslAppKt.Nav3DslApp",
       "via": [
@@ -47,6 +48,7 @@
       "hosted_in": null,
       "opens": "Inbox",
       "way": "own",
+      "marker": null,
       "shared": null,
       "hint": "Nav3DslAppKt.Nav3DslApp",
       "via": [

@@ -257,7 +257,9 @@ codemap impact SYMBOL... [--depth N] [--kind KIND] [--no-preview] [--direct] [--
 - `--no-paths` — omit the dependency path in the text output (ignored for `--json`, which always
   includes `path`).
 - `--to TARGET` — instead of the full affected set, report only the shortest path from the changed
-  symbol(s) to a named screen or symbol (see "impact --to" below).
+  symbol(s) to a named screen or symbol (see "impact --to" below). Two screens of that name are
+  an `ambiguous` error, unless `--all` (the nearest of them). Not with `--module`, `--kind`,
+  `--nav`, `--direct`, `--no-paths` or `--no-preview`, which shape the full report only.
 - `--nav` — for each affected screen, also add how the user reaches it (same computation as
   `nav-path`'s cheapest way), as a `nav` sub-object.
 - `--module GLOB` — only screens and affected symbols in a matching module (see Module globs); the
@@ -357,8 +359,8 @@ codemap changes [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--to
 - `--files -|FILE` — read a list of `path`, `path:N` or `path:N-M` lines instead of a diff.
 - `--depth`, `--kind`, `--direct`, `--nav`, `--no-paths`, `--module`, `--json` — as in `impact`.
 - `--to TARGET` — as in `impact`: only the shortest way from the change to a named screen or symbol
-  (see "changes --to" below); `--all` takes every match of an ambiguous TARGET. Not with `--module`
-  or `--base-db`.
+  (see "changes --to" below); `--all` takes every match of an ambiguous TARGET. Not with the
+  options `impact --to` refuses, nor `--base-db`.
 - `--base-db FILE` — the code map of the base (`codemap build --out FILE` on a checkout of it):
   what the change adds and removes, by the two maps (docs/decisions/0022). Without it
   `changed[].status`, `screens[].added` and `removed` are `null`.
@@ -593,9 +595,10 @@ Result fields:
 - `targets` — the resolved target screen(s), `{name, kind, module, location, host, hosts}`.
 - `screens` — every screen on a reported way (the cheapest paths, plus the kept branch ways; all of
   them with `--verbose`), each `{name, kind, module, location, host, hosts, depth, cost, hosted_in,
-  opens, way, shared, hint, via}`. `cost` is the walk cost in `nav_path.costs` units; `way` is
+  opens, way, marker, shared, hint, via}`. `cost` is the walk cost in `nav_path.costs` units; `way` is
   `"own"`/`"shared"`, prefixed `"push "` when the step goes through push/deep-link handling, else
   `"auto "` when the screen takes it by itself (`nav_path.costs.auto`, docs/decisions/0038; 5.1.0);
+  `marker` is the entry of `nav_path.push_markers` a `push` step goes through, else `null` (5.1.0);
   `shared` is the qualified name of the shared "hub" code when `way` is shared, else `null`;
   `hint` is the step's human label (`stepHint`); `via` is the qualified code path of the step.
 - `entries` — how the target is first reached: screen object plus `entry`, an array of
@@ -619,7 +622,7 @@ Result fields:
     { "name": "Home", "kind": "route", "module": "app",
       "location": "app/src/main/java/navapp/typed/TypedApp.kt",
       "host": null, "hosts": [], "depth": 1, "cost": 1, "hosted_in": null,
-      "opens": "Login", "way": "own", "shared": null,
+      "opens": "Login", "way": "own", "marker": null, "shared": null,
       "hint": "TypedAppKt.TypedApp",
       "via": ["navapp.typed.TypedAppKt.TypedApp$lambda$0$0$0$1$0", "route Home"] }
   ],
