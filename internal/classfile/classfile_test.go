@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"io"
 	"path/filepath"
+	"reflect"
 	"runtime"
 	"strings"
 	"testing"
@@ -140,14 +141,20 @@ func TestParamDescsMalformed(t *testing.T) {
 // memory limit: `(ulimit -v 4000000; go test ./internal/classfile -fuzz FuzzParse -fuzztime 60s
 // -fuzzminimizetime 1x)`; without the last flag each new input is minimized for up to a minute,
 // shown as 0 execs/sec.
+// A class parsed with names shared (as build parses) is the class parsed on its own.
 func FuzzParse(f *testing.F) {
 	for i, data := range fixtureClasses(f) {
 		if i%10 == 0 {
 			f.Add(data)
 		}
 	}
+	strs := NewStrings()
 	f.Fuzz(func(t *testing.T, data []byte) {
 		c, err := Parse(data)
+		shared, serr := strs.Parse(data)
+		if (err == nil) != (serr == nil) || !reflect.DeepEqual(c, shared) {
+			t.Fatalf("shared names give another class: %v, %v", err, serr)
+		}
 		if err != nil {
 			return
 		}
