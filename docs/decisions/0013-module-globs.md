@@ -10,8 +10,7 @@ screens, `find` without other features' noise, a feature's map in `graph`. Modul
 (`feature/userdoc`, `feature/userdoc/financial`, `feature/cards/api`, `feature/cards/impl`), and the
 most common ask is a feature with its `api`/`impl` modules. A plain glob over the whole path
 (`*`: any run of characters) needs two globs for that (`feature/cards`, `feature/cards/*`), and
-`feature/cards*` takes `feature/cardsx` too. Zones with owners, planned next, will name modules by
-globs in `codemap.yml` the way CODEOWNERS names directories, so the rule should serve both.
+`feature/cards*` takes `feature/cardsx` too.
 
 ## Decision
 
@@ -28,7 +27,7 @@ globs in `codemap.yml` the way CODEOWNERS names directories, so the rule should 
 
 ## Consequences
 
-- One matcher (`internal/query/modules.go`) for every `--module`, ready for zones.
+- One matcher (`internal/query/modules.go`) for every `--module`.
 - `graph --module` changed meaning for `*` (it crossed `/`) and for a glob without `*` (now also the
   modules under it); the fixture has one module, so its golden call became `--module !app`.
 - The parent module without its children takes two globs (`feature/userdoc`,
