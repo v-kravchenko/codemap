@@ -71,4 +71,5 @@ a stale file path) may be fixed directly in place; a changed decision gets a new
 | [0037](0037-navigators-by-dominators.md) | Navigators by dominators for graph and impact; nav-path keeps its hubs | accepted |
 | [0038](0038-a-step-a-screen-takes-by-itself.md) | A step a screen takes by itself costs more in nav-path | accepted |
 | [0039](0039-modules-by-the-gradle-model.md) | The modules a change reaches: by the Gradle model, not the code map | accepted |
-| [0040](0040-module-graph-declared-edges.md) | The module graph draws every declared dependency; the reduction is asked for | accepted |
+| [0040](0040-module-graph-declared-edges.md) | The module graph draws every declared dependency; the reduction is asked for | superseded by 0041 |
+| [0041](0041-module-graph-reduced-by-default.md) | The module graph is drawn reduced; every declared dependency is asked for | accepted |

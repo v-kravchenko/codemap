@@ -1,6 +1,6 @@
 # 0040. The module graph draws every declared dependency; the reduction is asked for
 
-- Status: accepted
+- Status: superseded by 0041
 - Date: 2026-12-08
 
 ## Context

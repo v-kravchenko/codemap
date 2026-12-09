@@ -879,7 +879,7 @@ separate symbols; `hidden_by_module` — with `--module` only:
 
 ```
 codemap modules [MODULE...] [--base REF] [--head REF] [--diff -|FILE] [--files -|FILE] [--variant VARIANT] [--strict] [--json]
-codemap modules --graph [MODULE...] [--in] [--depth N] [--tests] [--reduce] [--direction LR|RL|TB|TD|BT] [--variant VARIANT] [--strict] [--json]
+codemap modules --graph [MODULE...] [--in] [--depth N] [--tests] [--all-edges] [--direction LR|RL|TB|TD|BT] [--variant VARIANT] [--strict] [--json]
 ```
 
 The modules a change reaches through the declared project dependencies of the variant in the Gradle
@@ -952,7 +952,7 @@ files the model was written from, and whether those changed since) in place of `
 ### modules --graph
 
 The declared dependencies between the modules instead of a change, as a Mermaid flowchart
-(docs/decisions/0040): without `MODULE` every module of the variant; with it the modules named and
+(docs/decisions/0041): without `MODULE` every module of the variant; with it the modules named and
 what they depend on, transitively, or with `--in` what depends on them, up to `--depth` steps
 (default: no limit). Every dependency declared between two modules shown is an edge, the build's
 own and none merged; `--tests` adds those of the modules' tests, which the walk takes only as the
@@ -960,9 +960,10 @@ first step out of a module named, or as the last step in (a module whose tests d
 depends on nothing further up through it). In the flowchart a compile
 dependency is `-->`, a runtime-only one `-.->`, a test one `-. test .->`; a module named is
 `(["..."])`, an application or dynamic feature `[["..."]]`; it runs top down (`--direction`). It
-draws up to `graph.max_edges` arrows, the first by `from`, `to`, and says how many it left out; `--reduce` leaves out the
-dependencies another way implies (the transitive reduction), what a large project's graph needs to
-be read. `--in`, `--depth`, `--tests`, `--reduce` and `--direction` need `--graph`, `--in` and
+leaves out the dependencies another way implies (the transitive reduction: `edges[].implied`), what
+a large project's graph needs to be read, and says how many in a `%%` line; `--all-edges` draws them.
+It draws up to `graph.max_edges` arrows, the first by `from`, `to`, and says how many it left out.
+`--in`, `--depth`, `--tests`, `--all-edges` and `--direction` need `--graph`, `--in` and
 `--depth` a `MODULE` too; `--graph` takes no change (`--base`, `--head`, `--diff`, `--files`). The
 root project's module shows as `:` in the text.
 
@@ -976,7 +977,7 @@ Result fields, with `meta` as above and `refs` `null`:
   classpath only) or `test` (of its tests only, with `--tests`); `implied` whether another way of
   two or more of these edges leads from `from` to `to` of the same reach: of compile edges alone for
   a compile one, of compile and runtime ones for a runtime one, and for a test one any of those
-  after a first test or code edge. Those are the edges `--reduce` leaves out of the flowchart.
+  after a first test or code edge. Those are the edges the flowchart leaves out without `--all-edges`.
 
 ```json
 {

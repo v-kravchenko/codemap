@@ -82,7 +82,7 @@ var commands = []command{
 			{name: "in", help: "with --graph: what depends on the MODULEs instead"},
 			{name: "depth", arg: "N", help: "with --graph: how many dependencies from the MODULEs (default: no limit)"},
 			{name: "tests", help: "with --graph: the dependencies of the tests too"},
-			{name: "reduce", help: "with --graph: leave out a dependency another way through the graph implies (the flowchart only; --json marks it)"},
+			{name: "all-edges", help: "with --graph: draw also the dependencies another way through the graph implies (--json has them always)"},
 			{name: "direction", arg: "LR|RL|TB|TD|BT", help: "with --graph: the way the flowchart runs (default TB)"},
 			optJSON,
 			{name: "strict", help: "exit 3 when the build files changed since codemap.model.json was written"},

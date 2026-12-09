@@ -132,11 +132,15 @@ func TestModules(t *testing.T) {
 			t.Errorf("--graph %s:\n got %s\nwant %s", c.args, got, c.want)
 		}
 	}
-	if out, _ := run("", "modules", "--graph", "--reduce"); out != "flowchart TB\n  n1[[\"app\"]]\n  n2[\"core\"]\n  n3[\"feature\"]\n  n4[\"testkit\"]\n"+
-		"  n1 --> n3\n  n3 --> n2\n  %% 1 dependency left out: another way implies it (--reduce)\n" {
-		t.Errorf("--graph --reduce:\n%s", out)
+	nodes := "flowchart TB\n  n1[[\"app\"]]\n  n2[\"core\"]\n  n3[\"feature\"]\n  n4[\"testkit\"]\n"
+	if out, _ := run("", "modules", "--graph"); out != nodes+
+		"  n1 --> n3\n  n3 --> n2\n  %% 1 dependency left out: another way leads there too (--all-edges draws it)\n" {
+		t.Errorf("--graph:\n%s", out)
 	}
-	for _, args := range []string{"modules --in", "modules --graph --in", "modules --graph --depth 1", "modules --graph --files -", "modules --graph nope"} {
+	if out, _ := run("", "modules", "--graph", "--all-edges"); out != nodes+"  n1 -.-> n2\n  n1 --> n3\n  n3 --> n2\n" {
+		t.Errorf("--graph --all-edges:\n%s", out)
+	}
+	for _, args := range []string{"modules --in", "modules --all-edges", "modules --graph --in", "modules --graph --depth 1", "modules --graph --files -", "modules --graph nope"} {
 		if _, code := run("", strings.Fields(args)...); code != 2 {
 			t.Errorf("%s: exit %d, want 2", args, code)
 		}

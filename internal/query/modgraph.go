@@ -61,7 +61,7 @@ func Modules(args []string) (code int) {
 		for _, f := range []struct {
 			flag string
 			set  bool
-		}{{"in", o.in}, {"depth", o.depth >= 0}, {"tests", o.tests}, {"reduce", o.reduce}, {"direction", o.direction != ""}} {
+		}{{"in", o.in}, {"depth", o.depth >= 0}, {"tests", o.tests}, {"all-edges", o.allEdges}, {"direction", o.direction != ""}} {
 			if f.set {
 				panic(util.UserError("argument --" + f.flag + ": only with --graph"))
 			}
@@ -480,9 +480,9 @@ type modEdge struct {
 }
 
 // modulesGraph: the declared dependencies between the modules as a flowchart: every module, or the
-// MODULEs and what they depend on (--in: what depends on them), up to --depth. Every declared edge is
-// drawn, as Gradle has it; --reduce leaves out those another way implies, the transitive reduction
-// a graph of a large project needs to be read at all.
+// MODULEs and what they depend on (--in: what depends on them), up to --depth. The flowchart leaves out
+// the edges another way implies, the transitive reduction a large project's graph needs to be read at
+// all, and says how many (--all-edges draws them); the JSON has every declared edge (docs/decisions/0041).
 func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, nodes []*modNode, warnings []string) int {
 	byPath := map[string]*modNode{}
 	for _, n := range nodes {
@@ -661,7 +661,7 @@ func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, n
 	implied, cut := 0, 0
 	lines := []string{}
 	for _, e := range drawn {
-		if o.reduce && e.implied {
+		if !o.allEdges && e.implied {
 			implied++
 			continue
 		}
@@ -676,18 +676,14 @@ func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, n
 		fmt.Fprintln(b, l)
 	}
 	if implied > 0 {
-		what := "dependencies"
+		what, them := "dependencies", "them"
 		if implied == 1 {
-			what = "dependency"
+			what, them = "dependency", "it"
 		}
-		fmt.Fprintf(b, "  %%%% %d %s left out: another way implies it (--reduce)\n", implied, what)
+		fmt.Fprintf(b, "  %%%% %d %s left out: another way leads there too (--all-edges draws %s)\n", implied, what, them)
 	}
 	if cut > 0 {
-		hint := ""
-		if !o.reduce {
-			hint = "; --reduce leaves out those another way implies"
-		}
-		fmt.Fprintf(b, "  %%%% %d more edges left out (Mermaid draws up to %d)%s\n", cut, config.GraphEdges, hint)
+		fmt.Fprintf(b, "  %%%% %d more edges left out (Mermaid draws up to %d)\n", cut, config.GraphEdges)
 	}
 	return exitOK
 }
