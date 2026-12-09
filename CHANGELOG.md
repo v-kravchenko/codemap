@@ -30,6 +30,9 @@ notes from its section here (`tools/release-notes.sh`).
 - `nav-path`, `graph` and `screens --unreachable`: a project's own function in `navigation.graph`
   (`section(Cards) { ... }`) no longer opens the graph it registers, which made the graph's first
   screen look reachable from the host itself.
+- `build --variant` of a flavored or extra build type (`freeDebug`, `benchmarkRelease`) no longer
+  leaves out the libraries without it: each module's classes are those of the variant the Android
+  Gradle plugin matches, its build type or a JVM module's main, as `modules` takes them.
 
 ## [0.16.0] - 2026-12-08
 

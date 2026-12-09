@@ -189,3 +189,37 @@ func TestBuildWide(t *testing.T) {
 		}
 	}
 }
+
+// TestModelModulesFlavored: an app's flavored variant takes a library's build type and a JVM module's
+// main, as the Android Gradle plugin matches them, so build leaves out no library without flavors.
+func TestModelModulesFlavored(t *testing.T) {
+	root := t.TempDir()
+	files := map[string]string{"settings.gradle": ""}
+	for _, d := range []string{"app", "lib", "kt"} {
+		files[d+"/build.gradle"], files[d+"/build/classes/C.class"] = "", ""
+	}
+	writeFiles(t, root, files)
+	v := func(dir string, deps []string) ModelVariant {
+		return ModelVariant{Classes: []string{dir + "/build/classes"}, CompileDeps: deps, RuntimeDeps: deps}
+	}
+	m := &ProjectModel{Version: 1, Variants: []string{"freeDebug", "paidDebug"}, Modules: []ModelModule{
+		{Path: ":app", Dir: "app", Type: "application", Variants: map[string]ModelVariant{
+			"freeDebug": v("app", []string{":lib", ":kt"}), "paidDebug": v("app", []string{":lib", ":kt"})}},
+		{Path: ":lib", Dir: "lib", Type: "library", Variants: map[string]ModelVariant{
+			"debug": v("lib", []string{}), "release": v("lib/release", []string{})}},
+		{Path: ":kt", Dir: "kt", Type: "jvm", Variants: map[string]ModelVariant{"main": v("kt", []string{})}}}}
+	m.Generated.InputsSha1 = buildFilesSha1(root)
+	mods, missing, err := ModelModules(root, m, "freeDebug")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, x := range mods {
+		got = append(got, x.Dir+"="+strings.Join(x.ClassDirs, ","))
+	}
+	want := []string{"app=" + filepath.Join(root, "app/build/classes"), "kt=" + filepath.Join(root, "kt/build/classes"),
+		"lib=" + filepath.Join(root, "lib/build/classes")}
+	if !slices.Equal(got, want) || len(missing) != 0 {
+		t.Errorf("modules %v, missing %d", got, len(missing))
+	}
+}

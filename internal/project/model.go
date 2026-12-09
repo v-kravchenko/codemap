@@ -213,7 +213,7 @@ func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Mod
 	var out, missing []Module
 	var tasks, left []string
 	for _, mm := range mods {
-		v, ok := mm.Variants[variant]
+		v, ok := mm.VariantFor(variant)
 		if !ok {
 			continue
 		}
@@ -268,7 +268,7 @@ func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][
 	byPath := map[string]ModelVariant{}
 	var apps []ModelModule
 	for _, mm := range mods {
-		v, ok := mm.Variants[variant]
+		v, ok := mm.VariantFor(variant)
 		if !ok {
 			continue
 		}
@@ -309,6 +309,26 @@ func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][
 		}
 	}
 	return inApp, compiledBy
+}
+
+// VariantFor: the variant of the module an app's variant uses, as Android Gradle plugin matches them:
+// the same name, else the longest of its own the name ends with (a library with no flavors gives its
+// debug to freeDebug), else for a JVM module its one, main.
+func (mm ModelModule) VariantFor(variant string) (ModelVariant, bool) {
+	if v, ok := mm.Variants[variant]; ok {
+		return v, true
+	}
+	best := ""
+	for name := range mm.Variants {
+		if len(name) > len(best) && strings.HasSuffix(strings.ToLower(variant), strings.ToLower(name)) {
+			best = name
+		}
+	}
+	if best == "" && mm.Type == "jvm" {
+		best = "main"
+	}
+	v, ok := mm.Variants[best]
+	return v, ok
 }
 
 // hasFile: whether the tree under dir has a file with one of the suffixes; stops at the first.

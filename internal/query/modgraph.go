@@ -231,7 +231,7 @@ func Modules(args []string) (code int) {
 	return exitOK
 }
 
-// modNodes: the modules of the variant, each by the variant of its own the app's variant takes (modVariant);
+// modNodes: the modules of the variant, each by the variant of its own the app's variant takes (VariantFor);
 // noTests when the model was written by a script before the tests' dependencies; without: the
 // modules a module of the variant depends on that have none of it, by Gradle path.
 func modNodes(m *project.ProjectModel, variant string) ([]*modNode, bool, []string) {
@@ -239,7 +239,7 @@ func modNodes(m *project.ProjectModel, variant string) ([]*modNode, bool, []stri
 	noTests := false
 	in, wanted := map[string]bool{}, map[string]bool{}
 	for _, mm := range m.Modules {
-		v, ok := modVariant(mm, variant)
+		v, ok := mm.VariantFor(variant)
 		if !ok {
 			continue
 		}
@@ -262,26 +262,6 @@ func modNodes(m *project.ProjectModel, variant string) ([]*modNode, bool, []stri
 	}
 	slices.Sort(without)
 	return out, noTests, without
-}
-
-// modVariant: the variant of a module an app's variant uses, as Android Gradle plugin matches them:
-// the same name, else the longest of its own the name ends with (a library with no flavors gives its
-// debug to freeDebug), else for a JVM module its one, main.
-func modVariant(mm project.ModelModule, variant string) (project.ModelVariant, bool) {
-	if v, ok := mm.Variants[variant]; ok {
-		return v, true
-	}
-	best := ""
-	for name := range mm.Variants {
-		if len(name) > len(best) && strings.HasSuffix(strings.ToLower(variant), strings.ToLower(name)) {
-			best = name
-		}
-	}
-	if best == "" && mm.Type == "jvm" {
-		best = "main"
-	}
-	v, ok := mm.Variants[best]
-	return v, ok
 }
 
 // modLabel: a module as text shows it, by its directory; the root project's by its path, ":".
