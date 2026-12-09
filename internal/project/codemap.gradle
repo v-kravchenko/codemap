@@ -161,11 +161,18 @@ gradle.allprojects { Project p ->
 
 gradle.projectsEvaluated {
     def root = gradle.rootProject
+    // the variants a map can be of, the apps' (with no app the Android modules'): a JVM module's main
+    // or a variant only a library has names no app's classes (appVariants in model.go)
     def variants = new TreeSet<String>()
+    for (types in [['application', 'dynamic-feature'], ['library', 'test'], ['jvm']]) {
+        modules.values().findAll { it.type in types }.each { variants.addAll(it.variants.keySet()) }
+        if (!variants.isEmpty()) {
+            break
+        }
+    }
     modules.values().each { module ->
         def p = root.project(module.path)
         module.variants.each { name, v ->
-            variants << name
             def V = capital(name)
             def classes = []
             def tasks = module.type == 'jvm' ? ['compileKotlin', 'compileJava'] :
@@ -222,7 +229,9 @@ gradle.projectsEvaluated {
     if (hook != null) {
         def tasks = [:]
         modules.values().each { module ->
-            module.variants.each { name, v -> v.compile_tasks.each { tasks[it] = name } }
+            // a library's or JVM module's compilation rebuilds the map of the variant of its name only
+            // when an app has one; an app's own compilation, which compiles them too, rebuilds it
+            module.variants.each { name, v -> if (name in variants) v.compile_tasks.each { tasks[it] = name } }
         }
         hook.listen(gradle, root.rootDir, tasks, text)
     }

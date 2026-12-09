@@ -14,6 +14,11 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   fields the variant does not take is invisible in its map. `codemap build --variant
   release` next to the debug map and `codemap diff --base build/codemap/release.snap` shows what
   only one of them has.
+- A module without the app's variant gives the one the Android Gradle plugin would match only by name:
+  its build type (`freeDebug` takes `debug`), a JVM module's `main`. A build type matched through
+  `matchingFallbacks` under another name (`qa` falling back to `debug`) or a library with a flavor
+  dimension the app lacks (`missingDimensionStrategy`) is not matched: `build` names those modules on
+  stderr and leaves them out of the map.
 - A release map is built from the classes before R8: code R8 strips as unused is still in it; an
   obfuscated stack trace is read against it through the build's `mapping.txt` (`crash --mapping`).
 - Reflection (`Class.forName`, method handles) and deep links resolved from a URI at run time

@@ -79,7 +79,7 @@ Type: string. Default: `debug` (set by the `android` preset; if truly unset anyw
 `ApplyConfig` falls back to `debug`). The Gradle build variant whose classes are read, e.g.
 `debug`, `googleDebug`. Substituted into `build.class_dirs`/`build.source_sets` (`{variant}`),
 names the map (`<variant>.snap` in `snapshot_dir`) and is read from `codemap.model.json`'s per-variant data (`codemap init` /
-`project.ModelModules`): a library without the app's flavor or build type gives the variant the Android
+`project.ModelModules`), one of the apps' variants: a library without the app's flavor or build type gives the variant the Android
 Gradle plugin matches (`freeDebug` takes its `debug`, a JVM module its `main`). `codemap build --variant X` and a query's `--variant X` override it for one
 run: the map of `release` sits next to the map of `debug`, and `meta.index.variant` says which one
 answered.

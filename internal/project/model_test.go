@@ -195,23 +195,34 @@ func TestBuildWide(t *testing.T) {
 func TestModelModulesFlavored(t *testing.T) {
 	root := t.TempDir()
 	files := map[string]string{"settings.gradle": ""}
-	for _, d := range []string{"app", "lib", "kt"} {
+	for _, d := range []string{"app", "lib", "kt", "dim"} {
 		files[d+"/build.gradle"], files[d+"/build/classes/C.class"] = "", ""
 	}
 	writeFiles(t, root, files)
 	v := func(dir string, deps []string) ModelVariant {
 		return ModelVariant{Classes: []string{dir + "/build/classes"}, CompileDeps: deps, RuntimeDeps: deps}
 	}
+	// :dim has a flavor dimension the app lacks (missingDimensionStrategy): no variant matches
 	m := &ProjectModel{Version: 1, Variants: []string{"freeDebug", "paidDebug"}, Modules: []ModelModule{
 		{Path: ":app", Dir: "app", Type: "application", Variants: map[string]ModelVariant{
-			"freeDebug": v("app", []string{":lib", ":kt"}), "paidDebug": v("app", []string{":lib", ":kt"})}},
+			"freeDebug": v("app", []string{":lib", ":kt", ":dim"}), "paidDebug": v("app", []string{":lib", ":kt"})}},
 		{Path: ":lib", Dir: "lib", Type: "library", Variants: map[string]ModelVariant{
 			"debug": v("lib", []string{}), "release": v("lib/release", []string{})}},
+		{Path: ":dim", Dir: "dim", Type: "library", Variants: map[string]ModelVariant{"fullDebug": v("dim", []string{})}},
 		{Path: ":kt", Dir: "kt", Type: "jvm", Variants: map[string]ModelVariant{"main": v("kt", []string{})}}}}
 	m.Generated.InputsSha1 = buildFilesSha1(root)
+	r, w, _ := os.Pipe()
+	stderr := os.Stderr
+	os.Stderr = w
 	mods, missing, err := ModelModules(root, m, "freeDebug")
+	os.Stderr = stderr
+	w.Close()
+	log, _ := io.ReadAll(r)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if want := "warning: 1 modules the app depends on have no variant matching freeDebug, left out of the map: :dim\n"; string(log) != want {
+		t.Errorf("warning %q", log)
 	}
 	var got []string
 	for _, x := range mods {
@@ -221,5 +232,30 @@ func TestModelModulesFlavored(t *testing.T) {
 		"lib=" + filepath.Join(root, "lib/build/classes")}
 	if !slices.Equal(got, want) || len(missing) != 0 {
 		t.Errorf("modules %v, missing %d", got, len(missing))
+	}
+}
+
+// TestAppVariants: the variants a map can be of are the apps', not a JVM module's main or a library's
+// own; with no app, the libraries'.
+func TestAppVariants(t *testing.T) {
+	mod := func(typ string, names ...string) ModelModule {
+		vs := map[string]ModelVariant{}
+		for _, n := range names {
+			vs[n] = ModelVariant{}
+		}
+		return ModelModule{Type: typ, Variants: vs}
+	}
+	all := []string{"benchmarkRelease", "debug", "main", "release"}
+	for _, c := range []struct {
+		mods []ModelModule
+		want string
+	}{
+		{[]ModelModule{mod("application", "debug", "release"), mod("library", "debug", "benchmarkRelease"), mod("jvm", "main")}, "debug release"},
+		{[]ModelModule{mod("library", "debug", "release"), mod("jvm", "main")}, "debug release"},
+		{[]ModelModule{mod("jvm", "main")}, strings.Join(all, " ")},
+	} {
+		if got := strings.Join(appVariants(ProjectModel{Variants: all, Modules: c.mods}), " "); got != c.want {
+			t.Errorf("%v: %s, want %s", c.mods, got, c.want)
+		}
 	}
 }

@@ -80,7 +80,28 @@ func LoadModel(root string) (*ProjectModel, error) {
 	if m.Version != 1 {
 		return nil, fmt.Errorf("%s: version %d, this tool reads 1: run `codemap init`", modelFile, m.Version)
 	}
+	m.Variants = appVariants(m) // a model of an older script lists a JVM module's main, a library's own
 	return &m, nil
+}
+
+// appVariants: the variants a map can be of, the apps'; with no app (a repository of libraries) the
+// Android modules', with none of those the model's. A JVM module's main or a variant only a library or
+// a test module has names no app's classes.
+func appVariants(m ProjectModel) []string {
+	for _, types := range [][]string{{"application", "dynamic-feature"}, {"library", "test"}} {
+		seen := map[string]bool{}
+		for _, mm := range m.Modules {
+			if slices.Contains(types, mm.Type) {
+				for name := range mm.Variants {
+					seen[name] = true
+				}
+			}
+		}
+		if len(seen) > 0 {
+			return util.SortedKeys(seen)
+		}
+	}
+	return m.Variants
 }
 
 // importGradleModel: the model the build's hook wrote becomes codemap.model.json when it is newer
@@ -113,6 +134,7 @@ func writeModel(root string, data []byte) (*ProjectModel, error) {
 	if err := json.Unmarshal(data, &m); err != nil {
 		return nil, fmt.Errorf("a bad model from Gradle: %v", err)
 	}
+	m.Variants = appVariants(m)
 	m.Generated.InputsSha1 = buildFilesSha1(root)
 	data, _ = json.MarshalIndent(m, "", "  ")
 	// a temp file renamed over the model: two builds of the project may import it at once
@@ -193,8 +215,6 @@ func buildFile(name string) bool {
 		strings.HasSuffix(name, ".versions.toml") || name == "gradle.properties"
 }
 
-// modelModules: the modules of the model with classes of the variant; the ones not compiled are
-// named on stderr with the tasks that compile them.
 // ModelModules: the modules of the variant with class directories, and the missing ones: with sources
 // and no class file, not compiled (in the map, with an empty class directory, or left out).
 func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Module, error) {
@@ -209,7 +229,11 @@ func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Mod
 	slices.SortFunc(mods, func(a, b ModelModule) int { // the order of the tree walk
 		return slices.Compare(strings.Split(a.Dir, "/"), strings.Split(b.Dir, "/"))
 	})
-	inApp, compiledBy := appGraph(mods, variant)
+	inApp, compiledBy, unmatched := appGraph(mods, variant)
+	if len(unmatched) > 0 { // a build type matched through matchingFallbacks, a flavor dimension the app lacks
+		fmt.Fprintf(os.Stderr, "warning: %d modules the app depends on have no variant matching %s, left out of the map: %s\n",
+			len(unmatched), variant, strings.Join(unmatched, " "))
+	}
 	var out, missing []Module
 	var tasks, left []string
 	for _, mm := range mods {
@@ -262,18 +286,20 @@ func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Mod
 
 // appGraph: the modules of the apps (application and dynamic-feature modules and what they depend
 // on), and for each the compile tasks of the first app whose compilation compiles it too (reached by
-// compile dependencies alone). nil, nil when the model has no app or no dependencies (an older
-// script): every module counts and compiles by its own tasks.
-func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][]string) {
-	byPath := map[string]ModelVariant{}
+// compile dependencies alone), and the modules they depend on with no variant matching (VariantFor).
+// Nothing when the model has no app or no dependencies (an older script): every module counts and
+// compiles by its own tasks.
+func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][]string, []string) {
+	byPath, unmatched, known := map[string]ModelVariant{}, map[string]bool{}, map[string]bool{}
 	var apps []ModelModule
 	for _, mm := range mods {
+		known[mm.Path] = true
 		v, ok := mm.VariantFor(variant)
 		if !ok {
 			continue
 		}
 		if v.CompileDeps == nil || v.RuntimeDeps == nil {
-			return nil, nil
+			return nil, nil, nil
 		}
 		byPath[mm.Path] = v
 		if mm.Type == "application" || mm.Type == "dynamic-feature" {
@@ -281,7 +307,7 @@ func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][
 		}
 	}
 	if len(apps) == 0 {
-		return nil, nil
+		return nil, nil, nil
 	}
 	walk := func(from string, deps func(ModelVariant) []string) []string {
 		seen, queue := map[string]bool{from: true}, []string{from}
@@ -289,7 +315,9 @@ func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][
 			x := queue[0]
 			queue = queue[1:]
 			for _, d := range deps(byPath[x]) {
-				if _, ok := byPath[d]; ok && !seen[d] {
+				if _, ok := byPath[d]; !ok && known[d] {
+					unmatched[d] = true
+				} else if ok && !seen[d] {
 					seen[d] = true
 					queue = append(queue, d)
 				}
@@ -308,7 +336,7 @@ func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][
 			}
 		}
 	}
-	return inApp, compiledBy
+	return inApp, compiledBy, util.SortedKeys(unmatched)
 }
 
 // VariantFor: the variant of the module an app's variant uses, as Android Gradle plugin matches them:
