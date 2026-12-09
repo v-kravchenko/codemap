@@ -57,7 +57,7 @@ func TestModelModules(t *testing.T) {
 		{Path: ":a:x", Dir: "a/x", Variants: v("a/x")}, {Path: ":c", Dir: "c", Variants: v("c")},
 		{Path: ":d", Dir: "d", Variants: v("d")}}}
 	m.Generated.InputsSha1 = buildFilesSha1(root)
-	mods, missing, err := ModelModules(root, m, "debug")
+	mods, missing, _, err := ModelModules(root, m, "debug")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -78,11 +78,11 @@ func TestModelModules(t *testing.T) {
 	if got := MissingJSON(root, missing); got != `[{"module":"a-b","class_dirs":["a-b/build/classes"]},{"module":"c","class_dirs":["c/build/classes"]}]` {
 		t.Errorf("MissingJSON %s", got)
 	}
-	if _, _, err := ModelModules(root, m, "release"); err == nil || !strings.Contains(err.Error(), `no variant "release"`) {
+	if _, _, _, err := ModelModules(root, m, "release"); err == nil || !strings.Contains(err.Error(), `no variant "release"`) {
 		t.Errorf("unknown variant: %v", err)
 	}
 	writeFiles(t, root, map[string]string{"b/build.gradle": "changed"})
-	if _, _, err := ModelModules(root, m, "debug"); err == nil || !strings.Contains(err.Error(), "run `codemap init`") {
+	if _, _, _, err := ModelModules(root, m, "debug"); err == nil || !strings.Contains(err.Error(), "run `codemap init`") {
 		t.Errorf("changed build files: %v", err)
 	}
 }
@@ -109,7 +109,7 @@ func TestModelModulesAppGraph(t *testing.T) {
 	r, w, _ := os.Pipe()
 	stderr := os.Stderr
 	os.Stderr = w
-	_, missing, err := ModelModules(root, m, "debug")
+	_, missing, _, err := ModelModules(root, m, "debug")
 	os.Stderr = stderr
 	w.Close()
 	log, _ := io.ReadAll(r)
@@ -135,7 +135,7 @@ func TestModelModulesAppGraph(t *testing.T) {
 		v.CompileDeps, v.RuntimeDeps = nil, nil
 		m.Modules[i].Variants["debug"] = v
 	}
-	if _, missing, _ := ModelModules(root, m, "debug"); len(missing) != 3 {
+	if _, missing, _, _ := ModelModules(root, m, "debug"); len(missing) != 3 {
 		t.Errorf("without dependencies: %d missing, want 3", len(missing))
 	}
 }
@@ -191,11 +191,12 @@ func TestBuildWide(t *testing.T) {
 }
 
 // TestModelModulesFlavored: an app's flavored variant takes a library's build type and a JVM module's
-// main, as the Android Gradle plugin matches them, so build leaves out no library without flavors.
+// main, as the Android Gradle plugin matches them, so build leaves out no library without flavors;
+// another app's debug is no part of it.
 func TestModelModulesFlavored(t *testing.T) {
 	root := t.TempDir()
 	files := map[string]string{"settings.gradle": ""}
-	for _, d := range []string{"app", "lib", "kt", "dim"} {
+	for _, d := range []string{"app", "lib", "kt", "dim", "other"} {
 		files[d+"/build.gradle"], files[d+"/build/classes/C.class"] = "", ""
 	}
 	writeFiles(t, root, files)
@@ -209,20 +210,15 @@ func TestModelModulesFlavored(t *testing.T) {
 		{Path: ":lib", Dir: "lib", Type: "library", Variants: map[string]ModelVariant{
 			"debug": v("lib", []string{}), "release": v("lib/release", []string{})}},
 		{Path: ":dim", Dir: "dim", Type: "library", Variants: map[string]ModelVariant{"fullDebug": v("dim", []string{})}},
-		{Path: ":kt", Dir: "kt", Type: "jvm", Variants: map[string]ModelVariant{"main": v("kt", []string{})}}}}
+		{Path: ":kt", Dir: "kt", Type: "jvm", Variants: map[string]ModelVariant{"main": v("kt", []string{})}},
+		{Path: ":other", Dir: "other", Type: "application", Variants: map[string]ModelVariant{"debug": v("other", []string{":lib"})}}}}
 	m.Generated.InputsSha1 = buildFilesSha1(root)
-	r, w, _ := os.Pipe()
-	stderr := os.Stderr
-	os.Stderr = w
-	mods, missing, err := ModelModules(root, m, "freeDebug")
-	os.Stderr = stderr
-	w.Close()
-	log, _ := io.ReadAll(r)
+	mods, missing, unmatched, err := ModelModules(root, m, "freeDebug")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := "warning: 1 modules the app depends on have no variant matching freeDebug, left out of the map: :dim\n"; string(log) != want {
-		t.Errorf("warning %q", log)
+	if !slices.Equal(unmatched, []string{":dim"}) {
+		t.Errorf("unmatched %v", unmatched)
 	}
 	var got []string
 	for _, x := range mods {
@@ -257,5 +253,21 @@ func TestAppVariants(t *testing.T) {
 		if got := strings.Join(appVariants(ProjectModel{Variants: all, Modules: c.mods}), " "); got != c.want {
 			t.Errorf("%v: %s, want %s", c.mods, got, c.want)
 		}
+	}
+}
+
+// TestLoadModelVariants: a model an older script wrote lists a JVM module's main among its variants;
+// read, it has the apps' only, so `--variant main` is an error.
+func TestLoadModelVariants(t *testing.T) {
+	root := t.TempDir()
+	writeFiles(t, root, map[string]string{modelFile: `{"version": 1, "variants": ["debug", "main", "release"], "modules": [
+		{"path": ":app", "dir": "app", "type": "application", "variants": {"debug": {}, "release": {}}},
+		{"path": ":kt", "dir": "kt", "type": "jvm", "variants": {"main": {}}}]}`})
+	m, err := LoadModel(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(m.Variants, []string{"debug", "release"}) {
+		t.Errorf("variants %v", m.Variants)
 	}
 }

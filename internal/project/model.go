@@ -216,13 +216,15 @@ func buildFile(name string) bool {
 }
 
 // ModelModules: the modules of the variant with class directories, and the missing ones: with sources
-// and no class file, not compiled (in the map, with an empty class directory, or left out).
-func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Module, error) {
+// and no class file, not compiled (in the map, with an empty class directory, or left out); and the
+// modules the app depends on that no variant matches, for build to name when it builds the map, not on
+// each build of the hook that finds it up to date.
+func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Module, []string, error) {
 	if m.Generated.InputsSha1 != buildFilesSha1(root) {
-		return nil, nil, fmt.Errorf("the build files changed since `codemap init` wrote %s: run `codemap init`", modelFile)
+		return nil, nil, nil, fmt.Errorf("the build files changed since `codemap init` wrote %s: run `codemap init`", modelFile)
 	}
 	if !slices.Contains(m.Variants, variant) {
-		return nil, nil, fmt.Errorf("no variant %q in %s (variants: %s): set variant in %s", variant, modelFile,
+		return nil, nil, nil, fmt.Errorf("no variant %q in %s (variants: %s): set variant in %s", variant, modelFile,
 			strings.Join(m.Variants, ", "), config.ConfigFile)
 	}
 	mods := slices.Clone(m.Modules)
@@ -230,10 +232,6 @@ func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Mod
 		return slices.Compare(strings.Split(a.Dir, "/"), strings.Split(b.Dir, "/"))
 	})
 	inApp, compiledBy, unmatched := appGraph(mods, variant)
-	if len(unmatched) > 0 { // a build type matched through matchingFallbacks, a flavor dimension the app lacks
-		fmt.Fprintf(os.Stderr, "warning: %d modules the app depends on have no variant matching %s, left out of the map: %s\n",
-			len(unmatched), variant, strings.Join(unmatched, " "))
-	}
 	var out, missing []Module
 	var tasks, left []string
 	for _, mm := range mods {
@@ -277,11 +275,11 @@ func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Mod
 		}
 		run := "./gradlew " + strings.Join(once, " ")
 		if len(out) == 0 {
-			return nil, nil, fmt.Errorf("no compiled %s classes: run %s", variant, run)
+			return nil, nil, nil, fmt.Errorf("no compiled %s classes: run %s", variant, run)
 		}
 		fmt.Fprintf(os.Stderr, "warning: %d modules not compiled, left out of the map: run %s\n", len(left), run)
 	}
-	return out, missing, nil
+	return out, missing, unmatched, nil
 }
 
 // appGraph: the modules of the apps (application and dynamic-feature modules and what they depend
@@ -340,11 +338,11 @@ func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][
 }
 
 // VariantFor: the variant of the module an app's variant uses, as Android Gradle plugin matches them:
-// the same name, else the longest of its own the name ends with (a library with no flavors gives its
-// debug to freeDebug), else for a JVM module its one, main.
+// the same name, else, for a module no app is, the longest of its own the name ends with (a library
+// with no flavors gives its debug to freeDebug), else for a JVM module its one, main.
 func (mm ModelModule) VariantFor(variant string) (ModelVariant, bool) {
-	if v, ok := mm.Variants[variant]; ok {
-		return v, true
+	if v, ok := mm.Variants[variant]; ok || mm.Type == "application" || mm.Type == "dynamic-feature" {
+		return v, ok // another app's debug is not in freeDebug: no app depends on an app
 	}
 	best := ""
 	for name := range mm.Variants {

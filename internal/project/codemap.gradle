@@ -22,11 +22,14 @@ import java.util.concurrent.TimeUnit
 abstract class CodemapRebuild implements BuildService<Params>, OperationCompletionListener, AutoCloseable {
     interface Params extends BuildServiceParameters {
         Property<String> getRoot()
-        MapProperty<String, String> getVariants() // compile task -> variant
+        MapProperty<String, String> getVariants() // compile task of an app -> variant
+        MapProperty<String, String> getDependents() // of a library or JVM module -> the apps' variants, comma-joined
+        MapProperty<String, String> getAppClasses() // variant -> the class directories of its apps, path-separated
         Property<String> getModel() // the JSON the configuration wrote, kept in the configuration cache
     }
 
     private final Set<String> variants = new TreeSet<String>().asSynchronized()
+    private final Set<String> dependents = new TreeSet<String>().asSynchronized()
 
     void onFinish(FinishEvent e) {
         // up to date too: the map may be missing or older than the classes; `build` skips itself
@@ -36,11 +39,23 @@ abstract class CodemapRebuild implements BuildService<Params>, OperationCompleti
             if (v != null) {
                 variants << v
             }
+            def of = parameters.dependents.get()[e.descriptor.taskPath]
+            if (of != null) {
+                dependents.addAll(of.split(',')) // no closure: Gradle's subclass sees no private field from one
+            }
         }
     }
 
     void close() {
         def log = org.gradle.api.logging.Logging.getLogger('codemap')
+        // a library compiled alone: the maps of the apps' variants with its classes, of those the apps
+        // compiled once (a flavor never built has no map to keep fresh)
+        def classes = parameters.appClasses.get()
+        for (v in dependents) {
+            if (classes[v]?.split(File.pathSeparator)?.any { new File(it).isDirectory() }) {
+                variants.add(v)
+            }
+        }
         if (variants.isEmpty() || System.getenv('CODEMAP_SKIP') in ['1', 'true']) {
             return
         }
@@ -91,10 +106,13 @@ abstract class CodemapHook implements Plugin<Settings> {
 
     void apply(Settings settings) {}
 
-    void listen(Gradle gradle, File root, Map<String, String> variants, String model) {
+    void listen(Gradle gradle, File root, Map<String, String> variants, Map<String, String> dependents,
+                Map<String, String> appClasses, String model) {
         def service = gradle.sharedServices.registerIfAbsent('codemapRebuild', CodemapRebuild) {
             it.parameters.root.set(root.absolutePath)
             it.parameters.variants.set(variants)
+            it.parameters.dependents.set(dependents)
+            it.parameters.appClasses.set(appClasses)
             it.parameters.model.set(model)
         }
         registry.onTaskCompletion(service)
@@ -227,13 +245,36 @@ gradle.projectsEvaluated {
                  modules: modules.values().sort { it.dir }]
     def text = JsonOutput.prettyPrint(JsonOutput.toJson(model)) + '\n'
     if (hook != null) {
-        def tasks = [:]
-        modules.values().each { module ->
-            // a library's or JVM module's compilation rebuilds the map of the variant of its name only
-            // when an app has one; an app's own compilation, which compiles them too, rebuilds it
-            module.variants.each { name, v -> if (name in variants) v.compile_tasks.each { tasks[it] = name } }
+        // an app's compilation rebuilds the map of its variant; a library's or a JVM module's, the maps
+        // of the apps' variants that take its variant (VariantFor in model.go), not one of its own name
+        def apps = modules.values().findAll { it.type in ['application', 'dynamic-feature'] }
+        def tasks = [:], dependents = [:], appClasses = [:]
+        variants.each { av ->
+            def dirs = apps.collectMany { it.variants[av]?.classes ?: [] }.collect { new File(root.rootDir, it).path }
+            if (dirs) {
+                appClasses[av] = dirs.join(File.pathSeparator)
+            }
         }
-        hook.listen(gradle, root.rootDir, tasks, text)
+        modules.values().each { module ->
+            if (module.type in ['application', 'dynamic-feature'] || apps.isEmpty()) {
+                module.variants.each { name, v -> if (name in variants) v.compile_tasks.each { tasks[it] = name } }
+                return
+            }
+            if (module.type == 'test') {
+                return // a test module's classes are no app's
+            }
+            def takes = [:].withDefault { [] } // its variant -> the apps' variants that take it
+            variants.each { av ->
+                def name = module.variants.containsKey(av) ? av :
+                        (module.variants.keySet().findAll { av.toLowerCase().endsWith(it.toLowerCase()) }.max { it.length() } ?:
+                                (module.type == 'jvm' ? 'main' : null))
+                if (name != null && module.variants.containsKey(name)) {
+                    takes[name] << av
+                }
+            }
+            takes.each { name, avs -> module.variants[name].compile_tasks.each { dependents[it] = avs.join(',') } }
+        }
+        hook.listen(gradle, root.rootDir, tasks, dependents, appClasses, text)
     }
     // written, never read: a file the configuration reads is an input of the configuration cache
     def out = new File(initOut ?: new File(root.rootDir, 'build/codemap/gradle-model.json').path)

@@ -34,10 +34,12 @@ notes from its section here (`tools/release-notes.sh`).
   or extra build type (`freeDebug`, `benchmarkRelease`), the libraries without it: each module's
   classes are those of the variant the Android Gradle plugin matches, its build type or a JVM
   module's `main`, as `modules` takes them. A module the app depends on that no variant matches
-  is named on stderr.
+  is named on stderr when the map is built.
 - The variants of `codemap.model.json` are the apps' only: `--variant main` (a JVM module's) is an
-  error, and the build's hook no longer builds a map of a JVM module's or a library's own variant
-  when only that module compiled; run `codemap wrapper` to update the hook's copy.
+  error, and so is the default `debug` of a flavored app, whose map had no class of the app: set
+  `variant` in `codemap.yml` (`freeDebug`). The build's hook, when only a library or a JVM module
+  compiled, rebuilds the maps of the apps' variants that take it, of those the app compiled once,
+  instead of a map of the module's own variant; run `codemap wrapper` to update the hook's copy.
 
 ## [0.16.0] - 2026-12-08
 

@@ -143,8 +143,9 @@ func buildCmd(args []string) {
 	}
 	config.ApplyConfig(c)
 	var modules, missing []project.Module
+	var unmatched []string
 	if pm, err := project.LoadModel(abs); err == nil {
-		if modules, missing, err = project.ModelModules(abs, pm, c.Variant); err != nil {
+		if modules, missing, unmatched, err = project.ModelModules(abs, pm, c.Variant); err != nil {
 			util.Fail("%v", err)
 		}
 	} else if !os.IsNotExist(err) {
@@ -159,6 +160,10 @@ func buildCmd(args []string) {
 		r, _ := filepath.Rel(abs, *out)
 		fmt.Fprintf(os.Stderr, "code map is up to date: %s (--force rebuilds it)\n", r)
 		return
+	}
+	if len(unmatched) > 0 { // a build type matched through matchingFallbacks, a flavor dimension the app lacks
+		fmt.Fprintf(os.Stderr, "warning: %d modules the app depends on have no variant matching %s, left out of the map: %s\n",
+			len(unmatched), c.Variant, strings.Join(unmatched, " "))
 	}
 	b := build.NewBuilder(abs, modules, *jobs, func(s string) { fmt.Fprintln(os.Stderr, s) })
 	b.Build()
