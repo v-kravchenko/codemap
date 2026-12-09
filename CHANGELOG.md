@@ -7,6 +7,8 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-09
+
 ### Added
 
 - `modules`: the modules a change reaches through the declared project dependencies of the Gradle
@@ -19,7 +21,6 @@ notes from its section here (`tools/release-notes.sh`).
   compile, runtime-only and, with `--tests`, test dependencies drawn apart; `--reduce` leaves out
   those another way implies, which a large project's graph needs to be read. Its `--json` has every
   edge with `implied`.
-
 - `screens`, `nav-path`, `impact`: a fragment or dialog no navigation graph hosts gets as its host the
   Activity whose code makes it (a transaction, a `ViewPager2` page, a dialog a hosted fragment shows),
   when only one does; `screens --host` lists it.
@@ -375,7 +376,8 @@ The first public release.
   navigation events; anything project-specific goes into `codemap.yml`.
 - `codemap version`.
 
-[Unreleased]: https://github.com/v-kravchenko/codemap/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/v-kravchenko/codemap/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/v-kravchenko/codemap/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/v-kravchenko/codemap/compare/v0.15.2...v0.16.0
 [0.15.2]: https://github.com/v-kravchenko/codemap/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/v-kravchenko/codemap/compare/v0.15.0...v0.15.1
