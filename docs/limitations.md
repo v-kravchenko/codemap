@@ -196,7 +196,10 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   uses nothing the change touched, a dependency a plugin adds outside the classpath configurations
   is not seen, and a model the hook's older script wrote has no dependencies of the tests (a warning:
   run `codemap wrapper`). A file outside every module that is no build file (docs, CI scripts) reaches
-  none; `--head` compares with a commit but reads the model on disk.
+  none, or the root project's module when it is one; `--head` compares with a commit but reads the
+  model on disk. The classpaths of test fixtures (`testFixtures`) are not read: a change in a source
+  set of them reaches the dependents of its module, but a module only the fixtures depend on reaches
+  no one through them.
 
 ## Tooling
 

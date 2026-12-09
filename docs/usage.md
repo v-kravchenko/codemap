@@ -85,7 +85,7 @@ and the other has not: two variants, or two revisions.
 `build` skips a map built by the same binary from the same inputs (`--force` rebuilds it). Queries
 check whether the map is older than the sources and warn of modules not compiled when it was built
 (`--strict`: exit 3 when the answer touches a changed file or modules are missing). `changes` and
-`modules` without `--diff`/`--files` need git; nothing else does (`build` records HEAD when there is one).
+`modules` with no change given (`--diff`, `--files`, a `MODULE`, or `--graph`) need git; nothing else does (`build` records HEAD when there is one).
 
 ## The wrapper and the build hook
 

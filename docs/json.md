@@ -884,14 +884,15 @@ codemap modules --graph [MODULE...] [--in] [--depth N] [--tests] [--reduce] [--d
 
 The modules a change reaches through the declared project dependencies of the variant in the Gradle
 model (`codemap.model.json`, written by `codemap init` or the build hook), not through the code map:
-it needs no compiled class and no map (docs/decisions/0039). A JVM module counts by its one variant,
-`main`. The change is the files of `git diff` against the base, `--diff` or `--files`, as in
+it needs no compiled class and no map (docs/decisions/0039). A module counts by the variant of its
+own the asked one takes, as the Android Gradle plugin matches them: the same name, else the longest
+the name ends with (a library's `debug` for `freeDebug`), else for a JVM module `main`. The change is the files of `git diff` against the base, `--diff` or `--files`, as in
 `changes` (a moved file by its old path too; `--base` and `--head` only with git), or the modules named
 (`MODULE`: a directory, `feature/cart`, or a Gradle path, `:feature:cart`; not with the other
-inputs). `--head` compares with
-that commit; the model is the one on disk.
+inputs). `--head` compares with that commit; the model is the one on disk.
 
-A file belongs to the module whose directory holds it, the innermost; a file of the module's test
+A file belongs to the module whose directory holds it, the innermost; one outside them all and not
+build-wide to the root project's module, when the root project is one; a file of the module's test
 source sets (`src/test*`, `src/androidTest*`, not `src/testFixtures`) changes its tests only. A
 module's own code reaches the modules depending on it by compile or runtime dependencies, step after
 step; a test dependency reaches only the tests of the module declaring it, never its dependents; a
@@ -907,17 +908,21 @@ Result fields:
   they are all of its tests.
 - `affected` — every module reached, the changed ones included, sorted by `depth`, then module:
   `{module, path, type, kind, depth, via, tests_only}`. `kind`: `changed`, `build` (a build-wide
-  file), or the dependency the way ends with: `compile`, `runtime` (runtime only) or `test` (of its
-  tests only); `depth` the dependencies on the way (0 for `changed` and `build`); `via` the modules
-  from a changed one up to the one before it, the fewest steps, the first by directory on a tie;
+  file), `compile` (every dependency on the way is in the compile classpath of its module: the change
+  is in this module's compile classpath), `runtime` (one of them is runtime only) or `test` (the way
+  ends with a dependency of its tests only); `depth` the dependencies on the way (0 for `changed` and
+  `build`); `via` the modules from a changed one up to the one before it, the fewest steps, on a tie
+  a `compile` way first, then the first by directory;
   `tests_only` whether only its tests are reached (a `test` way, or a change to its tests alone). A
   module changed in its tests that the code of another change reaches is listed by that way.
 - `build_files` — the build-wide files changed, sorted; every module is then affected.
 - `not_covered` — `{path, reason}` of each file in no module and not build-wide (`no_module`:
-  docs, CI scripts).
+  docs, CI scripts), when the root project is no module.
 - `warnings` — a model older than the build files (`meta.model.stale`; with `--strict` exit 3, no
   answer), or one written by a script before the tests' dependencies (a module whose tests alone use
-  a changed one is left out: run `codemap init`, or `codemap wrapper` for the hook).
+  a changed one is left out: run `codemap init`, or `codemap wrapper` for the hook), or modules a
+  module of the variant depends on that have no variant it takes (left out, their files in no
+  module).
 
 `meta` has `model: {variant, gradle, inputs_sha1, stale}` (the Gradle version and hash of the build
 files the model was written from, and whether those changed since) in place of `index`, and `refs:
@@ -935,10 +940,10 @@ files the model was written from, and whether those changed since) in place of `
   "affected": [
     { "module": "core", "path": ":core", "type": "jvm", "kind": "changed", "depth": 0, "via": [],
       "tests_only": false },
-    { "module": "feature", "path": ":feature", "type": "library", "kind": "compile", "depth": 1,
+    { "module": "app", "path": ":app", "type": "application", "kind": "runtime", "depth": 1,
       "via": ["core"], "tests_only": false },
-    { "module": "app", "path": ":app", "type": "application", "kind": "runtime", "depth": 2,
-      "via": ["core", "feature"], "tests_only": false }
+    { "module": "feature", "path": ":feature", "type": "library", "kind": "compile", "depth": 1,
+      "via": ["core"], "tests_only": false }
   ],
   "build_files": [], "not_covered": [], "warnings": []
 }
@@ -950,13 +955,16 @@ The declared dependencies between the modules instead of a change, as a Mermaid 
 (docs/decisions/0040): without `MODULE` every module of the variant; with it the modules named and
 what they depend on, transitively, or with `--in` what depends on them, up to `--depth` steps
 (default: no limit). Every dependency declared between two modules shown is an edge, the build's
-own and none merged; `--tests` adds those of the modules' tests. In the flowchart a compile
+own and none merged; `--tests` adds those of the modules' tests, which the walk takes only as the
+first step out of a module named, or as the last step in (a module whose tests depend on one
+depends on nothing further up through it). In the flowchart a compile
 dependency is `-->`, a runtime-only one `-.->`, a test one `-. test .->`; a module named is
 `(["..."])`, an application or dynamic feature `[["..."]]`; it runs top down (`--direction`). It
-draws up to `graph.max_edges` arrows and says how many it left out; `--reduce` leaves out the
+draws up to `graph.max_edges` arrows, the first by `from`, `to`, and says how many it left out; `--reduce` leaves out the
 dependencies another way implies (the transitive reduction), what a large project's graph needs to
-be read. `--in`, `--depth`, `--tests`, `--reduce` and `--direction` need `--graph`; `--graph` takes
-no change (`--base`, `--head`, `--diff`, `--files`).
+be read. `--in`, `--depth`, `--tests`, `--reduce` and `--direction` need `--graph`, `--in` and
+`--depth` a `MODULE` too; `--graph` takes no change (`--base`, `--head`, `--diff`, `--files`). The
+root project's module shows as `:` in the text.
 
 Result fields, with `meta` as above and `refs` `null`:
 
@@ -966,8 +974,9 @@ Result fields, with `meta` as above and `refs` `null`:
 - `edges` — every dependency between two of them, never cut, sorted by `from`, `to`:
   `{from, to, kind, implied}`; `kind` `compile` (in its compile classpath), `runtime` (in its runtime
   classpath only) or `test` (of its tests only, with `--tests`); `implied` whether another way of
-  two or more of these edges leads from `from` to `to` (through a test edge only as its first), the
-  edges `--reduce` leaves out of the flowchart.
+  two or more of these edges leads from `from` to `to` of the same reach: of compile edges alone for
+  a compile one, of compile and runtime ones for a runtime one, and for a test one any of those
+  after a first test or code edge. Those are the edges `--reduce` leaves out of the flowchart.
 
 ```json
 {

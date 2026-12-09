@@ -174,3 +174,18 @@ func TestImportGradleModel(t *testing.T) {
 		t.Errorf("model of an older configuration imported: %v", err)
 	}
 }
+
+// TestBuildWide: a file outside the modules that decides the build of all of them.
+func TestBuildWide(t *testing.T) {
+	root := t.TempDir()
+	os.MkdirAll(filepath.Join(root, "build-logic", "src"), 0o755)
+	os.WriteFile(filepath.Join(root, "build-logic", "settings.gradle.kts"), nil, 0o644)
+	for rel, want := range map[string]bool{"settings.gradle.kts": true, "build.gradle": true,
+		"gradle/libs.versions.toml": true, "gradle.properties": true, "gradle/wrapper/gradle-wrapper.properties": true,
+		"buildSrc/src/main/kotlin/Conventions.kt": true, "build-logic/src/Plugin.kt": true,
+		"README.md": false, "docs/build.md": false, ".github/workflows/ci.yml": false} {
+		if got := BuildWide(root, rel); got != want {
+			t.Errorf("%s: %v, want %v", rel, got, want)
+		}
+	}
+}

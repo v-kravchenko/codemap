@@ -67,6 +67,9 @@ func Modules(args []string) (code int) {
 			}
 		}
 	}
+	if o.graph && len(o.pos) == 0 && (o.in || o.depth >= 0) { // the whole graph has nothing to walk from
+		panic(util.UserError("arguments --in and --depth: only with MODULE"))
+	}
 	if len(o.pos) > 0 && !o.graph && (o.base != "" || o.head != "" || o.diff != "" || o.files != "") {
 		panic(util.UserError("argument MODULE: not with --base, --head, --diff or --files"))
 	}
@@ -101,7 +104,11 @@ func Modules(args []string) (code int) {
 		}
 		warnings = append(warnings, msg)
 	}
-	nodes, noTests := modNodes(m, variant)
+	nodes, noTests, without := modNodes(m, variant)
+	if len(without) > 0 {
+		warnings = append(warnings, fmt.Sprintf("modules with no variant of %s, left out (their files are in no module): %s",
+			variant, strings.Join(without, ", ")))
+	}
 	if noTests && (!o.graph || o.tests) {
 		warnings = append(warnings, "codemap.model.json has no dependencies of the tests (written by an older script): "+
 			"a module whose tests alone use a changed one is left out; run `codemap init`, or `codemap wrapper` for the hook")
@@ -125,12 +132,14 @@ func Modules(args []string) (code int) {
 		}
 	} else {
 		for _, p := range g.changedPaths(o) {
-			n := modOwning(nodes, p)
-			if n == nil && !project.BuildWide(root, p) {
-				n = modNamed(nodes, "") // the root project's module, if it is one
+			n, wide := modOwning(nodes, p), false
+			if n == nil {
+				if wide = project.BuildWide(root, p); !wide {
+					n = modNamed(nodes, "") // the root project's module, if it is one, holds the rest
+				}
 			}
 			switch {
-			case n == nil && project.BuildWide(root, p):
+			case wide:
 				buildFiles = append(buildFiles, p)
 			case n == nil:
 				nc = append(nc, notCovered{p, "no_module"})
@@ -195,7 +204,7 @@ func Modules(args []string) (code int) {
 		if ch.tests && len(ch.files) > 0 {
 			note += ", tests only"
 		}
-		fmt.Fprintf(b, "  %-40s %s\n", d, note)
+		fmt.Fprintln(b, strings.TrimRight(fmt.Sprintf("  %-40s %s", modLabel(byDir[d]), note), " "))
 	}
 	if len(buildFiles) > 0 {
 		fmt.Fprintf(b, "Build files changed, every module is affected: %s\n", strings.Join(buildFiles, ", "))
@@ -205,12 +214,12 @@ func Modules(args []string) (code int) {
 		r := reach[d]
 		line := r.kind
 		for i := len(r.via) - 1; i >= 0; i-- {
-			line += " <- " + r.via[i]
+			line += " <- " + modLabel(byDir[r.via[i]])
 		}
 		if r.tests && r.kind != "changed" {
 			line += " (tests only)"
 		}
-		fmt.Fprintf(b, "  %-40s %s\n", d, line)
+		fmt.Fprintf(b, "  %-40s %s\n", modLabel(byDir[d]), line)
 	}
 	if len(nc) > 0 {
 		var paths []string
@@ -222,18 +231,21 @@ func Modules(args []string) (code int) {
 	return exitOK
 }
 
-// modNodes: the modules of the variant, a JVM module by its one variant (main); noTests when the
-// model was written by a script before the tests' dependencies.
-func modNodes(m *project.ProjectModel, variant string) ([]*modNode, bool) {
+// modNodes: the modules of the variant, each by the variant of its own the app's variant takes (modVariant);
+// noTests when the model was written by a script before the tests' dependencies; without: the
+// modules a module of the variant depends on that have none of it, by Gradle path.
+func modNodes(m *project.ProjectModel, variant string) ([]*modNode, bool, []string) {
 	var out []*modNode
 	noTests := false
+	in, wanted := map[string]bool{}, map[string]bool{}
 	for _, mm := range m.Modules {
-		v, ok := mm.Variants[variant]
-		if !ok && mm.Type == "jvm" {
-			v, ok = mm.Variants["main"]
-		}
+		v, ok := modVariant(mm, variant)
 		if !ok {
 			continue
+		}
+		in[mm.Path] = true
+		for _, d := range slices.Concat(v.CompileDeps, v.RuntimeDeps, v.TestDeps) {
+			wanted[d] = true
 		}
 		if v.CompileDeps == nil || v.RuntimeDeps == nil {
 			panic(queryErr("model", "codemap.model.json has no dependencies of the modules (written by an older script): run `codemap init`, or `codemap wrapper` for the hook."))
@@ -242,7 +254,39 @@ func modNodes(m *project.ProjectModel, variant string) ([]*modNode, bool) {
 		out = append(out, &modNode{dir: mm.Dir, path: mm.Path, typ: mm.Type, compile: v.CompileDeps, runtime: v.RuntimeDeps, testDeps: v.TestDeps})
 	}
 	slices.SortFunc(out, func(a, b *modNode) int { return strings.Compare(a.dir, b.dir) })
-	return out, noTests
+	var without []string
+	for _, mm := range m.Modules {
+		if wanted[mm.Path] && !in[mm.Path] {
+			without = append(without, mm.Path)
+		}
+	}
+	slices.Sort(without)
+	return out, noTests, without
+}
+
+// modVariant: the variant of a module an app's variant uses, as Android Gradle plugin matches them:
+// the same name, else the longest of its own the name ends with (a library with no flavors gives its
+// debug to freeDebug), else for a JVM module its one, main.
+func modVariant(mm project.ModelModule, variant string) (project.ModelVariant, bool) {
+	if v, ok := mm.Variants[variant]; ok {
+		return v, true
+	}
+	best := ""
+	for name := range mm.Variants {
+		if len(name) > len(best) && strings.HasSuffix(strings.ToLower(variant), strings.ToLower(name)) {
+			best = name
+		}
+	}
+	if best == "" && mm.Type == "jvm" {
+		best = "main"
+	}
+	v, ok := mm.Variants[best]
+	return v, ok
+}
+
+// modLabel: a module as text shows it, by its directory; the root project's by its path, ":".
+func modLabel(n *modNode) string {
+	return cmp.Or(n.dir, n.path)
 }
 
 // modNamed: the module of a directory (feature/cart) or a Gradle path (:feature:cart).
@@ -256,7 +300,7 @@ func modNamed(nodes []*modNode, name string) *modNode {
 }
 
 // modOwning: the module whose directory holds the file, the innermost; nil for a file outside them
-// all, which the root project's module (dir "") holds only when it is no build-wide file.
+// all, which the root project's module (dir ""), if it is one, holds unless it is build-wide.
 func modOwning(nodes []*modNode, path string) *modNode {
 	var own *modNode
 	for _, n := range nodes {
@@ -274,16 +318,13 @@ func testSource(rel string) bool {
 	return ok && (strings.HasPrefix(set, "androidTest") || strings.HasPrefix(set, "test") && !strings.HasPrefix(set, "testFixtures"))
 }
 
-// modReachOf: the changed modules and every one depending on them, by the fewest steps, the first
-// directory first on a tie. A module's own code reaches its dependents through compile and runtime
-// dependencies, step after step; a test dependency reaches only the tests of the module declaring
-// it, and a change to tests alone only the module itself. all: a build-wide file changed, every
-// module is affected.
+// modReachOf: the changed modules and every one depending on them, by the fewest steps; on a tie
+// a way of compile dependencies alone first, then the first directory. A module's own code reaches
+// its dependents through compile and runtime dependencies, step after step: the way is compile when
+// all its steps are, else runtime (the module's compile classpath does not have the change). A test
+// dependency reaches only the tests of the module declaring it, and a change to tests alone only the
+// module itself. all: a build-wide file changed, every module is affected.
 func modReachOf(nodes []*modNode, changed map[string]*modChange, all bool) map[string]modReach {
-	byPath := map[string]*modNode{}
-	for _, n := range nodes {
-		byPath[n.path] = n
-	}
 	// users: path -> the modules depending on it, by directory, with the kind of the dependency
 	type user struct {
 		n    *modNode
@@ -306,27 +347,39 @@ func modReachOf(nodes []*modNode, changed map[string]*modChange, all bool) map[s
 		}
 	}
 	reach := map[string]modReach{}
-	var queue []*modNode
+	var level []*modNode
 	for _, n := range nodes { // in directory order: a tie goes to the first
 		if ch := changed[n.dir]; ch != nil {
 			reach[n.dir] = modReach{kind: "changed", via: []string{}, tests: ch.tests}
 			if !ch.tests {
-				queue = append(queue, n)
+				level = append(level, n)
 			}
 		}
 	}
-	var byCode []*modNode // reached by code, in the order of the walk
-	for len(queue) > 0 {
-		x := queue[0]
-		queue = queue[1:]
-		byCode = append(byCode, x)
-		via := append(slices.Clone(reach[x.dir].via), x.dir)
-		for _, u := range users[x.path] {
-			if r, ok := reach[u.n.dir]; ok && !r.tests { // a module changed in its tests alone goes on by code
-				continue
+	var byCode []*modNode // reached by code, level by level
+	for len(level) > 0 {
+		byCode = append(byCode, level...)
+		next, at := map[string]modReach{}, map[string]*modNode{}
+		for _, x := range level {
+			rx := reach[x.dir]
+			via := append(slices.Clone(rx.via), x.dir)
+			for _, u := range users[x.path] {
+				if r, ok := reach[u.n.dir]; ok && !r.tests { // a module changed in its tests alone goes on by code
+					continue
+				}
+				kind := "runtime"
+				if u.kind == "compile" && (rx.kind == "changed" || rx.kind == "compile") {
+					kind = "compile"
+				}
+				if c, ok := next[u.n.dir]; !ok || c.kind == "runtime" && kind == "compile" {
+					next[u.n.dir], at[u.n.dir] = modReach{kind: kind, depth: rx.depth + 1, via: via}, u.n
+				}
 			}
-			reach[u.n.dir] = modReach{kind: u.kind, depth: reach[x.dir].depth + 1, via: via}
-			queue = append(queue, u.n)
+		}
+		level = nil
+		for _, d := range util.SortedKeys(next) {
+			reach[d] = next[d]
+			level = append(level, at[d])
 		}
 	}
 	for _, x := range byCode {
@@ -471,11 +524,16 @@ func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, n
 			keep[n] = true
 		}
 	} else {
+		// a test dependency is on its module's test classpath alone: out, taken from a root only; in,
+		// the last step, the module whose tests depend leading nowhere further up
 		walk = "out"
+		depth := map[*modNode]int{}
 		next := func(n *modNode) []*modNode {
 			var ns []*modNode
 			for _, e := range out[n] {
-				ns = append(ns, e.to)
+				if e.kind != "test" || depth[n] == 0 {
+					ns = append(ns, e.to)
+				}
 			}
 			return ns
 		}
@@ -484,7 +542,9 @@ func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, n
 			next = func(n *modNode) []*modNode {
 				var ns []*modNode
 				for _, e := range in[n] {
-					ns = append(ns, e.from)
+					if e.kind != "test" {
+						ns = append(ns, e.from)
+					}
 				}
 				return ns
 			}
@@ -493,17 +553,33 @@ func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, n
 		for _, r := range roots {
 			keep[r] = true
 		}
-		for step := 0; len(level) > 0 && (o.depth < 0 || step < o.depth); step++ {
+		within := func(d int) bool { return o.depth < 0 || d <= o.depth }
+		for step := 1; len(level) > 0 && within(step); step++ {
 			var nxt []*modNode
 			for _, n := range level {
 				for _, x := range next(n) {
 					if !keep[x] {
-						keep[x] = true
+						keep[x], depth[x] = true, step
 						nxt = append(nxt, x)
 					}
 				}
 			}
 			level = nxt
+		}
+		if o.in {
+			var tested []*modNode // added after the loop: keep holds the modules reached by code
+			for _, n := range nodes {
+				if keep[n] && within(depth[n]+1) {
+					for _, e := range in[n] {
+						if e.kind == "test" && !keep[e.from] {
+							tested = append(tested, e.from)
+						}
+					}
+				}
+			}
+			for _, n := range tested {
+				keep[n] = true
+			}
 		}
 	}
 	var drawn []*modEdge
@@ -515,13 +591,15 @@ func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, n
 	slices.SortFunc(drawn, func(a, b *modEdge) int {
 		return cmp.Or(strings.Compare(a.from.dir, b.from.dir), strings.Compare(a.to.dir, b.to.dir))
 	})
-	// implied: a way of two or more drawn dependencies from `from` to `to`; past its first step only
-	// by code, since the tests' dependencies of a module are on no one else's classpath
+	// implied: a way of two or more drawn dependencies from `from` to `to` of what the edge is: of
+	// compile ones alone for a compile edge, of code for a runtime one, and for a test one of code
+	// past its first step, the tests' dependencies of a module being on no one else's classpath
 	for _, e := range drawn {
+		step := func(f *modEdge) bool { return f.kind == "compile" || f.kind == "runtime" && e.kind != "compile" }
 		seen := map[*modNode]bool{}
 		var queue []*modNode
 		for _, f := range out[e.from] {
-			if f != e && keep[f.to] && (f.kind != "test" || e.kind == "test") {
+			if f != e && keep[f.to] && (step(f) || f.kind == "test" && e.kind == "test") {
 				queue = append(queue, f.to)
 			}
 		}
@@ -533,7 +611,7 @@ func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, n
 			} else if !seen[x] {
 				seen[x] = true
 				for _, f := range out[x] {
-					if f.kind != "test" && keep[f.to] {
+					if step(f) && keep[f.to] {
 						queue = append(queue, f.to)
 					}
 				}
@@ -578,7 +656,7 @@ func modulesGraph(o opts, m *project.ProjectModel, variant string, stale bool, n
 		case n.typ == "application" || n.typ == "dynamic-feature":
 			shape = `[["%s"]]`
 		}
-		fmt.Fprintf(b, "  %s"+shape+"\n", ids[n], strings.ReplaceAll(n.dir, `"`, "#quot;"))
+		fmt.Fprintf(b, "  %s"+shape+"\n", ids[n], strings.ReplaceAll(modLabel(n), `"`, "#quot;"))
 	}
 	implied, cut := 0, 0
 	lines := []string{}

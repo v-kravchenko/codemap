@@ -125,6 +125,8 @@ func TestModules(t *testing.T) {
 		{"--tests feature", "out:feature core feature testkit feature>core:compile feature>testkit:test"},
 		{"core --in --depth 1", "in:core app core feature app>core:runtime:implied app>feature:compile feature>core:compile"},
 		{"feature --in", "in:feature app feature app>feature:compile"},
+		// a test dependency ends the way: app depends on feature, not on what feature's tests use
+		{"testkit --in --tests", "in:testkit feature testkit feature>testkit:test"},
 	} {
 		if got := draw(strings.Fields(c.args)...); got != c.want {
 			t.Errorf("--graph %s:\n got %s\nwant %s", c.args, got, c.want)
@@ -134,7 +136,7 @@ func TestModules(t *testing.T) {
 		"  n1 --> n3\n  n3 --> n2\n  %% 1 dependency left out: another way implies it (--reduce)\n" {
 		t.Errorf("--graph --reduce:\n%s", out)
 	}
-	for _, args := range []string{"modules --in", "modules --graph --files -", "modules --graph nope"} {
+	for _, args := range []string{"modules --in", "modules --graph --in", "modules --graph --depth 1", "modules --graph --files -", "modules --graph nope"} {
 		if _, code := run("", strings.Fields(args)...); code != 2 {
 			t.Errorf("%s: exit %d, want 2", args, code)
 		}
@@ -150,5 +152,44 @@ func TestModules(t *testing.T) {
 	}
 	if out, code := run("", "modules", "nope", "--json"); code != 2 || !strings.Contains(out, `"reason": "no_module"`) {
 		t.Errorf("no module: exit %d\n%s", code, out)
+	}
+}
+
+// TestModulesModels: a flavored variant takes a library's build type, an older model warns or fails,
+// and a diff gives the files.
+func TestModulesModels(t *testing.T) {
+	project := func(model string) func(stdin string, args ...string) (string, int) {
+		root := t.TempDir()
+		os.WriteFile(filepath.Join(root, "settings.gradle.kts"), nil, 0o644)
+		os.MkdirAll(filepath.Join(root, "build/codemap"), 0o755)
+		os.WriteFile(filepath.Join(root, "build/codemap/gradle-model.json"), []byte(model), 0o644)
+		return func(stdin string, args ...string) (string, int) {
+			cmd := exec.Command(os.Args[0], append([]string{"modules"}, args...)...)
+			cmd.Dir, cmd.Env, cmd.Stdin = root, append(os.Environ(), "CODEMAP_AS_MAIN=1"), strings.NewReader(stdin)
+			out, err := cmd.Output()
+			code := 0
+			if e, ok := err.(*exec.ExitError); ok {
+				code = e.ExitCode()
+			}
+			return string(out), code
+		}
+	}
+	flavored := project(`{"version": 1, "variants": ["debug", "freeDebug"], "modules": [
+	  {"path": ":app", "dir": "app", "type": "application", "variants": {"freeDebug": {"compile_deps": [":lib"], "runtime_deps": [":lib"]}}},
+	  {"path": ":lib", "dir": "lib", "type": "library", "variants": {"debug": {"compile_deps": [], "runtime_deps": []}}}]}`)
+	diff := "diff --git a/lib/src/main/A.kt b/lib/src/main/A.kt\n--- a/lib/src/main/A.kt\n+++ b/lib/src/main/A.kt\n@@ -1 +1 @@\n-a\n+b\n"
+	out, code := flavored(diff, "--variant", "freeDebug", "--diff", "-")
+	if code != 0 || !strings.Contains(out, "app                                      compile <- lib") ||
+		!strings.Contains(out, "lib                                      1 file") {
+		t.Errorf("freeDebug takes lib's debug: exit %d\n%s", code, out)
+	}
+	// written by a script before the tests' dependencies: a warning
+	if out, code := flavored("", "--variant", "freeDebug", "lib", "--json"); code != 0 || !strings.Contains(out, "no dependencies of the tests") {
+		t.Errorf("no test_deps: exit %d\n%s", code, out)
+	}
+	// before the modules' dependencies: no answer
+	old := project(`{"version": 1, "variants": ["debug"], "modules": [{"path": ":app", "dir": "app", "type": "application", "variants": {"debug": {}}}]}`)
+	if out, code := old("", "app", "--json"); code != 2 || !strings.Contains(out, `"kind": "model"`) {
+		t.Errorf("no deps: exit %d\n%s", code, out)
 	}
 }

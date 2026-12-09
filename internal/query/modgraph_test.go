@@ -34,20 +34,35 @@ func TestModReach(t *testing.T) {
 		all     bool
 		want    string
 	}{
-		{"code goes up by compile and runtime dependencies", map[string]*modChange{"core": {}}, false,
-			"app:compile/2/core>feature/false core:changed/0//false feature:runtime/1/core/false testkit:compile/1/core/false"},
+		{"code goes up, a runtime step makes the way runtime", map[string]*modChange{"core": {}}, false,
+			"app:runtime/2/core>feature/false core:changed/0//false feature:runtime/1/core/false testkit:compile/1/core/false"},
 		{"a test helper reaches the tests of its users alone", map[string]*modChange{"testkit": {}}, false,
 			"feature:test/1/testkit/true testkit:changed/0//false"},
 		{"a change to tests goes nowhere", map[string]*modChange{"core": {tests: true}}, false,
 			"core:changed/0//true"},
 		{"a module changed in its tests goes on by the code reaching it", map[string]*modChange{"core": {}, "feature": {tests: true}}, false,
-			"app:compile/2/core>feature/false core:changed/0//false feature:runtime/1/core/false testkit:compile/1/core/false"},
+			"app:runtime/2/core>feature/false core:changed/0//false feature:runtime/1/core/false testkit:compile/1/core/false"},
 		{"a build file reaches every module", map[string]*modChange{"other": {tests: true}}, true,
 			"app:build/0//false core:build/0//false feature:build/0//false other:build/0//false testkit:build/0//false"},
 	} {
 		if got := reachString(modReachOf(modTestNodes(), c.changed, c.all)); got != c.want {
 			t.Errorf("%s:\n got %s\nwant %s", c.name, got, c.want)
 		}
+	}
+}
+
+// TestModReachPrefersCompile: of two ways as short, the one of compile dependencies alone, though
+// the other comes first by directory.
+func TestModReachPrefersCompile(t *testing.T) {
+	nodes := []*modNode{
+		{dir: "a1", path: ":a1", runtime: []string{":c"}},
+		{dir: "a2", path: ":a2", compile: []string{":c"}},
+		{dir: "c", path: ":c"},
+		{dir: "top", path: ":top", compile: []string{":a1", ":a2"}},
+	}
+	r := modReachOf(nodes, map[string]*modChange{"c": {}}, false)["top"]
+	if got := fmt.Sprintf("%s/%d/%s", r.kind, r.depth, strings.Join(r.via, ">")); got != "compile/2/c>a2" {
+		t.Errorf("top: %s, want compile/2/c>a2", got)
 	}
 }
 
