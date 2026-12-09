@@ -73,7 +73,7 @@ curl -fsSL https://raw.githubusercontent.com/v-kravchenko/codemap/main/install.s
 **3. Build the map** (`build/codemap/debug.snap`, ~3 s on a large app)
 
 ```sh
-codemap build
+codemap build                             # an app with flavors: --variant freeDebug
 ```
 
 **4. Ask**
@@ -90,13 +90,7 @@ codemap changes --base origin/main        # the screens your branch touches
 
 ## Install
 
-Linux and macOS, in CI too:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/v-kravchenko/codemap/main/install.sh | sh
-```
-
-With Go:
+Besides `install.sh` above (Linux, macOS, CI), with Go:
 
 ```sh
 go install github.com/v-kravchenko/codemap/cmd/codemap@latest
@@ -120,7 +114,7 @@ download and the wrapper: [docs/usage.md](docs/usage.md).
 | `find PATTERN` | classes, members, resources and routes whose name matches a regexp |
 | `crash [-\|FILE]` | where a stack trace ran, and the screens and components it ran for |
 | `diff` | what one map has and another has not: two variants, or two revisions |
-| `modules [MODULE...]` | the modules a change reaches through the Gradle dependencies: which to test in a merge request; `--graph` draws the module graph |
+| `modules [MODULE...]` | the modules a change reaches through the Gradle dependencies; `--graph` draws them |
 | `build`, `init`, `wrapper`, `config` | the map, the project model, the wrapper, `codemap.yml` |
 
 `codemap COMMAND --help` lists the options; [docs/usage.md](docs/usage.md) goes through them.
@@ -150,7 +144,8 @@ are a few lines of `jq` over it.
 - **Find Usages** in Android Studio answers one symbol at a time and stops at the call sites.
   codemap follows a whole diff on to the screens, and runs in CI.
 - **Affected-module tools** work at module level: a change to a shared module marks every module
-  depending on it. codemap works at the level of methods and screens.
+  depending on it. codemap answers that too (`modules`, before compiling), and goes on to the methods
+  and screens.
 - **Dependency-graph plugins** show how modules depend on each other. codemap shows how screens open
   each other and what code each one runs.
 
