@@ -157,7 +157,7 @@ func (g *Graph) compilerMember(n int32, k, name string) bool {
 
 // mayMatch: whether the pattern's words are in n's own name, so `find Activity` lists the classes,
 // not their members (--owner does); a member also by its qualified name when the pattern needs
-// the member's name too (`LoadingWheelKt.NiaLoadingWheel`), not only its class's.
+// the member's name too (`ButtonsKt.PrimaryButton`), not only its class's.
 func (g *Graph) mayMatch(n int32, k string, need [][]string, buf *[]byte) bool {
 	if holds(need, buf, g.sname(n)) || holds(need, buf, g.name(n)) {
 		return true

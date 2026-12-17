@@ -7,7 +7,7 @@
 
 `--module GLOB` limits an answer to some modules: one team's part of an MR's impact, one feature's
 screens, `find` without other features' noise, a feature's map in `graph`. Module paths are a tree
-(`feature/userdoc`, `feature/userdoc/financial`, `feature/cards/api`, `feature/cards/impl`), and the
+(`feature/profile`, `feature/profile/edit`, `feature/cards/api`, `feature/cards/impl`), and the
 most common ask is a feature with its `api`/`impl` modules. A plain glob over the whole path
 (`*`: any run of characters) needs two globs for that (`feature/cards`, `feature/cards/*`), and
 `feature/cards*` takes `feature/cardsx` too.
@@ -30,15 +30,15 @@ most common ask is a feature with its `api`/`impl` modules. A plain glob over th
 - One matcher (`internal/query/modules.go`) for every `--module`.
 - `graph --module` changed meaning for `*` (it crossed `/`) and for a glob without `*` (now also the
   modules under it); the fixture has one module, so its golden call became `--module !app`.
-- The parent module without its children takes two globs (`feature/userdoc`,
-  `!feature/userdoc/*`); on the work project one module of 79 has children.
+- The parent module without its children takes two globs (`feature/profile`,
+  `!feature/profile/*`); in a large project few modules have children.
 
 ## Alternatives considered
 
 - **Exact by default, `/...` for the subtree (Go, Bazel).** The simplest rule, but the common ask
   needs the suffix every time, and Android developers know `.gitignore` and CODEOWNERS, not Go
   package patterns.
-- **The subtree by default plus a marker for the module alone (`=feature/userdoc`, `$`).** Solves
+- **The subtree by default plus a marker for the module alone (`=feature/profile`, `$`).** Solves
   only that one case and is known from nowhere; `!` also gives "everything but a module".
 - **`*` across `/`, as before.** Fewer rules, but `feature/*` would be the same as `feature/**` and
   there would be no way to say one level (`feature/*/impl`).

@@ -6,22 +6,22 @@ import (
 )
 
 func TestModuleFilter(t *testing.T) {
-	modules := []string{"app", "feature/userdoc", "feature/userdoc/financial", "feature/userdocx",
+	modules := []string{"app", "feature/profile", "feature/profile/edit", "feature/profilex",
 		"feature/cards/api", "feature/cards/impl", "feature/debug", "core/network"}
 	for _, tc := range []struct{ globs, want string }{
-		{"feature/userdoc", "feature/userdoc feature/userdoc/financial"},
-		{":feature:userdoc", "feature/userdoc feature/userdoc/financial"},
-		{"feature:userdoc", "feature/userdoc feature/userdoc/financial"},
-		{"feature/userdoc/", "feature/userdoc feature/userdoc/financial"},
-		{"feature/userdoc !feature/userdoc/*", "feature/userdoc"},
-		{"feature/userdoc/*", "feature/userdoc/financial"},
-		{"feature/userdoc*", "feature/userdoc feature/userdoc/financial feature/userdocx"},
+		{"feature/profile", "feature/profile feature/profile/edit"},
+		{":feature:profile", "feature/profile feature/profile/edit"},
+		{"feature:profile", "feature/profile feature/profile/edit"},
+		{"feature/profile/", "feature/profile feature/profile/edit"},
+		{"feature/profile !feature/profile/*", "feature/profile"},
+		{"feature/profile/*", "feature/profile/edit"},
+		{"feature/profile*", "feature/profile feature/profile/edit feature/profilex"},
 		{"feature/*/impl", "feature/cards/impl"},
 		{"**/impl", "feature/cards/impl"},
-		{"feature/** !feature/debug", "feature/userdoc feature/userdoc/financial feature/userdocx feature/cards/api feature/cards/impl"},
+		{"feature/** !feature/debug", "feature/profile feature/profile/edit feature/profilex feature/cards/api feature/cards/impl"},
 		{"!feature", "app core/network"},
 		{"!feature feature/cards", "app feature/cards/api feature/cards/impl core/network"},
-		{"feature !feature/cards feature/cards/api", "feature/userdoc feature/userdoc/financial feature/userdocx feature/cards/api feature/debug"},
+		{"feature !feature/cards feature/cards/api", "feature/profile feature/profile/edit feature/profilex feature/cards/api feature/debug"},
 		{"app", "app"},
 	} {
 		f := newModuleFilter(strings.Fields(tc.globs))

@@ -168,13 +168,13 @@ inputs and `--force` was not given.
 takes module paths the way `.gitignore` takes directories
 ([0013](decisions/0013-module-globs.md)):
 
-- a glob takes the module and the modules under it: `feature/userdoc` is also
-  `feature/userdoc/financial`, not `feature/userdocx`;
+- a glob takes the module and the modules under it: `feature/profile` is also
+  `feature/profile/edit`, not `feature/profilex`;
 - `*` is a run within one path segment, `**` any run of segments (`**/impl`, `feature/**`);
 - `!GLOB` takes back what the globs before it took; the last glob matching a module decides, and a
-  module no glob matches is kept only when the first glob is a `!` one: `--module feature/userdoc
-  --module '!feature/userdoc/*'` is the module alone, `--module '!feature/debug'` everything else;
-- the Gradle path is the same module: `:feature:userdoc` (or `feature:userdoc`) is `feature/userdoc`;
+  module no glob matches is kept only when the first glob is a `!` one: `--module feature/profile
+  --module '!feature/profile/*'` is the module alone, `--module '!feature/debug'` everything else;
+- the Gradle path is the same module: `:feature:profile` (or `feature:profile`) is `feature/profile`;
 - a glob that matches no module of the code map is an error (exit 2), not an empty answer.
 
 Except in `graph`, `--module` filters the answer, not the walk: a change in `core/network` still
@@ -842,7 +842,7 @@ codemap find PATTERN [--all] [--limit N] [--type TYPE]... [--owner REGEX] [--mod
   matched against the qualified name or simple name, any case; the text it requires (`Dao` of
   `Dao$`, either word of `Repository$|Dao$`) must also be in the symbol's own name, so `Activity`
   lists classes, not their members (`--owner` does). A member is matched by its qualified name too
-  when the pattern needs the member's name as well as its class's (`LoadingWheelKt.NiaLoadingWheel`).
+  when the pattern needs the member's name as well as its class's (`ButtonsKt.PrimaryButton`).
 - `--all` — also include synthetic/generated symbols (Hilt/Dagger glue, lambdas, `$DefaultImpls`,
   `ComposableSingletons`, members the compiler adds such as `$stable` or `x$delegate`) normally hidden.
 - `--limit N` — cap the number of symbols shown (default: unlimited; `--limit` only affects the

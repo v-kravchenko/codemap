@@ -29,7 +29,7 @@ the call graph.
 
 ## Consequences
 
-- 398 of 399 routes on the work project name their screen composable (the one left is `screen(R) {}`),
+- 398 of 399 routes on a large app name their screen composable (the one left is `screen(R) {}`),
   374 exactly one; the rest also name what the registration itself calls (`collectAsStateWithLifecycle`,
   an analytics effect), which is the code there.
 - Without a LineNumberTable (stripped classes) every call counts as the route's own.
