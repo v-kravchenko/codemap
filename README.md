@@ -17,7 +17,7 @@ screen, what a screen opens. One static binary, no Gradle plugin, answers in ~50
 On [Now in Android](https://github.com/android/nowinandroid), with no setting, the screens a change
 to an interface method reaches, and the code way to each:
 
-<img src="docs/assets/impact.png" alt="codemap impact TopicsRepository.getTopics on Now in Android: InterestsNavKey and ForYouNavKey, each through GetFollowableTopicsUseCase.invoke() and its ViewModel" width="100%">
+<img src="docs/assets/impact.png" alt="codemap impact UserDataRepository.setNewsResourceViewed on Now in Android: BookmarksNavKey, ForYouNavKey, SearchNavKey and TopicNavKey, each through its ViewModel and screen" width="100%">
 
 `codemap graph MainActivity --to InfoDialog` draws the way to a screen as Mermaid, which GitHub and
 GitLab render (here on the test app):

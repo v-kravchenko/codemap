@@ -6,8 +6,8 @@ Output impact.gif
 Set Shell bash
 Set FontFamily "Fira Code"
 Set FontSize 16
-Set Width 1240
-Set Height 430
+Set Width 1500
+Set Height 510
 Set Padding 18
 Set Margin 22
 Set MarginFill "#45475a"
@@ -19,7 +19,7 @@ Hide
 Type "export PS1='$ ' && clear"
 Enter
 Show
-Type "codemap impact TopicsRepository.getTopics"
+Type "codemap impact UserDataRepository.setNewsResourceViewed"
 Enter
 Sleep 1s
 Screenshot impact.png
