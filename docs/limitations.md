@@ -7,8 +7,11 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 
 - The map is built from compiled `.class` files, resources and manifests (screens, launcher,
   deep link and intent filters, components). Gradle files (`build.gradle*`, `libs.versions.toml`,
-  `gradle.properties`) and ProGuard/R8 rules are not read for behaviour: `codemap init` asks
-  Gradle only where the modules, class directories, sources and resources are.
+  `gradle.properties`) and ProGuard/R8 rules are not interpreted: `codemap init` asks Gradle for the
+  modules, their types and variants, class directories, sources, resources, manifests and declared
+  project dependencies. Without a `codemap.yml` the build files are searched as plain text for a
+  library's name to turn on its preset (`dagger-android`, `nav3`; 0043), so a name in a comment
+  turns it on too; with a `codemap.yml` its `presets:` decide.
 - One map holds one build variant (`codemap.yml`'s `variant:`, default the main app's debug one; `--variant` for
   one run). A release-only code path, a flavor-specific override, or code gated by `BuildConfig`
   fields the variant does not take is invisible in its map. `codemap build --variant
@@ -25,14 +28,12 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 - Reflection (`Class.forName`, method handles) and deep links resolved from a URI at run time
   are not followed — a destination reached only that way has no edge into it. Example: a
   screen registered solely through a `NavDeepLink` URI pattern shows no opener.
-- No classpath of library `.jar`/`.aar` dependencies: edges stop at the project's own compiled
-  classes, so a call into a library's internals (not just the library's public API your code
-  calls) is invisible.
 - A component is a class of the map: a library's service or provider in a module's manifest
   (`FileProvider`) is not one, and a worker extends a base in `components.worker_bases` through
   the project's own classes only (a library base not listed there hides its workers). Of a
   component's intent filters only the push actions are read (0028), and `diff`, `nav-path` and
-  `screens` do not list components (0027).
+  `screens` do not list components (0027), apart from the push service `nav-path` names as an
+  entry (0028).
 
 ## Impact precision
 
@@ -79,6 +80,9 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   `source`. A use reached through a lambda handed down as a parameter counts for the method creating
   the lambda, not for the composable calling it, and the text of the button that calls an action
   is not known (it needs the flow of values, which the map does not keep).
+- A non-generic base contract many classes implement and DI binds reaches every implementation, and
+  a call reached through a framework singleton (`Application.getInstance()` read from a base
+  lifecycle callback) every screen that callback reaches: correct, but wide (ROADMAP).
 - Dead code (a reachable-looking branch nobody actually triggers, e.g. a `when` branch keyed on
   a string your code never constructs) is not detected — the walk cannot tell statically
   unreachable branches from live ones.
@@ -137,10 +141,14 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 - A screen opened only from a debug-only source set, or only reachable in the IDE/build
   variant other than the one analysed, is not distinguished from a dead screen beyond the
   `debug` marker of the screen itself (a debug source set, a module only the debug variant takes).
+  A module is marked only when the variant analysed is named `debug` or `*Debug` and has a release
+  twin: a build type of another name (`qa`, `staging`) marks none.
 - The start screen (`navigation.start`, docs/decisions/0045) is the route object or string handed to
   the call: a start route the code picks between (`if (x) A else B`) gives the last read, one kept
   in a variable or in a project's own route type (`Wallet.route`) none, and a start key a project's
-  function takes as a parameter none unless that function is listed itself.
+  function takes as a parameter none unless that function is listed itself. A start route counts
+  as the start of every host: of two hosts starting on different routes, both are preferred in a
+  tie.
 
 ## Graph
 
@@ -157,9 +165,8 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 - A shared hub (a navigator class many screens call into) collapses once it has more outgoing
   edges than `graph.fanout` (default 15) into a `+N screens` marker instead of individual
   arrows; the full list is still in `--json`.
-- The rendered graph is capped at `graph.max_edges` (default 400) arrows; a wide `--depth`
-  from a large hub truncates silently past that, in the text output (JSON always has the full,
-  uncapped edge list for what was walked).
+- The Mermaid text of `graph` and `modules --graph` draws up to `graph.max_edges` (default 400)
+  arrows; a `%%` line counts the ones left out, and `--json` has every edge walked.
 - `graph` without a screen: `location` is the first line of the code naming the opened screen in the
   method opening it (a method opening one screen twice gives the first call), and a call inlined from
   another file has the line of the inline call; `null` when no step of the way has a line (4 of
@@ -189,23 +196,24 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 - R8 mapping: inline chains, renamed classes and members and line ranges are read; R8's outlines,
   synthesized frames to drop (`com.android.tools.r8.rewriteFrame`) and residual signatures are
   not, so an outlined frame stays as R8 named it (`library`).
-- Only the crashing thread is read; the other threads of a dump and `Suppressed` exceptions are
-  skipped. An ANR's main-thread trace is read as any trace.
+- Only the first trace in the text is read, whichever thread it is; the other threads of a dump
+  and `Suppressed` exceptions are skipped. An ANR's main-thread trace is read as any trace.
 
 ## Build & config
 
-- Settings (`internal/config`) are package-level globals set once by `applyConfig`; there is
+- Settings (`internal/config`) are package-level globals set once by `ApplyConfig`; there is
   no way to hold two different configs (e.g. two variants, or a project and a lookup project)
   loaded in the same process, which also means the config can't easily be made per-goroutine
   if a future command wanted to analyse several variants in one run.
-- `internal/query` is a single ~7,500-line package with every query (`used-by`, `impact`,
+- `internal/query` is a single ~11,000-line package with every query (`used-by`, `impact`,
   `changes`, `nav-path`, `graph`, `screens`) implemented as a method on one `*Graph` type; each
   command has a file of its own, but there is no sub-package boundary between, say, the nav-path
   walk and the impact walk, so a change to shared helpers can affect every command at once.
 - `codemap init`'s project model (`codemap.model.json`) has the modules, class directories, source
   sets, resources, manifests and the declared project dependencies of each variant (0024), but not
-  the resolved classpath of library dependencies, so nothing can tell which library class backs an
-  interface.
+  the resolved classpath of library `.jar`/`.aar` dependencies: edges stop at the project's own
+  classes, so a call into a library's internals is invisible and nothing can tell which library
+  class backs an interface.
 - `modules` follows the declared project dependencies (0039): a dependent is affected though its code
   uses nothing the change touched, a dependency a plugin adds outside the classpath configurations
   is not seen, and a model the hook's older script wrote has no dependencies of the tests (a warning:
@@ -220,6 +228,7 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 - The model script describes a module after its plugins' and its build script's `afterEvaluate`, not
   after a `projectsEvaluated` hook: a source directory or a dependency such a hook adds is not in
   the model (0042).
+- `build` holds the whole project in memory: 1.3 GB peak on a 34,000-class project (ROADMAP).
 - The hook rebuilds the whole map of a variant after any compile of it, even of one module
   (~3 s on 80 modules); there is no incremental build of the map.
 - codemapw's download has no cap on the whole transfer under wget, and on Windows PowerShell 5.1

@@ -36,8 +36,8 @@ itself.
   module on no data one), checked in CI from `modules --graph --json`'s edges: the rules would be
   the project's, in `codemap.yml`, so a check needs a schema for them first (0040).
 - **Split `internal/query` into sub-packages** (one per command: impact, nav-path, graph,
-  changes): it's ~7,500 lines all on one `*Graph` type, a file per command since the split of
-  cli.go and nav.go; packages would mean exporting the ~80 `Graph` helpers the commands share —
+  changes): it's ~11,000 lines all on one `*Graph` type, a file per command since the split of
+  cli.go and nav.go; packages would mean exporting the `Graph` helpers the commands share (238 methods on `*Graph` in all) —
   tech debt, not a feature.
 - **Less memory in `build`.** A 34,000-class project builds in 2.9s at 1.3 GB peak RSS for an
   86 MB map (2.7 GB before: shared names, 88-byte `classfile.Ref`, the parsed classes released

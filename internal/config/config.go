@@ -450,7 +450,7 @@ func alternatives(alts []string) *regexp.Regexp {
 	return regexp.MustCompile(`^(` + strings.Join(alts, "|") + `)(\$default)?$`)
 }
 
-// applyConfig: c into the settings the builder and the queries read.
+// ApplyConfig: c into the settings the builder and the queries read.
 func ApplyConfig(c *Config) {
 	k, err := c.compile()
 	if err != nil {
@@ -541,7 +541,7 @@ func ConfigCmd(args []string) int {
 	return 0
 }
 
-// Set by applyConfig from codemap.yml.
+// Set by ApplyConfig from codemap.yml.
 var (
 	Cfg                                       *Config
 	ClassDirs, SourceSets, manifests          []string
@@ -559,7 +559,7 @@ var (
 	TypedRoutes, StringRoutes                 bool
 )
 
-// Set by applyConfig. nav-path step costs: a screen opens the next one through code of its own,
+// Set by ApplyConfig. nav-path step costs: a screen opens the next one through code of its own,
 // through shared code (a navigator many screens call), or through push or deep link handling (only
 // for a notification or a link), plus StepAuto for a step the screen takes by itself (its ViewModel
 // opens the next one from a callback its constructor starts); branchSlack: the other branches of
@@ -575,5 +575,5 @@ var (
 	BaseSubclasses                int // subclasses that make a class a shared base for impact's via
 )
 
-// screenTitles: the screen kinds in the order of the output, with their headings (a preview note set by applyConfig).
+// screenTitles: the screen kinds in the order of the output, with their headings (a preview note set by ApplyConfig).
 var ScreenTitles = [][2]string{{"activity", "Activities"}, {"fragment", "Fragments"}, {"dialog", "Dialog fragments"}, {"route", "Compose routes"}, {"preview", "Screen previews"}, {"layout", "Screen layouts"}}
