@@ -9,7 +9,7 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   deep link and intent filters, components). Gradle files (`build.gradle*`, `libs.versions.toml`,
   `gradle.properties`) and ProGuard/R8 rules are not read for behaviour: `codemap init` asks
   Gradle only where the modules, class directories, sources and resources are.
-- One map holds one build variant (`codemap.yml`'s `variant:`, default `debug`; `--variant` for
+- One map holds one build variant (`codemap.yml`'s `variant:`, default the main app's debug one; `--variant` for
   one run). A release-only code path, a flavor-specific override, or code gated by `BuildConfig`
   fields the variant does not take is invisible in its map. `codemap build --variant
   release` next to the debug map and `codemap diff --base build/codemap/release.snap` shows what

@@ -7,6 +7,14 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Changed
+
+- Without settings, codemap fits the project: a `codemap.yml` that names no variant (or none at all)
+  maps the debug variant of the app with the most module dependencies in `codemap.model.json`
+  (`demoDebug` of a flavored app, which had no `debug` to map), and without a `codemap.yml` the
+  `dagger-android` and `nav3` presets are on when the build files name their library
+  (decisions/0043). `codemap config check` says what it took.
+
 ### Fixed
 
 - Gradle's Isolated Projects (`org.gradle.isolated-projects=true`, before Gradle 9.7

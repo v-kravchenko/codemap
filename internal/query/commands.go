@@ -34,7 +34,7 @@ var (
 	optModule   = flagSpec{name: "module", arg: "GLOB", many: true, help: "show only what is in a matching module: the module and those under it (*: one level, **: any, !GLOB: not)"}
 	optJSON     = flagSpec{name: "json", help: "the answer as JSON (docs/json.md)"}
 	optDB       = flagSpec{name: "db", arg: "FILE", help: "the code map (default: <variant>.snap in snapshot_dir of codemap.yml)"}
-	optVariant  = flagSpec{name: "variant", arg: "VARIANT", help: "the code map of this build variant (default: variant in codemap.yml; not with --db)"}
+	optVariant  = flagSpec{name: "variant", arg: "VARIANT", help: "the code map of this build variant (default: codemap.yml's, else the main app's debug one; not with --db)"}
 	commonFlags = []flagSpec{
 		optJSON, optDB, optVariant,
 		{name: "no-check", help: "skip the check that the map is newer than its inputs"},
@@ -47,7 +47,7 @@ var commands = []command{
 		flags: []flagSpec{
 			{name: "root", arg: "DIR", help: "project root (default: found from the working directory)"},
 			{name: "out", arg: "SNAPSHOT", help: "where to write the map (default: <variant>.snap in snapshot_dir of codemap.yml)"},
-			{name: "variant", arg: "VARIANT", help: "the build variant whose classes are read (default: variant in codemap.yml)"},
+			{name: "variant", arg: "VARIANT", help: "the build variant whose classes are read (default: codemap.yml's, else the main app's debug one)"},
 			{name: "jobs", arg: "N", help: "parallel workers (default: CPUs - 1)"},
 			{name: "force", help: "rebuild even when the inputs did not change"},
 		}},
@@ -77,7 +77,7 @@ var commands = []command{
 			{name: "head", arg: "REF", help: "the commit to compare instead of the working tree"},
 			{name: "diff", arg: "-|FILE", help: "a unified diff from stdin or a file instead of git diff"},
 			{name: "files", arg: "-|FILE", help: "lines of path, path:N or path:N-M instead of a diff"},
-			{name: "variant", arg: "VARIANT", help: "the dependencies of this build variant (default: variant in codemap.yml)"},
+			{name: "variant", arg: "VARIANT", help: "the dependencies of this build variant (default: codemap.yml's, else the main app's debug one)"},
 			{name: "graph", help: "the dependencies as a Mermaid flowchart instead of a change: every module, or what the MODULEs depend on"},
 			{name: "in", help: "with --graph: what depends on the MODULEs instead"},
 			{name: "depth", arg: "N", help: "with --graph: how many dependencies from the MODULEs (default: no limit)"},

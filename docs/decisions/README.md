@@ -74,3 +74,4 @@ a stale file path) may be fixed directly in place; a changed decision gets a new
 | [0040](0040-module-graph-declared-edges.md) | The module graph draws every declared dependency; the reduction is asked for | superseded by 0041 |
 | [0041](0041-module-graph-reduced-by-default.md) | The module graph is drawn reduced; every declared dependency is asked for | accepted |
 | [0042](0042-model-under-isolated-projects.md) | The model is gathered project by project, so the hook works under Isolated Projects | accepted |
+| [0043](0043-defaults-from-the-project.md) | Without settings, the presets and the variant come from the project | accepted |

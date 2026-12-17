@@ -22,7 +22,7 @@ import (
 // modelFile: what Gradle says of the build (modules, and for each variant its class, source and
 // resource directories), written by `codemap init`. With it the build reads no Gradle file and
 // guesses no directory; without it the modules are found by walking the tree (build.class_dirs).
-const modelFile = "codemap.model.json"
+const modelFile = config.ModelFile
 
 // gradleModelFile: the model as the hook of a project's build writes it on each configuration
 // (codemap.gradle); LoadModel takes it over when it is newer than the build files.
@@ -115,7 +115,7 @@ func importGradleModel(root string) error {
 	if m, err := os.Stat(filepath.Join(root, modelFile)); err == nil && !raw.ModTime().After(m.ModTime()) {
 		return nil
 	}
-	for _, p := range buildFiles(root) {
+	for _, p := range util.BuildFiles(root) {
 		if f, err := os.Stat(p); err == nil && f.ModTime().After(raw.ModTime()) {
 			return nil
 		}
@@ -144,7 +144,7 @@ func writeModel(root string, data []byte) (*ProjectModel, error) {
 // buildFilesSha1: the hash of what decides the model (buildFiles).
 func buildFilesSha1(root string) string {
 	h := sha1.New()
-	for _, p := range buildFiles(root) {
+	for _, p := range util.BuildFiles(root) {
 		data, err := os.ReadFile(p)
 		if err != nil {
 			continue
@@ -156,36 +156,6 @@ func buildFilesSha1(root string) string {
 	return hex.EncodeToString(h.Sum(nil))
 }
 
-// buildFiles: settings, build scripts, version catalogs and gradle.properties anywhere in the tree,
-// and every file of an included build (build-logic, buildSrc), sorted.
-func buildFiles(root string) []string {
-	var paths []string
-	var walk func(dir string, included bool)
-	walk = func(dir string, included bool) {
-		ents, err := os.ReadDir(dir)
-		if err != nil {
-			return
-		}
-		if !included && dir != root && (hasSettings(dir) || filepath.Base(dir) == "buildSrc") {
-			included = true
-		}
-		for _, e := range ents {
-			name, p := e.Name(), filepath.Join(dir, e.Name())
-			if e.IsDir() {
-				if name == "build" || name == "node_modules" || strings.HasPrefix(name, ".") || name == "src" && !included {
-					continue
-				}
-				walk(p, included)
-			} else if e.Type().IsRegular() && (included || buildFile(name)) {
-				paths = append(paths, p)
-			}
-		}
-	}
-	walk(root, false)
-	slices.Sort(paths)
-	return paths
-}
-
 // ModelStale: whether a build file changed since the model was written.
 func ModelStale(root string, m *ProjectModel) bool {
 	return m.Generated.InputsSha1 != buildFilesSha1(root)
@@ -193,9 +163,9 @@ func ModelStale(root string, m *ProjectModel) bool {
 
 // BuildWide: whether a file outside every module (rel, with /) decides the build of all of them:
 // settings, a build script, a version catalog, gradle.properties, the wrapper, or any file of an
-// included build (build-logic, buildSrc), as buildFiles finds them.
+// included build (build-logic, buildSrc), as util.BuildFiles finds them.
 func BuildWide(root, rel string) bool {
-	if buildFile(path.Base(rel)) || strings.HasPrefix(rel, "gradle/wrapper/") {
+	if util.IsBuildFile(path.Base(rel)) || strings.HasPrefix(rel, "gradle/wrapper/") {
 		return true
 	}
 	for d := path.Dir(rel); d != "." && d != "/"; d = path.Dir(d) {
@@ -206,14 +176,7 @@ func BuildWide(root, rel string) bool {
 	return false
 }
 
-func hasSettings(dir string) bool {
-	return util.IsFile(filepath.Join(dir, "settings.gradle")) || util.IsFile(filepath.Join(dir, "settings.gradle.kts"))
-}
-
-func buildFile(name string) bool {
-	return strings.HasSuffix(name, ".gradle") || strings.HasSuffix(name, ".gradle.kts") ||
-		strings.HasSuffix(name, ".versions.toml") || name == "gradle.properties"
-}
+func hasSettings(dir string) bool { return util.HasSettings(dir) }
 
 // ModelModules: the modules of the variant with class directories, and the missing ones: with sources
 // and no class file, not compiled (in the map, with an empty class directory, or left out); and the

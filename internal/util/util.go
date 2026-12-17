@@ -122,3 +122,44 @@ func FindRoot() string {
 		}
 	}
 }
+
+// BuildFiles: settings, build scripts, version catalogs and gradle.properties anywhere in the tree,
+// and every file of an included build (build-logic, buildSrc), sorted.
+func BuildFiles(root string) []string {
+	var paths []string
+	var walk func(dir string, included bool)
+	walk = func(dir string, included bool) {
+		ents, err := os.ReadDir(dir)
+		if err != nil {
+			return
+		}
+		if !included && dir != root && (HasSettings(dir) || filepath.Base(dir) == "buildSrc") {
+			included = true
+		}
+		for _, e := range ents {
+			name, p := e.Name(), filepath.Join(dir, e.Name())
+			if e.IsDir() {
+				if name == "build" || name == "node_modules" || strings.HasPrefix(name, ".") || name == "src" && !included {
+					continue
+				}
+				walk(p, included)
+			} else if e.Type().IsRegular() && (included || IsBuildFile(name)) {
+				paths = append(paths, p)
+			}
+		}
+	}
+	walk(root, false)
+	slices.Sort(paths)
+	return paths
+}
+
+// HasSettings: dir is the root of a Gradle build.
+func HasSettings(dir string) bool {
+	return IsFile(filepath.Join(dir, "settings.gradle")) || IsFile(filepath.Join(dir, "settings.gradle.kts"))
+}
+
+// IsBuildFile: a settings or build script, a version catalog or gradle.properties.
+func IsBuildFile(name string) bool {
+	return strings.HasSuffix(name, ".gradle") || strings.HasSuffix(name, ".gradle.kts") ||
+		strings.HasSuffix(name, ".versions.toml") || name == "gradle.properties"
+}

@@ -67,6 +67,48 @@ func TestConfigDefaults(t *testing.T) {
 	}
 }
 
+// A project without codemap.yml gets the presets of the libraries its build files name, and a file that
+// names no variant the model's app's debug one (0043).
+func TestConfigFound(t *testing.T) {
+	root := t.TempDir()
+	files := map[string]string{
+		"settings.gradle.kts":       "include(\":app\", \":catalog\")",
+		"gradle/libs.versions.toml": `nav3 = { group = "androidx.navigation3", name = "navigation3-runtime" }`,
+		"app/build.gradle.kts":      `dependencies { implementation("com.google.dagger:dagger-android:2.60") }`,
+		"app/src/main/Nav.kt":       "androidx.navigation3 in a source is not a build file",
+		"build/x/build.gradle":      "",
+		ModelFile: `{"modules": [
+			{"path": ":app", "type": "application", "variants": {"prodDebug": {"runtime_deps": [":a", ":b"]}, "demoDebug": {"runtime_deps": [":a", ":b"]}, "demoRelease": {}}},
+			{"path": ":catalog", "type": "application", "variants": {"debug": {"runtime_deps": [":a"]}}},
+			{"path": ":lib", "type": "library", "variants": {"debug": {"runtime_deps": [":a", ":b", ":c"]}}}]}`,
+	}
+	for rel, text := range files {
+		os.MkdirAll(filepath.Join(root, filepath.Dir(rel)), 0o755)
+		if err := os.WriteFile(filepath.Join(root, rel), []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	c, err := LoadConfig(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := []string{"android", "nav2-compose", "dagger-android", "nav3"}; !slices.Equal(c.Extends, want) || c.Variant != "demoDebug" {
+		t.Errorf("found: presets %v, variant %s", c.Extends, c.Variant)
+	}
+	if p, _ := SnapshotPath(root, ""); filepath.Base(p) != "demoDebug.snap" {
+		t.Errorf("snapshot %s", p)
+	}
+	// a variant the file names wins; its presets are its own
+	os.WriteFile(filepath.Join(root, ConfigFile), []byte("version: 1\nextends: [android]\nvariant: prodDebug\n"), 0o644)
+	if c, _ = LoadConfig(root); !slices.Equal(c.Extends, []string{"android"}) || c.Variant != "prodDebug" {
+		t.Errorf("file: presets %v, variant %s", c.Extends, c.Variant)
+	}
+	os.WriteFile(filepath.Join(root, ConfigFile), []byte("version: 1\nextends: [android]\n"), 0o644)
+	if c, _ = LoadConfig(root); c.Variant != "demoDebug" {
+		t.Errorf("file with no variant: %s", c.Variant)
+	}
+}
+
 func TestMemberPattern(t *testing.T) {
 	re := alternatives([]string{memberPattern("com.example.nav.*.screen*"), memberPattern("com.example.Nav$To.<init>")})
 	for s, want := range map[string]bool{

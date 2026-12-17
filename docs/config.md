@@ -2,7 +2,9 @@
 
 `codemap.yml` lives at the project root, next to `settings.gradle`/`settings.gradle.kts` (the
 directory `codemap` finds by walking up from the working directory, see `util.FindRoot`). Without
-the file the tool runs as if it had `extends: [android, nav2-compose]`.
+the file the tool runs as if it had `extends: [android, nav2-compose]`, plus `dagger-android` when a
+build file (a build script, a version catalog) names `dagger-android`, and `nav3` when one names
+`androidx.navigation3` (decisions/0043). `codemap config check` says which it took.
 
 Unknown keys are errors (`codemap.schema.json`, `"additionalProperties": false`, and the YAML
 decoder rejects unknown fields too).
@@ -75,8 +77,10 @@ nav2-compose, nav2-compose-strings, nav3` to exercise every style in one fixture
 variant: debug
 ```
 
-Type: string. Default: `debug` (set by the `android` preset; if truly unset anywhere,
-`ApplyConfig` falls back to `debug`). The Gradle build variant whose classes are read, e.g.
+Type: string. Default: with a `codemap.model.json`, the debug variant of its app with the most project
+dependencies (the product, not a catalog or sample app next to it): `debug`, else the first by name
+ending in `Debug` (`demoDebug` of a flavored app; decisions/0043); without one, `debug` (set by the
+`android` preset; if truly unset anywhere, `ApplyConfig` falls back to `debug`). The Gradle build variant whose classes are read, e.g.
 `debug`, `googleDebug`. Substituted into `build.class_dirs`/`build.source_sets` (`{variant}`),
 names the map (`<variant>.snap` in `snapshot_dir`) and is read from `codemap.model.json`'s per-variant data (`codemap init` /
 `project.ModelModules`), one of the apps' variants: a library without the app's flavor or build type gives the variant the Android
@@ -543,5 +547,5 @@ branch instead of `origin/main`/`main`.
 version: 1
 ```
 
-Equivalent to having no `codemap.yml` at all: runs with `extends: [android, nav2-compose]` and
-every other default.
+Not the same as having no `codemap.yml`: a file runs on the presets its `extends` names, none here,
+so a real one names at least `android`.

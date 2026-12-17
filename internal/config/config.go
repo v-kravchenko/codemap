@@ -26,6 +26,84 @@ const ConfigFile = "codemap.yml"
 
 var defaultExtends = []string{"android", "nav2-compose"}
 
+// ModelFile: the project model `codemap init` writes at the root (internal/project).
+const ModelFile = "codemap.model.json"
+
+// foundPresets: the presets a project without codemap.yml gets on top of defaultExtends when its build
+// files name their library (0043). Not on by default: nav3's list add would open the typed routes of
+// Navigation Compose too.
+var foundPresets = []struct{ preset, library string }{
+	{"dagger-android", "dagger-android"},
+	{"nav3", "androidx.navigation3"},
+}
+
+// defaultsFor: the presets of a project without codemap.yml.
+func defaultsFor(root string) []string {
+	found := map[string]bool{}
+	for _, p := range util.BuildFiles(root) {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			continue
+		}
+		for _, f := range foundPresets {
+			if bytes.Contains(data, []byte(f.library)) {
+				found[f.preset] = true
+			}
+		}
+	}
+	extends := slices.Clone(defaultExtends)
+	for _, f := range foundPresets {
+		if found[f.preset] {
+			extends = append(extends, f.preset)
+		}
+	}
+	return extends
+}
+
+// modelVariant: the variant for a codemap.yml that names none, from the model (0043): of the apps, the
+// one with the most project dependencies (the product, not a catalog or a sample next to it), and of
+// its variants debug, else the first debug one by name (a flavored app has no debug); "" without a model.
+func modelVariant(root string) string {
+	data, err := os.ReadFile(filepath.Join(root, ModelFile))
+	if err != nil {
+		return ""
+	}
+	var m struct {
+		Modules []struct {
+			Type     string
+			Variants map[string]struct {
+				RuntimeDeps []string `json:"runtime_deps"`
+			}
+		}
+	}
+	if json.Unmarshal(data, &m) != nil {
+		return ""
+	}
+	var app []string
+	most := -1
+	for _, mod := range m.Modules { // sorted by directory: a tie goes to the first
+		if mod.Type != "application" {
+			continue
+		}
+		deps := 0
+		for _, v := range mod.Variants {
+			deps = max(deps, len(v.RuntimeDeps))
+		}
+		if deps > most {
+			most, app = deps, util.SortedKeys(mod.Variants)
+		}
+	}
+	if slices.Contains(app, "debug") {
+		return "debug"
+	}
+	for _, v := range app {
+		if strings.HasSuffix(v, "Debug") {
+			return v
+		}
+	}
+	return ""
+}
+
 //go:embed presets/*.yml
 var presetFS embed.FS
 
@@ -195,13 +273,14 @@ func toMap(c *Config) map[string]any {
 	return m
 }
 
-// loadConfig: ROOT/codemap.yml with its presets, checked; defaultExtends when there is no file.
+// loadConfig: ROOT/codemap.yml with its presets, checked; defaultsFor when there is no file. A file
+// that names no variant gets the model's (modelVariant).
 func LoadConfig(root string) (*Config, error) {
 	path := filepath.Join(root, ConfigFile)
 	data, err := os.ReadFile(path)
 	var c *Config
 	if os.IsNotExist(err) {
-		c = &Config{Version: 1, Extends: defaultExtends}
+		c = &Config{Version: 1, Extends: defaultsFor(root)}
 	} else if err != nil {
 		return nil, err
 	} else if c, err = decodeConfig(ConfigFile, data); err != nil {
@@ -215,6 +294,9 @@ func LoadConfig(root string) (*Config, error) {
 		return nil, fmt.Errorf("%s: %v", ConfigFile, err)
 	}
 	r.Version, r.Extends = 1, c.Extends
+	if c.Variant == "" {
+		r.Variant = cmp.Or(modelVariant(root), r.Variant)
+	}
 	if _, err := r.compile(); err != nil {
 		return nil, fmt.Errorf("%s: %v", ConfigFile, err)
 	}
@@ -246,7 +328,7 @@ func SnapshotPath(root, variant string) (string, error) {
 	if c.Snapshot != "" {
 		return "", fmt.Errorf("%s: %s", ConfigFile, errSnapshotKey)
 	}
-	variant = cmp.Or(variant, c.Variant, "debug")
+	variant = cmp.Or(variant, c.Variant, modelVariant(root), "debug")
 	if err := CheckVariant(variant); err != nil {
 		return "", err
 	}

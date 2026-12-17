@@ -117,7 +117,7 @@ func buildCmd(args []string) {
 	fs := flag.NewFlagSet("build", flag.ExitOnError)
 	root := fs.String("root", util.FindRoot(), "project root")
 	out := fs.String("out", "", "snapshot (default: <variant>.snap in snapshot_dir of codemap.yml)")
-	variant := fs.String("variant", "", "build variant (default: variant in codemap.yml)")
+	variant := fs.String("variant", "", "build variant (default: codemap.yml's, else the main app's debug one)")
 	jobs := fs.Int("jobs", 0, "parallel workers (default: CPUs - 1)")
 	force := fs.Bool("force", false, "rebuild even when the inputs did not change")
 	fs.Parse(args)

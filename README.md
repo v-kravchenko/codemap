@@ -156,9 +156,10 @@ are a few lines of `jq` over it.
 
 ## Configuration
 
-Without a `codemap.yml`, codemap runs on the `android` and `nav2-compose` presets. Other presets
-cover dagger-android, Navigation Compose string routes, Navigation 3 and events over Flow or
-LiveData; `codemap config print` shows the settings in effect. Every setting:
+Without a `codemap.yml`, codemap runs on the `android` and `nav2-compose` presets, and on
+`dagger-android` or `nav3` when the build files name their library; it maps the debug variant of the
+main app (`demoDebug` of a flavored one). Other presets cover Navigation Compose string routes and
+events over Flow or LiveData; `codemap config print` shows the settings in effect. Every setting:
 [docs/config.md](docs/config.md).
 
 ## Documentation
