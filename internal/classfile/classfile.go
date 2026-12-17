@@ -433,6 +433,17 @@ func (c *Class) SourceLine(line int) (string, int) {
 	return c.Name, line
 }
 
+// Remapped: whether `line` of the class file is not where its SMAP puts it: code an inline function
+// copied in, even from the class's own file (Kotlin's own lines map to themselves).
+func (c *Class) Remapped(line int) bool {
+	for _, r := range c.SmapLines {
+		if line >= r.From && line <= r.To {
+			return r.From != r.In || r.Inc > 1
+		}
+	}
+	return false
+}
+
 func smapRanges(text string) ([]SmapRange, string) {
 	lines := strings.Split(text, "\n")
 	files := map[string]string{}

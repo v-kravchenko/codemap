@@ -38,6 +38,9 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Fixed
 
+- A function calling an inline function of its own file has its own lines: the inline body copied
+  into it (`screen {}`, a private `inline fun` helper) gave it the helper's lines, so `find` and
+  `used-by` pointed at the helper and `changes` and `crash` matched its lines to the caller.
 - `impact` of a whole class (and `changes` of its file) reaches the screens its members reach: a
   ViewModel whose constructor both names the class and calls it was taken as only naming it, and
   the walk stopped there, so on Now in Android `impact GetFollowableTopicsUseCase` answered no

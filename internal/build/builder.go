@@ -706,13 +706,14 @@ func (b *Builder) members() {
 			next = next[1:]
 			b.setMember([3]string{name, f.Name, f.Desc}, id)
 		}
+		own := notCopy(p.C, name)
 		for _, m := range p.C.Methods {
 			lmin, lmax := 0, 0
 			for _, x := range m.Lines {
 				// a line of this file, through the SMAP: a copy of an inline function (`$$inlined$map$1`)
 				// holds the lines of the function's file
 				cls, l := p.C.SourceLine(x)
-				if outerClass(cls) != outerClass(name) {
+				if outerClass(cls) != outerClass(name) || own && p.C.Remapped(x) {
 					continue
 				}
 				x = l
@@ -734,6 +735,13 @@ func (b *Builder) members() {
 			}
 		}
 	}
+}
+
+// notCopy: c is no copy an inline function made, so a line its SMAP remaps is the body of an
+// inline function it calls, from its own file too (`screen {}` in the file of its caller): the
+// call's line, not the method's own.
+func notCopy(c *classfile.Class, name string) bool {
+	return c.SmapOrigin == "" || outerClass(c.SmapOrigin) == outerClass(name)
 }
 
 func (b *Builder) setMember(k [3]string, id int64) {
@@ -997,6 +1005,7 @@ type classEdges struct {
 	lines         map[snapshot.Edge]int32 // the first line of each edge's code
 	literalLines  map[[2]int64]int32
 	line          int32 // of the reference being read; in code inlined from another file, the call's own line
+	own           bool  // no copy of an inline function (notCopy)
 	resKeys       map[string]int64
 	resOrder      []string
 	smap          []string // the classes of the SMAP within the map: whose functions were inlined here
@@ -1027,7 +1036,7 @@ type methodEdges struct {
 func (w *edgeWorker) edgesOf(name string) *part {
 	info := w.b.parsed[name].C
 	c := &classEdges{edgeWorker: w, name: name, info: info, out: &part{}, resKeys: map[string]int64{},
-		lines: map[snapshot.Edge]int32{}, literalLines: map[[2]int64]int32{}}
+		lines: map[snapshot.Edge]int32{}, literalLines: map[[2]int64]int32{}, own: notCopy(info, name)}
 	c.supers()
 	c.fields()
 	for _, s := range info.Smap {
@@ -1157,7 +1166,8 @@ func (c *classEdges) method(m *classfile.Method) {
 		}
 		// a line of this class's file, through the SMAP for code an inline function copied (a lambda
 		// of `screen {}`); else, inlined from another file, the line of the inline call stays
-		if cls, l := c.info.SourceLine(int(ref.Line)); ref.Line > 0 && outerClass(cls) == outerClass(name) {
+		if cls, l := c.info.SourceLine(int(ref.Line)); ref.Line > 0 && outerClass(cls) == outerClass(name) &&
+			!(c.own && c.info.Remapped(int(ref.Line))) {
 			c.line = int32(l)
 		}
 		s.ref(ref, i)

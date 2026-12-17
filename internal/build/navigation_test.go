@@ -33,6 +33,14 @@ func TestNavigationPresets(t *testing.T) {
 		t.Errorf("start routes %s, want %s", got, want)
 	}
 
+	// a function calling an inline function of its own file (`screen {}`) keeps its own lines, not
+	// those of the inline body its SMAP maps back into the file
+	for _, n := range b.Nodes {
+		if n != nil && n.Kind == "M" && n.Name == "onboardingSteps" && n.LMin != 47 {
+			t.Errorf("onboardingSteps lines %d-%d, want from 47", n.LMin, n.LMax)
+		}
+	}
+
 	opened := map[string][]string{}
 	for e := range b.Edges {
 		if e.Kind != snapshot.OPENS || b.Nodes[e.Dst].Kind != "ROUTE" {
