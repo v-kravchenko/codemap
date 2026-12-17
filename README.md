@@ -14,20 +14,13 @@ codemap reads the compiled classes, resources and manifests of an Android projec
 a code review, a QA plan or a CI job asks: which screens a change touches, how a user gets to a
 screen, what a screen opens. One static binary, no Gradle plugin, answers in ~50 ms.
 
-```console
-$ codemap impact CartViewModel.total
-Changed:
-  CartViewModel.total()  app  app/src/main/java/navapp/impact/GenericDi.kt:22
+On [Now in Android](https://github.com/android/nowinandroid), with no setting, the screens a change
+to an interface method reaches, and the code way to each:
 
-Screens: 1  (fragment 1)
+<img src="docs/assets/impact.png" alt="codemap impact TopicsRepository.getTopics on Now in Android: InterestsNavKey and ForYouNavKey, each through GetFollowableTopicsUseCase.invoke() and its ViewModel" width="100%">
 
-Fragments
-  CartFragment                                       app
-      CartViewModel.total() -> CartFragment.onViewCreated()
-```
-
-`codemap graph MainActivity --to InfoDialog` draws how a user gets there, as Mermaid that GitHub and
-GitLab render:
+`codemap graph MainActivity --to InfoDialog` draws the way to a screen as Mermaid, which GitHub and
+GitLab render (here on the test app):
 
 ```mermaid
 flowchart TB
