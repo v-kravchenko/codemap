@@ -57,7 +57,8 @@ notes from its section here (`tools/release-notes.sh`).
   two: in `Changed:` and `changed` of `impact`, and in `used-by` and `uses`, which no longer list
   the twin as a user of the method; lines of `used-by` and `uses` that read the same are printed once.
 - `find` without `--all` leaves out `ComposableSingletons` and the members the compilers add
-  (`$stable`, `$VALUES`, `x$delegate`, `f$default`, bridges); `used-by` shows Compose's read of
+  (`$stable`, `$VALUES`, `x$delegate`, `f$default`, bridges), not an `internal` member, whose name
+  kotlinc ends in its module's (`refresh$app`); `used-by` shows Compose's read of
   `$stable` as `type`.
 - A copy of an inline function (`$$inlined$map$1`) shows no line of the function's own file as one
   of the class's file (an import, a comment): its methods take only lines of their file.

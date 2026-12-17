@@ -32,3 +32,12 @@ func TestFindFilter(t *testing.T) {
 		}
 	}
 }
+
+// TestKotlinModuleName: the suffix kotlinc gives an `internal` member of a module's class.
+func TestKotlinModuleName(t *testing.T) {
+	for dir, want := range map[string]string{"app": "app", "feature-x": "feature_x", "impl": "impl", "data.v2": "data_v2"} {
+		if got := kotlinModuleName(dir); got != want {
+			t.Errorf("kotlinModuleName(%q) = %q, want %q", dir, got, want)
+		}
+	}
+}

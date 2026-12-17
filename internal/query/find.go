@@ -10,6 +10,7 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/v-kravchenko/codemap/internal/util"
@@ -150,9 +151,29 @@ func spans(alts [][]string) bool {
 }
 
 // compilerMember: a member the Kotlin or Compose compiler adds ($stable, $VALUES, x$delegate,
-// f$default, f$suspendImpl: a Kotlin name holds no '$'), or a synthetic one (a bridge).
+// f$default, f$suspendImpl: a Kotlin name holds no '$'), or a synthetic one (a bridge). An
+// `internal` member's name ends in its module's (`refresh$app`): that '$' is its own.
 func (g *Graph) compilerMember(n int32, k, name string) bool {
-	return (k == "M" || k == "F") && (strings.Contains(name, "$") || g.flags(n)&accSynthetic != 0)
+	if k != "M" && k != "F" {
+		return false
+	}
+	if g.flags(n)&accSynthetic != 0 {
+		return true
+	}
+	mod := g.module(n)
+	name = strings.TrimSuffix(name, "$"+kotlinModuleName(mod[strings.LastIndex(mod, "/")+1:]))
+	return strings.Contains(name, "$")
+}
+
+// kotlinModuleName: the name kotlinc gives the module of a Gradle project's directory, as it ends the
+// names of its `internal` members: the characters of no Java name as '_'.
+func kotlinModuleName(dir string) string {
+	return strings.Map(func(r rune) rune {
+		if r == '_' || r == '$' || unicode.IsLetter(r) || unicode.IsDigit(r) {
+			return r
+		}
+		return '_'
+	}, dir)
 }
 
 // mayMatch: whether the pattern's words are in n's own name, so `find Activity` lists the classes,
