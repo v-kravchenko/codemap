@@ -12,11 +12,15 @@ notes from its section here (`tools/release-notes.sh`).
 - `used-by`, `uses`, `crash`, `find` and `modules` color their text answers as `impact` does
   (decisions/0044); `used-by`, `uses`, `crash` and `find` put each path on a line of its own under
   its symbol: the answer is about half as wide, and the path stays one a terminal links to.
+- `install.sh` warns when another codemap comes earlier in PATH and names its version, as an old
+  `go install` in `~/go/bin` does, which would still run as codemap.
 
 ### Fixed
 
 - `crash` puts a constructor's frame in the constructor, where it took the getter of a property the
   constructor declares, which shares its first line.
+- `install.sh` takes a `CODEMAP_INSTALL_DIR` ending in a slash as the directory PATH names, where it
+  asked to add to PATH a directory already there.
 
 ## [0.18.0] - 2026-12-17
 

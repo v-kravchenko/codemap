@@ -129,7 +129,7 @@ On a terminal, `impact`, `changes`, `screens` and `nav-path` color screens, modu
 
 `install.sh` takes `CODEMAP_VERSION` (pin a release), `CODEMAP_INSTALL_DIR` (default
 `~/.local/bin`) and `CODEMAP_QUIET=1` (errors only); it checks the download against the release's
-checksums. A release archive is attested: `gh attestation verify codemap_*.tar.gz -R
+checksums, and warns, quiet or not, when another codemap comes earlier in PATH. A release archive is attested: `gh attestation verify codemap_*.tar.gz -R
 v-kravchenko/codemap` checks it was built by this repository.
 
 ## Profiling

@@ -8,6 +8,7 @@ set -eu
 
 repo=v-kravchenko/codemap
 dir=${CODEMAP_INSTALL_DIR:-$HOME/.local/bin}
+dir=${dir%/} # PATH names it without the slash
 
 fail() {
 	echo "codemap install: $*" >&2
@@ -73,4 +74,24 @@ cp "$tmp/codemap" "$dir/.codemap.new"
 chmod 755 "$dir/.codemap.new"
 mv -f "$dir/.codemap.new" "$dir/codemap"
 echo "codemap $version installed to $dir/codemap"
-case :$PATH: in *:"$dir":*) ;; *) echo "add $dir to PATH to run it as codemap" ;; esac
+# another codemap earlier in PATH still runs as codemap (an old go install in ~/go/bin): say which
+other=$(command -v codemap 2>/dev/null || true)
+if [ -n "$other" ] && ! [ "$other" -ef "$dir/codemap" ]; then
+	old=$("$other" version 2>/dev/null | head -n 1 | sed 's/^codemap //' || true)
+	other="$other${old:+ ($old)}"
+else
+	other=
+fi
+case :$PATH: in
+*:"$dir":*)
+	[ -z "$other" ] ||
+		echo "codemap install: warning: codemap runs $other, which comes before $dir in PATH; remove it or put $dir first" >&2
+	;;
+*)
+	if [ -n "$other" ]; then
+		echo "add $dir to PATH, before the codemap it runs now, $other"
+	else
+		echo "add $dir to PATH to run it as codemap"
+	fi
+	;;
+esac
