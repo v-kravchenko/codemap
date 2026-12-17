@@ -360,25 +360,7 @@ func (g *Graph) impactText(a *impactAnswer, o opts) {
 	} else {
 		fmt.Println(util.Paint(util.StyleHead, "Changed:") + " nothing the code map analyses")
 	}
-	printed := map[string]bool{}
-	for _, s := range a.seeds {
-		whole := ""
-		if s.Mode == modeWhole && g.kind(s.N) == "C" {
-			whole = "  (whole class)"
-		}
-		if g.isAdded(s.N) {
-			whole += "  (added)"
-		}
-		if q, ok := g.qualifiersOf(s.N); ok && len(q) > 0 {
-			whole += "  (" + strings.Join(q, ", ") + ")"
-		}
-		line := fmt.Sprintf("  %s  %s  %s%s", util.Paint(util.StyleChanged, g.label(s.N)), util.Paint(util.StyleModule, g.module(s.N)),
-			util.Paint(util.StyleDim, g.changedLocation(s.N)), whole)
-		if !printed[line] { // twins (`f` and `f$default`, a bridge) read the same
-			printed[line] = true
-			fmt.Println(line)
-		}
-	}
+	g.changedText(a.seeds)
 	for _, w := range a.warnings {
 		fmt.Println("  " + util.Paint(util.StyleWarn, "warning:") + " " + w)
 	}
@@ -416,6 +398,37 @@ func (g *Graph) impactText(a *impactAnswer, o opts) {
 		nav = fmt.Sprintf(", nav %.2fs", a.elapsedNav.Seconds())
 	}
 	fmt.Println(util.Paint(util.StyleDim, fmt.Sprintf("(%d symbols affected, %.2fs%s)", len(a.w.Keys), a.elapsed.Seconds(), nav)))
+}
+
+// changedText: the changed symbols under "Changed:", each file on a line of its own as used-by
+// puts it, so the answer stays narrow and the full path stays a link in a terminal.
+func (g *Graph) changedText(seeds []Seed) {
+	nameW, modW := 0, 0
+	for _, s := range seeds {
+		nameW, modW = max(nameW, utf8.RuneCountInString(g.label(s.N))), max(modW, utf8.RuneCountInString(g.module(s.N)))
+	}
+	printed := map[string]bool{}
+	for _, s := range seeds {
+		whole := ""
+		if s.Mode == modeWhole && g.kind(s.N) == "C" {
+			whole = "  (whole class)"
+		}
+		if g.isAdded(s.N) {
+			whole += "  (added)"
+		}
+		if q, ok := g.qualifiersOf(s.N); ok && len(q) > 0 {
+			whole += "  (" + strings.Join(q, ", ") + ")"
+		}
+		line := strings.TrimRight("  "+util.PaintPad(util.StyleChanged, g.label(s.N), nameW)+"  "+
+			util.PaintPad(util.StyleModule, g.module(s.N), modW)+whole, " ")
+		if loc := g.changedLocation(s.N); loc != "" {
+			line += "\n      " + util.Paint(util.StyleDim, loc)
+		}
+		if !printed[line] { // twins (`f` and `f$default`, a bridge) read the same
+			printed[line] = true
+			fmt.Println(line)
+		}
+	}
 }
 
 // modulesShown: the modules the text names, most affected first; a long list was wider than the answer.
@@ -738,29 +751,35 @@ func (g *Graph) impactTo(seeds []Seed, o opts, command string, nc []notCovered, 
 	}
 	if command == "changes" { // what the way starts from, as the full report shows it
 		if len(seeds) == 0 {
-			fmt.Println("Changed: nothing the code map analyses")
+			fmt.Println(util.Paint(util.StyleHead, "Changed:") + " nothing the code map analyses")
 		} else {
-			fmt.Println("Changed:")
+			fmt.Println(util.Paint(util.StyleHead, "Changed:"))
 		}
-		for _, s := range seeds {
-			fmt.Printf("  %s  %s  %s\n", g.label(s.N), g.module(s.N), g.changedLocation(s.N))
-		}
+		g.changedText(seeds)
 		for _, w := range warnings {
-			fmt.Println("  warning: " + w)
+			fmt.Println("  " + util.Paint(util.StyleWarn, "warning:") + " " + w)
 		}
 		fmt.Println()
 	}
 	if hit == nil {
 		fmt.Printf("No dependency path: %s does not depend on %s (as far as the code map sees).\n", o.to, changed)
 	} else {
-		fmt.Printf("%s depends on %s in %d steps:\n", o.to, changed, len(path)-1)
+		fmt.Println(util.Paint(util.StyleHead, fmt.Sprintf("%s depends on %s in %d steps:", o.to, changed, len(path)-1)))
 		for i := len(path) - 1; i >= 0; i-- {
 			n := path[i].N
-			prefix := ""
+			prefix, style := "", ""
 			if i != len(path)-1 {
-				prefix = "<-[" + whyOf(path, n) + "]- "
+				prefix = util.Paint(util.StyleDim, "<-["+whyOf(path, n)+"]-") + " "
+			} else {
+				style = util.StyleName // the target, as the answer's screens are painted
 			}
-			fmt.Printf("  %s%-50s %s\n", prefix, g.label(n), g.location(n))
+			if i == 0 {
+				style = util.StyleChanged
+			}
+			fmt.Println("  " + prefix + util.Paint(style, g.label(n))) // the file on a line of its own, as Changed: puts it
+			if loc := g.location(n); loc != "" {
+				fmt.Println("      " + util.Paint(util.StyleDim, loc))
+			}
 		}
 	}
 	if len(nc) > 0 {

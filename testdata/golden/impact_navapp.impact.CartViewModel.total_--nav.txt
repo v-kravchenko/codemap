@@ -1,5 +1,6 @@
 Changed:
-  CartViewModel.total()  app  app/src/main/java/navapp/impact/GenericDi.kt:22
+  CartViewModel.total()  app
+      app/src/main/java/navapp/impact/GenericDi.kt:22
 
 Screens: 1  (fragment 1)
 

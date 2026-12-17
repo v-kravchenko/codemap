@@ -18,6 +18,8 @@ notes from its section here (`tools/release-notes.sh`).
 - `used-by`, `uses`, `crash`, `find` and `modules` color their text answers as `impact` does
   (decisions/0044); `used-by`, `uses`, `crash` and `find` put each path on a line of its own under
   its symbol: the answer is about half as wide, and the path stays one a terminal links to.
+- `impact` and `changes` put the path of each changed symbol and of each step of `--to` on a line
+  of its own as well, with names and modules in columns, and color the answer of `--to`.
 - `install.sh` warns when another codemap comes earlier in PATH and names its version, as an old
   `go install` in `~/go/bin` does, which would still run as codemap.
 

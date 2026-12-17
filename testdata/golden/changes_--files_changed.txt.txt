@@ -1,9 +1,14 @@
 Changed:
-  Session  app  app/src/main/java/navapp/impact/Overrides.kt:26  (whole class)
-  QuietActivity  app  app/src/main/java/navapp/impact/Overrides.kt:22  (whole class)
-  @navigation/views_graph  app  app/src/main/res/navigation/views_graph.xml
-  LoudActivity  app  app/src/main/java/navapp/impact/Overrides.kt:20  (whole class)
-  BaseActivity  app  app/src/main/java/navapp/impact/Overrides.kt:9  (whole class)
+  Session                  app  (whole class)
+      app/src/main/java/navapp/impact/Overrides.kt:26
+  QuietActivity            app  (whole class)
+      app/src/main/java/navapp/impact/Overrides.kt:22
+  @navigation/views_graph  app
+      app/src/main/res/navigation/views_graph.xml
+  LoudActivity             app  (whole class)
+      app/src/main/java/navapp/impact/Overrides.kt:20
+  BaseActivity             app  (whole class)
+      app/src/main/java/navapp/impact/Overrides.kt:9
 
 Screens: 3  (activity 3)
 
