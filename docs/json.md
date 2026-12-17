@@ -838,9 +838,10 @@ codemap find PATTERN [--all] [--limit N] [--type TYPE]... [--owner REGEX] [--mod
 ```
 
 - `PATTERN` (positional, required) — a regexp (falls back to a literal substring if invalid)
-  matched against the qualified name or simple name; additionally must match as a
-  SQLite-`LIKE`-style ordered-segment match against the symbol's simple/qualified name (letters
-  split on non-word characters).
+  matched against the qualified name or simple name, any case; the text it requires (`Dao` of
+  `Dao$`, either word of `Repository$|Dao$`) must also be in the symbol's own name, so `Activity`
+  lists classes, not their members (`--owner` does). A member is matched by its qualified name too
+  when the pattern needs the member's name as well as its class's (`LoadingWheelKt.NiaLoadingWheel`).
 - `--all` — also include synthetic/generated symbols (Hilt/Dagger glue, lambdas, `$DefaultImpls`)
   normally hidden.
 - `--limit N` — cap the number of symbols shown (default: unlimited; `--limit` only affects the

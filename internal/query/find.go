@@ -3,8 +3,10 @@ package query
 // find: symbols by name.
 
 import (
+	"bytes"
 	"fmt"
 	"regexp"
+	"regexp/syntax"
 	"slices"
 	"sort"
 	"strings"
@@ -13,37 +15,152 @@ import (
 	"github.com/v-kravchenko/codemap/internal/util"
 )
 
-// likeMatch: SQLite LIKE (ASCII case-insensitive, % any run, _ any one byte) for a pattern that
-// starts and ends with %: its segments in order, each at its leftmost place.
-func likeMatch(segs []string, s string) bool {
-	pos := 0
-	for _, seg := range segs {
-		at := -1
-		for i := pos; i+len(seg) <= len(s); i++ {
-			if foldHas(s[i:], seg) {
-				at = i
-				break
-			}
-		}
-		if at < 0 {
-			return false
-		}
-		pos = at + len(seg)
+// needs: what a name must hold for the pattern to match it, from its syntax: any of the
+// alternatives, each lowercase literals in order. A loose filter, so the regexp runs on a few names
+// only; nil when there is nothing to require.
+func needs(pattern string) [][]string {
+	re, err := syntax.Parse(pattern, syntax.Perl)
+	if err != nil { // matched as text, as cmdFind does
+		return [][]string{{strings.ToLower(pattern)}}
 	}
-	return true
+	alts := required(re.Simplify())
+	for _, a := range alts {
+		if len(a) == 0 {
+			return nil
+		}
+	}
+	return alts
 }
 
-func foldHas(s, seg string) bool {
-	for j := 0; j < len(seg); j++ {
-		c, p := s[j], seg[j]
-		if 'A' <= c && c <= 'Z' {
-			c += 'a' - 'A'
+const maxNeeds = 16
+
+// required: the alternatives of what re matches; [[]] is no requirement.
+func required(re *syntax.Regexp) [][]string {
+	none := [][]string{{}}
+	switch re.Op {
+	case syntax.OpLiteral:
+		lit := strings.ToLower(string(re.Rune))
+		for i := 0; i < len(lit); i++ {
+			if lit[i] >= utf8.RuneSelf { // matched case-insensitively beyond ASCII: not required as bytes
+				return none
+			}
 		}
-		if p != '_' && c != p {
-			return false
+		return [][]string{{lit}}
+	case syntax.OpCapture, syntax.OpPlus:
+		return required(re.Sub[0])
+	case syntax.OpRepeat:
+		if re.Min >= 1 {
+			return required(re.Sub[0])
+		}
+	case syntax.OpConcat:
+		out := none
+		for _, sub := range re.Sub {
+			r := required(sub)
+			if len(out)*len(r) > maxNeeds {
+				continue // dropping a part keeps the filter loose, never wrong
+			}
+			var next [][]string
+			for _, a := range out {
+				for _, b := range r {
+					next = append(next, append(slices.Clip(a), b...))
+				}
+			}
+			out = next
+		}
+		return out
+	case syntax.OpAlternate:
+		var out [][]string
+		for _, sub := range re.Sub {
+			r := required(sub)
+			for _, a := range r {
+				if len(a) == 0 {
+					return none
+				}
+			}
+			out = append(out, r...)
+		}
+		if len(out) > maxNeeds {
+			return none
+		}
+		return out
+	}
+	return none
+}
+
+// holds: whether the text made of parts holds one of the alternatives (ASCII case-insensitive), a
+// '.' of a literal standing also for the '/' and '$' that qualified names show as '.'. buf is
+// reused between calls.
+func holds(alts [][]string, buf *[]byte, parts ...string) bool {
+	if alts == nil {
+		return true
+	}
+	text := (*buf)[:0]
+	for _, p := range parts {
+		for i := 0; i < len(p); i++ {
+			c := p[i]
+			if 'A' <= c && c <= 'Z' {
+				c += 'a' - 'A'
+			}
+			text = append(text, c)
 		}
 	}
-	return true
+	*buf = text
+next:
+	for _, lits := range alts {
+		pos := 0
+		for _, lit := range lits {
+			at := index(text[pos:], lit)
+			if at < 0 {
+				continue next
+			}
+			pos += at + len(lit)
+		}
+		return true
+	}
+	return false
+}
+
+// index: the first place of lit in text, a '.' of lit matching '.', '/' or '$'.
+func index(text []byte, lit string) int {
+	if !strings.Contains(lit, ".") {
+		return bytes.Index(text, []byte(lit))
+	}
+outer:
+	for i := 0; i+len(lit) <= len(text); i++ {
+		for j := 0; j < len(lit); j++ {
+			c, p := text[i+j], lit[j]
+			if c != p && !(p == '.' && (c == '/' || c == '$')) {
+				continue outer
+			}
+		}
+		return i
+	}
+	return -1
+}
+
+// spans: whether a match may run from a class's name into its member's: some alternative needs
+// two literals, or one with the '.' between them; else it lies in one of the two, both checked.
+func spans(alts [][]string) bool {
+	for _, lits := range alts {
+		if len(lits) > 1 || len(lits) == 1 && strings.Contains(lits[0], ".") {
+			return true
+		}
+	}
+	return false
+}
+
+// mayMatch: whether the pattern's words are in n's own name, so `find Activity` lists the classes,
+// not their members (--owner does); a member also by its qualified name when the pattern needs
+// the member's name too (`LoadingWheelKt.NiaLoadingWheel`), not only its class's.
+func (g *Graph) mayMatch(n int32, k string, need [][]string, buf *[]byte) bool {
+	if holds(need, buf, g.sname(n)) || holds(need, buf, g.name(n)) {
+		return true
+	}
+	if k != "M" && k != "F" || !spans(need) {
+		return false
+	}
+	owner := g.name(g.owner(n))
+	return holds(need, buf, owner, ".", g.sname(n)) && !holds(need, buf, owner)
 }
 
 func (g *Graph) cmdFind(o opts) int {
@@ -52,12 +169,7 @@ func (g *Graph) cmdFind(o opts) int {
 	if err != nil {
 		rx = regexp.MustCompile("(?i)" + regexp.QuoteMeta(pattern))
 	}
-	var like []string
-	for _, seg := range strings.Split(strings.ToLower(regexp.MustCompile(`[^\w]`).ReplaceAllString(pattern, "%")), "%") {
-		if seg != "" {
-			like = append(like, seg)
-		}
-	}
+	need, buf := needs(pattern), []byte(nil)
 	var owner *regexp.Regexp
 	if o.owner != "" {
 		var err error
@@ -77,7 +189,7 @@ func (g *Graph) cmdFind(o opts) int {
 	for i := range g.m.Nodes() {
 		n := int32(i)
 		k := g.kind(n)
-		if k == "ROUTE" || !(likeMatch(like, g.sname(n)) || likeMatch(like, g.name(n))) {
+		if k == "ROUTE" || !g.mayMatch(n, k, need, &buf) {
 			continue
 		}
 		name := g.name(n)

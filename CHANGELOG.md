@@ -33,7 +33,10 @@ notes from its section here (`tools/release-notes.sh`).
 - `impact` of a whole class (and `changes` of its file) reaches the screens its members reach: a
   ViewModel whose constructor both names the class and calls it was taken as only naming it, and
   the walk stopped there, so on Now in Android `impact GetFollowableTopicsUseCase` answered no
-  screen where its `invoke()` reaches ForYou and Interests (7 of 368 classes were short).
+  screen where its `invoke()` reaches ForYou and Interests (13 of 368 classes were short).
+- `find` answers a pattern with alternatives (`Repository$|Dao$`), `\b` (`UserData\b`) or a class
+  and its member (`LoadingWheelKt.NiaLoadingWheel`): each answered nothing, as the words of the
+  pattern were all required, in order, in the symbol's own name.
 - Gradle's Isolated Projects (`org.gradle.isolated-projects=true`, before Gradle 9.7
   `org.gradle.unsafe.isolated-projects`): `init` failed at once, and the
   build hook failed the project's own build, as the model script read every project from one place.
