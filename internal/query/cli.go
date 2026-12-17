@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/v-kravchenko/codemap/internal/config"
+	"github.com/v-kravchenko/codemap/internal/project"
 	"github.com/v-kravchenko/codemap/internal/snapshot"
 	"github.com/v-kravchenko/codemap/internal/util"
 )
@@ -197,6 +198,9 @@ func Query(cmd string, args []string) (code int) {
 	}
 	if o.db == "" {
 		var err error
+		if err = project.ImportModel(root); err != nil {
+			panic(util.UserError(err.Error()))
+		}
 		if o.db, err = config.SnapshotPath(root, o.variant); err != nil {
 			panic(util.UserError(err.Error()))
 		}

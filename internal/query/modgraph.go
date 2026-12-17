@@ -76,6 +76,9 @@ func Modules(args []string) (code int) {
 	checkRef("--base", o.base)
 	checkRef("--head", o.head)
 	root := util.FindRoot()
+	if err := project.ImportModel(root); err != nil {
+		panic(util.UserError(err.Error()))
+	}
 	c, err := config.LoadConfig(root)
 	if err != nil {
 		panic(util.UserError(err.Error()))

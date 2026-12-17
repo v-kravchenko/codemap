@@ -104,6 +104,10 @@ func appVariants(m ProjectModel) []string {
 	return m.Variants
 }
 
+// ImportModel: importGradleModel, before what reads codemap.model.json without loading it (the default
+// variant, the map's path), so a first run after the hook wrote its model takes that model's variant.
+func ImportModel(root string) error { return importGradleModel(root) }
+
 // importGradleModel: the model the build's hook wrote becomes codemap.model.json when it is newer
 // than that and than every build file; one older than a build file is of a configuration before
 // the change, and the stale check of ModelModules says so.

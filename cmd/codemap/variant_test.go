@@ -188,3 +188,21 @@ func TestUncompiled(t *testing.T) {
 		t.Errorf("build without classes: up to date\n%s", out)
 	}
 }
+
+// TestHookModelVariant: a first build after the hook wrote its model, with no codemap.model.json yet
+// and no variant set, maps the main app's debug variant of that model (demoDebug), not `debug`.
+func TestHookModelVariant(t *testing.T) {
+	root := fixture.FixtureRoot(t)
+	model := `{"version": 1, "variants": ["demoDebug", "demoRelease"], "modules": [
+	  {"path": ":app", "dir": "app", "type": "application", "variants": {
+	    "demoDebug": {"classes": ["app/classes"], "sources": ["app/src/main/java"], "res": ["app/src/main/res"],
+	      "manifests": ["app/src/main/AndroidManifest.xml"]},
+	    "demoRelease": {"classes": ["app/classes"]}}}]}`
+	os.MkdirAll(filepath.Join(root, "build/codemap"), 0o755)
+	os.WriteFile(filepath.Join(root, "build/codemap/gradle-model.json"), []byte(model), 0o644)
+	cmd := exec.Command(os.Args[0], "build")
+	cmd.Dir, cmd.Env = root, append(os.Environ(), "CODEMAP_AS_MAIN=1")
+	if out, err := cmd.CombinedOutput(); err != nil || !strings.Contains(string(out), "demoDebug.snap") {
+		t.Fatalf("build: %v\n%s", err, out)
+	}
+}
