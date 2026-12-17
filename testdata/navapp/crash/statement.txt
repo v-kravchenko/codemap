@@ -1,0 +1,5 @@
+java.lang.IllegalArgumentException: negative amount: -5
+	at navapp.crash.Money.format(Crash.kt:19)
+	at navapp.crash.StatementViewModel.<init>(Crash.kt:54)
+	at navapp.crash.StatementFragment.onViewCreated(Crash.kt:59)
+	at androidx.fragment.app.Fragment.performViewCreated(Fragment.java:3128)

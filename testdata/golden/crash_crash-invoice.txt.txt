@@ -12,7 +12,7 @@ Fragments
       -> InvoiceFragment.onViewCreated()
 
 Own frames: 2  (5 library and generated frames not shown)
-  Money.format()           3
+  Money.format()           4
       app/src/main/java/navapp/crash/Crash.kt:19
   InvoiceViewModel.load()  1
       app/src/main/java/navapp/crash/Crash.kt:28

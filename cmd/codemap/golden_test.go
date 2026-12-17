@@ -112,6 +112,7 @@ var goldenCalls = [][]string{
 	{"crash", "crash/invoice-r8.txt", "--mapping", "crash/mapping.txt"},
 	{"crash", "crash/invoice-r8.txt"}, // obfuscated, no mapping
 	{"crash", "crash/worker.txt"},     // a cause, its entry a worker
+	{"crash", "crash/statement.txt"},  // a constructor, not its property's getter on the same line
 }
 
 // goldenText: the queries whose text is kept too, one per way of printing an answer.

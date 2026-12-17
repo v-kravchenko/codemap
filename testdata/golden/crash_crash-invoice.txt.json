@@ -43,7 +43,7 @@
       "symbol": "navapp.crash.Money.format",
       "module": "app",
       "location": "app/src/main/java/navapp/crash/Crash.kt:19",
-      "reach": 3
+      "reach": 4
     },
     {
       "exception": 0,

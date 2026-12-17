@@ -2,7 +2,7 @@
   "schema_version": "5.3.0",
   "command": "find",
   "pattern": "Count",
-  "total": 5,
+  "total": 7,
   "synthetic": 0,
   "symbols": [
     {
@@ -45,6 +45,23 @@
       "kind": "method",
       "module": "app",
       "location": "app/src/main/java/navapp/pager/Pager.kt:19",
+      "visibility": "public",
+      "overrides": [],
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.crash.StatementViewModel.account",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/crash/Crash.kt",
+      "visibility": "private",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.crash.StatementViewModel.getAccount",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/crash/Crash.kt:53",
       "visibility": "public",
       "overrides": [],
       "synthetic": false

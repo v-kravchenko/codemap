@@ -249,6 +249,18 @@
       "debug": false
     },
     {
+      "id": "navapp.crash.StatementFragment",
+      "name": "StatementFragment",
+      "kind": "fragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/crash/Crash.kt:57",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.custom.CardLimits",
       "name": "CardLimits",
       "kind": "route",

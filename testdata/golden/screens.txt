@@ -76,7 +76,7 @@ Activities (72)
   WatchedOneActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:5
   WatchedTwoActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:12
 
-Fragments (12)
+Fragments (13)
   AboutFragment                                      app                          app/src/main/java/navapp/views/ViewsActivity.kt:50  host ViewsActivity
   CartFragment                                       app                          app/src/main/java/navapp/impact/GenericDi.kt:29
   ContactsFragment                                   app                          app/src/main/java/navapp/sections/ContactsFragment.kt:22
@@ -91,6 +91,7 @@ Fragments (12)
   PaymentsFragment                                   app                          app/src/main/java/navapp/injected/Payments.kt:24  host PaymentsActivity
   ReceiptFragment                                    app                          app/src/main/java/navapp/crash/Crash.kt:38
   SettingsFragment                                   app                          app/src/main/java/navapp/views/ViewsActivity.kt:34  host ViewsActivity
+  StatementFragment                                  app                          app/src/main/java/navapp/crash/Crash.kt:57
 
 Dialog fragments (4)
   InfoDialog                                         app                          app/src/main/java/navapp/views/ViewsActivity.kt:58  host ViewsActivity

@@ -13,6 +13,11 @@ notes from its section here (`tools/release-notes.sh`).
   (decisions/0044); `used-by`, `uses`, `crash` and `find` put each path on a line of its own under
   its symbol: the answer is about half as wide, and the path stays one a terminal links to.
 
+### Fixed
+
+- `crash` puts a constructor's frame in the constructor, where it took the getter of a property the
+  constructor declares, which shares its first line.
+
 ## [0.18.0] - 2026-12-17
 
 ### Added

@@ -1775,6 +1775,33 @@
       ]
     },
     {
+      "kind": "fragment",
+      "module": "app",
+      "name": "StatementFragment",
+      "target": "navapp.crash.StatementFragment",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/crash/Crash.kt:57",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "StatementFragment",
+          "kind": "fragment",
+          "module": "app",
+          "location": "app/src/main/java/navapp/crash/Crash.kt:57",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
       "kind": "route",
       "module": "app",
       "name": "DocsGuide",

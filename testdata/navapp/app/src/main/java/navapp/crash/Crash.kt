@@ -47,3 +47,15 @@ class ReportWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         return Result.success()
     }
 }
+
+// A constructor that throws: its property's getter shares its first line and is narrower, yet the
+// frame names <init>, so the crash is in the constructor.
+class StatementViewModel(val account: String) : ViewModel() {
+    val balance = Money.format(account.length - 10L)
+}
+
+class StatementFragment : Fragment() {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        view.contentDescription = StatementViewModel("short").balance
+    }
+}

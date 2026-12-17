@@ -164,20 +164,23 @@ func (g *Graph) frameSeed(f stack.Frame) (Seed, bool) {
 		c, ok = g.classByName[name]
 	}
 	nd := &g.m.Node
+	method, _, _ := strings.Cut(f.Method, "-") // Compose and value classes mangle: `doCompose-aFTiNEg`
+	named := func(n int32) bool { return g.sname(n) == f.Method || g.sname(n) == method }
 	ln, best := int32(f.Line), int32(-1)
 	if ln > 0 {
+		// the frame's own method first: a constructor's property getter shares its first line and
+		// is narrower; the narrowest otherwise, for a lambda or a bridge the frame names by its class
 		for _, n := range g.members(c) {
 			if g.kind(n) == "M" && nd.LMin[n] != 0 && nd.LMin[n] <= ln && ln <= nd.LMax[n] &&
-				(best < 0 || nd.LMax[n]-nd.LMin[n] < nd.LMax[best]-nd.LMin[best] ||
-					nd.LMax[n]-nd.LMin[n] == nd.LMax[best]-nd.LMin[best] && g.sname(n) == f.Method) {
+				(best < 0 || named(n) && !named(best) ||
+					named(n) == named(best) && nd.LMax[n]-nd.LMin[n] < nd.LMax[best]-nd.LMin[best]) {
 				best = n
 			}
 		}
 	}
 	if best < 0 {
-		method, _, _ := strings.Cut(f.Method, "-") // Compose and value classes mangle: `doCompose-aFTiNEg`
 		for _, n := range g.members(c) {
-			if g.kind(n) == "M" && (g.sname(n) == f.Method || g.sname(n) == method) {
+			if g.kind(n) == "M" && named(n) {
 				best = n
 				break
 			}

@@ -1006,6 +1006,17 @@
       "previews": []
     },
     {
+      "kind": "fragment",
+      "module": "app",
+      "name": "StatementFragment",
+      "target": "navapp.crash.StatementFragment",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/crash/Crash.kt:57",
+      "content": [],
+      "previews": []
+    },
+    {
       "kind": "route",
       "module": "app",
       "name": "About",

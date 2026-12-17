@@ -121,7 +121,7 @@ Activities (47)
   WatchedTwoActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:12
       ends at WatchedTwoActivity: nothing opens it
 
-Fragments (5)
+Fragments (6)
   CartFragment                                       app                          app/src/main/java/navapp/impact/GenericDi.kt:29
       ends at CartFragment: nothing opens it
   ContactsFragment                                   app                          app/src/main/java/navapp/sections/ContactsFragment.kt:22
@@ -134,6 +134,8 @@ Fragments (5)
       ends at OrdersFragment: nothing opens it
   ReceiptFragment                                    app                          app/src/main/java/navapp/crash/Crash.kt:38
       ends at ReceiptFragment: nothing opens it
+  StatementFragment                                  app                          app/src/main/java/navapp/crash/Crash.kt:57
+      ends at StatementFragment: nothing opens it
 
 Compose routes (5)
   DocsGuide                                          app                          app/src/main/java/navapp/sections/GuideActivity.kt  host GuideActivity
@@ -153,4 +155,4 @@ Compose routes (5)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(57 screens no entry of the manifest reaches, as far as the code map sees)
+(58 screens no entry of the manifest reaches, as far as the code map sees)

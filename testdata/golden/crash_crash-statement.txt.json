@@ -1,0 +1,110 @@
+{
+  "schema_version": "5.3.0",
+  "command": "crash",
+  "exceptions": [
+    {
+      "class": "java.lang.IllegalArgumentException",
+      "message": "negative amount: -5"
+    }
+  ],
+  "crashed_at": {
+    "frame": 0,
+    "symbol": "navapp.crash.Money.format",
+    "module": "app",
+    "location": "app/src/main/java/navapp/crash/Crash.kt:19",
+    "in_kind": null,
+    "in": null
+  },
+  "entry": {
+    "frame": 2,
+    "symbol": "navapp.crash.StatementFragment.onViewCreated",
+    "module": "app",
+    "location": "app/src/main/java/navapp/crash/Crash.kt:59",
+    "in_kind": "fragment",
+    "in": "StatementFragment"
+  },
+  "screens_of": {
+    "frame": 1,
+    "symbol": "navapp.crash.StatementViewModel.<init>",
+    "module": "app",
+    "location": "app/src/main/java/navapp/crash/Crash.kt:54",
+    "in_kind": null,
+    "in": null
+  },
+  "frames": [
+    {
+      "exception": 0,
+      "class": "navapp.crash.Money",
+      "method": "format",
+      "file": "Crash.kt",
+      "line": 19,
+      "obfuscated": null,
+      "status": "resolved",
+      "symbol": "navapp.crash.Money.format",
+      "module": "app",
+      "location": "app/src/main/java/navapp/crash/Crash.kt:19",
+      "reach": 4
+    },
+    {
+      "exception": 0,
+      "class": "navapp.crash.StatementViewModel",
+      "method": "<init>",
+      "file": "Crash.kt",
+      "line": 54,
+      "obfuscated": null,
+      "status": "resolved",
+      "symbol": "navapp.crash.StatementViewModel.<init>",
+      "module": "app",
+      "location": "app/src/main/java/navapp/crash/Crash.kt:54",
+      "reach": 1
+    },
+    {
+      "exception": 0,
+      "class": "navapp.crash.StatementFragment",
+      "method": "onViewCreated",
+      "file": "Crash.kt",
+      "line": 59,
+      "obfuscated": null,
+      "status": "resolved",
+      "symbol": "navapp.crash.StatementFragment.onViewCreated",
+      "module": "app",
+      "location": "app/src/main/java/navapp/crash/Crash.kt:59",
+      "reach": 1
+    },
+    {
+      "exception": 0,
+      "class": "androidx.fragment.app.Fragment",
+      "method": "performViewCreated",
+      "file": "Fragment.java",
+      "line": 3128,
+      "obfuscated": null,
+      "status": "library",
+      "symbol": null,
+      "module": null,
+      "location": null,
+      "reach": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "fragment",
+      "name": "StatementFragment",
+      "target": "navapp.crash.StatementFragment",
+      "module": "app",
+      "location": "app/src/main/java/navapp/crash/Crash.kt:57",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "via": "direct",
+      "opened_from": [],
+      "previews": [],
+      "path": [
+        "navapp.crash.StatementViewModel.<init>",
+        "navapp.crash.StatementFragment.onViewCreated"
+      ]
+    }
+  ],
+  "components": [],
+  "hidden": {},
+  "warnings": []
+}
