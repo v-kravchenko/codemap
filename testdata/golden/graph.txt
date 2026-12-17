@@ -55,6 +55,10 @@ navapp.sections.GuideActivity -> navapp.sections.DocsGuide  direct onCreate
 navapp.sections.GuideActivity -> navapp.sections.PhotoGuide  direct onCreate
 navapp.tabs.TabHome -> navapp.sections.HelpActivity  direct provideHomeTab
 navapp.tabs.TabHome -> navapp.tabs.TabNewsActivity  direct TabHomeViewModel
+navapp.tie.TieActivity -> navapp.tie.TieAlpha  direct TieKt
+navapp.tie.TieActivity -> navapp.tie.TieStart  direct TieKt
+navapp.tie.TieAlpha -> navapp.tie.TieTarget  direct TieKt
+navapp.tie.TieStart -> navapp.tie.TieTarget  direct TieKt
 navapp.typed.Home -> navapp.actions.Contacts  direct TypedApp
 navapp.typed.Home -> navapp.typed.Login  direct TypedApp
 navapp.typed.Home -> navapp.typed.Profile  direct TypedApp
@@ -93,4 +97,4 @@ navapp.watch.WatchedTwoActivity -> navapp.watch.SignOutActivity  opener signOut
 post/{id} -> comments/{postId}  direct StringApp
 signin -> feed  direct StringApp
 10 screens of navapp.graph.BaseFlowActivity -> 1 screens  base
-(112 screens, 94 ways, 3 navigators, 1 bases, 3 entries)
+(116 screens, 98 ways, 3 navigators, 1 bases, 3 entries)

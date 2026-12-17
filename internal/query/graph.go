@@ -50,6 +50,8 @@ type ScreenRow struct {
 }
 
 type Graph struct {
+	debugMods         map[string]bool // debugModules
+	startRoutes       map[string]bool // isStart
 	m                 *snapshot.Map
 	root              string
 	classByName       map[string]int32

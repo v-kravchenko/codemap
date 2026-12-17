@@ -271,3 +271,27 @@ func TestLoadModelVariants(t *testing.T) {
 		t.Errorf("variants %v", m.Variants)
 	}
 }
+
+// TestDebugOnly: a module only the debug variant of the app takes (`debugImplementation`) is
+// debug-only, through what it brings too; with no release counterpart nothing is.
+func TestDebugOnly(t *testing.T) {
+	v := func(deps ...string) ModelVariant {
+		deps = append([]string{}, deps...) // nil is a model with no dependencies
+		return ModelVariant{CompileDeps: deps, RuntimeDeps: deps}
+	}
+	m := &ProjectModel{Variants: []string{"freeDebug", "freeRelease", "paidDebug"}, Modules: []ModelModule{
+		{Path: ":app", Dir: "app", Type: "application", Variants: map[string]ModelVariant{
+			"freeDebug": v(":lib", ":testmanifest"), "freeRelease": v(":lib"), "paidDebug": v(":lib", ":testmanifest")}},
+		{Path: ":lib", Dir: "lib", Type: "library", Variants: map[string]ModelVariant{"debug": v(), "release": v()}},
+		{Path: ":testmanifest", Dir: "ui/testmanifest", Type: "library", Variants: map[string]ModelVariant{
+			"debug": v(":drawer"), "release": v(":drawer")}},
+		{Path: ":drawer", Dir: "drawer", Type: "library", Variants: map[string]ModelVariant{"debug": v(), "release": v()}}}}
+	if got := DebugOnly(m, "freeDebug"); !slices.Equal(got, []string{"drawer", "ui/testmanifest"}) {
+		t.Errorf("freeDebug: %v", got)
+	}
+	for _, variant := range []string{"paidDebug", "freeRelease"} {
+		if got := DebugOnly(m, variant); got != nil {
+			t.Errorf("%s: %v, want none", variant, got)
+		}
+	}
+}

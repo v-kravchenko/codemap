@@ -76,3 +76,4 @@ a stale file path) may be fixed directly in place; a changed decision gets a new
 | [0042](0042-model-under-isolated-projects.md) | The model is gathered project by project, so the hook works under Isolated Projects | accepted |
 | [0043](0043-defaults-from-the-project.md) | Without settings, the presets and the variant come from the project | accepted |
 | [0044](0044-colors-on-a-terminal.md) | Colors on a terminal, by the environment, with no option | accepted |
+| [0045](0045-start-screen-breaks-a-tie.md) | The start screen breaks a tie of nav-path | accepted |

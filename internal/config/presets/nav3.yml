@@ -1,5 +1,6 @@
 # Navigation 3: entry<T> registers the class T, so does `is T -> NavEntry(key)` in an entryProvider
-# lambda; adding a key to the back stack opens it, so does a call taking a NavKey (a navigator's push).
+# lambda; adding a key to the back stack opens it, so does a call taking a NavKey (a navigator's push);
+# the key a back stack starts with is the start screen of the screen making it.
 version: 1
 extends: [nav-events]
 navigation:
@@ -15,3 +16,5 @@ navigation:
     - androidx.compose.runtime.snapshots.SnapshotStateList.set
     - java.util.List.add
     - java.util.List.set
+  start:
+    - androidx.navigation3.runtime.RememberNavBackStackKt.rememberNavBackStack

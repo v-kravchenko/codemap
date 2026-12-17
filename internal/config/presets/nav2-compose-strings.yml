@@ -12,6 +12,8 @@ navigation:
     - androidx.navigation.compose.NavGraphBuilderKt.navigation
     - androidx.navigation.NavGraphBuilderKt.navigation
     - androidx.navigation.NavGraphBuilder.<init>
+  start:
+    - androidx.navigation.compose.NavHostKt.NavHost
   open:
     - androidx.navigation.NavController.navigate
     - androidx.navigation.NavHostController.navigate

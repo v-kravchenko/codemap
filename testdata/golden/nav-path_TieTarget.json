@@ -1,0 +1,80 @@
+{
+  "schema_version": "5.3.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "TieTarget",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tie/Tie.kt",
+      "host": null,
+      "hosts": []
+    }
+  ],
+  "screens": [
+    {
+      "name": "TieStart",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tie/Tie.kt",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 1,
+      "hosted_in": null,
+      "opens": "TieTarget",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "TieKt",
+      "via": [
+        "navapp.tie.ComposableSingletons.TieKt.lambda_1101734871$lambda$0$1$0$0$0$0",
+        "route TieStart"
+      ]
+    },
+    {
+      "name": "TieActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tie/Tie.kt:21",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "cost": 2,
+      "hosted_in": null,
+      "opens": "TieStart",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "TieKt",
+      "via": [
+        "navapp.tie.ComposableSingletons.TieKt.lambda_1101734871$lambda$0",
+        "navapp.tie.TieActivity.onCreate"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "TieActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/tie/Tie.kt:21",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "unknown",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "TieActivity",
+      "TieStart",
+      "TieTarget"
+    ]
+  ],
+  "branches": []
+}

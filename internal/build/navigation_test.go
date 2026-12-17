@@ -26,6 +26,12 @@ func TestNavigationPresets(t *testing.T) {
 	})
 	b := NewBuilder(root, DiscoverModules(root), 2, func(string) {})
 	b.Build()
+	// the start of each NavHost and back stack; Wallet's is a route string of the project's own Page,
+	// DocsGuide the other branch of an `if`, both unseen
+	if got, want := b.StartRoutesJSON(), `["\"feed","navapp/events/Shop","navapp/nav3dsl/Inbox","navapp/sections/Onboarding",`+
+		`"navapp/sections/PhotoGuide","navapp/tabs/TabHome","navapp/tie/TieStart","navapp/typed/Home"]`; got != want {
+		t.Errorf("start routes %s, want %s", got, want)
+	}
 
 	opened := map[string][]string{}
 	for e := range b.Edges {
@@ -82,6 +88,10 @@ func TestNavigationPresets(t *testing.T) {
 		// a NavHost of the Activity's own, either the start
 		"PhotoGuide": {"sections/GuideActivity.onCreate$lambda$0"},
 		"DocsGuide":  {"sections/GuideActivity.onCreate$lambda$0"},
+		// NavHost's start (navigation.start) and a button of the Activity open the two tabs
+		"TieStart":  {"tie/ComposableSingletons$TieKt.lambda_1101734871$lambda$0"},
+		"TieAlpha":  {"tie/ComposableSingletons$TieKt.lambda_1101734871$lambda$0$0$0"},
+		"TieTarget": {"tie/ComposableSingletons$TieKt.lambda_1101734871$lambda$0$1$0$0$0$0", "tie/ComposableSingletons$TieKt.lambda_1101734871$lambda$0$1$0$1$0$0"},
 	}
 	if !reflect.DeepEqual(got, want) {
 		for k, v := range want {

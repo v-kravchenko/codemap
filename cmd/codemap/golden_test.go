@@ -71,6 +71,7 @@ var goldenCalls = [][]string{
 	{"nav-path", "ScanActivity"},     // a contract `object` nested in the Activity it opens
 	{"nav-path", "PickAllActivity"},  // a top-level contract `object`
 	{"nav-path", "TabNewsActivity"},  // from a ViewModel only the tab's composable names
+	{"nav-path", "TieTarget"},        // of equally cheap ways, the one through the start destination
 	{"nav-path", "Checkout"},         // a route a ViewModel posts on LiveData (nav-events)
 	{"nav-path", "CardLimits"},       // the project's own route base, in its own nested graph
 	{"nav-path", "PaymentsFragment"}, // dagger-android screens: their bases in the library

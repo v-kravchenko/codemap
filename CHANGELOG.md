@@ -13,6 +13,14 @@ notes from its section here (`tools/release-notes.sh`).
   changed symbols and headings in colors and dim what explains them. `NO_COLOR` turns them off,
   `CLICOLOR_FORCE` or `FORCE_COLOR` on through a pipe; files, pipes and `--json` stay plain
   (decisions/0044).
+- `navigation.start`: the calls whose route is the start screen of the screen running them
+  (`NavHost`, `rememberNavBackStack` in the presets; a project's own function in `codemap.yml`). Of
+  ways that cost the same, `nav-path` takes the one through the start screen, not the first by name:
+  on Now in Android, MainActivity -> ForYouNavKey -> TopicNavKey, not through BookmarksNavKey
+  (decisions/0045).
+- A module only the debug variant takes (`debugImplementation`, such as a test manifest) has its
+  screens marked `debug` in `graph`, as a debug source set's: from the Gradle model, with no setting.
+  `build --info` lists them and the start routes (`debug_modules`, `start_routes`; schema 5.3.0).
 
 ### Changed
 

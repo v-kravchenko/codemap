@@ -143,11 +143,12 @@ func buildCmd(args []string) {
 	}
 	config.ApplyConfig(c)
 	var modules, missing []project.Module
-	var unmatched []string
+	var unmatched, debugOnly []string
 	if pm, err := project.LoadModel(abs); err == nil {
 		if modules, missing, unmatched, err = project.ModelModules(abs, pm, c.Variant); err != nil {
 			util.Fail("%v", err)
 		}
+		debugOnly = project.DebugOnly(pm, c.Variant)
 	} else if !os.IsNotExist(err) {
 		util.Fail("%v", err)
 	} else {
@@ -176,7 +177,8 @@ func buildCmd(args []string) {
 	m := b.Map(map[string]string{"index_version": snapshot.IndexVersion, "tool_sha1": snapshot.ToolSha1(), "git_head": head,
 		"dirty": dirty, "inputs_sha1": inputsSha1(b), "built_at": fmt.Sprint(time.Now().Unix()), "root": abs,
 		"class_dirs": project.ClassDirsJSON(abs, modules), "config": c.JSON(),
-		"module_paths": project.ModulePathsJSON(modules), "missing_modules": project.MissingJSON(abs, missing)})
+		"module_paths": project.ModulePathsJSON(modules), "missing_modules": project.MissingJSON(abs, missing),
+		"debug_modules": project.DebugModulesJSON(debugOnly), "start_routes": b.StartRoutesJSON()})
 	build.Timed("columns", t)
 	classes, nodes, edges, screens, walkJobs := b.Stats["class_files"], len(b.Nodes), len(b.Edges), len(b.Screens), b.Jobs
 	b = nil // the map has it all: the walks need the builder's ~300 MB no more

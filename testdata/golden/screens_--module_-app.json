@@ -1,5 +1,5 @@
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "screens",
   "screens": [
     {
@@ -722,6 +722,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "TieActivity",
+      "target": "navapp.tie.TieActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/tie/Tie.kt:21",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "TopicsActivity",
       "target": "navapp.injected.TopicsActivity",
       "host": null,
@@ -1275,6 +1286,39 @@
         "navapp.sections.SectionsAppKt.TermsScreenPreview",
         "navapp.sections.TermsPreviewsKt.ScreenPreview"
       ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "TieAlpha",
+      "target": "navapp.tie.TieAlpha",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/tie/Tie.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "TieStart",
+      "target": "navapp.tie.TieStart",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/tie/Tie.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "TieTarget",
+      "target": "navapp.tie.TieTarget",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/tie/Tie.kt",
+      "content": [],
+      "previews": []
     },
     {
       "kind": "route",

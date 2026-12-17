@@ -5,6 +5,7 @@ package query
 
 import (
 	"container/heap"
+	"encoding/json"
 	"fmt"
 	"regexp"
 	"slices"
@@ -353,11 +354,25 @@ type navResult struct {
 }
 
 type heapItem struct {
-	c    int
-	name string
-	sid  int32
-	hstr string
-	host hostKey
+	c     int
+	start bool // a start screen (navigation.start): of equally cheap ways, the one through it
+	name  string
+	sid   int32
+	hstr  string
+	host  hostKey
+}
+
+// isStart: whether a screen is a route handed to a navigation.start call (the map's start_routes).
+func (g *Graph) isStart(sid int32) bool {
+	if g.startRoutes == nil {
+		var ids []string
+		json.Unmarshal([]byte(g.m.MetaValue("start_routes")), &ids)
+		g.startRoutes = map[string]bool{}
+		for _, id := range ids {
+			g.startRoutes[id] = true
+		}
+	}
+	return len(g.startRoutes) > 0 && g.kind(sid) == "ROUTE" && g.startRoutes[g.name(sid)]
 }
 
 type navHeap []heapItem
@@ -367,6 +382,9 @@ func (h navHeap) Less(i, j int) bool {
 	a, b := h[i], h[j]
 	if a.c != b.c {
 		return a.c < b.c
+	}
+	if a.start != b.start {
+		return a.start
 	}
 	if a.name != b.name {
 		return a.name < b.name
@@ -463,7 +481,7 @@ func (g *Graph) navWalk(starts []navState, lim navLimits) *navResult {
 			r.stepOrder = append(r.stepOrder, st)
 		}
 		r.step[st], r.cost[st], r.depth[st] = nil, 0, 0
-		*h = append(*h, heapItem{0, g.screenName(st.sid), st.sid, g.hostStr(st.host), st.host})
+		*h = append(*h, heapItem{0, g.isStart(st.sid), g.screenName(st.sid), st.sid, g.hostStr(st.host), st.host})
 	}
 	heap.Init(h)
 	nw := &navWalker{g: g, lim: lim, r: r, h: h, done: map[navState]bool{}, seen: map[int32]bool{},
@@ -605,7 +623,7 @@ func (nw *navWalker) way(st navState, c int, w srcWay) {
 		r.stepOrder = append(r.stepOrder, nst)
 	}
 	r.step[nst] = &navStep{st, w.Via, w.Hub, push, auto, marker}
-	heap.Push(nw.h, heapItem{sc, g.screenName(src), src, g.hostStr(need), need})
+	heap.Push(nw.h, heapItem{sc, g.isStart(src), g.screenName(src), src, g.hostStr(need), need})
 }
 
 // finish: only the states the walk reached, the roots by kind, cost and name.

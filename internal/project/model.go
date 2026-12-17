@@ -300,6 +300,41 @@ func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][
 	return inApp, compiledBy, util.SortedKeys(unmatched)
 }
 
+// DebugOnly: the directories of the modules the apps' debug variant takes and their release
+// counterpart (the same flavors) does not, a `debugImplementation` (a test manifest, a debug drawer):
+// their screens are in no release build. Nothing for a variant that is no debug one or has no
+// release counterpart, or a model with no dependencies.
+func DebugOnly(m *ProjectModel, variant string) []string {
+	base, ok := strings.CutSuffix(variant, "Debug")
+	release := base + "Release"
+	if !ok {
+		if variant != "debug" {
+			return nil
+		}
+		release = "release"
+	}
+	if !slices.Contains(m.Variants, release) {
+		return nil
+	}
+	debug, _, _ := appGraph(m.Modules, variant)
+	rel, _, _ := appGraph(m.Modules, release)
+	if debug == nil || rel == nil {
+		return nil
+	}
+	dir := map[string]string{}
+	for _, mm := range m.Modules {
+		dir[mm.Path] = mm.Dir
+	}
+	var out []string
+	for p := range debug {
+		if !rel[p] {
+			out = append(out, dir[p])
+		}
+	}
+	slices.Sort(out)
+	return out
+}
+
 // VariantFor: the variant of the module an app's variant uses, as Android Gradle plugin matches them:
 // the same name, else, for a module no app is, the longest of its own the name ends with (a library
 // with no flavors gives its debug to freeDebug), else for a JVM module its one, main.
@@ -439,6 +474,12 @@ func ModulePathsJSON(modules []Module) string {
 		out[i] = paths{m.Sources, m.Res, m.Manifests}
 	}
 	data, _ := json.Marshal(out)
+	return string(data)
+}
+
+// DebugModulesJSON: the debug-only modules (DebugOnly) as the map keeps them.
+func DebugModulesJSON(dirs []string) string {
+	data, _ := json.Marshal(append([]string{}, dirs...))
 	return string(data)
 }
 

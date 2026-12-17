@@ -144,6 +144,7 @@ type Config struct {
 		Register         []string `yaml:"register,omitempty" json:"register,omitempty"`
 		Open             []string `yaml:"open,omitempty" json:"open,omitempty"`
 		Graph            []string `yaml:"graph,omitempty" json:"graph,omitempty"`
+		Start            []string `yaml:"start,omitempty" json:"start,omitempty"`
 		NotOpening       []string `yaml:"not_opening,omitempty" json:"not_opening,omitempty"`
 		StartDestination string   `yaml:"start_destination,omitempty" json:"start_destination,omitempty"`
 		TypedRoutes      bool     `yaml:"typed_routes,omitempty" json:"typed_routes,omitempty"`
@@ -360,7 +361,7 @@ type compiled struct {
 	previewMarkers                            map[string]bool
 	screenLayout                              *regexp.Regexp
 	routeRegistration, routeByName            *regexp.Regexp
-	routeGraph                                *regexp.Regexp
+	routeGraph, routeStart                    *regexp.Regexp
 	routeBases, childBases, routeInterfaces   map[string]bool
 	routeReadOnly                             *regexp.Regexp
 	workerBases                               map[string]bool
@@ -395,6 +396,7 @@ func (c *Config) compile() (*compiled, error) {
 		routeRegistration: members("navigation.register", c.Navigation.Register),
 		routeByName:       members("navigation.open", c.Navigation.Open),
 		routeGraph:        members("navigation.graph", c.Navigation.Graph),
+		routeStart:        members("navigation.start", c.Navigation.Start),
 		routeBases:        classSet(c.Navigation.RouteBases),
 		childBases:        classSet(c.Navigation.ChildBases),
 		routeInterfaces:   classSet(c.Navigation.RouteInterfaces),
@@ -463,7 +465,7 @@ func ApplyConfig(c *Config) {
 	}
 	PreviewMarkers, ScreenLayout = k.previewMarkers, k.screenLayout
 	RouteRegistration, RouteByName, RouteReadOnly = k.routeRegistration, k.routeByName, k.routeReadOnly
-	RouteGraph = k.routeGraph
+	RouteGraph, RouteStart = k.routeGraph, k.routeStart
 	RouteBases, ChildBases, RouteInterfaces = k.routeBases, k.childBases, k.routeInterfaces
 	StartDestination = c.Navigation.StartDestination
 	TypedRoutes, StringRoutes = c.Navigation.TypedRoutes, c.Navigation.StringRoutes
@@ -550,6 +552,7 @@ var (
 	ScreenLayout                              *regexp.Regexp
 	RouteRegistration, RouteByName            *regexp.Regexp
 	RouteGraph                                *regexp.Regexp
+	RouteStart                                *regexp.Regexp // the calls whose route is the start screen of its host
 	RouteBases, ChildBases, RouteInterfaces   map[string]bool
 	RouteReadOnly                             *regexp.Regexp
 	StartDestination                          string

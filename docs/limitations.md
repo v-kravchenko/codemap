@@ -82,6 +82,10 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 - Dead code (a reachable-looking branch nobody actually triggers, e.g. a `when` branch keyed on
   a string your code never constructs) is not detected — the walk cannot tell statically
   unreachable branches from live ones.
+- The code that registers a route outside its content (`bookmarksEntry()` around `entry<Bookmarks>
+  { ... }`, a `NavGraphBuilder` extension, the builder of a `NavHost`) reaches the screen it runs in,
+  the host, not the routes it registers: a builder registering twenty routes would otherwise give
+  all twenty for a change of one line. A change inside a route's content lambda gives that route.
 
 ## Navigation / nav-path
 
@@ -132,7 +136,11 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   a screen going forward, never what a screen returns to.
 - A screen opened only from a debug-only source set, or only reachable in the IDE/build
   variant other than the one analysed, is not distinguished from a dead screen beyond the
-  `debug_source_sets` marker already applied to screen registration.
+  `debug` marker of the screen itself (a debug source set, a module only the debug variant takes).
+- The start screen (`navigation.start`, docs/decisions/0045) is the route object or string handed to
+  the call: a start route the code picks between (`if (x) A else B`) gives the last read, one kept
+  in a variable or in a project's own route type (`Wallet.route`) none, and a start key a project's
+  function takes as a parameter none unless that function is listed itself.
 
 ## Graph
 

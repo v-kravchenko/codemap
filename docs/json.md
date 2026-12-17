@@ -11,7 +11,7 @@ strips it since `meta.run` is never reproducible).
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "impact",
   "meta": {
     "tool_version": "0.3.0",
@@ -33,7 +33,7 @@ strips it since `meta.run` is never reproducible).
 }
 ```
 
-- `schema_version` — the shape of the JSON output (`"5.2.0"`, `internal/query/cli.go`). Independent
+- `schema_version` — the shape of the JSON output (`"5.3.0"`, `internal/query/cli.go`). Independent
   of `tool_version`.
 - `command` — the command name that produced the result (`"used-by"`, `"uses"`, `"impact"`,
   `"changes"`, `"diff"`, `"crash"`, `"nav-path"`, `"graph"`, `"screens"`, `"find"`, `"build"`,
@@ -103,7 +103,7 @@ stdout, an envelope with no `meta` (the map may not have loaded) and an `error` 
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "impact",
   "error": {
     "kind": "not_found",
@@ -221,7 +221,7 @@ Result fields:
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "used-by",
   "symbols": ["navapp.impact.DefaultsKt.defaultLabel"],
   "items": [
@@ -308,7 +308,7 @@ Result fields (full `impact`, no `--to`):
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "impact",
   "changed": [
     {
@@ -409,7 +409,7 @@ a dirty tree or of another variant than the head's adds and removes what the cha
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "changes",
   "changed": [
     { "symbol": "@navigation/views_graph", "kind": "resource", "module": "app",
@@ -434,7 +434,7 @@ the diff gives), then `not_covered` and `warnings` as without `--to` (schema 5.1
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "changes",
   "to": "LoudActivity",
   "changed": ["navapp.impact.Session.listen"],
@@ -480,7 +480,7 @@ Result: `screens`, `entries` and `opens`, each `{added, removed}`: `added` what 
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "diff",
   "screens": {
     "added": [{ "name": "LinkActivity", "kind": "activity", "module": "app",
@@ -539,7 +539,7 @@ Result:
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "crash",
   "exceptions": [{ "class": "java.lang.IllegalArgumentException", "message": "negative amount: -1" }],
   "crashed_at": { "frame": 0, "symbol": "navapp.crash.Money.format", "module": "app",
@@ -617,7 +617,7 @@ Result fields:
 
 ```json
 {
-  "schema_version": "5.2.0", "command": "nav-path",
+  "schema_version": "5.3.0", "command": "nav-path",
   "targets": [{ "name": "Login", "kind": "route", "module": "app",
     "location": "app/src/main/java/navapp/typed/TypedApp.kt", "host": null, "hosts": [] }],
   "screens": [
@@ -682,7 +682,8 @@ Every node has the same keys:
   focused graph only) or `"shared"` (code several screens open others through, focused graph only).
 - `module`, `location`, `host`, `hosts`, `content`, `previews` — as in `screens` (`null`/`[]` for
   shared code and actions).
-- `debug` — the screen is in a debug source set (`screens.debug_source_sets`).
+- `debug` — the screen is in no release build: in a debug source set (`screens.debug_source_sets`),
+  or in a module only the debug variant takes (`debugImplementation`, from the Gradle model).
 
 ### Edges
 
@@ -741,7 +742,7 @@ Every node has the same keys:
 
 ```json
 {
-  "schema_version": "5.2.0", "command": "graph",
+  "schema_version": "5.3.0", "command": "graph",
   "walk": "all",
   "nodes": [
     { "id": "navapp.graph.FlowTwoActivity", "name": "FlowTwoActivity", "kind": "activity",
@@ -814,7 +815,7 @@ where the walk back ends, as in `nav-path` (`{name, kind, module, location, host
 
 ```json
 {
-  "schema_version": "5.2.0", "command": "screens",
+  "schema_version": "5.3.0", "command": "screens",
   "screens": [
     { "kind": "activity", "module": "app", "name": "AvatarActivity",
       "target": "navapp.impact.AvatarActivity", "host": null, "hosts": [],
@@ -864,7 +865,7 @@ separate symbols; `hidden_by_module` — with `--module` only:
 
 ```json
 {
-  "schema_version": "5.2.0", "command": "find", "pattern": "Activity",
+  "schema_version": "5.3.0", "command": "find", "pattern": "Activity",
   "total": 15, "synthetic": 0,
   "symbols": [
     { "symbol": "navapp.MainActivity", "kind": "class", "module": "app",
@@ -932,7 +933,7 @@ files the model was written from, and whether those changed since) in place of `
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "modules",
   "changed": [
     { "module": "core", "path": ":core", "type": "jvm", "files": ["core/src/main/kotlin/Clock.kt"],
@@ -982,7 +983,7 @@ Result fields, with `meta` as above and `refs` `null`:
 
 ```json
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "modules",
   "roots": [], "walk": "all",
   "nodes": [
@@ -1009,8 +1010,10 @@ No positional arguments. Reports the metadata of the current snapshot without to
 
 Result fields: `index` — every key/value of the snapshot's meta table, sorted by key:
 `build_s`, `built_at`, `class_dirs`, `class_files`, `config` (the settings the map was built with,
-as a JSON string), `dirty`, `edges`, `git_head`, `index_version`, `inputs_sha1`, `module_paths`,
-`nodes`, `parse_errors`, `parse_s`, `resources`, `root`, `screens`, `source_files`, `tool_sha1`;
+as a JSON string), `debug_modules` (the modules only the debug variant takes, a JSON array; since
+5.3.0), `dirty`, `edges`, `git_head`, `index_version`, `inputs_sha1`, `module_paths`,
+`nodes`, `parse_errors`, `parse_s`, `resources`, `root`, `screens`, `source_files`,
+`start_routes` (the routes handed to a `navigation.start` call, a JSON array; since 5.3.0), `tool_sha1`;
 `screens` — counts of screens by kind; `components` — counts of components by kind (since 4.2.0).
 
 ## Versioning policy

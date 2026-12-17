@@ -173,6 +173,13 @@
           },
           "description": "Class.member globs of the calls that register a nested graph from its start route and its own route; opening the graph opens the start route."
         },
+        "start": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Class.member globs of the calls whose route is the start screen of the screen running them: of equally cheap ways, nav-path takes the one through it."
+        },
         "not_opening": {
           "type": "array",
           "items": {

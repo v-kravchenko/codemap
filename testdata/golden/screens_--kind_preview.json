@@ -1,5 +1,5 @@
 {
-  "schema_version": "5.2.0",
+  "schema_version": "5.3.0",
   "command": "screens",
   "screens": [
     {
@@ -148,9 +148,9 @@
     }
   ],
   "hidden": {
-    "activity": 69,
+    "activity": 70,
     "dialog": 4,
     "fragment": 12,
-    "route": 27
+    "route": 30
   }
 }

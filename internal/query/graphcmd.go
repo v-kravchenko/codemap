@@ -3,6 +3,7 @@ package query
 // graph: what a screen opens, or with --in what opens it, as a diagram over the opened_by rows.
 
 import (
+	"encoding/json"
 	"fmt"
 	"slices"
 	"sort"
@@ -43,9 +44,25 @@ type gway struct {
 	ew    edgeWay
 }
 
+// isDebug: whether a screen is in no release build: in a debug source set, or in a module only
+// the debug variant takes (`debugImplementation`).
 func (g *Graph) isDebug(sid int32) bool {
 	p := g.filePath[g.fileOf(sid)]
-	return slices.ContainsFunc(config.Cfg.Screens.DebugSourceSets, func(s string) bool { return strings.Contains(p, "/src/"+s+"/") })
+	return slices.ContainsFunc(config.Cfg.Screens.DebugSourceSets, func(s string) bool { return strings.Contains(p, "/src/"+s+"/") }) ||
+		g.debugModules()[g.module(sid)]
+}
+
+// debugModules: the directories of the debug-only modules the map recorded (project.DebugOnly).
+func (g *Graph) debugModules() map[string]bool {
+	if g.debugMods == nil {
+		var dirs []string
+		json.Unmarshal([]byte(g.m.MetaValue("debug_modules")), &dirs)
+		g.debugMods = map[string]bool{}
+		for _, d := range dirs {
+			g.debugMods[d] = true
+		}
+	}
+	return g.debugMods
 }
 
 // inHost: an arrow label with the host its way needs: `onNext · in feature/deposit`.

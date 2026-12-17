@@ -9,6 +9,7 @@ import (
 	"crypto/sha256"
 	"encoding/binary"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -303,9 +304,17 @@ type Builder struct {
 	classLiterals map[[2]int64]int32 // method, class -> the line of the literal
 	edgeLines     map[snapshot.Edge]int32
 	registrations []registration
+	starts        []string
 	screenCls     map[int64]string
 	inits         map[int64][]int64
 	enclosing     []enclosing
+}
+
+// StartRoutesJSON: the routes handed to a navigation.start call, sorted, as the map keeps them.
+func (b *Builder) StartRoutesJSON() string {
+	out := slices.Compact(slices.Sorted(slices.Values(b.starts)))
+	data, _ := json.Marshal(append([]string{}, out...))
+	return string(data)
 }
 
 // enclosing: a class made inside a method, its outer class and the method (empty: none).
@@ -801,6 +810,7 @@ type part struct {
 	defaultGuards []Guarded
 	callSites     []CallSite
 	registrations []registration
+	starts        []string // the routes handed to a navigation.start call
 	childStart    [][2]string
 }
 
@@ -929,6 +939,7 @@ func (b *Builder) mergeEdges(p *part) {
 		b.classLiterals[v] = minLine(b.classLiterals[v], p.literalLines[i])
 	}
 	b.registrations = append(b.registrations, p.registrations...)
+	b.starts = append(b.starts, p.starts...)
 	for _, v := range p.childStart {
 		b.childStart[v[0]] = v[1]
 	}
@@ -1367,6 +1378,11 @@ func (s *methodEdges) routeCall(owner, n, d string) {
 			s.routeOpens.add(routeOpen{s.mid, `"` + p, s.line})
 		}
 	}
+	if len(popped) > 0 && config.StringRoutes && config.RouteStart.MatchString(full) {
+		for _, p := range popped {
+			s.out.starts = append(s.out.starts, `"`+p)
+		}
+	}
 	if len(s.routeReads) > 0 && config.TypedRoutes && (n == "areEqual" || n == "equals" ||
 		owner == s.routeReads[len(s.routeReads)-1] && n == "serializer") {
 		// compared, or asked for its serializer: not handed anywhere
@@ -1400,8 +1416,8 @@ func (s *methodEdges) handRouteReads(owner, n, d, full string) {
 	if b.navTypes[owner] {
 		taken++
 	}
-	if taken == 0 && config.TypedRoutes && config.RouteByName.MatchString(full) {
-		taken = 1
+	if taken == 0 && config.TypedRoutes && (config.RouteByName.MatchString(full) || config.RouteStart.MatchString(full)) {
+		taken = 1 // a start call opens its route too: the screen running it shows it (`rememberNavBackStack(Home)`)
 	}
 	for _, pd := range classfile.ParamDescs(d) {
 		if c := classfile.ClassOfDesc(pd); c != "" && b.navTypes[c] {
@@ -1412,6 +1428,9 @@ func (s *methodEdges) handRouteReads(owner, n, d, full string) {
 		return
 	}
 	tk := s.popRouteReads(min(max(taken, 1), len(s.routeReads)))
+	if config.RouteStart.MatchString(full) {
+		s.out.starts = append(s.out.starts, tk...)
+	}
 	if n == "<init>" && config.ChildBases[owner] && b.childClasses[s.name] {
 		s.out.childStart = append(s.out.childStart, [2]string{s.name, tk[len(tk)-1]})
 	} else if opensRoute(owner, n, s.m.Name) {

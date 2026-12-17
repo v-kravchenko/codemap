@@ -1,6 +1,6 @@
 # Navigation Compose with type-safe routes (2.8+): composable<T> and dialog<T> register the class T,
 # navigation<T>(startDestination = S) a nested graph that opens S; navigate(Route) and NavHost's
-# startDestination open a route.
+# startDestination open a route, NavHost's the start screen of the screen hosting it.
 version: 1
 extends: [nav-events]
 navigation:
@@ -14,6 +14,8 @@ navigation:
     - androidx.navigation.compose.NavGraphBuilderKt.navigation
     - androidx.navigation.NavGraphBuilderKt.navigation
     - androidx.navigation.NavGraphBuilder.<init>
+  start:
+    - androidx.navigation.compose.NavHostKt.NavHost
   open:
     - androidx.navigation.NavController.navigate
     - androidx.navigation.NavHostController.navigate
