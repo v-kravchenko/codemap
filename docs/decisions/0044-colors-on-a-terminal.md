@@ -12,7 +12,7 @@ their answers on a terminal and keep files and pipes plain.
 
 ## Decision
 
-- The text answers of `impact`, `changes`, `screens` and `nav-path` color what they name: headings
+- The text answers of `impact`, `changes`, `screens`, `nav-path`, `used-by` and `uses` color what they name: headings
   bold, screens bold cyan, the changed symbols bold yellow, modules green, and what explains (paths,
   hosts, locations, the arrows of a code way, the timing line) dim. The 16 base colors only, so the
   terminal's theme keeps them readable on a dark or a light background.

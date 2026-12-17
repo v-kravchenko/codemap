@@ -7,6 +7,11 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Changed
+
+- `used-by` and `uses` color their text answers as `impact` does, and put each user's path on a line
+  of its own under it: the answer is about half as wide, and the path stays one a terminal links to.
+
 ## [0.18.0] - 2026-12-17
 
 ### Added

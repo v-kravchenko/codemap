@@ -366,7 +366,11 @@ func (g *Graph) makeQualified(n int32) string {
 }
 
 func (g *Graph) describe(n int32) string {
-	return g.label(n) + "  " + g.module(n) + "  " + g.location(n)
+	d := util.Paint(util.StyleName, g.label(n)) + "  " + util.Paint(util.StyleModule, g.module(n))
+	if loc := g.location(n); loc != "" { // under it, as used-by puts the paths of its users
+		d += "\n    " + util.Paint(util.StyleDim, loc)
+	}
+	return d
 }
 
 func kindName(k string) string {

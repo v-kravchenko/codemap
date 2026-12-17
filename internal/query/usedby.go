@@ -7,6 +7,7 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/v-kravchenko/codemap/internal/snapshot"
 	"github.com/v-kravchenko/codemap/internal/util"
@@ -207,6 +208,14 @@ func (g *Graph) printEdges(found []Seed, rows []EdgeRow, title string, asJSON bo
 	} else if len(generated) > 0 {
 		gen = fmt.Sprintf(", %d of them generated DI code (--no-di leaves them out)", len(generated))
 	}
+	// a user's name and kinds on a line, its path under it, as impact puts a code way under a screen:
+	// the full path stays one a terminal links to, and the answer stays narrow
+	width := 0
+	for _, others := range othersOrder {
+		for _, u := range others {
+			width = max(width, utf8.RuneCountInString(g.label(u.other)))
+		}
+	}
 	for _, mod := range util.SortedKeys(groups) {
 		others := othersOrder[mod]
 		sort.SliceStable(others, func(i, j int) bool {
@@ -223,9 +232,12 @@ func (g *Graph) printEdges(found []Seed, rows []EdgeRow, title string, asJSON bo
 		for _, u := range others {
 			to := ""
 			if len(targets) > 1 { // which of the symbols it uses
-				to = "  -> " + g.label(u.target)
+				to = util.Paint(util.StyleDim, "  -> ") + util.Paint(util.StyleName, g.label(u.target))
 			}
-			line := fmt.Sprintf("  %-55s %-22s %s%s", g.label(u.other), strings.Join(util.SortedKeys(groups[mod][u]), ", "), g.location(u.other), to)
+			line := "  " + util.PaintPad("", g.label(u.other), width) + "  " + strings.Join(util.SortedKeys(groups[mod][u]), ", ") + to
+			if loc := g.location(u.other); loc != "" {
+				line += "\n      " + util.Paint(util.StyleDim, loc)
+			}
 			if !seenLine[line] {
 				seenLine[line] = true
 				lines[mod] = append(lines[mod], line)
@@ -233,9 +245,9 @@ func (g *Graph) printEdges(found []Seed, rows []EdgeRow, title string, asJSON bo
 			}
 		}
 	}
-	fmt.Printf("%s: %d in %d modules%s\n", title, total, len(groups), gen)
+	fmt.Printf("%s%s\n", util.Paint(util.StyleHead, fmt.Sprintf("%s: %d in %d modules", title, total, len(groups))), gen)
 	for _, mod := range util.SortedKeys(groups) {
-		fmt.Println("\n" + mod)
+		fmt.Println("\n" + util.Paint(util.StyleModule, mod))
 		for _, line := range lines[mod] {
 			fmt.Println(line)
 		}

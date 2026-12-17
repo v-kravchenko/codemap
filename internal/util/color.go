@@ -47,7 +47,7 @@ func cmpEnv(names ...string) string {
 
 // Paint: s in the style, or s as is without colors.
 func Paint(style, s string) string {
-	if !Color || s == "" {
+	if !Color || s == "" || style == "" {
 		return s
 	}
 	return "\x1b[" + style + "m" + s + "\x1b[0m"
