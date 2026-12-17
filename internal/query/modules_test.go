@@ -11,6 +11,7 @@ func TestModuleFilter(t *testing.T) {
 	for _, tc := range []struct{ globs, want string }{
 		{"feature/userdoc", "feature/userdoc feature/userdoc/financial"},
 		{":feature:userdoc", "feature/userdoc feature/userdoc/financial"},
+		{"feature:userdoc", "feature/userdoc feature/userdoc/financial"},
 		{"feature/userdoc/", "feature/userdoc feature/userdoc/financial"},
 		{"feature/userdoc !feature/userdoc/*", "feature/userdoc"},
 		{"feature/userdoc/*", "feature/userdoc/financial"},

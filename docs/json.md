@@ -174,7 +174,7 @@ takes module paths the way `.gitignore` takes directories
 - `!GLOB` takes back what the globs before it took; the last glob matching a module decides, and a
   module no glob matches is kept only when the first glob is a `!` one: `--module feature/userdoc
   --module '!feature/userdoc/*'` is the module alone, `--module '!feature/debug'` everything else;
-- the Gradle path is the same module: `:feature:userdoc` is `feature/userdoc`;
+- the Gradle path is the same module: `:feature:userdoc` (or `feature:userdoc`) is `feature/userdoc`;
 - a glob that matches no module of the code map is an error (exit 2), not an empty answer.
 
 Except in `graph`, `--module` filters the answer, not the walk: a change in `core/network` still
@@ -888,7 +888,7 @@ it needs no compiled class and no map (docs/decisions/0039). A module counts by 
 own the asked one takes, as the Android Gradle plugin matches them: the same name, else the longest
 the name ends with (a library's `debug` for `freeDebug`), else for a JVM module `main`. The change is the files of `git diff` against the base, `--diff` or `--files`, as in
 `changes` (a moved file by its old path too; `--base` and `--head` only with git), or the modules named
-(`MODULE`: a directory, `feature/cart`, or a Gradle path, `:feature:cart`; not with the other
+(`MODULE`: a directory, `feature/cart`, or a Gradle path, `:feature:cart` or `feature:cart`; not with the other
 inputs). `--head` compares with that commit; the model is the one on disk.
 
 A file belongs to the module whose directory holds it, the innermost; one outside them all and not

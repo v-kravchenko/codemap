@@ -269,10 +269,11 @@ func modLabel(n *modNode) string {
 	return cmp.Or(n.dir, n.path)
 }
 
-// modNamed: the module of a directory (feature/cart) or a Gradle path (:feature:cart).
+// modNamed: the module of a directory (feature/cart) or a Gradle path (:feature:cart, or
+// feature:cart as Gradle's own messages and many build files spell it).
 func modNamed(nodes []*modNode, name string) *modNode {
 	for _, n := range nodes {
-		if name == n.path || strings.Trim(name, "/") == n.dir {
+		if name == n.path || ":"+name == n.path || strings.Trim(name, "/") == n.dir {
 			return n
 		}
 	}

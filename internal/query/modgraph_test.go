@@ -89,3 +89,18 @@ func TestModOwning(t *testing.T) {
 		}
 	}
 }
+
+func TestModNamed(t *testing.T) {
+	nodes := []*modNode{{dir: "", path: ":"}, {dir: "libs/data", path: ":core:data"}}
+	for _, name := range []string{":core:data", "core:data", "libs/data", "libs/data/"} {
+		if n := modNamed(nodes, name); n != nodes[1] {
+			t.Errorf("%s: %v", name, n)
+		}
+	}
+	if n := modNamed(nodes, "core/data"); n != nil {
+		t.Errorf("core/data is no directory of a module: %v", n)
+	}
+	if n := modNamed(nodes, ""); n != nodes[0] {
+		t.Errorf("the root: %v", n)
+	}
+}

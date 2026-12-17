@@ -25,13 +25,13 @@ type moduleRule struct {
 }
 
 // moduleGlobRe: a glob as a regexp over a module path: it takes the module and the ones under it,
-// `*` is a run within one segment, `**` any run of segments; `:a:b` (Gradle) is `a/b`.
+// `*` is a run within one segment, `**` any run of segments; `:a:b` or `a:b` (Gradle) is `a/b`.
 func moduleGlobRe(glob string) (*regexp.Regexp, bool) {
 	p := strings.TrimSpace(glob)
 	not := strings.HasPrefix(p, "!")
 	p = strings.TrimPrefix(p, "!")
-	if strings.HasPrefix(p, ":") {
-		p = strings.ReplaceAll(p[1:], ":", "/")
+	if strings.Contains(p, ":") {
+		p = strings.ReplaceAll(strings.TrimPrefix(p, ":"), ":", "/")
 	}
 	p = strings.Trim(p, "/")
 	if p == "" {
