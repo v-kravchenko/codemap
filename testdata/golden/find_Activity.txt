@@ -56,6 +56,7 @@ C     navapp.graph.FlowEightActivity                                         app
 C     navapp.graph.FlowSevenActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:71
 C     navapp.graph.FlowThreeActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:43
 C     navapp.impact.NicknameActivity                                         app                          app/src/main/java/navapp/impact/DataClasses.kt:11
+C     navapp.injected.TopicsActivity                                         app                          app/src/main/java/navapp/injected/Topics.kt:19
 C     navapp.pager.PagerHelpActivity                                         app                          app/src/main/java/navapp/pager/Pager.kt:43
 C     navapp.sections.HelpActivityKt                                         app                          app/src/main/java/navapp/sections/HelpActivity.kt:19
 C     navapp.via.FirstOpenerActivity                                         app                          app/src/main/java/navapp/via/Via.kt:54
@@ -78,4 +79,4 @@ C     navapp.sections.ComposableSingletons.HelpActivityKt                    app
 C     navapp.sections.ComposableSingletons.GuideActivityKt                   app                          app/src/main/java/navapp/sections/GuideActivity.kt:24
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent app                          
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory app                          
-(19 synthetic hidden: Hilt glue, lambdas, DefaultImpls; --all shows them)
+(20 synthetic hidden: Hilt glue, lambdas, DefaultImpls; --all shows them)

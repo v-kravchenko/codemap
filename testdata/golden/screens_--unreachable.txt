@@ -1,5 +1,5 @@
 
-Activities (43)
+Activities (44)
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
       ends at AvatarActivity: nothing opens it
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -108,6 +108,8 @@ Activities (43)
       ends at ThirdOpenerActivity: nothing opens it
   ThirdOpenerActivity                                app                          app/src/main/java/navapp/via/Via.kt:68
       ends at ThirdOpenerActivity: nothing opens it
+  TopicsActivity                                     app                          app/src/main/java/navapp/injected/Topics.kt:19
+      ends at TopicsActivity: nothing opens it
   WatchedOneActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:5
       ends at WatchedOneActivity: nothing opens it
   WatchedTwoActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:12
@@ -139,4 +141,4 @@ Compose routes (2)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(50 screens no entry of the manifest reaches, as far as the code map sees)
+(51 screens no entry of the manifest reaches, as far as the code map sees)

@@ -545,6 +545,8 @@ type walker struct {
 	bases    map[int32]bool
 	alt      map[Key][]Parent
 	cut      func(parent Key, child int32) bool
+	head     int    // the key of the queue being visited
+	visited  []bool // by Aff.Ix
 }
 
 // step: a reached key, its decoded context and the depth of what it reaches.
@@ -565,8 +567,10 @@ func (g *Graph) walk(seeds []Seed, maxDepth int, blocked map[[3]int32]bool,
 	for _, s := range seeds {
 		wk.push(plainKey(s.N, s.Mode), 0, nil, "changed")
 	}
-	for head := 0; head < len(wk.queue); head++ {
-		wk.visit(wk.queue[head])
+	for ; wk.head < len(wk.queue); wk.head++ {
+		k := wk.queue[wk.head]
+		wk.visited[wk.w.Aff[k].Ix] = true
+		wk.visit(k)
 	}
 	return wk.w
 }
@@ -583,11 +587,47 @@ func (wk *walker) push(k Key, depth int, parent *Key, why string) {
 		wk.w.Aff[k] = v
 		wk.w.Keys = append(wk.w.Keys, k)
 		wk.queue = append(wk.queue, k)
+		wk.visited = append(wk.visited, false)
+	} else if a.Why == "type" && why != "type" && why != "member" && parent != nil && wk.typeStops(k) &&
+		!wk.leadsFrom(*parent, k) {
+		// reached first by naming a changed type, where it stops, now by what runs it: it goes on as
+		// this, visited again if it was (a class's type users come before its members' callers)
+		a.Depth, a.Why, a.Parent, a.HasParent = depth, why, *parent, true
+		if wk.visited[a.Ix] {
+			wk.visited[a.Ix] = false
+			wk.queue = append(wk.queue, k)
+		}
 	} else if wk.alt != nil && parent != nil && a.Depth == depth && !(a.HasParent && a.Parent == *parent && a.Why == why) {
 		p := Parent{*parent, why}
 		if !slices.Contains(wk.alt[k], p) {
 			wk.alt[k] = append(wk.alt[k], p)
 		}
+	}
+}
+
+// typeStops: whether reaching k by naming a type stops it short of what reaching it otherwise would
+// go on to (method's byType); a screen's or a DI module's code gives its screen either way, and a
+// later reason there would only make the way longer.
+func (wk *walker) typeStops(k Key) bool {
+	g := wk.g
+	if g.kind(k.N) != "M" {
+		return false
+	}
+	top := g.topOf(k.N)
+	return top < 0 || !g.screenTops[top] && !g.diGlue[top]
+}
+
+// leadsFrom: whether k is on the way to p, which would make k its own parent.
+func (wk *walker) leadsFrom(p, k Key) bool {
+	for {
+		if p == k {
+			return true
+		}
+		a := wk.w.Aff[p]
+		if a == nil || !a.HasParent {
+			return false
+		}
+		p = a.Parent
 	}
 }
 

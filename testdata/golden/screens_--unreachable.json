@@ -1476,6 +1476,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "TopicsActivity",
+      "target": "navapp.injected.TopicsActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/injected/Topics.kt:19",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "TopicsActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/injected/Topics.kt:19",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "WatchedOneActivity",
       "target": "navapp.watch.WatchedOneActivity",
       "host": null,

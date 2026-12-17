@@ -30,6 +30,10 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Fixed
 
+- `impact` of a whole class (and `changes` of its file) reaches the screens its members reach: a
+  ViewModel whose constructor both names the class and calls it was taken as only naming it, and
+  the walk stopped there, so on Now in Android `impact GetFollowableTopicsUseCase` answered no
+  screen where its `invoke()` reaches ForYou and Interests (7 of 368 classes were short).
 - Gradle's Isolated Projects (`org.gradle.isolated-projects=true`, before Gradle 9.7
   `org.gradle.unsafe.isolated-projects`): `init` failed at once, and the
   build hook failed the project's own build, as the model script read every project from one place.

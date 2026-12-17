@@ -641,6 +641,18 @@
       "debug": false
     },
     {
+      "id": "navapp.injected.TopicsActivity",
+      "name": "TopicsActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:19",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.nav3dsl.Compose",
       "name": "Compose",
       "kind": "route",

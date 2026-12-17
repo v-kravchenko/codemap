@@ -2,8 +2,8 @@
   "schema_version": "5.2.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 80,
-  "synthetic": 19,
+  "total": 81,
+  "synthetic": 20,
   "symbols": [
     {
       "symbol": "navapp.MainActivity",
@@ -464,6 +464,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/impact/DataClasses.kt:11",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.injected.TopicsActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:19",
       "visibility": "public",
       "synthetic": false
     },

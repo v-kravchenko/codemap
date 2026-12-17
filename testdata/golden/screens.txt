@@ -1,5 +1,5 @@
 
-Activities (68)
+Activities (69)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -67,6 +67,7 @@ Activities (68)
   TapWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:95
   TargetActivity                                     app                          app/src/main/java/navapp/via/Via.kt:45
   ThirdOpenerActivity                                app                          app/src/main/java/navapp/via/Via.kt:68
+  TopicsActivity                                     app                          app/src/main/java/navapp/injected/Topics.kt:19
   ViewsActivity                                      app                          app/src/main/java/navapp/views/ViewsActivity.kt:16
   WaitActivity                                       app                          app/src/main/java/navapp/auto/Auto.kt:18
   WatchedOneActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:5

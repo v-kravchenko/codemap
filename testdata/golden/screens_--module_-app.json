@@ -722,6 +722,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "TopicsActivity",
+      "target": "navapp.injected.TopicsActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/injected/Topics.kt:19",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "ViewsActivity",
       "target": "navapp.views.ViewsActivity",
       "host": null,

@@ -45,6 +45,7 @@ var goldenCalls = [][]string{
 	{"impact", "navapp.sections.ContactsFragment.ContactsRow", "--kind", "all"}, // the preview in the screen's class
 	{"impact", "navapp.tabs.TabHomeViewModel.title"},                            // a tab registered in a hand-written DI module
 	{"impact", "navapp.injected.PaymentsRepository.<init>"},                     // made only by Dagger's glue: its injected screen
+	{"impact", "navapp.injected.GetTopicsUseCase"},                              // a class reaches the screens of its members
 	{"used-by", "navapp.injected.PaymentsRepository"},                           // Dagger's glue marked generated
 	{"used-by", "navapp.sections.ContactsFragment.ContactsScreen"},              // its preview is not the screen's code
 	{"used-by", "navapp.impact.defaultLabel"},

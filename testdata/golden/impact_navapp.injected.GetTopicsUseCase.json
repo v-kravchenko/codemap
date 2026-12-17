@@ -1,0 +1,229 @@
+{
+  "schema_version": "5.2.0",
+  "command": "impact",
+  "changed": [
+    {
+      "symbol": "navapp.injected.GetTopicsUseCase",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:11"
+    }
+  ],
+  "affected": [
+    {
+      "symbol": "navapp.injected.GetTopicsUseCase.$stable",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt",
+      "depth": 0,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.$stable"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.GetTopicsUseCase.<clinit>",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt",
+      "depth": 0,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.<clinit>"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.GetTopicsUseCase.<init>",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:11",
+      "depth": 0,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.<init>"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.GetTopicsUseCase.invoke",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:12",
+      "depth": 0,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.invoke"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.GetTopicsUseCase_Factory.get",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 1,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase_Factory.get"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.GetTopicsUseCase_Factory.newInstance",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 1,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase_Factory.newInstance"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.TopicsViewModel.<init>",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:15",
+      "depth": 1,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.invoke",
+        "navapp.injected.TopicsViewModel.<init>"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.TopicsViewModel_Factory.get",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 1,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.TopicsViewModel_Factory.get"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.TopicsViewModel_Factory.newInstance",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 1,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.TopicsViewModel_Factory.newInstance"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.TopicsViewModel",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:15",
+      "depth": 2,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.invoke",
+        "navapp.injected.TopicsViewModel.<init>",
+        "navapp.injected.TopicsViewModel"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.TopicsActivity.getViewModel",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:20",
+      "depth": 3,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.invoke",
+        "navapp.injected.TopicsViewModel.<init>",
+        "navapp.injected.TopicsViewModel",
+        "navapp.injected.TopicsActivity.getViewModel"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.TopicsActivity.setViewModel",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:20",
+      "depth": 3,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.invoke",
+        "navapp.injected.TopicsViewModel.<init>",
+        "navapp.injected.TopicsViewModel",
+        "navapp.injected.TopicsActivity.setViewModel"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.TopicsActivity.viewModel",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt",
+      "depth": 3,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.invoke",
+        "navapp.injected.TopicsViewModel.<init>",
+        "navapp.injected.TopicsViewModel",
+        "navapp.injected.TopicsActivity.viewModel"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.TopicsActivity_MembersInjector.injectMembers",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 3,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.invoke",
+        "navapp.injected.TopicsViewModel.<init>",
+        "navapp.injected.TopicsViewModel",
+        "navapp.injected.TopicsActivity_MembersInjector.injectMembers"
+      ]
+    },
+    {
+      "symbol": "navapp.injected.TopicsActivity_MembersInjector.injectViewModel",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 3,
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.invoke",
+        "navapp.injected.TopicsViewModel.<init>",
+        "navapp.injected.TopicsViewModel",
+        "navapp.injected.TopicsActivity_MembersInjector.injectViewModel"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "kind": "activity",
+      "name": "TopicsActivity",
+      "target": "navapp.injected.TopicsActivity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/injected/Topics.kt:19",
+      "host": null,
+      "hosts": [],
+      "depth": 3,
+      "via": "direct",
+      "opened_from": [],
+      "previews": [],
+      "path": [
+        "navapp.injected.GetTopicsUseCase",
+        "navapp.injected.GetTopicsUseCase.invoke",
+        "navapp.injected.TopicsViewModel.<init>",
+        "navapp.injected.TopicsViewModel",
+        "navapp.injected.TopicsActivity.getViewModel"
+      ]
+    }
+  ],
+  "components": [],
+  "hidden": {},
+  "modules": {
+    "app": 17
+  },
+  "packages": {
+    "navapp.injected": 17
+  },
+  "not_covered": [],
+  "warnings": []
+}
