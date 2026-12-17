@@ -40,6 +40,13 @@ func TestNavigationPresets(t *testing.T) {
 			t.Errorf("onboardingSteps lines %d-%d, want from 47", n.LMin, n.LMax)
 		}
 	}
+	// while a copy of that inline function keeps the lines its caller wrote in it
+	for e, l := range b.edgeLines {
+		if src, dst := b.Nodes[e.Src], b.Nodes[e.Dst]; src.Name == "invoke" && dst.Name == "WelcomeScreen" &&
+			strings.HasSuffix(b.Nodes[src.Owner].Name, "onboardingSteps$$inlined$screen$1$1") && l != 47 {
+			t.Errorf("the copy of screen {} calls WelcomeScreen at line %d, want 47", l)
+		}
+	}
 
 	opened := map[string][]string{}
 	for e := range b.Edges {

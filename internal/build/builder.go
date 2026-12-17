@@ -741,7 +741,8 @@ func (b *Builder) members() {
 // inline function it calls, from its own file too (`screen {}` in the file of its caller): the
 // call's line, not the method's own.
 func notCopy(c *classfile.Class, name string) bool {
-	return c.SmapOrigin == "" || outerClass(c.SmapOrigin) == outerClass(name)
+	// a copy of an inline function of the class's own file has the file's class first in its SMAP too
+	return !strings.Contains(name, "$$inlined$") && (c.SmapOrigin == "" || outerClass(c.SmapOrigin) == outerClass(name))
 }
 
 func (b *Builder) setMember(k [3]string, id int64) {
