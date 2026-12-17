@@ -121,7 +121,8 @@ model alone, before the compile: `jq -r '.affected[].path'`.
 
 ## Colors
 
-On a terminal, `impact`, `changes`, `screens` and `nav-path` color screens, modules and headings.
+On a terminal, the text answers color screens, symbols, modules and headings (not `graph` and
+`modules --graph`, whose text is Mermaid).
 `NO_COLOR=1` turns colors off; `CLICOLOR_FORCE=1` or `FORCE_COLOR=1` keeps them through a pipe
 (`codemap impact X | less -R`). Files, pipes and `--json` are plain (decisions/0044).
 

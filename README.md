@@ -132,6 +132,19 @@ Add codemap after the step that compiles the app:
 `screens.json` follows [docs/json.md](docs/json.md): a pull request comment, labels or a test plan
 are a few lines of `jq` over it.
 
+## With AI agents
+
+[skills/codemap](skills/codemap/SKILL.md) is an [Agent Skill](https://agentskills.io): it tells
+Claude Code, Codex, Cursor and other agents which command answers which question, when an answer is
+stale and how to read it. Add it to a project:
+
+```sh
+npx skills add v-kravchenko/codemap
+```
+
+or copy the directory into the project's skills directory and add what the project's setup needs
+([decisions/0046](docs/decisions/0046-agent-skill-in-the-repository.md)).
+
 ## How it compares
 
 - **Find Usages** in Android Studio answers one symbol at a time and stops at the call sites.

@@ -7,6 +7,12 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Added
+
+- An Agent Skill, `skills/codemap`: Claude Code, Codex, Cursor and other agents learn which command
+  answers which question, when an answer is stale and how to read it. A project adds it with
+  `npx skills add v-kravchenko/codemap` (decisions/0046).
+
 ### Changed
 
 - `used-by`, `uses`, `crash`, `find` and `modules` color their text answers as `impact` does

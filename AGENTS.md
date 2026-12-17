@@ -13,6 +13,7 @@ project's `codemap.yml` and in the built-in presets (`internal/config/presets/*.
 navigation XML), `stack` (stack traces, R8 mapping), `snapshot` (the map's format), `build` (classes and resources into a map),
 `query` (the walks and the commands over a map). `internal/fixture` gives tests a copy of
 `testdata/navapp`.
+`skills/codemap` is the Agent Skill projects add (docs/decisions/0046).
 
 ## Checks
 
@@ -50,6 +51,7 @@ gofmt -l . && go vet ./... && go test ./...
   and not fixed goes into `docs/limitations.md` or `ROADMAP.md`.
 - Comments say why, in the terse style of the surrounding code.
 - Commit messages: one sentence on what changed and why it matters; no prefixes.
+- A change to a command, an option or an answer `skills/codemap` describes updates it.
 - A user-visible change adds a line under `[Unreleased]` in `CHANGELOG.md`. A release: rename that
   section to the version, push the tag `vX.Y.Z`; `.github/workflows/release.yml` does the rest
   (docs/decisions/0016).
