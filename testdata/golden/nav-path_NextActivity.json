@@ -1,0 +1,61 @@
+{
+  "schema_version": "5.3.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "NextActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/late/Late.kt:50",
+      "host": null,
+      "hosts": []
+    }
+  ],
+  "screens": [
+    {
+      "name": "StartActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/late/Late.kt:41",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 1,
+      "hosted_in": null,
+      "opens": "NextActivity",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "StartViewModel.start > next",
+      "via": [
+        "navapp.late.StartViewModel.next",
+        "navapp.late.StartViewModel.start..inlined.launchSafely.1.invokeSuspend",
+        "navapp.late.StartViewModel.start",
+        "navapp.late.StartActivity.onCreate"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "StartActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/late/Late.kt:41",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "unknown",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "StartActivity",
+      "NextActivity"
+    ]
+  ],
+  "branches": []
+}

@@ -547,6 +547,10 @@ type walker struct {
 	cut      func(parent Key, child int32) bool
 	head     int    // the key of the queue being visited
 	visited  []bool // by Aff.Ix
+	// later: the keys reached only as the maker of an instance, walked once the rest runs out (walkLate)
+	later      []Key
+	lateSet    map[Key]bool
+	lateCalled bool
 }
 
 // step: a reached key, its decoded context and the depth of what it reaches.
@@ -563,16 +567,38 @@ type step struct {
 // a key at the depth of its first one; cut: the steps not taken.
 func (g *Graph) walk(seeds []Seed, maxDepth int, blocked map[[3]int32]bool,
 	skip map[int32]bool, bases map[int32]bool, alt map[Key][]Parent, cut func(Key, int32) bool) *Walk {
-	wk := &walker{g: g, w: newWalk(), maxDepth: maxDepth, blocked: blocked, skip: skip, bases: bases, alt: alt, cut: cut}
+	return g.walkWith(&walker{g: g, w: newWalk(), maxDepth: maxDepth, blocked: blocked, skip: skip, bases: bases, alt: alt, cut: cut}, seeds)
+}
+
+// walkLate: walk, with what only makes the instance a reached method runs on (`SplashActivity`
+// making the ViewModel whose base calls `handleError()`) walked after the rest, so the way that
+// explains a step is code that runs it (`onCreate()` -> `checkNextFlow()`) when both reach it.
+func (g *Graph) walkLate(seeds []Seed, skip map[int32]bool, bases map[int32]bool, alt map[Key][]Parent) *Walk {
+	return g.walkWith(&walker{g: g, w: newWalk(), maxDepth: -1, skip: skip, bases: bases, alt: alt,
+		lateCalled: true, lateSet: map[Key]bool{}}, seeds)
+}
+
+func (g *Graph) walkWith(wk *walker, seeds []Seed) *Walk {
 	for _, s := range seeds {
 		wk.push(plainKey(s.N, s.Mode), 0, nil, "changed")
 	}
-	for ; wk.head < len(wk.queue); wk.head++ {
-		k := wk.queue[wk.head]
-		wk.visited[wk.w.Aff[k].Ix] = true
-		wk.visit(k)
+	for {
+		for ; wk.head < len(wk.queue); wk.head++ {
+			k := wk.queue[wk.head]
+			wk.visited[wk.w.Aff[k].Ix] = true
+			wk.visit(k)
+		}
+		if len(wk.later) == 0 {
+			return wk.w
+		}
+		for _, k := range wk.later {
+			if wk.lateSet[k] {
+				delete(wk.lateSet, k)
+				wk.queue = append(wk.queue, k)
+			}
+		}
+		wk.later = nil
 	}
-	return wk.w
 }
 
 func (wk *walker) push(k Key, depth int, parent *Key, why string) {
@@ -586,8 +612,18 @@ func (wk *walker) push(k Key, depth int, parent *Key, why string) {
 		}
 		wk.w.Aff[k] = v
 		wk.w.Keys = append(wk.w.Keys, k)
-		wk.queue = append(wk.queue, k)
+		if wk.lateCalled && strings.HasPrefix(why, "creates ") {
+			wk.later = append(wk.later, k)
+			wk.lateSet[k] = true
+		} else {
+			wk.queue = append(wk.queue, k)
+		}
 		wk.visited = append(wk.visited, false)
+	} else if wk.lateSet[k] && !strings.HasPrefix(why, "creates ") && parent != nil {
+		// code running it reaches what only its making had: that code explains it, walked in turn
+		delete(wk.lateSet, k)
+		a.Depth, a.Why, a.Parent, a.HasParent = depth, why, *parent, true
+		wk.queue = append(wk.queue, k)
 	} else if a.Why == "type" && why != "type" && why != "member" && parent != nil && wk.typeStops(k) &&
 		!wk.leadsFrom(*parent, k) {
 		// reached first by naming a changed type, where it stops, now by what runs it: it goes on as

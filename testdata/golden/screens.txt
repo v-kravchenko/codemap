@@ -1,5 +1,5 @@
 
-Activities (70)
+Activities (72)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -42,6 +42,7 @@ Activities (70)
       content LiveEventsKt.ShopApp(), Nav3DslAppKt.Nav3DslApp(), Nav3WhenAppKt.Nav3WhenApp(), PagesKt.PagesApp(), SectionsAppKt.SectionsApp(), StringAppKt.StringApp(), TabsKt.TabsApp(), TypedAppKt.TypedApp()
   MessageActivity                                    app                          app/src/main/java/navapp/via/Via.kt:34
   NestedWaitActivity                                 app                          app/src/main/java/navapp/auto/Auto.kt:56
+  NextActivity                                       app                          app/src/main/java/navapp/late/Late.kt:50
   NicknameActivity                                   app                          app/src/main/java/navapp/impact/DataClasses.kt:11
   NoticeActivity                                     app                          app/src/main/java/navapp/auto/Auto.kt:127
   NotifiedActivity                                   app                          app/src/main/java/navapp/auto/Auto.kt:92
@@ -63,6 +64,7 @@ Activities (70)
   SessionActivity                                    app                          app/src/main/java/navapp/graph/Flows.kt:27
   SignOutActivity                                    app                          app/src/main/java/navapp/watch/SessionNavigator.kt:16
   SlowActivity                                       app                          app/src/main/java/navapp/via/Via.kt:52
+  StartActivity                                      app                          app/src/main/java/navapp/late/Late.kt:41
   TabNewsActivity                                    app                          app/src/main/java/navapp/tabs/Tabs.kt:62
   TapWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:95
   TargetActivity                                     app                          app/src/main/java/navapp/via/Via.kt:45

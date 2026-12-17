@@ -38,6 +38,11 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Fixed
 
+- `nav-path` explains a step by the code that runs it, not by the screen making the ViewModel whose
+  base runs it: a splash screen whose ViewModel opens the login from `onCreate()` and from
+  `handleError()` showed `handleError > navigateToNextScreen`, now `checkNextFlow >
+  navigateToNextScreen`. Steps such a making hid come back too: on a large app 42 screen-to-screen
+  steps, making 23 ways shorter (Splash -> RestorePass, not through the login).
 - A function calling an inline function of its own file has its own lines: the inline body copied
   into it (`screen {}`, a private `inline fun` helper) gave it the helper's lines, so `find` and
   `used-by` pointed at the helper and `changes` and `crash` matched its lines to the caller.

@@ -3,11 +3,13 @@ C     navapp.tie.TieActivity                                                 app
 R     @layout/activity_views                                                 app                          app/src/main/res/layout/activity_views.xml
 C     navapp.via.SlowActivity                                                app                          app/src/main/java/navapp/via/Via.kt:52
 C     navapp.auto.WaitActivity                                               app                          app/src/main/java/navapp/auto/Auto.kt:18
+C     navapp.late.NextActivity                                               app                          app/src/main/java/navapp/late/Late.kt:50
 C     navapp.via.EntryActivity                                               app                          app/src/main/java/navapp/via/Via.kt:75
 C     navapp.via.InboxActivity                                               app                          app/src/main/java/navapp/via/Via.kt:27
 C     navapp.auto.InboxActivity                                              app                          app/src/main/java/navapp/auto/Auto.kt:114
 C     navapp.auto.ReadyActivity                                              app                          app/src/main/java/navapp/auto/Auto.kt:53
 C     navapp.graph.HelpActivity                                              app                          app/src/main/java/navapp/graph/Flows.kt:25
+C     navapp.late.StartActivity                                              app                          app/src/main/java/navapp/late/Late.kt:41
 C     navapp.via.TargetActivity                                              app                          app/src/main/java/navapp/via/Via.kt:45
 C     navapp.views.LinkActivity                                              app                          app/src/main/java/navapp/views/ViewsActivity.kt:63
 C     navapp.views.PickActivity                                              app                          app/src/main/java/navapp/views/Contracts.kt:16
@@ -78,4 +80,4 @@ C     navapp.injected.PaymentsScreens_PaymentsActivity                       app
 M     navapp.injected.PaymentsScreens.paymentsActivity                       app                          app/src/main/java/navapp/injected/Payments.kt
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent app                          
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory app                          
-(22 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)
+(25 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)

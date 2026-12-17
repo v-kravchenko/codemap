@@ -653,6 +653,30 @@
       "debug": false
     },
     {
+      "id": "navapp.late.NextActivity",
+      "name": "NextActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/late/Late.kt:50",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.late.StartActivity",
+      "name": "StartActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/late/Late.kt:41",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.nav3dsl.Compose",
       "name": "Compose",
       "kind": "route",
@@ -2189,6 +2213,20 @@
       "host_module": null,
       "location": "app/src/main/java/navapp/injected/Payments.kt:36",
       "source_location": "app/src/main/java/navapp/injected/Payments.kt:36"
+    },
+    {
+      "from": "navapp.late.StartActivity",
+      "to": "navapp.late.NextActivity",
+      "label": "next",
+      "hint": "StartViewModel.start > next",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/late/Late.kt:38",
+      "source_location": "app/src/main/java/navapp/late/Late.kt:46"
     },
     {
       "from": "navapp.nav3dsl.Inbox",

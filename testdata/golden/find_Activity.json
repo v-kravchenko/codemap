@@ -2,8 +2,8 @@
   "schema_version": "5.3.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 80,
-  "synthetic": 22,
+  "total": 82,
+  "synthetic": 25,
   "symbols": [
     {
       "symbol": "navapp.MainActivity",
@@ -44,6 +44,14 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.late.NextActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/late/Late.kt:50",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.via.EntryActivity",
       "kind": "class",
       "module": "app",
@@ -80,6 +88,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/graph/Flows.kt:25",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.late.StartActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/late/Late.kt:41",
       "visibility": "public",
       "synthetic": false
     },

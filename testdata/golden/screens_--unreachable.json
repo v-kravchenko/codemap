@@ -968,6 +968,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "NextActivity",
+      "target": "navapp.late.NextActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/late/Late.kt:50",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "StartActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/late/Late.kt:41",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "NicknameActivity",
       "target": "navapp.impact.NicknameActivity",
       "host": null,
@@ -1366,6 +1393,33 @@
           "kind": "activity",
           "module": "app",
           "location": "app/src/main/java/navapp/via/Via.kt:68",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "StartActivity",
+      "target": "navapp.late.StartActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/late/Late.kt:41",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "StartActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/late/Late.kt:41",
           "host": null,
           "hosts": [],
           "entry": [
