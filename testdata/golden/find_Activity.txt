@@ -1,83 +1,162 @@
-C     navapp.MainActivity                                                    app                          app/src/main/java/navapp/MainActivity.kt:17
-C     navapp.tie.TieActivity                                                 app                          app/src/main/java/navapp/tie/Tie.kt:21
-R     @layout/activity_views                                                 app                          app/src/main/res/layout/activity_views.xml
-C     navapp.via.SlowActivity                                                app                          app/src/main/java/navapp/via/Via.kt:52
-C     navapp.auto.WaitActivity                                               app                          app/src/main/java/navapp/auto/Auto.kt:18
-C     navapp.late.NextActivity                                               app                          app/src/main/java/navapp/late/Late.kt:50
-C     navapp.via.EntryActivity                                               app                          app/src/main/java/navapp/via/Via.kt:75
-C     navapp.via.InboxActivity                                               app                          app/src/main/java/navapp/via/Via.kt:27
-C     navapp.auto.InboxActivity                                              app                          app/src/main/java/navapp/auto/Auto.kt:114
-C     navapp.auto.ReadyActivity                                              app                          app/src/main/java/navapp/auto/Auto.kt:53
-C     navapp.graph.HelpActivity                                              app                          app/src/main/java/navapp/graph/Flows.kt:25
-C     navapp.late.StartActivity                                              app                          app/src/main/java/navapp/late/Late.kt:41
-C     navapp.via.TargetActivity                                              app                          app/src/main/java/navapp/via/Via.kt:45
-C     navapp.views.LinkActivity                                              app                          app/src/main/java/navapp/views/ViewsActivity.kt:63
-C     navapp.views.PickActivity                                              app                          app/src/main/java/navapp/views/Contracts.kt:16
-C     navapp.views.ScanActivity                                              app                          app/src/main/java/navapp/views/Contracts.kt:20
-C     navapp.auto.NoticeActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:127
-C     navapp.auto.OrdersActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:35
-C     navapp.auto.PolledActivity                                             app                          app/src/main/java/navapp/auto/Auto.kt:71
-C     navapp.impact.BaseActivity                                             app                          app/src/main/java/navapp/impact/Overrides.kt:9
-C     navapp.impact.LoudActivity                                             app                          app/src/main/java/navapp/impact/Overrides.kt:20
-C     navapp.pager.PagerActivity                                             app                          app/src/main/java/navapp/pager/Pager.kt:24
-C     navapp.via.MessageActivity                                             app                          app/src/main/java/navapp/via/Via.kt:34
-C     navapp.views.ViewsActivity                                             app                          app/src/main/java/navapp/views/ViewsActivity.kt:16
-C     navapp.auto.BusWaitActivity                                            app                          app/src/main/java/navapp/auto/Auto.kt:75
-C     navapp.auto.TapWaitActivity                                            app                          app/src/main/java/navapp/auto/Auto.kt:95
-C     navapp.impact.FirstActivity                                            app                          app/src/main/java/navapp/impact/Constructors.kt:12
-C     navapp.impact.LimitActivity                                            app                          app/src/main/java/navapp/impact/Constants.kt:10
-C     navapp.impact.QuietActivity                                            app                          app/src/main/java/navapp/impact/Overrides.kt:22
-C     navapp.tabs.TabNewsActivity                                            app                          app/src/main/java/navapp/tabs/Tabs.kt:62
-C     navapp.auto.NotifiedActivity                                           app                          app/src/main/java/navapp/auto/Auto.kt:92
-C     navapp.auto.PreparedActivity                                           app                          app/src/main/java/navapp/auto/Auto.kt:110
-C     navapp.graph.FlowOneActivity                                           app                          app/src/main/java/navapp/graph/Flows.kt:29
-C     navapp.graph.FlowSixActivity                                           app                          app/src/main/java/navapp/graph/Flows.kt:64
-C     navapp.graph.FlowTenActivity                                           app                          app/src/main/java/navapp/graph/Flows.kt:92
-C     navapp.graph.FlowTwoActivity                                           app                          app/src/main/java/navapp/graph/Flows.kt:36
-C     navapp.graph.SessionActivity                                           app                          app/src/main/java/navapp/graph/Flows.kt:27
-C     navapp.impact.AvatarActivity                                           app                          app/src/main/java/navapp/impact/DataClasses.kt:18
-C     navapp.impact.SecondActivity                                           app                          app/src/main/java/navapp/impact/Constructors.kt:18
-C     navapp.sections.HelpActivity                                           app                          app/src/main/java/navapp/sections/HelpActivity.kt:10
-C     navapp.views.PickAllActivity                                           app                          app/src/main/java/navapp/views/Contracts.kt:35
-C     navapp.watch.FormOneActivity                                           app                          app/src/main/java/navapp/watch/Screens.kt:19
-C     navapp.watch.FormSixActivity                                           app                          app/src/main/java/navapp/watch/Screens.kt:54
-C     navapp.watch.FormTenActivity                                           app                          app/src/main/java/navapp/watch/Screens.kt:82
-C     navapp.watch.FormTwoActivity                                           app                          app/src/main/java/navapp/watch/Screens.kt:26
-C     navapp.watch.SignOutActivity                                           app                          app/src/main/java/navapp/watch/SessionNavigator.kt:16
-C     navapp.graph.BaseFlowActivity                                          app                          app/src/main/java/navapp/graph/Flows.kt:16
-C     navapp.graph.FlowFiveActivity                                          app                          app/src/main/java/navapp/graph/Flows.kt:57
-C     navapp.graph.FlowFourActivity                                          app                          app/src/main/java/navapp/graph/Flows.kt:50
-C     navapp.graph.FlowNineActivity                                          app                          app/src/main/java/navapp/graph/Flows.kt:85
-C     navapp.impact.CounterActivity                                          app                          app/src/main/java/navapp/impact/Constructors.kt:8
-C     navapp.sections.GuideActivity                                          app                          app/src/main/java/navapp/sections/GuideActivity.kt:18
-C     navapp.views.LicensesActivity                                          app                          app/src/main/java/navapp/views/ViewsActivity.kt:60
-C     navapp.watch.FormFiveActivity                                          app                          app/src/main/java/navapp/watch/Screens.kt:47
-C     navapp.watch.FormFourActivity                                          app                          app/src/main/java/navapp/watch/Screens.kt:40
-C     navapp.watch.FormNineActivity                                          app                          app/src/main/java/navapp/watch/Screens.kt:75
-C     navapp.auto.NestedWaitActivity                                         app                          app/src/main/java/navapp/auto/Auto.kt:56
-C     navapp.graph.FlowEightActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:78
-C     navapp.graph.FlowSevenActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:71
-C     navapp.graph.FlowThreeActivity                                         app                          app/src/main/java/navapp/graph/Flows.kt:43
-C     navapp.impact.NicknameActivity                                         app                          app/src/main/java/navapp/impact/DataClasses.kt:11
-C     navapp.injected.TopicsActivity                                         app                          app/src/main/java/navapp/injected/Topics.kt:19
-C     navapp.pager.PagerHelpActivity                                         app                          app/src/main/java/navapp/pager/Pager.kt:43
-C     navapp.sections.HelpActivityKt                                         app                          app/src/main/java/navapp/sections/HelpActivity.kt:19
-C     navapp.via.FirstOpenerActivity                                         app                          app/src/main/java/navapp/via/Via.kt:54
-C     navapp.via.ThirdOpenerActivity                                         app                          app/src/main/java/navapp/via/Via.kt:68
-C     navapp.watch.FormEightActivity                                         app                          app/src/main/java/navapp/watch/Screens.kt:68
-C     navapp.watch.FormSevenActivity                                         app                          app/src/main/java/navapp/watch/Screens.kt:61
-C     navapp.watch.FormThreeActivity                                         app                          app/src/main/java/navapp/watch/Screens.kt:33
-C     navapp.components.AlertActivity                                        app                          app/src/main/java/navapp/components/Components.kt:84
-C     navapp.impact.PlainCopyActivity                                        app                          app/src/main/java/navapp/impact/Defaults.kt:16
-C     navapp.via.SecondOpenerActivity                                        app                          app/src/main/java/navapp/via/Via.kt:61
-C     navapp.watch.WatchedOneActivity                                        app                          app/src/main/java/navapp/watch/Screens.kt:5
-C     navapp.watch.WatchedTwoActivity                                        app                          app/src/main/java/navapp/watch/Screens.kt:12
-C     navapp.auto.OrderDetailsActivity                                       app                          app/src/main/java/navapp/auto/Auto.kt:44
-C     navapp.injected.PaymentsActivity                                       app                          app/src/main/java/navapp/injected/Payments.kt:33
-C     navapp.impact.LabelledCopyActivity                                     app                          app/src/main/java/navapp/impact/Defaults.kt:23
-C     navapp.views.ScanActivity.Contract                                     app                          app/src/main/java/navapp/views/Contracts.kt:21
-C     navapp.injected.PaymentsScreens_PaymentsActivity                       app                          
-M     navapp.injected.PaymentsScreens.paymentsActivity                       app                          app/src/main/java/navapp/injected/Payments.kt
-C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent app                          
-C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory app                          
+C     navapp.MainActivity                                                                    app
+      app/src/main/java/navapp/MainActivity.kt:17
+C     navapp.tie.TieActivity                                                                 app
+      app/src/main/java/navapp/tie/Tie.kt:21
+R     @layout/activity_views                                                                 app
+      app/src/main/res/layout/activity_views.xml
+C     navapp.via.SlowActivity                                                                app
+      app/src/main/java/navapp/via/Via.kt:52
+C     navapp.auto.WaitActivity                                                               app
+      app/src/main/java/navapp/auto/Auto.kt:18
+C     navapp.late.NextActivity                                                               app
+      app/src/main/java/navapp/late/Late.kt:50
+C     navapp.via.EntryActivity                                                               app
+      app/src/main/java/navapp/via/Via.kt:75
+C     navapp.via.InboxActivity                                                               app
+      app/src/main/java/navapp/via/Via.kt:27
+C     navapp.auto.InboxActivity                                                              app
+      app/src/main/java/navapp/auto/Auto.kt:114
+C     navapp.auto.ReadyActivity                                                              app
+      app/src/main/java/navapp/auto/Auto.kt:53
+C     navapp.graph.HelpActivity                                                              app
+      app/src/main/java/navapp/graph/Flows.kt:25
+C     navapp.late.StartActivity                                                              app
+      app/src/main/java/navapp/late/Late.kt:41
+C     navapp.via.TargetActivity                                                              app
+      app/src/main/java/navapp/via/Via.kt:45
+C     navapp.views.LinkActivity                                                              app
+      app/src/main/java/navapp/views/ViewsActivity.kt:63
+C     navapp.views.PickActivity                                                              app
+      app/src/main/java/navapp/views/Contracts.kt:16
+C     navapp.views.ScanActivity                                                              app
+      app/src/main/java/navapp/views/Contracts.kt:20
+C     navapp.auto.NoticeActivity                                                             app
+      app/src/main/java/navapp/auto/Auto.kt:127
+C     navapp.auto.OrdersActivity                                                             app
+      app/src/main/java/navapp/auto/Auto.kt:35
+C     navapp.auto.PolledActivity                                                             app
+      app/src/main/java/navapp/auto/Auto.kt:71
+C     navapp.impact.BaseActivity                                                             app
+      app/src/main/java/navapp/impact/Overrides.kt:9
+C     navapp.impact.LoudActivity                                                             app
+      app/src/main/java/navapp/impact/Overrides.kt:20
+C     navapp.pager.PagerActivity                                                             app
+      app/src/main/java/navapp/pager/Pager.kt:24
+C     navapp.via.MessageActivity                                                             app
+      app/src/main/java/navapp/via/Via.kt:34
+C     navapp.views.ViewsActivity                                                             app
+      app/src/main/java/navapp/views/ViewsActivity.kt:16
+C     navapp.auto.BusWaitActivity                                                            app
+      app/src/main/java/navapp/auto/Auto.kt:75
+C     navapp.auto.TapWaitActivity                                                            app
+      app/src/main/java/navapp/auto/Auto.kt:95
+C     navapp.impact.FirstActivity                                                            app
+      app/src/main/java/navapp/impact/Constructors.kt:12
+C     navapp.impact.LimitActivity                                                            app
+      app/src/main/java/navapp/impact/Constants.kt:10
+C     navapp.impact.QuietActivity                                                            app
+      app/src/main/java/navapp/impact/Overrides.kt:22
+C     navapp.tabs.TabNewsActivity                                                            app
+      app/src/main/java/navapp/tabs/Tabs.kt:62
+C     navapp.auto.NotifiedActivity                                                           app
+      app/src/main/java/navapp/auto/Auto.kt:92
+C     navapp.auto.PreparedActivity                                                           app
+      app/src/main/java/navapp/auto/Auto.kt:110
+C     navapp.graph.FlowOneActivity                                                           app
+      app/src/main/java/navapp/graph/Flows.kt:29
+C     navapp.graph.FlowSixActivity                                                           app
+      app/src/main/java/navapp/graph/Flows.kt:64
+C     navapp.graph.FlowTenActivity                                                           app
+      app/src/main/java/navapp/graph/Flows.kt:92
+C     navapp.graph.FlowTwoActivity                                                           app
+      app/src/main/java/navapp/graph/Flows.kt:36
+C     navapp.graph.SessionActivity                                                           app
+      app/src/main/java/navapp/graph/Flows.kt:27
+C     navapp.impact.AvatarActivity                                                           app
+      app/src/main/java/navapp/impact/DataClasses.kt:18
+C     navapp.impact.SecondActivity                                                           app
+      app/src/main/java/navapp/impact/Constructors.kt:18
+C     navapp.sections.HelpActivity                                                           app
+      app/src/main/java/navapp/sections/HelpActivity.kt:10
+C     navapp.views.PickAllActivity                                                           app
+      app/src/main/java/navapp/views/Contracts.kt:35
+C     navapp.watch.FormOneActivity                                                           app
+      app/src/main/java/navapp/watch/Screens.kt:19
+C     navapp.watch.FormSixActivity                                                           app
+      app/src/main/java/navapp/watch/Screens.kt:54
+C     navapp.watch.FormTenActivity                                                           app
+      app/src/main/java/navapp/watch/Screens.kt:82
+C     navapp.watch.FormTwoActivity                                                           app
+      app/src/main/java/navapp/watch/Screens.kt:26
+C     navapp.watch.SignOutActivity                                                           app
+      app/src/main/java/navapp/watch/SessionNavigator.kt:16
+C     navapp.graph.BaseFlowActivity                                                          app
+      app/src/main/java/navapp/graph/Flows.kt:16
+C     navapp.graph.FlowFiveActivity                                                          app
+      app/src/main/java/navapp/graph/Flows.kt:57
+C     navapp.graph.FlowFourActivity                                                          app
+      app/src/main/java/navapp/graph/Flows.kt:50
+C     navapp.graph.FlowNineActivity                                                          app
+      app/src/main/java/navapp/graph/Flows.kt:85
+C     navapp.impact.CounterActivity                                                          app
+      app/src/main/java/navapp/impact/Constructors.kt:8
+C     navapp.sections.GuideActivity                                                          app
+      app/src/main/java/navapp/sections/GuideActivity.kt:18
+C     navapp.views.LicensesActivity                                                          app
+      app/src/main/java/navapp/views/ViewsActivity.kt:60
+C     navapp.watch.FormFiveActivity                                                          app
+      app/src/main/java/navapp/watch/Screens.kt:47
+C     navapp.watch.FormFourActivity                                                          app
+      app/src/main/java/navapp/watch/Screens.kt:40
+C     navapp.watch.FormNineActivity                                                          app
+      app/src/main/java/navapp/watch/Screens.kt:75
+C     navapp.auto.NestedWaitActivity                                                         app
+      app/src/main/java/navapp/auto/Auto.kt:56
+C     navapp.graph.FlowEightActivity                                                         app
+      app/src/main/java/navapp/graph/Flows.kt:78
+C     navapp.graph.FlowSevenActivity                                                         app
+      app/src/main/java/navapp/graph/Flows.kt:71
+C     navapp.graph.FlowThreeActivity                                                         app
+      app/src/main/java/navapp/graph/Flows.kt:43
+C     navapp.impact.NicknameActivity                                                         app
+      app/src/main/java/navapp/impact/DataClasses.kt:11
+C     navapp.injected.TopicsActivity                                                         app
+      app/src/main/java/navapp/injected/Topics.kt:19
+C     navapp.pager.PagerHelpActivity                                                         app
+      app/src/main/java/navapp/pager/Pager.kt:43
+C     navapp.sections.HelpActivityKt                                                         app
+      app/src/main/java/navapp/sections/HelpActivity.kt:19
+C     navapp.via.FirstOpenerActivity                                                         app
+      app/src/main/java/navapp/via/Via.kt:54
+C     navapp.via.ThirdOpenerActivity                                                         app
+      app/src/main/java/navapp/via/Via.kt:68
+C     navapp.watch.FormEightActivity                                                         app
+      app/src/main/java/navapp/watch/Screens.kt:68
+C     navapp.watch.FormSevenActivity                                                         app
+      app/src/main/java/navapp/watch/Screens.kt:61
+C     navapp.watch.FormThreeActivity                                                         app
+      app/src/main/java/navapp/watch/Screens.kt:33
+C     navapp.components.AlertActivity                                                        app
+      app/src/main/java/navapp/components/Components.kt:84
+C     navapp.impact.PlainCopyActivity                                                        app
+      app/src/main/java/navapp/impact/Defaults.kt:16
+C     navapp.via.SecondOpenerActivity                                                        app
+      app/src/main/java/navapp/via/Via.kt:61
+C     navapp.watch.WatchedOneActivity                                                        app
+      app/src/main/java/navapp/watch/Screens.kt:5
+C     navapp.watch.WatchedTwoActivity                                                        app
+      app/src/main/java/navapp/watch/Screens.kt:12
+C     navapp.auto.OrderDetailsActivity                                                       app
+      app/src/main/java/navapp/auto/Auto.kt:44
+C     navapp.injected.PaymentsActivity                                                       app
+      app/src/main/java/navapp/injected/Payments.kt:33
+C     navapp.impact.LabelledCopyActivity                                                     app
+      app/src/main/java/navapp/impact/Defaults.kt:23
+C     navapp.views.ScanActivity.Contract                                                     app
+      app/src/main/java/navapp/views/Contracts.kt:21
+C     navapp.injected.PaymentsScreens_PaymentsActivity                                       app
+M     navapp.injected.PaymentsScreens.paymentsActivity                                       app
+      app/src/main/java/navapp/injected/Payments.kt
+C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent          app
+C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory  app
 (25 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)

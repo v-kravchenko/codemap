@@ -8,8 +8,10 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/v-kravchenko/codemap/internal/stack"
+	"github.com/v-kravchenko/codemap/internal/util"
 )
 
 // frame statuses: in the map; not in it, though its package is (removed, or made by R8); generated
@@ -239,30 +241,35 @@ func traceLine(f stack.Frame) string {
 
 func (g *Graph) crashText(c *crashAnswer, o opts) {
 	e := c.trace.Exceptions
-	fmt.Println("Crash: " + strings.TrimSuffix(e[0].Class+": "+e[0].Message, ": "))
+	fmt.Println(util.Paint(util.StyleHead, "Crash:") + " " + util.Paint(util.StyleChanged, strings.TrimSuffix(e[0].Class+": "+e[0].Message, ": ")))
 	for _, x := range e[1:] {
-		fmt.Println("  caused by " + strings.TrimSuffix(x.Class+": "+x.Message, ": "))
+		fmt.Println("  " + util.Paint(util.StyleDim, "caused by") + " " + strings.TrimSuffix(x.Class+": "+x.Message, ": "))
 	}
 	at := func(title string, i int) {
 		if i < 0 {
-			fmt.Printf("%-12s not in the code map\n", title)
+			fmt.Println(util.PaintPad(util.StyleHead, title, 12) + " not in the code map")
 			return
 		}
 		f := c.frames[i]
 		in := ""
 		if kind, name := g.frameIn(f); kind != "" {
-			in = "  (" + kind + " " + name + ")"
+			in = "  " + util.Paint(util.StyleDim, "("+kind+" "+name+")")
 		}
-		fmt.Printf("%-12s %s  %s  %s%s\n", title, g.sourceLabel(f.seed.N), g.module(f.seed.N), g.frameLocation(f), in)
+		fmt.Println(util.PaintPad(util.StyleHead, title, 12) + " " + util.Paint(util.StyleName, g.sourceLabel(f.seed.N)) + "  " +
+			util.Paint(util.StyleModule, g.module(f.seed.N)) + in)
+		if loc := g.frameLocation(f); loc != "" { // under it, as used-by puts its paths
+			fmt.Println(strings.Repeat(" ", 17) + util.Paint(util.StyleDim, loc))
+		}
 	}
 	at("Crashed at:", c.crashedAt)
 	at("Entry:", c.entry)
 	if c.anchor >= 0 {
 		f := c.frames[c.anchor]
-		fmt.Printf("%-12s %s  (the own frame reaching the fewest)\n", "Screens of:", g.sourceLabel(f.seed.N))
+		fmt.Println(util.PaintPad(util.StyleHead, "Screens of:", 12) + " " + util.Paint(util.StyleName, g.sourceLabel(f.seed.N)) + "  " +
+			util.Paint(util.StyleDim, "(the own frame reaching the fewest)"))
 	}
 	for _, w := range c.warnings {
-		fmt.Println("  warning: " + w)
+		fmt.Println("  " + util.Paint(util.StyleWarn, "warning:") + " " + w)
 	}
 	if c.anchor >= 0 {
 		g.screensText(c.impact, o)
@@ -278,13 +285,26 @@ func (g *Graph) crashText(c *crashAnswer, o opts) {
 			other++
 		}
 	}
-	fmt.Printf("\nOwn frames: %d  (%d library and generated frames not shown)\n", own, other)
+	fmt.Println("\n" + util.Paint(util.StyleHead, fmt.Sprintf("Own frames: %d", own)) + "  " +
+		util.Paint(util.StyleDim, fmt.Sprintf("(%d library and generated frames not shown)", other)))
+	width := 0
 	for _, f := range c.frames {
 		switch f.status {
 		case frameResolved:
-			fmt.Printf("  %-50s %d  %s\n", g.sourceLabel(f.seed.N), f.reach, g.frameLocation(f))
+			width = max(width, utf8.RuneCountInString(g.sourceLabel(f.seed.N)))
 		case frameNotFound:
-			fmt.Printf("  %-50s not in the code map\n", traceLine(f.Frame))
+			width = max(width, utf8.RuneCountInString(traceLine(f.Frame)))
+		}
+	}
+	for _, f := range c.frames {
+		switch f.status {
+		case frameResolved:
+			fmt.Printf("  %s  %d\n", util.PaintPad(util.StyleName, g.sourceLabel(f.seed.N), width), f.reach)
+			if loc := g.frameLocation(f); loc != "" {
+				fmt.Println("      " + util.Paint(util.StyleDim, loc))
+			}
+		case frameNotFound:
+			fmt.Printf("  %s  %s\n", util.PaintPad("", traceLine(f.Frame), width), util.Paint(util.StyleDim, "not in the code map"))
 		}
 	}
 }

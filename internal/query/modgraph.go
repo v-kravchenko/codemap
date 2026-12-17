@@ -194,7 +194,7 @@ func Modules(args []string) (code int) {
 	}
 	b := bufio.NewWriter(os.Stdout)
 	defer b.Flush()
-	fmt.Fprintf(b, "Changed modules: %d\n", len(changed))
+	fmt.Fprintln(b, util.Paint(util.StyleHead, fmt.Sprintf("Changed modules: %d", len(changed))))
 	for _, d := range util.SortedKeys(changed) {
 		ch := changed[d]
 		note := ""
@@ -207,29 +207,29 @@ func Modules(args []string) (code int) {
 		if ch.tests && len(ch.files) > 0 {
 			note += ", tests only"
 		}
-		fmt.Fprintln(b, strings.TrimRight(fmt.Sprintf("  %-40s %s", modLabel(byDir[d]), note), " "))
+		fmt.Fprintln(b, strings.TrimRight("  "+util.PaintPad(util.StyleModule, modLabel(byDir[d]), 40)+" "+util.Paint(util.StyleDim, note), " "))
 	}
 	if len(buildFiles) > 0 {
-		fmt.Fprintf(b, "Build files changed, every module is affected: %s\n", strings.Join(buildFiles, ", "))
+		fmt.Fprintln(b, util.Paint(util.StyleWarn, "Build files changed, every module is affected:")+" "+strings.Join(buildFiles, ", "))
 	}
-	fmt.Fprintf(b, "Affected modules: %d\n", len(reach))
+	fmt.Fprintln(b, util.Paint(util.StyleHead, fmt.Sprintf("Affected modules: %d", len(reach))))
 	for _, d := range order {
 		r := reach[d]
 		line := r.kind
 		for i := len(r.via) - 1; i >= 0; i-- {
-			line += " <- " + modLabel(byDir[r.via[i]])
+			line += util.Paint(util.StyleDim, " <- ") + util.Paint(util.StyleModule, modLabel(byDir[r.via[i]]))
 		}
 		if r.tests && r.kind != "changed" {
-			line += " (tests only)"
+			line += util.Paint(util.StyleDim, " (tests only)")
 		}
-		fmt.Fprintf(b, "  %-40s %s\n", modLabel(byDir[d]), line)
+		fmt.Fprintf(b, "  %s %s\n", util.PaintPad(util.StyleModule, modLabel(byDir[d]), 40), line)
 	}
 	if len(nc) > 0 {
 		var paths []string
 		for _, x := range nc {
 			paths = append(paths, x.path)
 		}
-		fmt.Fprintf(b, "Not in a module: %s\n", strings.Join(paths, ", "))
+		fmt.Fprintln(b, util.Paint(util.StyleHead, "Not in a module:")+" "+util.Paint(util.StyleDim, strings.Join(paths, ", ")))
 	}
 	return exitOK
 }

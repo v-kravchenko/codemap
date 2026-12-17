@@ -310,14 +310,22 @@ func (g *Graph) cmdFind(o opts) int {
 		g.printJSON("find", result)
 		return exitOK
 	}
+	// a symbol on a line, its path under it, as used-by puts them
+	width := 0
 	for _, r := range shownRows {
-		fmt.Printf("%-5s %-70s %-28s %s\n", r.kind, r.q, r.module, r.loc)
+		width = max(width, utf8.RuneCountInString(r.q))
+	}
+	for _, r := range shownRows {
+		fmt.Println(util.PaintPad(util.StyleDim, r.kind, 5) + " " + util.PaintPad(util.StyleName, r.q, width) + "  " + util.Paint(util.StyleModule, r.module))
+		if r.loc != "" {
+			fmt.Println("      " + util.Paint(util.StyleDim, r.loc))
+		}
 	}
 	if len(shownRows) < len(out) {
-		fmt.Printf("... %d more (--limit)\n", len(out)-len(shownRows))
+		fmt.Println(util.Paint(util.StyleDim, fmt.Sprintf("... %d more (--limit)", len(out)-len(shownRows))))
 	}
 	if len(synthetic) > 0 {
-		fmt.Printf("(%d synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)\n", len(synthetic))
+		fmt.Println(util.Paint(util.StyleDim, fmt.Sprintf("(%d synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)", len(synthetic))))
 	}
 	if outside > 0 {
 		fmt.Printf("(%s)\n", outsideLine(fmt.Sprintf("%d symbols", outside)))
