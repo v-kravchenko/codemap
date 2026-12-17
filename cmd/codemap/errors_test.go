@@ -49,6 +49,7 @@ func TestErrorJSON(t *testing.T) {
 		{"changes --files nope.txt --to MainActivity --base-db base.snap", "usage", "", ""},
 		{"impact navapp.impact.Session.listen --to HelpActivity", "ambiguous", "", ""}, // two screens of that name
 		{"screens --db nope.snap", "map", "", ""},
+		{"changes --files app/src/main/java/navapp/MainActivity.kt", "input", "", ""}, // a source file, not a list
 	} {
 		out, code := run(append(strings.Fields(c.args), "--json")...)
 		var got struct {

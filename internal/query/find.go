@@ -149,6 +149,12 @@ func spans(alts [][]string) bool {
 	return false
 }
 
+// compilerMember: a member the Kotlin or Compose compiler adds ($stable, $VALUES, x$delegate,
+// f$default, f$suspendImpl: a Kotlin name holds no '$'), or a synthetic one (a bridge).
+func (g *Graph) compilerMember(n int32, k, name string) bool {
+	return (k == "M" || k == "F") && (strings.Contains(name, "$") || g.flags(n)&accSynthetic != 0)
+}
+
 // mayMatch: whether the pattern's words are in n's own name, so `find Activity` lists the classes,
 // not their members (--owner does); a member also by its qualified name when the pattern needs
 // the member's name too (`LoadingWheelKt.NiaLoadingWheel`), not only its class's.
@@ -210,7 +216,8 @@ func (g *Graph) cmdFind(o opts) int {
 		if owner != nil && (k == "C" || cls < 0 || !owner.MatchString(util.Dotted(g.name(cls)))) {
 			continue
 		}
-		if !o.all && cls >= 0 && (isDIGlue(g.name(cls)) || syntheticClass.MatchString(g.name(cls))) {
+		if !o.all && (cls >= 0 && (isDIGlue(g.name(cls)) || syntheticClass.MatchString(g.name(cls)) ||
+			strings.HasPrefix(lastSegment(g.name(cls)), "ComposableSingletons$")) || g.compilerMember(n, k, name)) {
 			synthetic[q] = true
 			continue
 		}
@@ -289,7 +296,7 @@ func (g *Graph) cmdFind(o opts) int {
 		fmt.Printf("... %d more (--limit)\n", len(out)-len(shownRows))
 	}
 	if len(synthetic) > 0 {
-		fmt.Printf("(%d synthetic hidden: Hilt glue, lambdas, DefaultImpls; --all shows them)\n", len(synthetic))
+		fmt.Printf("(%d synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)\n", len(synthetic))
 	}
 	if outside > 0 {
 		fmt.Printf("(%s)\n", outsideLine(fmt.Sprintf("%d symbols", outside)))

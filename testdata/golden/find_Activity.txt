@@ -75,8 +75,6 @@ C     navapp.impact.LabelledCopyActivity                                     app
 C     navapp.views.ScanActivity.Contract                                     app                          app/src/main/java/navapp/views/Contracts.kt:21
 C     navapp.injected.PaymentsScreens_PaymentsActivity                       app                          
 M     navapp.injected.PaymentsScreens.paymentsActivity                       app                          app/src/main/java/navapp/injected/Payments.kt
-C     navapp.sections.ComposableSingletons.HelpActivityKt                    app                          app/src/main/java/navapp/sections/HelpActivity.kt:13
-C     navapp.sections.ComposableSingletons.GuideActivityKt                   app                          app/src/main/java/navapp/sections/GuideActivity.kt:24
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent app                          
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory app                          
-(20 synthetic hidden: Hilt glue, lambdas, DefaultImpls; --all shows them)
+(22 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)

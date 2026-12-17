@@ -4,12 +4,19 @@ package query
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
 	"github.com/v-kravchenko/codemap/internal/snapshot"
 	"github.com/v-kravchenko/codemap/internal/util"
 )
+
+// twins: two methods of one class that read the same, one the compiler's (`f$default`, a bridge).
+func (g *Graph) twins(a, b int32) bool {
+	return a != b && g.kind(a) == "M" && g.kind(b) == "M" && g.owner(a) == g.owner(b) && g.sname(a) == g.sname(b) &&
+		(g.flags(a)|g.flags(b))&accSynthetic != 0
+}
 
 func (g *Graph) cmdEdges(cmd string, o opts) int {
 	var found []Seed
@@ -50,6 +57,13 @@ func (g *Graph) cmdEdges(cmd string, o opts) int {
 			}
 		}
 	}
+	kept := rows[:0]
+	for _, r := range rows {
+		if !g.twins(r.Other, r.Target) { // `f$default` or a bridge calling f: the compiler's forwarding
+			kept = append(kept, r)
+		}
+	}
+	rows = kept
 	if o.noSelf && cmd == "used-by" {
 		kept := rows[:0]
 		for _, r := range rows {
@@ -102,7 +116,9 @@ func (g *Graph) printEdges(found []Seed, rows []EdgeRow, title string, asJSON bo
 	for _, r := range rows {
 		targets[r.Target] = true
 		name := r.Kind
-		if !isFound[r.Via] {
+		if g.sname(r.Via) == "$stable" {
+			name = "type" // Compose's check of the type's stability where it is passed
+		} else if !isFound[r.Via] {
 			l := g.label(r.Via)
 			name += " " + l[strings.LastIndex(l, ".")+1:]
 		}
@@ -127,6 +143,7 @@ func (g *Graph) printEdges(found []Seed, rows []EdgeRow, title string, asJSON bo
 			symbols = append(symbols, g.qualified(s.N))
 		}
 		sort.Strings(symbols)
+		symbols = slices.Compact(symbols)
 		type item struct {
 			o                                obj
 			module, symbol, location, target string
@@ -158,9 +175,13 @@ func (g *Graph) printEdges(found []Seed, rows []EdgeRow, title string, asJSON bo
 			}
 			return a.target < b.target
 		})
-		out := make([]any, len(items))
-		for i, it := range items {
-			out[i] = it.o
+		var out []any
+		seenItem := map[string]bool{}
+		for _, it := range items {
+			if key := fmt.Sprint(it.o); !seenItem[key] { // twins read the same
+				seenItem[key] = true
+				out = append(out, it.o)
+			}
 		}
 		result := obj{{"symbols", strs(symbols)}, {"items", out}, {"generated_di", len(generated)}}
 		if outside >= 0 {
@@ -169,22 +190,24 @@ func (g *Graph) printEdges(found []Seed, rows []EdgeRow, title string, asJSON bo
 		g.printJSON(command, result)
 		return exitOK
 	}
+	heads := map[string]bool{}
 	for _, s := range found {
-		fmt.Println(g.describe(s.N))
+		if d := g.describe(s.N); !heads[d] {
+			heads[d] = true
+			fmt.Println(d)
+		}
 	}
+	// the lines of each module, a line once: twins (`f` and `f$default`, a bridge) and lambdas
+	// without a line of their own read the same
+	lines := map[string][]string{}
 	total := 0
-	for _, v := range groups {
-		total += len(v)
-	}
 	gen := ""
 	if len(generated) > 0 && noDI {
 		gen = fmt.Sprintf("; %d generated DI code not shown", len(generated))
 	} else if len(generated) > 0 {
 		gen = fmt.Sprintf(", %d of them generated DI code (--no-di leaves them out)", len(generated))
 	}
-	fmt.Printf("%s: %d in %d modules%s\n", title, total, len(groups), gen)
 	for _, mod := range util.SortedKeys(groups) {
-		fmt.Println("\n" + mod)
 		others := othersOrder[mod]
 		sort.SliceStable(others, func(i, j int) bool {
 			li, lj := g.location(others[i].other), g.location(others[j].other)
@@ -196,12 +219,25 @@ func (g *Graph) printEdges(found []Seed, rows []EdgeRow, title string, asJSON bo
 			}
 			return g.qualified(others[i].target) < g.qualified(others[j].target)
 		})
+		seenLine := map[string]bool{}
 		for _, u := range others {
 			to := ""
 			if len(targets) > 1 { // which of the symbols it uses
 				to = "  -> " + g.label(u.target)
 			}
-			fmt.Printf("  %-55s %-22s %s%s\n", g.label(u.other), strings.Join(util.SortedKeys(groups[mod][u]), ", "), g.location(u.other), to)
+			line := fmt.Sprintf("  %-55s %-22s %s%s", g.label(u.other), strings.Join(util.SortedKeys(groups[mod][u]), ", "), g.location(u.other), to)
+			if !seenLine[line] {
+				seenLine[line] = true
+				lines[mod] = append(lines[mod], line)
+				total++
+			}
+		}
+	}
+	fmt.Printf("%s: %d in %d modules%s\n", title, total, len(groups), gen)
+	for _, mod := range util.SortedKeys(groups) {
+		fmt.Println("\n" + mod)
+		for _, line := range lines[mod] {
+			fmt.Println(line)
 		}
 	}
 	if outside > 0 {

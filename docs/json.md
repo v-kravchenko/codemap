@@ -842,8 +842,8 @@ codemap find PATTERN [--all] [--limit N] [--type TYPE]... [--owner REGEX] [--mod
   `Dao$`, either word of `Repository$|Dao$`) must also be in the symbol's own name, so `Activity`
   lists classes, not their members (`--owner` does). A member is matched by its qualified name too
   when the pattern needs the member's name as well as its class's (`LoadingWheelKt.NiaLoadingWheel`).
-- `--all` — also include synthetic/generated symbols (Hilt/Dagger glue, lambdas, `$DefaultImpls`)
-  normally hidden.
+- `--all` — also include synthetic/generated symbols (Hilt/Dagger glue, lambdas, `$DefaultImpls`,
+  `ComposableSingletons`, members the compiler adds such as `$stable` or `x$delegate`) normally hidden.
 - `--limit N` — cap the number of symbols shown (default: unlimited; `--limit` only affects the
   text/JSON `symbols` list, not `total`).
 - `--type TYPE` (repeatable) — only symbols of this `kind`: `class`, `method`, `field`, `resource`.

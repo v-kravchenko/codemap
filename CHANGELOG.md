@@ -37,6 +37,17 @@ notes from its section here (`tools/release-notes.sh`).
 - `find` answers a pattern with alternatives (`Repository$|Dao$`), `\b` (`UserData\b`) or a class
   and its member (`LoadingWheelKt.NiaLoadingWheel`): each answered nothing, as the words of the
   pattern were all required, in order, in the symbol's own name.
+- A method and its compiler-made twin (`invoke` and `invoke$default`, a bridge) print one line, not
+  two: in `Changed:` and `changed` of `impact`, and in `used-by` and `uses`, which no longer list
+  the twin as a user of the method; lines of `used-by` and `uses` that read the same are printed once.
+- `find` without `--all` leaves out `ComposableSingletons` and the members the compilers add
+  (`$stable`, `$VALUES`, `x$delegate`, `f$default`, bridges); `used-by` shows Compose's read of
+  `$stable` as `type`.
+- A copy of an inline function (`$$inlined$map$1`) shows no line of the function's own file as one
+  of the class's file (an import, a comment): its methods take only lines of their file.
+- `changes --files` given a source file says so, where it read the file's lines as paths changed.
+- `impact` with no screen prints `Screens: 0`, not `Screens: 0  ()`; the legend of `nav-path
+  --verbose` no longer breaks mid-sentence.
 - Gradle's Isolated Projects (`org.gradle.isolated-projects=true`, before Gradle 9.7
   `org.gradle.unsafe.isolated-projects`): `init` failed at once, and the
   build hook failed the project's own build, as the model script read every project from one place.

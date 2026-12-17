@@ -1,0 +1,95 @@
+{
+  "schema_version": "5.2.0",
+  "command": "find",
+  "pattern": ".",
+  "total": 10,
+  "synthetic": 0,
+  "symbols": [
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.1.invoke",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "public",
+      "overrides": [],
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.1.invoke",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "public",
+      "overrides": [],
+      "synthetic": true
+    },
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.2.invoke",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "public",
+      "overrides": [],
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.2.invoke",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "public",
+      "overrides": [],
+      "synthetic": true
+    },
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.3.invoke",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "public",
+      "overrides": [],
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.3.invoke",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "public",
+      "overrides": [],
+      "synthetic": true
+    },
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.3.$extrasProducer",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "package",
+      "synthetic": true
+    },
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.1.$this_viewModels",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "package",
+      "synthetic": true
+    },
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.2.$this_viewModels",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "package",
+      "synthetic": true
+    },
+    {
+      "symbol": "navapp.auto.BusWaitActivity.special..inlined.viewModels.default.3.$this_viewModels",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/auto/Auto.kt",
+      "visibility": "package",
+      "synthetic": true
+    }
+  ]
+}

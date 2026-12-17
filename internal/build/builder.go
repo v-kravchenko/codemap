@@ -700,6 +700,13 @@ func (b *Builder) members() {
 		for _, m := range p.C.Methods {
 			lmin, lmax := 0, 0
 			for _, x := range m.Lines {
+				// a line of this file, through the SMAP: a copy of an inline function (`$$inlined$map$1`)
+				// holds the lines of the function's file
+				cls, l := p.C.SourceLine(x)
+				if outerClass(cls) != outerClass(name) {
+					continue
+				}
+				x = l
 				if known && x > nLines {
 					continue
 				}

@@ -269,6 +269,16 @@ func (g *Graph) parseFileList(text string) map[string]lineSet {
 	return out
 }
 
+// notAList: --files takes a file listing paths; a source file given there would be read as one,
+// its every line a path changed (or deleted).
+func notAList(name string) {
+	switch strings.ToLower(filepath.Ext(strings.SplitN(name, ":", 2)[0])) {
+	case ".kt", ".java", ".xml", ".kts", ".gradle":
+		panic(queryErr("input", fmt.Sprintf("--files takes a file listing paths, not the source file %s: "+
+			"`echo %s | codemap changes --files -`", name, name)))
+	}
+}
+
 func readInput(name string) string {
 	var data []byte
 	var err error
@@ -347,6 +357,7 @@ func (g *Graph) cmdChanges(o opts) int {
 			linesByPath, deleted, moved = d.lines, d.deleted, d.moved
 			mismatched = g.diffMismatches(d.post, deleted, head)
 		} else {
+			notAList(o.files)
 			linesByPath = g.parseFileList(readInput(o.files))
 		}
 		g.refs = obj{{"input", input}, {"base", base}, {"head", headRef}}

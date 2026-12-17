@@ -559,12 +559,11 @@ func (g *Graph) navVerbose(o opts, targets []int32, r *navResult, branchWays []b
 		}
 		fmt.Printf("  [%s] %s\n", text, arrows(root.st))
 	}
-	fmt.Println("  entry kinds: launcher, deeplink, intent (manifest); push: the code of a service taking a push\n" +
-		"  opens it; base: only a base class of many screens opens it; outside: opened from code that is not\n" +
-		"  a screen; unknown: the map\n" +
-		"  sees nothing that opens it. ~push~>: the step goes through push or deep link handling; ~auto~>: the\n" +
-		"  screen opens it by itself (nav_path.costs.auto); (in M): a shared screen, this way only when a screen\n" +
-		"  of module M hosts it")
+	fmt.Println("  entry kinds: launcher, deeplink, intent (manifest); push: the code of a service taking a\n" +
+		"  push opens it; base: only a base class of many screens opens it; outside: opened from code that\n" +
+		"  is not a screen; unknown: the map sees nothing that opens it. ~push~>: the step goes through push\n" +
+		"  or deep link handling; ~auto~>: the screen opens it by itself (nav_path.costs.auto); (in M): a\n" +
+		"  shared screen, this way only when a screen of module M hosts it")
 	if len(branchWays) > 0 {
 		fmt.Println("\nThe cheapest way through each branch of the launcher (cost, way):")
 		var lines []string

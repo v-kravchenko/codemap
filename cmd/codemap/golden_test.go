@@ -56,6 +56,7 @@ var goldenCalls = [][]string{
 	{"find", "Activity"},
 	{"find", "Count", "--type", "method", "--type", "field"},
 	{"find", ".", "--owner", "actions.*ViewModel", "--type", "method"}, // visibility and overrides
+	{"find", ".", "--owner", "BusWaitActivity.special", "--all"},       // a copy of an inline function: no line of the library's
 	{"screens"},
 	{"screens", "--module", ":app"},
 	{"screens", "--host", "ViewsActivity"},

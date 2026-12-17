@@ -255,6 +255,7 @@ func (g *Graph) impactJSON(a *impactAnswer, command string) {
 		}
 	}
 	sortObjs(changed, "symbol", "location", "kind")
+	changed = uniqObjs(changed) // twins (`f` and `f$default`, a bridge) read the same
 	var affected []obj
 	for _, n := range a.nearestOrder {
 		if a.seedIDs[n] {
@@ -359,6 +360,7 @@ func (g *Graph) impactText(a *impactAnswer, o opts) {
 	} else {
 		fmt.Println(util.Paint(util.StyleHead, "Changed:") + " nothing the code map analyses")
 	}
+	printed := map[string]bool{}
 	for _, s := range a.seeds {
 		whole := ""
 		if s.Mode == modeWhole && g.kind(s.N) == "C" {
@@ -370,8 +372,12 @@ func (g *Graph) impactText(a *impactAnswer, o opts) {
 		if q, ok := g.qualifiersOf(s.N); ok && len(q) > 0 {
 			whole += "  (" + strings.Join(q, ", ") + ")"
 		}
-		fmt.Printf("  %s  %s  %s%s\n", util.Paint(util.StyleChanged, g.label(s.N)), util.Paint(util.StyleModule, g.module(s.N)),
+		line := fmt.Sprintf("  %s  %s  %s%s", util.Paint(util.StyleChanged, g.label(s.N)), util.Paint(util.StyleModule, g.module(s.N)),
 			util.Paint(util.StyleDim, g.changedLocation(s.N)), whole)
+		if !printed[line] { // twins (`f` and `f$default`, a bridge) read the same
+			printed[line] = true
+			fmt.Println(line)
+		}
 	}
 	for _, w := range a.warnings {
 		fmt.Println("  " + util.Paint(util.StyleWarn, "warning:") + " " + w)
@@ -440,7 +446,11 @@ func (g *Graph) screensText(a *impactAnswer, o opts) {
 			counts = append(counts, fmt.Sprintf("%s %d", t[0], len(a.byKind[t[0]])))
 		}
 	}
-	fmt.Printf("\n%s  (%s)\n", util.Paint(util.StyleHead, fmt.Sprintf("Screens: %d", total)), strings.Join(counts, ", "))
+	kinds := ""
+	if len(counts) > 0 {
+		kinds = "  (" + strings.Join(counts, ", ") + ")"
+	}
+	fmt.Printf("\n%s%s\n", util.Paint(util.StyleHead, fmt.Sprintf("Screens: %d", total)), kinds)
 	for _, t := range config.ScreenTitles {
 		items := a.byKind[t[0]]
 		if len(items) == 0 {
@@ -757,4 +767,9 @@ func (g *Graph) impactTo(seeds []Seed, o opts, command string, nc []notCovered, 
 		notCoveredText(nc)
 	}
 	return exitOK
+}
+
+// uniqObjs: sorted objs without repeats.
+func uniqObjs(l []obj) []obj {
+	return slices.CompactFunc(l, func(a, b obj) bool { return fmt.Sprint(a) == fmt.Sprint(b) })
 }
