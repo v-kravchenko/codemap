@@ -7,6 +7,8 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-17
+
 ### Added
 
 - Colors on a terminal: `impact`, `changes`, `screens` and `nav-path` show screens, modules, the
@@ -454,7 +456,8 @@ The first public release.
   navigation events; anything project-specific goes into `codemap.yml`.
 - `codemap version`.
 
-[Unreleased]: https://github.com/v-kravchenko/codemap/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/v-kravchenko/codemap/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/v-kravchenko/codemap/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/v-kravchenko/codemap/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/v-kravchenko/codemap/compare/v0.15.2...v0.16.0
 [0.15.2]: https://github.com/v-kravchenko/codemap/compare/v0.15.1...v0.15.2
