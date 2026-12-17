@@ -7,6 +7,11 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Fixed
+
+- The releases are built with Go 1.27.5: 1.27.4's `net/http` and `encoding/json` had four advisories
+  (GO-2026-7038, -7049, -7051, -7052).
+
 ## [0.17.0] - 2026-12-09
 
 ### Added
