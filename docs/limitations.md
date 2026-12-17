@@ -11,7 +11,7 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   modules, their types and variants, class directories, sources, resources, manifests and declared
   project dependencies. Without a `codemap.yml` the build files are searched as plain text for a
   library's name to turn on its preset (`dagger-android`, `nav3`; 0043), so a name in a comment
-  turns it on too; with a `codemap.yml` its `presets:` decide.
+  turns it on too; with a `codemap.yml` its `extends:` decides.
 - One map holds one build variant (`codemap.yml`'s `variant:`, default the main app's debug one; `--variant` for
   one run). A release-only code path, a flavor-specific override, or code gated by `BuildConfig`
   fields the variant does not take is invisible in its map. `codemap build --variant

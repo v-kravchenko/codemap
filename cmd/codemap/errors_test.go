@@ -50,6 +50,8 @@ func TestErrorJSON(t *testing.T) {
 		{"impact navapp.impact.Session.listen --to HelpActivity", "ambiguous", "", ""}, // two screens of that name
 		{"screens --db nope.snap", "map", "", ""},
 		{"changes --files app/src/main/java/navapp/MainActivity.kt", "input", "", ""}, // a source file, not a list
+		{"changes --files app/src/main/java/navapp/MainActivity.kt:12", "input", "", ""},
+		{`changes --files C:\src\Main.kt`, "input", "", ""}, // a Windows path, its drive's colon
 	} {
 		out, code := run(append(strings.Fields(c.args), "--json")...)
 		var got struct {
