@@ -7,8 +7,21 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Added
+
+- Colors on a terminal: `impact`, `changes`, `screens` and `nav-path` show screens, modules, the
+  changed symbols and headings in colors and dim what explains them. `NO_COLOR` turns them off,
+  `CLICOLOR_FORCE` or `FORCE_COLOR` on through a pipe; files, pipes and `--json` stay plain
+  (decisions/0044).
+
 ### Changed
 
+- The text of `impact`, `changes` and `crash` is narrower: the screen and module columns are as wide
+  as their longest entry, not 50 and 28 characters; a way to a screen starts after the change when it
+  is one symbol (`-> CartFragment.onViewCreated()`), as `Changed:` names it; the modules line names
+  the three most affected and counts the rest (`--json` has them all).
+- `nav-path` explains `~push~>` and `~auto~>` only when its answer has such a step: the line under
+  every answer was longer than the answer.
 - Without settings, codemap fits the project: a `codemap.yml` that names no variant (or none at all)
   maps the debug variant of the app with the most module dependencies in `codemap.model.json`
   (`demoDebug` of a flavored app, which had no `debug` to map), and without a `codemap.yml` the

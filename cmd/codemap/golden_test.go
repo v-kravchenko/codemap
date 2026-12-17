@@ -149,9 +149,13 @@ func TestGolden(t *testing.T) {
 	old := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
 	os.Chtimes(filepath.Join(root, "changed.txt"), old, old)
 	os.Chtimes(filepath.Join(root, "line.txt"), old, old)
+	color := false
 	run := func(args ...string) []byte {
 		cmd := exec.Command(os.Args[0], args...)
-		cmd.Dir, cmd.Env = root, append(os.Environ(), "CODEMAP_AS_MAIN=1")
+		cmd.Dir, cmd.Env = root, append(os.Environ(), "CODEMAP_AS_MAIN=1", "NO_COLOR=1")
+		if color {
+			cmd.Env = append(os.Environ(), "CODEMAP_AS_MAIN=1", "NO_COLOR=", "FORCE_COLOR=1")
+		}
 		var stderr bytes.Buffer
 		cmd.Stderr = &stderr
 		out, err := cmd.Output()
@@ -179,6 +183,11 @@ func TestGolden(t *testing.T) {
 		if gc.text {
 			name = goldenName(call) + ".txt"
 			got = seconds.ReplaceAll(run(call...), []byte("N.Ns"))
+			color = true // the colors are on top of the text, which stays as it is
+			if plain := seconds.ReplaceAll(sgr.ReplaceAll(run(call...), nil), []byte("N.Ns")); !bytes.Equal(plain, got) {
+				t.Errorf("codemap %s in colors is other text at %s", strings.Join(call, " "), firstDiff(plain, got))
+			}
+			color = false
 		} else {
 			got = withoutMeta(run(append(call, "--json")...))
 		}
@@ -207,6 +216,7 @@ func TestGolden(t *testing.T) {
 var (
 	unsafeName = regexp.MustCompile(`[^A-Za-z0-9._-]+`)
 	seconds    = regexp.MustCompile(`\b\d+\.\d+s\b`) // the time a text answer took
+	sgr        = regexp.MustCompile("\x1b\\[[0-9;]*m")
 )
 
 func goldenName(call []string) string {

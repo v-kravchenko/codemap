@@ -468,8 +468,9 @@ func (g *Graph) navCheapest(targets []int32, r *navResult, branchWays []branchWa
 	}
 	root := r.roots[0]
 	st := root.st
-	fmt.Printf("Cheapest way to %s%s:\n", strings.Join(targetNames, ", "), g.entrySuffix(root.sid, root.how))
+	fmt.Println(util.Paint(util.StyleHead, "Cheapest way to "+strings.Join(targetNames, ", ")) + g.entrySuffix(root.sid, root.how) + ":")
 	g.printWay(r.way(st))
+	printed := []string{g.wayArrows(r.way(st))} // the arrows the legend explains
 	names := g.chainNames(r, st)
 	var joinOrder []string
 	joins := map[string][]string{} // join screen -> [first screen of the branch (screens before the join)]
@@ -490,6 +491,7 @@ func (g *Graph) navCheapest(targets []int32, r *navResult, branchWays []branchWa
 			joins[join] = append(joins[join], fmt.Sprintf("%s (%d screen%s)", before[1], len(before)-1, s))
 		} else {
 			fmt.Println("  also: " + b.entry + " -> " + arrows(b.st))
+			printed = append(printed, arrows(b.st))
 		}
 	}
 	for _, join := range joinOrder {
@@ -514,10 +516,12 @@ func (g *Graph) navCheapest(targets []int32, r *navResult, branchWays []branchWa
 			text += fmt.Sprintf(" (+%d)", len(root.how)-1)
 		}
 		parts := strings.Split(arrows(root.st), " ")
-		fmt.Printf("  %s also from %s: %s\n", bestJoin, text, strings.Join(parts[:min(2*bestN+1, len(parts))], " "))
+		also := strings.Join(parts[:min(2*bestN+1, len(parts))], " ")
+		fmt.Printf("  %s also from %s: %s\n", bestJoin, text, also)
+		printed = append(printed, also)
 	}
-	fmt.Printf("(%.1fs; ~push~>: only for a notification or a deep link; ~auto~>: the screen opens it by itself; every way and the code of each step: --verbose)\n",
-		elapsed.Seconds())
+	fmt.Println(util.Paint(util.StyleDim, fmt.Sprintf("(%.1fs%s; every way and the code of each step: --verbose)",
+		elapsed.Seconds(), arrowLegend(printed...))))
 }
 
 // navVerbose: the text of nav-path --verbose: every way found and the code of each step.
@@ -714,6 +718,19 @@ func (g *Graph) wayArrows(steps []wayStep) string {
 	return strings.Join(out, " ")
 }
 
+// arrowLegend: what the arrows other than -> in the printed ways mean, only those there are.
+func arrowLegend(printed ...string) string {
+	all := strings.Join(printed, " ")
+	legend := ""
+	if strings.Contains(all, "~push~>") {
+		legend += "; ~push~>: only for a notification or a deep link"
+	}
+	if strings.Contains(all, "~auto~>") {
+		legend += "; ~auto~>: the screen opens it by itself"
+	}
+	return legend
+}
+
 // printWay: a screen a line, each with what on it opens the next one.
 func (g *Graph) printWay(steps []wayStep) {
 	names := g.wayNames(steps)
@@ -734,7 +751,8 @@ func (g *Graph) printWay(steps []wayStep) {
 				hint += "  (push marker " + w.step.marker + ")"
 			}
 		}
-		fmt.Println(strings.TrimRight(fmt.Sprintf("  %-*s %s", width+8, arrow+names[i], hint), " "))
+		fmt.Println(strings.TrimRight("  "+util.Paint(util.StyleDim, arrow)+
+			util.PaintPad(util.StyleName, names[i], width+8-utf8.RuneCountInString(arrow))+" "+util.Paint(util.StyleDim, hint), " "))
 	}
 }
 
@@ -773,9 +791,9 @@ func (g *Graph) navViaReport(o opts, targets []int32, w navWay, elapsed time.Dur
 		fmt.Printf("No way to %s found (as far as the code map sees): %s.\n", to, why)
 		return
 	}
-	fmt.Printf("Cheapest way to %s%s:\n", to, g.entrySuffix(w.steps[0].st.sid, w.how))
+	fmt.Println(util.Paint(util.StyleHead, "Cheapest way to "+to) + g.entrySuffix(w.steps[0].st.sid, w.how) + ":")
 	g.printWay(w.steps)
-	fmt.Printf("(%.1fs; cost %d; ~push~>: only for a notification or a deep link; ~auto~>: the screen opens it by itself)\n", elapsed.Seconds(), w.cost())
+	fmt.Println(util.Paint(util.StyleDim, fmt.Sprintf("(%.1fs; cost %d%s)", elapsed.Seconds(), w.cost(), arrowLegend(g.wayArrows(w.steps)))))
 }
 
 // navWaysReport: nav-path --ways: the cheapest way through each screen that opens the fork.

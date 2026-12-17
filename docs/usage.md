@@ -119,6 +119,12 @@ pipeline. The `--json` follows [json.md](json.md): a comment on the pull request
 are a few lines of `jq` over it. `modules --json` gives the modules to test or lint from the Gradle
 model alone, before the compile: `jq -r '.affected[].path'`.
 
+## Colors
+
+On a terminal, `impact`, `changes`, `screens` and `nav-path` color screens, modules and headings.
+`NO_COLOR=1` turns colors off; `CLICOLOR_FORCE=1` or `FORCE_COLOR=1` keeps them through a pipe
+(`codemap impact X | less -R`). Files, pipes and `--json` are plain (decisions/0044).
+
 ## Install options
 
 `install.sh` takes `CODEMAP_VERSION` (pin a release), `CODEMAP_INSTALL_DIR` (default

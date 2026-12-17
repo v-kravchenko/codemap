@@ -4,9 +4,9 @@ Changed:
 Screens: 1  (fragment 1)
 
 Fragments
-  CartFragment                                       app
+  CartFragment  app
       nav (unknown): CartFragment
-      CartViewModel.total() -> CartFragment.onViewCreated()
+      -> CartFragment.onViewCreated()
 
 Modules (affected symbols): app 2
 (2 symbols affected, N.Ns, nav N.Ns)

@@ -4,8 +4,8 @@ Changed:
 Screens: 1  (activity 1)
 
 Activities
-  LoudActivity                                       app
-      BaseActivity.observeLogout() -> .onCreate() -> BaseActivity -> LoudActivity
+  LoudActivity  app
+      -> BaseActivity.onCreate() -> BaseActivity -> LoudActivity
 
 Modules (affected symbols): app 4
 (4 symbols affected, N.Ns)

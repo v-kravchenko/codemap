@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/v-kravchenko/codemap/internal/config"
 	"github.com/v-kravchenko/codemap/internal/util"
@@ -354,9 +355,9 @@ func (g *Graph) componentsJSON(a *impactAnswer) []any {
 
 func (g *Graph) impactText(a *impactAnswer, o opts) {
 	if len(a.seeds) > 0 {
-		fmt.Println("Changed:")
+		fmt.Println(util.Paint(util.StyleHead, "Changed:"))
 	} else {
-		fmt.Println("Changed: nothing the code map analyses")
+		fmt.Println(util.Paint(util.StyleHead, "Changed:") + " nothing the code map analyses")
 	}
 	for _, s := range a.seeds {
 		whole := ""
@@ -369,10 +370,11 @@ func (g *Graph) impactText(a *impactAnswer, o opts) {
 		if q, ok := g.qualifiersOf(s.N); ok && len(q) > 0 {
 			whole += "  (" + strings.Join(q, ", ") + ")"
 		}
-		fmt.Printf("  %s  %s  %s%s\n", g.label(s.N), g.module(s.N), g.changedLocation(s.N), whole)
+		fmt.Printf("  %s  %s  %s%s\n", util.Paint(util.StyleChanged, g.label(s.N)), util.Paint(util.StyleModule, g.module(s.N)),
+			util.Paint(util.StyleDim, g.changedLocation(s.N)), whole)
 	}
 	for _, w := range a.warnings {
-		fmt.Println("  warning: " + w)
+		fmt.Println("  " + util.Paint(util.StyleWarn, "warning:") + " " + w)
 	}
 	g.screensText(a, o)
 	if len(g.removed) > 0 {
@@ -392,10 +394,13 @@ func (g *Graph) impactText(a *impactAnswer, o opts) {
 		mods := util.SortedKeys(a.modules)
 		sort.SliceStable(mods, func(i, j int) bool { return a.modules[mods[i]] > a.modules[mods[j]] })
 		var parts []string
-		for _, m := range mods {
+		for _, m := range mods[:min(len(mods), modulesShown)] {
 			parts = append(parts, fmt.Sprintf("%s %d", m, a.modules[m]))
 		}
-		fmt.Println("\nModules (affected symbols): " + strings.Join(parts, ", "))
+		if len(mods) > modulesShown { // the rest is in --json and --module's answers
+			parts = append(parts, fmt.Sprintf("+%d more", len(mods)-modulesShown))
+		}
+		fmt.Println("\n" + util.Paint(util.StyleHead, "Modules (affected symbols):") + " " + strings.Join(parts, ", "))
 	}
 	if len(a.notCov) > 0 {
 		notCoveredText(a.notCov)
@@ -404,11 +409,29 @@ func (g *Graph) impactText(a *impactAnswer, o opts) {
 	if o.nav {
 		nav = fmt.Sprintf(", nav %.2fs", a.elapsedNav.Seconds())
 	}
-	fmt.Printf("(%d symbols affected, %.2fs%s)\n", len(a.w.Keys), a.elapsed.Seconds(), nav)
+	fmt.Println(util.Paint(util.StyleDim, fmt.Sprintf("(%d symbols affected, %.2fs%s)", len(a.w.Keys), a.elapsed.Seconds(), nav)))
 }
 
-// screensText: the screens by kind and the components, as impact and changes print them.
+// modulesShown: the modules the text names, most affected first; a long list was wider than the answer.
+const modulesShown = 3
+
+// screensText: the screens by kind and the components, as impact and changes print them; the
+// columns as wide as their longest entry, not a fixed width.
 func (g *Graph) screensText(a *impactAnswer, o opts) {
+	nameW, modW := 0, 0
+	for kind, items := range a.byKind {
+		for _, it := range items {
+			name := it.label
+			if kind == "preview" {
+				name = it.target
+			}
+			nameW, modW = max(nameW, utf8.RuneCountInString(name)), max(modW, utf8.RuneCountInString(it.mod))
+		}
+	}
+	compW := 0
+	for _, it := range a.components {
+		compW = max(compW, utf8.RuneCountInString(it.label))
+	}
 	total := 0
 	var counts []string
 	for _, t := range config.ScreenTitles {
@@ -417,15 +440,15 @@ func (g *Graph) screensText(a *impactAnswer, o opts) {
 			counts = append(counts, fmt.Sprintf("%s %d", t[0], len(a.byKind[t[0]])))
 		}
 	}
-	fmt.Printf("\nScreens: %d  (%s)\n", total, strings.Join(counts, ", "))
+	fmt.Printf("\n%s  (%s)\n", util.Paint(util.StyleHead, fmt.Sprintf("Screens: %d", total)), strings.Join(counts, ", "))
 	for _, t := range config.ScreenTitles {
 		items := a.byKind[t[0]]
 		if len(items) == 0 {
 			continue
 		}
-		fmt.Println("\n" + t[1])
+		fmt.Println("\n" + util.Paint(util.StyleHead, t[1]))
 		for _, it := range items {
-			g.impactScreenText(a, o, t[0], it)
+			g.impactScreenText(a, o, t[0], it, nameW, modW)
 		}
 	}
 	if len(a.hidden) > 0 {
@@ -441,17 +464,18 @@ func (g *Graph) screensText(a *impactAnswer, o opts) {
 		fmt.Printf("\nNot direct (--direct): %s\n", strings.Join(parts, ", "))
 	}
 	if len(a.components) > 0 {
-		fmt.Printf("\nComponents: %d\n", len(a.components))
+		fmt.Println("\n" + util.Paint(util.StyleHead, fmt.Sprintf("Components: %d", len(a.components))))
 		for _, it := range a.components {
-			fmt.Printf("  %-11s %-50s %s\n", it.kind, it.label, it.mod)
+			fmt.Printf("  %s %s  %s\n", util.PaintPad(util.StyleDim, it.kind, 11), util.PaintPad(util.StyleName, it.label, compW),
+				util.Paint(util.StyleModule, it.mod))
 			if !o.noPaths {
-				fmt.Println("      " + g.formatPath(g.path(a.w, a.w.Components[it.n])))
+				fmt.Println("      " + g.formatPath(g.path(a.w, a.w.Components[it.n]), oneSeed(g, a.seeds)))
 			}
 		}
 	}
 }
 
-func (g *Graph) impactScreenText(a *impactAnswer, o opts, kind string, it screenItem) {
+func (g *Graph) impactScreenText(a *impactAnswer, o opts, kind string, it screenItem, nameW, modW int) {
 	extra := ""
 	if len(it.hosts) > 0 {
 		var hl []string
@@ -477,7 +501,8 @@ func (g *Graph) impactScreenText(a *impactAnswer, o opts, kind string, it screen
 	if kind == "preview" {
 		name = it.target
 	}
-	fmt.Println(strings.TrimRight(fmt.Sprintf("  %-50s %-28s%s", name, it.mod, extra), " "))
+	fmt.Println(strings.TrimRight("  "+util.PaintPad(util.StyleName, name, nameW)+"  "+util.PaintPad(util.StyleModule, it.mod, modW)+
+		util.Paint(util.StyleDim, extra), " "))
 	if g.screens[it.n][0].Kind == "dialog" {
 		names := g.openedFromNames(it.n)
 		if len(names) == 0 {
@@ -495,7 +520,7 @@ func (g *Graph) impactScreenText(a *impactAnswer, o opts, kind string, it screen
 		}
 	}
 	if !o.noPaths {
-		fmt.Println("      " + g.formatPath(g.path(a.w, a.w.Screens[it.n])))
+		fmt.Println("      " + g.formatPath(g.path(a.w, a.w.Screens[it.n]), oneSeed(g, a.seeds)))
 	}
 }
 
@@ -548,7 +573,18 @@ func (g *Graph) sourceLabel(n int32) string {
 }
 
 // formatPath: a walk path for reading.
-func (g *Graph) formatPath(path []Step) string {
+// oneSeed: whether the change is one symbol, which Changed: names, so a way need not start with it.
+func oneSeed(g *Graph, seeds []Seed) bool {
+	for _, s := range seeds[min(1, len(seeds)):] {
+		if g.label(s.N) != g.label(seeds[0].N) {
+			return false
+		}
+	}
+	return len(seeds) > 0
+}
+
+// formatPath: the way as text; from the second step (an arrow first) when the first is the one change.
+func (g *Graph) formatPath(path []Step, fromChange bool) string {
 	type st struct{ text, full string }
 	var steps []st
 	owner := ""
@@ -585,7 +621,12 @@ func (g *Graph) formatPath(path []Step) string {
 	for i, s := range steps {
 		parts[i] = s.text
 	}
-	return strings.Join(parts, " -> ")
+	arrow := util.Paint(util.StyleDim, " -> ")
+	if fromChange && len(parts) > 1 {
+		parts[1] = steps[1].full // .member() would name the class of the step left out
+		return util.Paint(util.StyleDim, "-> ") + strings.Join(parts[1:], arrow)
+	}
+	return strings.Join(parts, arrow)
 }
 
 func whyOf(path []Step, n int32) string {

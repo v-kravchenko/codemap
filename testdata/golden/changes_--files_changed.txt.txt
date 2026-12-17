@@ -8,11 +8,11 @@ Changed:
 Screens: 3  (activity 3)
 
 Activities
-  LoudActivity                                       app
+  LoudActivity   app
       LoudActivity
-  QuietActivity                                      app
+  QuietActivity  app
       QuietActivity
-  ViewsActivity                                      app
+  ViewsActivity  app
       @navigation/views_graph -> @layout/activity_views -> ViewsActivity.<init>()
 
 Modules (affected symbols): app 26

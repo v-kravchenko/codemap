@@ -123,7 +123,7 @@ func (g *Graph) cmdScreens(o opts) int {
 		if len(items) == 0 {
 			continue
 		}
-		fmt.Printf("\n%s (%d)\n", t[1], len(items))
+		fmt.Println("\n" + util.Paint(util.StyleHead, fmt.Sprintf("%s (%d)", t[1], len(items))))
 		for _, r := range items {
 			name := r.label
 			if r.kind == "preview" {
@@ -133,7 +133,8 @@ func (g *Graph) cmdScreens(o opts) int {
 			if r.host != "" {
 				host = "  host " + r.host
 			}
-			fmt.Printf("  %-50s %-28s %s%s\n", name, r.module, r.loc, host)
+			fmt.Printf("  %s %s %s\n", util.PaintPad(util.StyleName, name, 50), util.PaintPad(util.StyleModule, r.module, 28),
+				util.Paint(util.StyleDim, r.loc+host))
 			if len(r.content) > 0 {
 				fmt.Printf("      content %s\n", strings.Join(r.content, ", "))
 			}
