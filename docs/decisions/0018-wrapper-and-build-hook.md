@@ -70,14 +70,15 @@ read timeout 900 s, PowerShell 5.1 has none (`TimeoutSec` 0 is unlimited). So ea
   on a configuration (no cache hit) writing the model, under a second.
 - Two builds of one project at once each write the map through a temp file of their own; the
   last one wins, whole.
-- `allprojects` in the script does not go with Gradle's Isolated Projects (docs/limitations.md).
+- `allprojects` in the script did not go with Gradle's Isolated Projects; each project describes
+  itself since 0042.
 - A release's archives and checksums must stay where `distribution_url` says.
 
 ## Alternatives considered
 
 - **A Gradle plugin on the Plugin Portal** (settings plugin, the Variant API, the binary as Maven
-  artifacts per system, as protoc). The right final form for teams behind a Maven proxy and for
-  Isolated Projects, but a Kotlin codebase, two more publishing accounts and a test matrix of
+  artifacts per system, as protoc). The right final form for teams behind a Maven proxy (Isolated
+  Projects no longer need it, 0042), but a Kotlin codebase, two more publishing accounts and a test matrix of
   AGP and Gradle versions to keep; the hook moves into it as it is when someone needs it.
 - **Each project's build-logic does it.** Every project would copy the model logic, and the
   model's format would become an interface between codemap and code it does not own.

@@ -119,77 +119,78 @@ abstract class CodemapHook implements Plugin<Settings> {
     }
 }
 
-// applied by settings: the hook; an init script (the target is Gradle, no settingsDir): -Pcodemap.out
-def hook = null
-def initOut = null
-if (hasProperty('settingsDir')) {
-    apply plugin: CodemapHook
-    hook = settings.plugins.getPlugin(CodemapHook)
-} else if (gradle.parent != null) {
-    return // an included build (build-logic): an init script reaches it too, its modules are not the project's
-} else {
-    initOut = gradle.startParameter.projectProperties['codemap.out']
-    if (initOut == null) {
-        throw new GradleException('codemap: pass -Pcodemap.out=FILE')
-    }
+// The modules of the build, gathered as each project describes itself: under isolated projects
+// (Gradle 8.8+) a project reads only its own state, so no one reads the others' (decisions/0042).
+abstract class CodemapModel implements BuildService<BuildServiceParameters.None> {
+    final Map<String, Map> modules = new java.util.concurrent.ConcurrentHashMap<String, Map>() // Gradle path -> module
+    volatile File rootDir // the root project's directory, as a project sees it
 }
 
-def modules = [:].asSynchronized() // Gradle path -> module
+class CodemapProbe {
+    static String rel(Project p, File f) { p.rootDir.toPath().relativize(f.toPath()).toString().replace('\\', '/') }
 
-def rel = { Project p, File f -> p.rootDir.toPath().relativize(f.toPath()).toString().replace('\\', '/') }
-
-// the directories of a source directory set: AGP 9 has `directories` (strings), older `srcDirs`
-def dirsOf = { Project p, ds ->
-    ds.hasProperty('directories') ? ds.directories.collect { p.file(it) } : ds.srcDirs as List
-}
-
-def capital = { String s -> s ? s[0].toUpperCase() + s.substring(1) : s }
-
-// the source sets of a variant, the general first: main, flavors, flavor combination, build type, variant
-def sourceSetNames = { variant ->
-    def flavors = variant.productFlavors.collect { it.second }
-    def names = ['main'] + flavors
-    if (flavors.size() > 1) {
-        names << flavors[0] + flavors.drop(1).collect { capital(it) }.join('')
+    // the directories of a source directory set: AGP 9 has `directories` (strings), older `srcDirs`
+    static List<File> dirsOf(Project p, ds) {
+        ds.hasProperty('directories') ? ds.directories.collect { p.file(it) } : ds.srcDirs as List
     }
-    if (variant.buildType) {
-        names << variant.buildType
-    }
-    names << variant.name
-    names.unique()
-}
 
-gradle.allprojects { Project p ->
-    ['com.android.application': 'application', 'com.android.library': 'library',
-     'com.android.dynamic-feature': 'dynamic-feature', 'com.android.test': 'test'].each { id, type ->
-        p.plugins.withId(id) {
-            def module = [path: p.path, dir: rel(p, p.projectDir), type: type, variants: [:]]
-            modules[p.path] = module
-            p.androidComponents.onVariants(p.androidComponents.selector().all()) { variant ->
-                module.variants[variant.name] = [source_sets: sourceSetNames(variant)]
+    static String capital(String s) { s ? s[0].toUpperCase() + s.substring(1) : s }
+
+    // the source sets of a variant, the general first: main, flavors, flavor combination, build type, variant
+    static List<String> sourceSetNames(variant) {
+        def flavors = variant.productFlavors.collect { it.second }
+        def names = ['main'] + flavors
+        if (flavors.size() > 1) {
+            names << flavors[0] + flavors.drop(1).collect { capital(it) }.join('')
+        }
+        if (variant.buildType) {
+            names << variant.buildType
+        }
+        names << variant.name
+        names.unique()
+    }
+
+    static CodemapModel model(Gradle gradle) {
+        gradle.sharedServices.registerIfAbsent('codemapModel', CodemapModel) {}.get()
+    }
+
+    static void attach(Project p) {
+        def model = model(p.gradle)
+        def modules = model.modules
+        model.rootDir = p.rootDir
+        ['com.android.application': 'application', 'com.android.library': 'library',
+         'com.android.dynamic-feature': 'dynamic-feature', 'com.android.test': 'test'].each { id, type ->
+            p.plugins.withId(id) {
+                def module = [path: p.path, dir: rel(p, p.projectDir), type: type, variants: [:]]
+                modules[p.path] = module
+                p.androidComponents.onVariants(p.androidComponents.selector().all()) { variant ->
+                    module.variants[variant.name] = [source_sets: sourceSetNames(variant)]
+                }
             }
         }
-    }
-    p.plugins.withId('java') {
-        if (!modules.containsKey(p.path)) {
-            modules[p.path] = [path: p.path, dir: rel(p, p.projectDir), type: 'jvm', variants: [main: [source_sets: ['main']]]]
+        p.plugins.withId('java') {
+            modules.putIfAbsent(p.path, [path: p.path, dir: rel(p, p.projectDir), type: 'jvm', variants: [main: [source_sets: ['main']]]])
+        }
+        // described after the afterEvaluate of every plugin (the Android plugin's variants and tasks, a
+        // generator's source directories): one registered after each plugin applied, only the last runs,
+        // and it describes from an afterEvaluate of its own, which Gradle runs after the ones registered
+        // so far, the build script's included; a plugin applied after the evaluation, at once
+        def last = [0]
+        p.plugins.all {
+            if (p.state.executed) {
+                describe(p)
+                return
+            }
+            int mine = ++last[0]
+            p.afterEvaluate { if (mine == last[0]) p.afterEvaluate { describe(p) } }
         }
     }
-}
 
-gradle.projectsEvaluated {
-    def root = gradle.rootProject
-    // the variants a map can be of, the apps' (with no app the Android modules'): a JVM module's main
-    // or a variant only a library has names no app's classes (appVariants in model.go)
-    def variants = new TreeSet<String>()
-    for (types in [['application', 'dynamic-feature'], ['library', 'test'], ['jvm']]) {
-        modules.values().findAll { it.type in types }.each { variants.addAll(it.variants.keySet()) }
-        if (!variants.isEmpty()) {
-            break
+    static void describe(Project p) {
+        def module = model(p.gradle).modules[p.path]
+        if (module == null) {
+            return
         }
-    }
-    modules.values().each { module ->
-        def p = root.project(module.path)
         module.variants.each { name, v ->
             def V = capital(name)
             def classes = []
@@ -207,18 +208,14 @@ gradle.projectsEvaluated {
             // resolved): what an app's compile task compiles too, and what is in the app
             ['compile', 'runtime'].each { kind ->
                 def c = p.configurations.findByName(module.type == 'jvm' ? "${kind}Classpath" : "${name}${capital(kind)}Classpath")
-                v["${kind}_deps"] = c == null ? [] : c.allDependencies.withType(ProjectDependency).collect {
-                    it.hasProperty('path') ? it.path : it.dependencyProject.path // Gradle 8.11 added path
-                }.findAll { it != p.path }.unique().sort()
+                v["${kind}_deps"] = c == null ? [] : projectDeps(p, [c])
             }
             // the modules its tests compile and run with: what `codemap modules` reaches only the
             // tests of this module through, never its dependents
             def testConfs = module.type == 'jvm' ? ['testCompileClasspath', 'testRuntimeClasspath'] :
                     ["${name}UnitTestCompileClasspath", "${name}UnitTestRuntimeClasspath",
                      "${name}AndroidTestCompileClasspath", "${name}AndroidTestRuntimeClasspath"]
-            v.test_deps = testConfs.collect { p.configurations.findByName(it) }.findAll { it != null }.collectMany { c ->
-                c.allDependencies.withType(ProjectDependency).collect { it.hasProperty('path') ? it.path : it.dependencyProject.path }
-            }.findAll { it != p.path }.unique().sort()
+            v.test_deps = projectDeps(p, testConfs.collect { p.configurations.findByName(it) }.findAll { it != null })
             def sources = [], res = [], manifests = []
             v.source_sets.each { s ->
                 def set = module.type == 'jvm' ? p.sourceSets.findByName(s) : p.android.sourceSets.findByName(s)
@@ -239,6 +236,52 @@ gradle.projectsEvaluated {
             v.manifests = manifests.unique()
         }
     }
+
+    // the paths of the projects the configurations declare; Gradle 8.11 added path, the project it
+    // replaces is another project's state
+    static List<String> projectDeps(Project p, configurations) {
+        configurations.collectMany { c ->
+            c.allDependencies.withType(ProjectDependency).collect { it.hasProperty('path') ? it.path : it.dependencyProject.path }
+        }.findAll { it != p.path }.unique().sort()
+    }
+}
+
+// applied by settings: the hook; an init script (the target is Gradle, no settingsDir): -Pcodemap.out
+def hook = null
+def initOut = null
+if (hasProperty('settingsDir')) {
+    apply plugin: CodemapHook
+    hook = settings.plugins.getPlugin(CodemapHook)
+} else if (gradle.parent != null) {
+    return // an included build (build-logic): an init script reaches it too, its modules are not the project's
+} else {
+    initOut = gradle.startParameter.projectProperties['codemap.out']
+    if (initOut == null) {
+        throw new GradleException('codemap: pass -Pcodemap.out=FILE')
+    }
+}
+
+// isolated projects allow no allprojects: each project from its own lifecycle (Gradle 8.8+)
+if (gradle.hasProperty('lifecycle')) {
+    gradle.lifecycle.beforeProject { CodemapProbe.attach(it) }
+} else {
+    gradle.allprojects { CodemapProbe.attach(it) }
+}
+// registered before any project configures, in parallel under isolated projects
+def gathered = CodemapProbe.model(gradle)
+def modules = gathered.modules
+
+gradle.projectsEvaluated {
+    def rootDir = gathered.rootDir
+    // the variants a map can be of, the apps' (with no app the Android modules'): a JVM module's main
+    // or a variant only a library has names no app's classes (appVariants in model.go)
+    def variants = new TreeSet<String>()
+    for (types in [['application', 'dynamic-feature'], ['library', 'test'], ['jvm']]) {
+        modules.values().findAll { it.type in types }.each { variants.addAll(it.variants.keySet()) }
+        if (!variants.isEmpty()) {
+            break
+        }
+    }
     def model = [version: 1,
                  generated: [gradle: gradle.gradleVersion],
                  variants: variants as List,
@@ -250,7 +293,7 @@ gradle.projectsEvaluated {
         def apps = modules.values().findAll { it.type in ['application', 'dynamic-feature'] }
         def tasks = [:], dependents = [:], appClasses = [:]
         variants.each { av ->
-            def dirs = apps.collectMany { it.variants[av]?.classes ?: [] }.collect { new File(root.rootDir, it).path }
+            def dirs = apps.collectMany { it.variants[av]?.classes ?: [] }.collect { new File(rootDir, it).path }
             if (dirs) {
                 appClasses[av] = dirs.join(File.pathSeparator)
             }
@@ -274,10 +317,10 @@ gradle.projectsEvaluated {
             }
             takes.each { name, avs -> module.variants[name].compile_tasks.each { dependents[it] = avs.join(',') } }
         }
-        hook.listen(gradle, root.rootDir, tasks, dependents, appClasses, text)
+        hook.listen(gradle, rootDir, tasks, dependents, appClasses, text)
     }
     // written, never read: a file the configuration reads is an input of the configuration cache
-    def out = new File(initOut ?: new File(root.rootDir, 'build/codemap/gradle-model.json').path)
+    def out = new File(initOut ?: new File(rootDir, 'build/codemap/gradle-model.json').path)
     out.parentFile.mkdirs()
     out.text = text
 }

@@ -9,6 +9,11 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Fixed
 
+- Gradle's Isolated Projects (`org.gradle.isolated-projects=true`, before Gradle 9.7
+  `org.gradle.unsafe.isolated-projects`): `init` failed at once, and the
+  build hook failed the project's own build, as the model script read every project from one place.
+  Each project now describes itself (decisions/0042); `init` turns them off for its one run. Run
+  `codemap wrapper` to update the hook's copy.
 - The releases are built with Go 1.27.5: 1.27.4's `net/http` and `encoding/json` had four advisories
   (GO-2026-7038, -7049, -7051, -7052).
 

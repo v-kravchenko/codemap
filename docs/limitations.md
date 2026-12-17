@@ -209,9 +209,9 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 
 ## Tooling
 
-- The build hook (`gradle/codemap.gradle`) reaches every project with `allprojects`, which
-  Gradle's Isolated Projects forbids: a build with it on fails to configure. Workaround: leave the
-  hook out and run `codemap init` and `codemap build`; the fix is a settings plugin (0018).
+- The model script describes a module after its plugins' and its build script's `afterEvaluate`, not
+  after a `projectsEvaluated` hook: a source directory or a dependency such a hook adds is not in
+  the model (0042).
 - The hook rebuilds the whole map of a variant after any compile of it, even of one module
   (~3 s on 80 modules); there is no incremental build of the map.
 - codemapw's download has no cap on the whole transfer under wget, and on Windows PowerShell 5.1

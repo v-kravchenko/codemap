@@ -26,6 +26,10 @@ go vet ./... && go test ./...
 preset and one of fragments in an XML navigation graph (an `<action>`, a nested graph, a dialog, an
 Activity started with an Intent); `testdata/navapp/update.sh` compiles it into `classes.zip` (Android SDK, Gradle).
 
+`internal/project/gradle_test.go` runs the Gradle model script on a copy of the fixture, as `codemap init`
+and as the build hook under Isolated Projects; it needs Gradle and the Android SDK, so it runs only with
+`CODEMAP_GRADLE_TEST` set to the Gradle command (`CODEMAP_GRADLE_TEST=./gradlew go test ./internal/project`).
+
 `cmd/codemap/golden_test.go` runs the CLI on the fixture and compares the `--json` of each call in `goldenCalls`
 (without `meta`) with `testdata/golden`. The impact calls are the precision rules of the walk, one
 scenario each in `testdata/navapp/app/src/main/java/navapp/impact`. A change that means to change

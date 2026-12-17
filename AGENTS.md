@@ -27,6 +27,9 @@ gofmt -l . && go vet ./... && go test ./...
 - `testdata/navapp` is an Android app compiled into `classes.zip`; the tests read the zip, not the
   sources. After changing its sources, run `testdata/navapp/update.sh` (Android SDK in
   `local.properties` or `ANDROID_HOME`) and commit the new `classes.zip` with them.
+- After a change to `internal/project/codemap.gradle` (init's model script and the build hook), run
+  it under Gradle: `CODEMAP_GRADLE_TEST=gw go test ./internal/project -run TestGradleScript` (Android
+  SDK as above); the plain `go test` skips it.
 - `testdata/golden` holds the expected `--json` of the CLI on the fixture. When a change means to
   change an answer, rewrite them with `go test -run TestGolden -update` and read the diff before
   committing; an unexpected diff is a regression.

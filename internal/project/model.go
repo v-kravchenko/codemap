@@ -427,8 +427,7 @@ func InitCmd(args []string) int {
 		fail("%v", err)
 	}
 	t0 := time.Now()
-	cmd := exec.Command(cmdline[0], append(cmdline[1:], "help", "-q", "--no-configuration-cache",
-		"-I", script, "-Pcodemap.out="+out)...)
+	cmd := exec.Command(cmdline[0], append(cmdline[1:], initArgs(script, out)...)...)
 	cmd.Dir, cmd.Stderr = abs, os.Stderr
 	fmt.Fprintf(os.Stderr, "codemap init: %s help -I codemap.gradle (configuration only)\n", strings.Join(cmdline, " "))
 	if err := cmd.Run(); err != nil {
@@ -445,6 +444,15 @@ func InitCmd(args []string) int {
 	fmt.Fprintf(os.Stderr, "codemap init: %d modules, variants %s, %.0fs -> %s\n", len(m.Modules),
 		strings.Join(m.Variants, ", "), time.Since(t0).Seconds(), modelFile)
 	return 0
+}
+
+// initArgs: Gradle's arguments for init's one run, configuration only. No configuration cache: an
+// entry would be stored on each run (the script's path changes), and a hit would write no model;
+// isolated projects refuse a run without it, so they are off for it, under their Gradle 8 and 9 names.
+func initArgs(script, out string) []string {
+	return []string{"help", "-q", "--no-configuration-cache",
+		"-Dorg.gradle.isolated-projects=false", "-Dorg.gradle.unsafe.isolated-projects=false",
+		"-I", script, "-Pcodemap.out=" + out}
 }
 
 type Module struct {
