@@ -347,8 +347,8 @@ func appGraph(mods []ModelModule, variant string) (map[string][]string, map[stri
 	return inApp, compiledBy, util.SortedKeys(unmatched)
 }
 
-// DebugOnly: the directories of the modules the apps' debug variant takes and their release
-// counterpart (the same flavors) does not, a `debugImplementation` (a test manifest, a debug drawer):
+// DebugOnly: the directories of the modules the app's debug variant takes and its release
+// counterpart (the same flavors) does not, whatever another app's release takes, a `debugImplementation` (a test manifest, a debug drawer):
 // their screens are in no release build. Nothing for a variant that is no debug one or has no
 // release counterpart, or a model with no dependencies.
 func DebugOnly(m *ProjectModel, app, variant string) []string {
@@ -375,7 +375,8 @@ func DebugOnly(m *ProjectModel, app, variant string) []string {
 	roots := m.appRoots(app, variant)
 	var out []string
 	for p := range debug {
-		if len(rel[p]) == 0 && roots.takes(debug[p]) {
+		// in release through another app only is still debug-only for this one
+		if (len(rel[p]) == 0 || !roots.takes(rel[p])) && roots.takes(debug[p]) {
 			out = append(out, dir[p])
 		}
 	}

@@ -340,4 +340,13 @@ func TestDebugOnly(t *testing.T) {
 			t.Errorf("%s: %v, want none", variant, got)
 		}
 	}
+	// a sample taking the drawer in its release: still debug-only for the app, not for every app
+	m.Modules = append(m.Modules, ModelModule{Path: ":sample", Dir: "sample", Type: "application",
+		Variants: map[string]ModelVariant{"freeDebug": v(":drawer"), "freeRelease": v(":drawer")}})
+	if got := DebugOnly(m, ":app", "freeDebug"); !slices.Equal(got, []string{"drawer", "ui/testmanifest"}) {
+		t.Errorf(":app: %v", got)
+	}
+	if got := DebugOnly(m, "", "freeDebug"); !slices.Equal(got, []string{"ui/testmanifest"}) {
+		t.Errorf("any app: %v", got)
+	}
 }
