@@ -1,5 +1,5 @@
 
-Activities (53)
+Activities (54)
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
       ends at AvatarActivity: nothing opens it
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -52,6 +52,8 @@ Activities (53)
       ends at FormTwoActivity: nothing opens it
   GuideActivity                                      app                          app/src/main/java/navapp/sections/GuideActivity.kt:18
       ends at GuideActivity: nothing opens it
+  HeaderActivity                                     app                          app/src/main/java/navapp/impact/Accessors.kt:10
+      ends at HeaderActivity: nothing opens it
   HelpActivity                                       app                          app/src/main/java/navapp/graph/Flows.kt:25
       ends at FlowEightActivity: nothing opens it
       ends at FlowFiveActivity: nothing opens it
@@ -187,4 +189,4 @@ Compose routes (14)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(73 screens no entry of the manifest reaches, as far as the code map sees)
+(74 screens no entry of the manifest reaches, as far as the code map sees)

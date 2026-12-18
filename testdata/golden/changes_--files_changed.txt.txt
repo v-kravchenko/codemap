@@ -10,15 +10,17 @@ Changed:
   Session                  app  (whole class)
       app/src/main/java/navapp/impact/Overrides.kt:26
 
-Screens: 3  (activity 3)
+Screens: 4  (activity 4)
 
 Activities
-  LoudActivity   app
+  LoudActivity    app
       LoudActivity
-  QuietActivity  app
+  QuietActivity   app
       QuietActivity
-  ViewsActivity  app
+  HeaderActivity  app
+      Session -> Session.INSTANCE -> HeaderActivity.greet()
+  ViewsActivity   app
       @navigation/views_graph -> @layout/activity_views -> ViewsActivity.<init>()
 
-Modules (affected symbols): app 26
-(26 symbols affected, N.Ns)
+Modules (affected symbols): app 27
+(27 symbols affected, N.Ns)

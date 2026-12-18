@@ -732,7 +732,11 @@ func (b *Builder) members() {
 		own := notCopy(p.C, name)
 		for _, m := range p.C.Methods {
 			lmin, lmax := 0, 0
-			for _, x := range m.Lines {
+			lines := m.Lines
+			if accessor(&m) {
+				lines = nil // no code of its own: a change to the class's header is no change to it
+			}
+			for _, x := range lines {
 				// a line of this file, through the SMAP: a copy of an inline function (`$$inlined$map$1`)
 				// holds the lines of the function's file
 				cls, l := p.C.SourceLine(x)
@@ -758,6 +762,37 @@ func (b *Builder) members() {
 			}
 		}
 	}
+}
+
+// accessor: a static `access$…` Kotlin makes for a lambda or private member its nested classes
+// reach; its line table holds the line of the class's header, not code of its own.
+func accessor(m *classfile.Method) bool {
+	return strings.HasPrefix(m.Name, "access$") && m.Flags&snapshot.AccStatic != 0
+}
+
+// accessorLine: the first line of the method of c an accessor calls, so its uses read as that
+// method's; 0 for a field it reads, whose line the class file does not keep.
+func accessorLine(c *classfile.Class, m *classfile.Method, own bool) int32 {
+	for _, r := range m.Refs {
+		if r.Kind != classfile.RCall || r.Owner != c.Name {
+			continue
+		}
+		for i := range c.Methods {
+			t := &c.Methods[i]
+			if t.Name != r.Name || t.Desc != r.Desc || accessor(t) {
+				continue
+			}
+			first := 0
+			for _, x := range t.Lines {
+				cls, l := c.SourceLine(x)
+				if outerClass(cls) == outerClass(c.Name) && !(own && c.Remapped(x)) && (first == 0 || l < first) {
+					first = l
+				}
+			}
+			return int32(first)
+		}
+	}
+	return 0
 }
 
 // notCopy: c is no copy an inline function made, so a line its SMAP remaps is the body of an
@@ -1199,6 +1234,10 @@ func (c *classEdges) method(m *classfile.Method) {
 	}
 	s := &methodEdges{classEdges: c, m: m, initializer: m.Name == "<init>" || m.Name == "<clinit>"}
 	generated := strings.HasSuffix(name, "$WhenMappings") && m.Name == "<clinit>"
+	acc := accessor(m)
+	if acc {
+		c.line = accessorLine(c.info, m, c.own)
+	}
 	for i := range m.Refs {
 		ref := &m.Refs[i]
 		if c.hasGuards {
@@ -1215,7 +1254,7 @@ func (c *classEdges) method(m *classfile.Method) {
 		}
 		// a line of this class's file, through the SMAP for code an inline function copied (a lambda
 		// of `screen {}`); else, inlined from another file, the line of the inline call stays
-		if cls, l := c.info.SourceLine(int(ref.Line)); ref.Line > 0 && outerClass(cls) == outerClass(name) &&
+		if cls, l := c.info.SourceLine(int(ref.Line)); !acc && ref.Line > 0 && outerClass(cls) == outerClass(name) &&
 			!(c.own && c.info.Remapped(int(ref.Line))) {
 			c.line = int32(l)
 		}

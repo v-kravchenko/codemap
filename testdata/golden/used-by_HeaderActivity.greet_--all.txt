@@ -1,0 +1,7 @@
+HeaderActivity.greet()  app
+    app/src/main/java/navapp/impact/Accessors.kt:21
+Used by: 1 in 1 modules
+
+app
+  HeaderActivity.greet()  call
+      app/src/main/java/navapp/impact/Accessors.kt:21

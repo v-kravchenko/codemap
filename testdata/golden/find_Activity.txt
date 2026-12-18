@@ -74,6 +74,8 @@ C     navapp.graph.SessionActivity                                              
       app/src/main/java/navapp/graph/Flows.kt:27
 C     navapp.impact.AvatarActivity                                                           app
       app/src/main/java/navapp/impact/DataClasses.kt:18
+C     navapp.impact.HeaderActivity                                                           app
+      app/src/main/java/navapp/impact/Accessors.kt:10
 C     navapp.impact.SecondActivity                                                           app
       app/src/main/java/navapp/impact/Constructors.kt:18
 C     navapp.scenes.ScenesActivity                                                           app
@@ -175,4 +177,4 @@ M     navapp.injected.PaymentsScreens.paymentsActivity                          
       app/src/main/java/navapp/injected/Payments.kt
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent          app
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory  app
-(46 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)
+(47 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)

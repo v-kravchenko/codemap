@@ -707,6 +707,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "HeaderActivity",
+      "target": "navapp.impact.HeaderActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/impact/Accessors.kt:10",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "HeaderActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/impact/Accessors.kt:10",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "HelpActivity",
       "target": "navapp.graph.HelpActivity",
       "host": null,

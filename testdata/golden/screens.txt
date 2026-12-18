@@ -1,5 +1,5 @@
 
-Activities (79)
+Activities (80)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -28,6 +28,7 @@ Activities (79)
   FormThreeActivity                                  app                          app/src/main/java/navapp/watch/Screens.kt:33
   FormTwoActivity                                    app                          app/src/main/java/navapp/watch/Screens.kt:26
   GuideActivity                                      app                          app/src/main/java/navapp/sections/GuideActivity.kt:18
+  HeaderActivity                                     app                          app/src/main/java/navapp/impact/Accessors.kt:10
   HelpActivity                                       app                          app/src/main/java/navapp/graph/Flows.kt:25
   HelpActivity                                       app                          app/src/main/java/navapp/sections/HelpActivity.kt:10
       content HelpScreenKt.HelpScreen()

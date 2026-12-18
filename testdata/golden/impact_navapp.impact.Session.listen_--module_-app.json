@@ -18,8 +18,8 @@
   "not_covered": [],
   "warnings": [],
   "hidden_by_module": {
-    "screens": 1,
+    "screens": 2,
     "components": 0,
-    "affected": 4
+    "affected": 5
   }
 }

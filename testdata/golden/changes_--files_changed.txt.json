@@ -166,6 +166,18 @@
       ]
     },
     {
+      "symbol": "navapp.impact.HeaderActivity.greet",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Accessors.kt:21",
+      "depth": 1,
+      "path": [
+        "navapp.impact.Session",
+        "navapp.impact.Session.INSTANCE",
+        "navapp.impact.HeaderActivity.greet"
+      ]
+    },
+    {
       "symbol": "navapp.impact.LoudActivity.<init>",
       "kind": "method",
       "module": "app",
@@ -243,6 +255,27 @@
     },
     {
       "kind": "activity",
+      "name": "HeaderActivity",
+      "target": "navapp.impact.HeaderActivity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Accessors.kt:10",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "via": "direct",
+      "opened_from": [],
+      "previews": [],
+      "path": [
+        "navapp.impact.Session",
+        "navapp.impact.Session.INSTANCE",
+        "navapp.impact.HeaderActivity.greet"
+      ],
+      "added": null,
+      "moved_from": null,
+      "qualifiers": null
+    },
+    {
+      "kind": "activity",
       "name": "ViewsActivity",
       "target": "navapp.views.ViewsActivity",
       "module": "app",
@@ -267,10 +300,10 @@
   "removed": null,
   "hidden": {},
   "modules": {
-    "app": 26
+    "app": 27
   },
   "packages": {
-    "navapp.impact": 23,
+    "navapp.impact": 24,
     "navapp.views": 1
   },
   "not_covered": [],

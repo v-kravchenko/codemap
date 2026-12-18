@@ -372,6 +372,15 @@ func (g *Graph) location(n int32) string {
 				line = l
 			}
 		}
+	} else if g.kind(n) == "M" && line == 0 && strings.HasPrefix(g.name(n), "access$") {
+		// Kotlin's accessor has no line of its own (the map leaves out its header line, so a line
+		// finds the member, not it): it reads as the member of its class it calls
+		for _, u := range g.uses(n, snapshot.CALL) {
+			if l := g.m.Node.LMin[u.N]; l != 0 && g.owner(u.N) == g.owner(n) {
+				line = l
+				break
+			}
+		}
 	}
 	if line != 0 {
 		return path + ":" + strconv.Itoa(int(line))

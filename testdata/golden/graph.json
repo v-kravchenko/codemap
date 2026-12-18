@@ -531,6 +531,18 @@
       "debug": false
     },
     {
+      "id": "navapp.impact.HeaderActivity",
+      "name": "HeaderActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Accessors.kt:10",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.impact.LabelledCopyActivity",
       "name": "LabelledCopyActivity",
       "kind": "activity",

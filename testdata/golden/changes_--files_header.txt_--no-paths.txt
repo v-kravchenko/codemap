@@ -1,0 +1,11 @@
+Changed:
+  HeaderActivity.<init>()  app
+      app/src/main/java/navapp/impact/Accessors.kt:10
+
+Screens: 1  (activity 1)
+
+Activities
+  HeaderActivity  app
+
+Modules (affected symbols): app 1
+(1 symbols affected, N.Ns)

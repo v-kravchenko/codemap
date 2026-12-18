@@ -142,6 +142,8 @@ var goldenText = [][]string{
 	{"changes", "--files", "changed.txt"},
 	{"changes", "--files", "line.txt", "--to", "LoudActivity"}, // a changed line's whole way, and a file left out
 	{"changes", "--files", "lambdas.txt", "--no-paths"},        // lambdas of one function as one entry with their lines
+	{"changes", "--files", "header.txt", "--no-paths"},         // a class's header: its constructor, not an access$ accessor
+	{"used-by", "HeaderActivity.greet", "--all"},               // the accessor on greet's line, not the header's
 	{"crash", "crash/invoice.txt"},
 }
 
@@ -159,8 +161,11 @@ func TestGolden(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(root, "lambdas.txt"), []byte("app/src/main/java/navapp/strings/StringApp.kt:21-36\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
+	if err := os.WriteFile(filepath.Join(root, "header.txt"), []byte("app/src/main/java/navapp/impact/Accessors.kt:10\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	old := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
-	for _, f := range []string{"changed.txt", "line.txt", "lambdas.txt"} {
+	for _, f := range []string{"changed.txt", "line.txt", "lambdas.txt", "header.txt"} {
 		os.Chtimes(filepath.Join(root, f), old, old)
 	}
 	color := false

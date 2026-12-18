@@ -53,6 +53,10 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Fixed
 
+- Kotlin's `access$…` accessors no longer take the line of their class's header: a change to the
+  header (an annotation, the primary constructor) is the constructor's, not an accessor's named
+  after a private member (`MainActivity.getViewModel()` on Now in Android), and an accessor reads
+  on the line of the method it calls, or with no line for a field it reads.
 - A route registered in a composable lambda that captures nothing (Compose keeps it in a
   `ComposableSingletons` field) is hosted by the Activity whose `setContent` reads that field;
   `screens` and `nav-path` showed it with no host.

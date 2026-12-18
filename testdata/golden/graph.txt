@@ -112,4 +112,4 @@ navapp.watch.WatchedTwoActivity -> navapp.watch.SignOutActivity  opener signOut
 post/{id} -> comments/{postId}  direct StringApp
 signin -> feed  direct StringApp
 10 screens of navapp.graph.BaseFlowActivity -> 1 screens  base
-(138 screens, 113 ways, 3 navigators, 1 bases, 4 entries)
+(139 screens, 113 ways, 3 navigators, 1 bases, 4 entries)
