@@ -17,6 +17,11 @@ notes from its section here (`tools/release-notes.sh`).
   the screen holding what DI fills with it, so `nav-path`, `graph` and `impact` go from the
   Activity to it instead of answering "unknown". Two new settings, `di.provides` and `di.inject`;
   the `android` preset has Dagger's, `javax.inject`'s, `jakarta.inject`'s and Metro's (decisions/0048).
+- A Navigation 3 route a deep link decodes (`UriDeepLinkMatcher(uri, serializer<Product>())`) is a
+  start screen of the screen making the matcher, so `nav-path` reaches it through the Activity's deep
+  link and `screens --unreachable` no longer lists it: on the Navigation 3 recipes, 6 of 21
+  unreachable screens; the 15 left are reached only from tests or through a Compose
+  `AndroidFragment`. The `nav3` preset's `navigation.start` lists the matcher.
 - `--app` on `build` and the queries, and `app` in codemap.yml: the app a map is of, by its Gradle
   path (`:app`) or directory, in a build with several (decisions/0050).
 - `docs/nowinandroid.md`: codemap on a pinned commit of Now in Android, step by step, with each answer

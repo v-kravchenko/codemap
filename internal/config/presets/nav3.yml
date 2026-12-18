@@ -1,6 +1,7 @@
 # Navigation 3: entry<T> registers the class T, so does `is T -> NavEntry(key)` in an entryProvider
 # lambda; adding a key to the back stack opens it, so does a call taking a NavKey (a navigator's push);
-# the key a back stack starts with is the start screen of the screen making it.
+# the key a back stack starts with is the start screen of the screen making it, so is the key a deep
+# link matcher decodes (the route whose serializer it takes).
 version: 1
 extends: [nav-events]
 navigation:
@@ -18,3 +19,4 @@ navigation:
     - java.util.List.set
   start:
     - androidx.navigation3.runtime.RememberNavBackStackKt.rememberNavBackStack
+    - androidx.navigation3.runtime.deeplink.UriDeepLinkMatcher.<init>

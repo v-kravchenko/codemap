@@ -743,6 +743,20 @@
       "debug": false
     },
     {
+      "id": "navapp.nav3dsl.Draft",
+      "name": "Draft",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt",
+      "host": "MailLinkActivity",
+      "hosts": [
+        "MailLinkActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.nav3dsl.Inbox",
       "name": "Inbox",
       "kind": "route",
@@ -757,6 +771,32 @@
       "debug": false
     },
     {
+      "id": "navapp.nav3dsl.MailHome",
+      "name": "MailHome",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt",
+      "host": "MailLinkActivity",
+      "hosts": [
+        "MailLinkActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.nav3dsl.MailLinkActivity",
+      "name": "MailLinkActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:27",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.nav3dsl.Message",
       "name": "Message",
       "kind": "route",
@@ -765,6 +805,20 @@
       "host": "MainActivity",
       "hosts": [
         "MainActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.nav3dsl.Outbox",
+      "name": "Outbox",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt",
+      "host": "MailLinkActivity",
+      "hosts": [
+        "MailLinkActivity"
       ],
       "content": [],
       "previews": [],
@@ -2487,6 +2541,48 @@
       "source_location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt:29"
     },
     {
+      "from": "navapp.nav3dsl.MailLinkActivity",
+      "to": "navapp.nav3dsl.Draft",
+      "label": "<init>",
+      "hint": "MailLinkActivity.<init>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:30",
+      "source_location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:30"
+    },
+    {
+      "from": "navapp.nav3dsl.MailLinkActivity",
+      "to": "navapp.nav3dsl.MailHome",
+      "label": "onCreate",
+      "hint": "MailLinkActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:37",
+      "source_location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:37"
+    },
+    {
+      "from": "navapp.nav3dsl.MailLinkActivity",
+      "to": "navapp.nav3dsl.Outbox",
+      "label": "<init>",
+      "hint": "MailLinkActivity.<init>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:31",
+      "source_location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:31"
+    },
+    {
       "from": "navapp.nav3dsl.Message",
       "to": "navapp.nav3dsl.Compose",
       "label": "Nav3DslApp",
@@ -3600,6 +3696,12 @@
       "kind": "push",
       "detail": "PushService",
       "location": "app/src/main/java/navapp/components/Components.kt"
+    },
+    {
+      "screen": "navapp.nav3dsl.MailLinkActivity",
+      "kind": "deeplink",
+      "detail": "https://navapp.example/mail",
+      "location": "app/src/main/AndroidManifest.xml:35"
     },
     {
       "screen": "navapp.views.LinkActivity",

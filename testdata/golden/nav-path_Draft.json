@@ -1,0 +1,60 @@
+{
+  "schema_version": "5.4.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "Draft",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt",
+      "host": "MailLinkActivity",
+      "hosts": [
+        "MailLinkActivity"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "MailLinkActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:27",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 1,
+      "hosted_in": null,
+      "opens": "Draft",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "MailLinkActivity.<init>",
+      "via": [
+        "navapp.nav3dsl.MailLinkActivity.<init>"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "MailLinkActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:27",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "deeplink",
+          "detail": "https://navapp.example/mail"
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "MailLinkActivity",
+      "Draft"
+    ]
+  ],
+  "branches": []
+}

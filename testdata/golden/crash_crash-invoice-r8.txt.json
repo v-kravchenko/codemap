@@ -13,7 +13,7 @@
   "frames": [
     {
       "exception": 0,
-      "class": "io0",
+      "class": "ro0",
       "method": "a",
       "file": "SourceFile",
       "line": 40,
@@ -26,7 +26,7 @@
     },
     {
       "exception": 0,
-      "class": "re0$a",
+      "class": "we0$a",
       "method": "r",
       "file": "SourceFile",
       "line": 17,

@@ -32,6 +32,14 @@
                 <data android:scheme="https" android:host="navapp.example" android:pathPrefix="/views" />
             </intent-filter>
         </activity>
+        <activity android:name=".nav3dsl.MailLinkActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="navapp.example" android:pathPrefix="/mail" />
+            </intent-filter>
+        </activity>
         <service android:name=".components.SyncService" />
         <service android:name=".components.PushService" android:exported="false">
             <intent-filter>

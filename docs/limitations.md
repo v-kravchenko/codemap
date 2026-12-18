@@ -30,7 +30,9 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   obfuscated stack trace is read against it through the build's `mapping.txt` (`crash --mapping`).
 - Reflection (`Class.forName`, method handles) and deep links resolved from a URI at run time
   are not followed — a destination reached only that way has no edge into it. Example: a
-  screen registered solely through a `NavDeepLink` URI pattern shows no opener.
+  screen registered solely through a `NavDeepLink` URI pattern shows no opener. A Navigation 3
+  route a deep link matcher decodes (`UriDeepLinkMatcher(uri, serializer<X>())`) is the exception:
+  a `navigation.start` call taking its serializer starts it.
 - A component is a class of the map: a library's service or provider in a module's manifest
   (`FileProvider`) is not one, and a worker extends a base in `components.worker_bases` through
   the project's own classes only (a library base not listed there hides its workers). Of a

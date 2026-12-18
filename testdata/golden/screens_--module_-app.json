@@ -427,6 +427,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "MailLinkActivity",
+      "target": "navapp.nav3dsl.MailLinkActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:27",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "MainActivity",
       "target": "navapp.MainActivity",
       "host": null,
@@ -1228,6 +1239,19 @@
     {
       "kind": "route",
       "module": "app",
+      "name": "Draft",
+      "target": "navapp.nav3dsl.Draft",
+      "host": "MailLinkActivity",
+      "hosts": [
+        "MailLinkActivity"
+      ],
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
       "name": "Home",
       "target": "navapp.typed.Home",
       "host": "MainActivity",
@@ -1284,6 +1308,19 @@
     {
       "kind": "route",
       "module": "app",
+      "name": "MailHome",
+      "target": "navapp.nav3dsl.MailHome",
+      "host": "MailLinkActivity",
+      "hosts": [
+        "MailLinkActivity"
+      ],
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
       "name": "MbFeed",
       "target": "navapp.multibound.MbFeed",
       "host": "MultiboundActivity",
@@ -1317,6 +1354,19 @@
         "MainActivity"
       ],
       "location": "app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "Outbox",
+      "target": "navapp.nav3dsl.Outbox",
+      "host": "MailLinkActivity",
+      "hosts": [
+        "MailLinkActivity"
+      ],
+      "location": "app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt",
       "content": [],
       "previews": []
     },

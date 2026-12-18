@@ -374,9 +374,12 @@ navigation:
 Type: array of `Class.member` globs, add up. Calls whose route is the start screen of the screen
 running them: the one a user sees first, with no step. The call opens the route, and of ways to a
 screen that cost the same, `nav-path` takes the one through a start screen, not the one first by
-name (docs/decisions/0045). The presets list `NavHost` (`nav2-compose*`) and `rememberNavBackStack`
-(`nav3`); a project whose own function makes the back stack from a start key (taking it as a
-parameter, so the call inside sees no route) adds that function here.
+name (docs/decisions/0045). The presets list `NavHost` (`nav2-compose*`),
+and `rememberNavBackStack` and the deep link matcher `UriDeepLinkMatcher` (`nav3`): a route whose
+serializer a start call takes (`UriDeepLinkMatcher(uri, serializer<Product>())`) is the key a link
+starts the back stack with, so the screen making the matcher starts and opens it. A project whose
+own function makes the back stack from a start key (taking it as a parameter, so the call inside
+sees no route) adds that function here.
 
 ### navigation.start_destination
 
@@ -398,7 +401,8 @@ navigation:
 Type: bool, later wins. Routes are classes: registered by the class literal (or `is` check) before
 a `register` call; an object or constructor call handed to an `open` call, or returned/left in a
 method, opens it. The route's own code, its sealed parent's code, and deep links built from a URI
-at run time do not count as opening it.
+at run time do not count as opening it, unless a `start` call takes the route's serializer (a
+Navigation 3 deep link matcher, see `navigation.start`).
 
 ### navigation.string_routes
 

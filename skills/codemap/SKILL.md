@@ -115,7 +115,7 @@ Every query compares the map with the sources and warns on stderr when it is old
 
 The map holds one app and one variant (the main app's debug by default) and the project's own classes, so:
 
-- **Not seen**: reflection, deep links resolved from a URI at runtime, string routes kept in
+- **Not seen**: reflection, deep links resolved from a URI at runtime (a Navigation 3 `UriDeepLinkMatcher` is followed), string routes kept in
   variables, a start route DI provides behind a qualifier, library internals, other variants' and flavors' code
   (`build --variant release`, then `diff`), another app of the build, a sample or a catalog
   (`build --app :NAME`, then the query with `--app :NAME`), back navigation and results (`popBackStack`,

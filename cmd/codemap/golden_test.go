@@ -68,6 +68,7 @@ var goldenCalls = [][]string{
 	{"nav-path", "AlertActivity"}, // opened only by a service taking a push
 	{"nav-path", "Terms"},         // registered in a section an inline navigation wrapper runs
 	{"nav-path", "PvStart"},       // the start key a plain @Provides returns
+	{"nav-path", "Draft"},         // the key a Navigation 3 deep link matcher decodes
 	{"nav-path", "LicensesActivity"},
 	{"nav-path", "PickActivity"},     // through the ActivityResultContract SettingsFragment makes
 	{"nav-path", "ScanActivity"},     // a contract `object` nested in the Activity it opens

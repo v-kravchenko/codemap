@@ -27,8 +27,10 @@ func TestNavigationPresets(t *testing.T) {
 	b := NewBuilder(root, DiscoverModules(root), 2, func(string) {})
 	b.Build()
 	// the start of each NavHost and back stack; Wallet's is a route string of the project's own Page,
-	// DocsGuide the other branch of an `if`, both unseen
-	if got, want := b.StartRoutesJSON(), `["\"feed","navapp/events/Shop","navapp/nav3dsl/Inbox","navapp/sections/Onboarding",`+
+	// DocsGuide the other branch of an `if`, both unseen; Draft and Outbox the keys a deep link
+	// matcher decodes
+	if got, want := b.StartRoutesJSON(), `["\"feed","navapp/events/Shop","navapp/nav3dsl/Draft","navapp/nav3dsl/Inbox",`+
+		`"navapp/nav3dsl/Outbox","navapp/sections/Onboarding",`+
 		`"navapp/sections/PhotoGuide","navapp/tabs/TabHome","navapp/tie/TieStart","navapp/typed/Home"]`; got != want {
 		t.Errorf("start routes %s, want %s", got, want)
 	}
@@ -93,6 +95,10 @@ func TestNavigationPresets(t *testing.T) {
 		"Inbox":   {"nav3dsl/Nav3DslAppKt.Nav3DslApp"},
 		"Message": {"nav3dsl/Nav3DslAppKt.Nav3DslApp$lambda$1$0$0$0"},
 		"Compose": {"nav3dsl/Nav3DslAppKt.Nav3DslApp$lambda$1$1$0$0"},
+		// nav3: the serializer handed to a deep link matcher, the fallback key
+		"Draft":    {"nav3dsl/MailLinkActivity.<init>"},
+		"Outbox":   {"nav3dsl/MailLinkActivity.<init>"},
+		"MailHome": {"nav3dsl/MailLinkActivity.onCreate"},
 		// nav3: `is T -> NavEntry(key)` in an entryProvider lambda
 		"Catalog": {"nav3when/Nav3WhenAppKt.Nav3WhenApp"},
 		"Item":    {"nav3when/Nav3WhenAppKt.Nav3WhenApp$lambda$2$0$0$0$0"},

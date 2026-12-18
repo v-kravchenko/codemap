@@ -1052,7 +1052,8 @@ type methodEdges struct {
 	route       string
 	cont        []content
 	routeReads  []string
-	routeLines  []int32 // the line each of routeReads was read on
+	routeLines  []int32     // the line each of routeReads was read on
+	serials     []routeOpen // routes whose serializer was taken, for a call taking a KSerializer
 	named       []string
 	strs        []string
 	reified     bool // the next class literal is a type parameter of an inline function's own body
@@ -1441,10 +1442,14 @@ func (s *methodEdges) routeCall(owner, n, d string) {
 			s.out.starts = append(s.out.starts, `"`+p)
 		}
 	}
-	if len(s.routeReads) > 0 && config.TypedRoutes && (n == "areEqual" || n == "equals" ||
-		owner == s.routeReads[len(s.routeReads)-1] && n == "serializer") {
-		// compared, or asked for its serializer: not handed anywhere
-		s.popRouteReads(1)
+	if len(s.serials) > 0 {
+		s.handSerializers(d, full)
+	}
+	if len(s.routeReads) > 0 && config.TypedRoutes && (n == "areEqual" || n == "equals") {
+		s.popRouteReads(1) // compared: not handed anywhere
+	}
+	if config.TypedRoutes && n == "serializer" && strings.HasPrefix(d, "()") {
+		s.serializerOf(owner)
 	}
 	if len(s.routeReads) > 0 {
 		s.handRouteReads(owner, n, d, full)
@@ -1497,6 +1502,46 @@ func (s *methodEdges) handRouteReads(owner, n, d, full string) {
 		}
 	} else if n == "getRoute" {
 		s.named = append(s.named, tk...)
+	}
+}
+
+// serializerOf: a route asked for its serializer (`X.INSTANCE.serializer()`, `X.Companion.serializer()`)
+// is not handed anywhere, unless a start call takes the serializer: a deep link matcher decodes the
+// key its screen's back stack starts with.
+func (s *methodEdges) serializerOf(owner string) {
+	if len(s.routeReads) > 0 && owner == s.routeReads[len(s.routeReads)-1] {
+		s.serials = append(s.serials, routeOpen{s.mid, owner, s.routeLines[len(s.routeLines)-1]})
+		s.popRouteReads(1)
+		return
+	}
+	r, ok := strings.CutSuffix(owner, "$Companion")
+	if ok && s.name != r && !strings.HasPrefix(s.name, r+"$") && s.b.routeCandidate(r) {
+		s.serials = append(s.serials, routeOpen{s.mid, r, s.line})
+	}
+}
+
+// handSerializers: the serializers taken last, handed to a call taking them: a start call (a deep
+// link matcher, made in a field's initializer as often as in onCreate) starts and opens their
+// routes, any other uses them up.
+func (s *methodEdges) handSerializers(d, full string) {
+	k := 0
+	for _, pd := range classfile.ParamDescs(d) {
+		if pd == "Lkotlinx/serialization/KSerializer;" {
+			k++
+		}
+	}
+	k = min(k, len(s.serials))
+	if k == 0 {
+		return
+	}
+	tk := s.serials[len(s.serials)-k:]
+	s.serials = s.serials[:len(s.serials)-k]
+	if !config.RouteStart.MatchString(full) {
+		return
+	}
+	for _, r := range tk {
+		s.out.starts = append(s.out.starts, r.route)
+		s.routeOpens.add(r) // the screen running the matcher shows the key, a constructor's call too
 	}
 }
 

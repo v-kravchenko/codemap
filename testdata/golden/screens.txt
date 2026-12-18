@@ -1,5 +1,5 @@
 
-Activities (78)
+Activities (79)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -40,6 +40,7 @@ Activities (78)
   LimitActivity                                      app                          app/src/main/java/navapp/impact/Constants.kt:10
   LinkActivity                                       app                          app/src/main/java/navapp/views/ViewsActivity.kt:63
   LoudActivity                                       app                          app/src/main/java/navapp/impact/Overrides.kt:20
+  MailLinkActivity                                   app                          app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt:27
   MainActivity                                       app                          app/src/main/java/navapp/MainActivity.kt:17
       content LiveEventsKt.ShopApp(), Nav3DslAppKt.Nav3DslApp(), Nav3WhenAppKt.Nav3WhenApp(), PagesKt.PagesApp(), SectionsAppKt.SectionsApp(), StringAppKt.StringApp(), TabsKt.TabsApp(), TypedAppKt.TypedApp()
   MessageActivity                                    app                          app/src/main/java/navapp/via/Via.kt:34
@@ -105,7 +106,7 @@ Dialog fragments (4)
   PageTipDialog                                      app                          app/src/main/java/navapp/pager/Pager.kt:38  host PagerActivity
   SharedTipDialog                                    app                          app/src/main/java/navapp/pager/Pager.kt:41
 
-Compose routes (39)
+Compose routes (42)
   About                                              app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity
       content SectionsAppKt.AboutScreen()
       previews navapp.sections.AboutPreviewsKt.AboutPreview, navapp.sections.AboutScreenPreviewsKt.AboutPreview
@@ -122,15 +123,18 @@ Compose routes (39)
   DocsGuide                                          app                          app/src/main/java/navapp/sections/GuideActivity.kt  host GuideActivity
       content DocsGuideScreenKt.DocsGuideScreen()
       previews navapp.sections.DocsGuidePreviewsKt.DocsGuidePreview
+  Draft                                              app                          app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt  host MailLinkActivity
   Home                                               app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
       content TypedAppKt.HomeScreen()
   Inbox                                              app                          app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt  host MainActivity
   Item                                               app                          app/src/main/java/navapp/nav3when/Nav3WhenApp.kt  host MainActivity
   Login                                              app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
       content TypedAppKt.LoginScreen()
+  MailHome                                           app                          app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt  host MailLinkActivity
   MbFeed                                             app                          app/src/main/java/navapp/multibound/Multibound.kt  host MultiboundActivity
   MbPost                                             app                          app/src/main/java/navapp/multibound/Multibound.kt  host MultiboundActivity
   Message                                            app                          app/src/main/java/navapp/nav3dsl/Nav3DslApp.kt  host MainActivity
+  Outbox                                             app                          app/src/main/java/navapp/nav3dsl/MailLinkActivity.kt  host MailLinkActivity
   PhotoGuide                                         app                          app/src/main/java/navapp/sections/GuideActivity.kt  host GuideActivity
       content PhotoGuideScreenKt.PhotoGuideScreen()
       previews navapp.sections.PhotoGuideScreenKt.PhotoGuidePreview
