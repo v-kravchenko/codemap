@@ -208,6 +208,22 @@ so annotated or of a class so annotated (Metro), and the parameters of a `di.pro
 class whose field or constructor takes it. The `android` preset lists `javax.inject`'s,
 `jakarta.inject`'s and Metro's (docs/decisions/0048).
 
+### di.generated
+
+```yaml
+di:
+  generated: [dagger.internal.DaggerGenerated, dev.zacsweers.metro.internal.MetroImplMarker]
+```
+
+Type: array of dotted names of annotations or supertypes, add up. A class carrying one of these
+annotations, or extending or implementing one of these types, is code a DI generator made, and so is
+every class nested in it (Metro nests its factories in the class they make): `impact` and
+`nav-path` pass through it to the code DI hands objects to, `used-by` marks it `(generated DI)` and
+`find` hides it. The `android` preset lists Dagger's (`@DaggerGenerated`, the supertypes of its
+factories and members injectors), Hilt's (`@OriginatingElement`, `@AggregatedDeps`,
+`@AggregatedRoot`) and Metro's (`@MetroImplMarker`, `@MetroContribution`, its `Factory`); another DI
+library's go here (docs/decisions/0049).
+
 ### screens.preview_annotations
 
 ```yaml

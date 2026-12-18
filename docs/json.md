@@ -194,8 +194,8 @@ codemap uses SYMBOL [--all] [--module GLOB]... [--json]
 - `--all` — do not fail on an ambiguous match across unrelated top-level classes; return/report all
   of them.
 - `--no-self` (`used-by` only) — drop edges from the same top-level class as the match itself.
-- `--no-di` (`used-by` only) — drop items that are generated DI glue (Hilt/Dagger factories,
-  components, modules); `generated_di` still counts them.
+- `--no-di` (`used-by` only) — drop items that are generated DI glue (the factories, components and
+  modules a DI generator marks, `di.generated`); `generated_di` still counts them.
 - `--module GLOB` — only items in a matching module (see Module globs).
 - `--json`
 
@@ -204,8 +204,8 @@ Result fields:
 - `items` — array of `{symbol, kind, module, location, edges}`: `kind` is one of `class`, `method`,
   `field`, `resource`, `route`; `edges` is the sorted set of edge-kind labels this item is connected
   through (e.g. `["call"]`, or `"<kind> <via-member>"` when the edge passes through a member other
-  than the resolved symbol, with `" (generated DI)"` appended when the user is Hilt/Dagger-generated
-  glue).
+  than the resolved symbol, with `" (generated DI)"` appended when the user is generated DI
+  glue, `di.generated`).
   Since 4.7.0 an item is per symbol it uses, sorted by module, symbol, location, then `target`:
   - `target` — the resolved symbol it uses (for `uses`, the one it is used by).
   - `used-by` only, when the method its code was written in is known (else these are left out;
@@ -843,7 +843,7 @@ codemap find PATTERN [--all] [--limit N] [--type TYPE]... [--owner REGEX] [--mod
   `Dao$`, either word of `Repository$|Dao$`) must also be in the symbol's own name, so `Activity`
   lists classes, not their members (`--owner` does). A member is matched by its qualified name too
   when the pattern needs the member's name as well as its class's (`ButtonsKt.PrimaryButton`).
-- `--all` — also include synthetic/generated symbols (Hilt/Dagger glue, lambdas, `$DefaultImpls`,
+- `--all` — also include synthetic/generated symbols (generated DI glue, lambdas, `$DefaultImpls`,
   `ComposableSingletons`, members the compiler adds such as `$stable` or `x$delegate`) normally hidden.
 - `--limit N` — cap the number of symbols shown (default: unlimited; `--limit` only affects the
   text/JSON `symbols` list, not `total`).

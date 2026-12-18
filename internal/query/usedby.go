@@ -100,7 +100,7 @@ func (g *Graph) printEdges(found []Seed, rows []EdgeRow, title string, asJSON bo
 	generated := map[int32]bool{}
 	kept := rows[:0]
 	for _, r := range rows {
-		if g.diGlue[g.topOf(r.Other)] {
+		if g.glue(r.Other) {
 			generated[r.Other] = true
 			if noDI {
 				continue

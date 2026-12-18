@@ -22,6 +22,12 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Changed
 
+- Generated DI code is known by the marker its generator puts on it (`@DaggerGenerated`, Hilt's
+  `@OriginatingElement`, Metro's `@MetroImplMarker`, a factory's supertype), a new setting
+  `di.generated`, instead of by Dagger's and Hilt's class names: Metro's factories and graph, and the
+  Dagger factory of a `@Provides` not named `provide…`, are DI glue, so `impact` goes from what DI
+  provides to the code it hands it to (a Room DAO now reaches its screens) and no longer walks
+  through Metro's graph to the `Application` (decisions/0049).
 - `build` warns of each class file it cannot read, with its path and what broke, instead of only
   counting it in `parse_errors`: a class left out takes its calls and screens with it.
 

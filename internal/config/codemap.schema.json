@@ -151,6 +151,13 @@
             "type": "string"
           },
           "description": "Annotations of what DI fills: a field, a constructor, or a class whose constructor DI calls."
+        },
+        "generated": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Annotations or supertypes a DI generator puts on the classes it makes: they and the classes nested in them are DI glue, which the walks pass through to the code DI hands objects to."
         }
       }
     },

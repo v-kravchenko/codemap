@@ -237,7 +237,7 @@ func (g *Graph) cmdFind(o opts) int {
 		if owner != nil && (k == "C" || cls < 0 || !owner.MatchString(util.Dotted(g.name(cls)))) {
 			continue
 		}
-		if !o.all && (cls >= 0 && (isDIGlue(g.name(cls)) || syntheticClass.MatchString(g.name(cls)) ||
+		if !o.all && (cls >= 0 && (g.generated[cls] || syntheticClass.MatchString(g.name(cls)) ||
 			strings.HasPrefix(lastSegment(g.name(cls)), "ComposableSingletons$")) || g.compilerMember(n, k, name)) {
 			synthetic[q] = true
 			continue

@@ -74,7 +74,7 @@ func (g *Graph) openers(sid int32) []int32 {
 	for len(found) > 0 {
 		src := found[len(found)-1]
 		found = found[:len(found)-1]
-		if seen[src] || g.diGlue[g.topOf(src)] && !g.diModules[g.topOf(src)] {
+		if seen[src] || g.glue(src) && !g.diModules[g.topOf(src)] {
 			continue // a hand-written module's method may provide a route what DI fills holds
 		}
 		seen[src] = true

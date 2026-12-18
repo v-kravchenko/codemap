@@ -29,11 +29,9 @@ var edgeKinds = map[int32]string{snapshot.CALL: "call", snapshot.READ: "read", s
 var (
 	screenClassKinds = util.Set("activity", "fragment", "dialog")
 	screenKinds      = util.Set("activity", "fragment", "dialog", "route")
-	diGlueRe         = regexp.MustCompile(`(_Factory|_Factory_Impl|_MembersInjector|_GeneratedInjector|_HiltModules\w*` +
-		`|_ComponentTreeDeps|_HiltComponents|_Provide\w*Factory|_Binds\w*)(\$|$)|(^|/)Dagger|/hilt_aggregated_deps/|^dagger/|^hilt_aggregated_deps/`)
-	diAnnotations = util.Set("dagger/Module", "dagger/hilt/InstallIn")
-	symbolResRef  = regexp.MustCompile(`^(?:R\.|@)?(\w+)[./]([\w.]+)$`)
-	resTypes      = util.Set("string", "color", "dimen", "style", "plurals", "array", "bool", "integer", "drawable",
+	diAnnotations    = util.Set("dagger/Module", "dagger/hilt/InstallIn")
+	symbolResRef     = regexp.MustCompile(`^(?:R\.|@)?(\w+)[./]([\w.]+)$`)
+	resTypes         = util.Set("string", "color", "dimen", "style", "plurals", "array", "bool", "integer", "drawable",
 		"mipmap", "layout", "navigation", "menu", "xml", "anim", "animator", "raw", "font", "transition",
 		"interpolator", "fraction")
 	generatedReaders = regexp.MustCompile(`^(equals|hashCode|toString|copy|copy\$default|component\d+|writeToParcel` +
@@ -70,6 +68,7 @@ type Graph struct {
 	callVia           map[int32]map[int32]int32 // callee -> caller -> class the call names
 	diGlue            map[int32]bool
 	diModules         map[int32]bool // the hand-written ones among diGlue: a class with a DI annotation
+	generated         map[int32]bool // the generated ones among diGlue (di.generated), nested classes too
 	shown             []bool         // by file id: the files of the nodes an answer names or walks
 
 	supCache                   map[int32]map[int32]bool
@@ -110,7 +109,7 @@ func NewGraph(m *snapshot.Map, root string) *Graph {
 	g := &Graph{m: m, root: root, classByName: m.ClassIndex(), supRows: m.SuperRows(),
 		filePath: map[int32]string{}, fileID: map[string]int32{}, screens: map[int32][]ScreenRow{},
 		screenTops: map[int32]bool{}, components: map[int32]string{}, routeOf: map[int32]int32{}, routeContentNames: map[string]int32{},
-		callVia: map[int32]map[int32]int32{}, diGlue: map[int32]bool{}, diModules: map[int32]bool{},
+		callVia: map[int32]map[int32]int32{}, diGlue: map[int32]bool{}, diModules: map[int32]bool{}, generated: map[int32]bool{},
 		supCache: map[int32]map[int32]bool{}, viewmodels: map[int32]bool{}}
 	n := m.Nodes()
 	g.labels, g.qualifieds, g.callers = make([]string, n), make([]string, n), make([]int32, n)
@@ -190,58 +189,36 @@ func NewGraph(m *snapshot.Map, root string) *Graph {
 			g.callVia[dst][m.Index(v.Src[i])] = c
 		}
 	}
-	for name, c := range g.classByName {
-		if isDIGlue(name) {
-			g.diGlue[c] = true
-		}
-	}
+	// DI's code: a class its generator marks (di.generated: an annotation or a supertype) or a module,
+	// and the classes nested in one (Metro nests its factories in the class they make)
+	marked := map[int32]bool{}
 	for i := range m.Annotation.Node {
-		if diAnnotations[m.Annotation.Name.At(i)] {
-			g.diGlue[m.Index(m.Annotation.Node[i])] = true
+		if a := m.Annotation.Name.At(i); config.Generated[a] {
+			marked[m.Index(m.Annotation.Node[i])] = true
+		} else if diAnnotations[a] {
 			g.diModules[m.Index(m.Annotation.Node[i])] = true
 		}
 	}
-	return g
-}
-
-// isDIGlue: diGlueRe.MatchString without the regexp (RE2 backtracking costs 70 ms per query). A \w
-// run cannot hold `$`, so each token must end its run, right before `$` or the end.
-func isDIGlue(name string) bool {
-	if strings.HasPrefix(name[strings.LastIndexByte(name, '/')+1:], "Dagger") || strings.HasPrefix(name, "dagger/") ||
-		strings.HasPrefix(name, "hilt_aggregated_deps/") || strings.Contains(name, "/hilt_aggregated_deps/") {
-		return true
-	}
-	for i := strings.IndexByte(name, '_'); i >= 0; {
-		j := i + 1 // the end of the \w run from i
-		for j < len(name) && isWord(name[j]) {
-			j++
+	for r, c := range m.Hierarchy.ClsIx {
+		if config.Generated[m.Hierarchy.Sup.At(r)] {
+			marked[c] = true
 		}
-		if j == len(name) || name[j] == '$' {
-			for k := i; k < j; k++ {
-				if name[k] != '_' {
-					continue
-				}
-				run := name[k:j]
-				switch {
-				case run == "_Factory", run == "_Factory_Impl", run == "_MembersInjector", run == "_GeneratedInjector",
-					run == "_ComponentTreeDeps", run == "_HiltComponents", strings.HasPrefix(run, "_HiltModules"),
-					strings.HasPrefix(run, "_Binds"),
-					strings.HasPrefix(run, "_Provide") && strings.HasSuffix(run[len("_Provide"):], "Factory"):
-					return true
-				}
+	}
+	for name, c := range g.classByName {
+		for n := name; ; {
+			if o, ok := g.classByName[n]; ok && (marked[o] || g.diModules[o]) {
+				g.diGlue[c] = true
+				g.generated[c] = g.generated[c] || marked[o]
+				break
 			}
+			i := strings.LastIndexByte(n, '$')
+			if i < 0 {
+				break
+			}
+			n = n[:i]
 		}
-		next := strings.IndexByte(name[j:], '_')
-		if next < 0 {
-			break
-		}
-		i = j + next
 	}
-	return false
-}
-
-func isWord(c byte) bool {
-	return c == '_' || '0' <= c && c <= '9' || 'a' <= c && c <= 'z' || 'A' <= c && c <= 'Z'
+	return g
 }
 
 // ------------------------------------------------------------ nodes
@@ -419,6 +396,14 @@ func (g *Graph) module(n int32) string {
 	return "?"
 }
 
+// glue: whether n is DI's code: a member of, or a class that is, generated code or a module.
+func (g *Graph) glue(n int32) bool {
+	if n >= 0 && g.kind(n) != "C" {
+		n = g.owner(n)
+	}
+	return n >= 0 && g.diGlue[n]
+}
+
 func (g *Graph) topOf(n int32) int32 {
 	if g.isMember(n) {
 		return g.m.Node.TopIx[n]
@@ -495,7 +480,7 @@ func (g *Graph) creators(c int32) ([]int32, bool) {
 		}
 	}
 	for _, u := range users {
-		if g.diGlue[g.topOf(u.N)] {
+		if g.glue(u.N) {
 			di = true
 		} else if cls := g.classNameOf(u.N); cls != own && !strings.HasPrefix(cls, own+"$") {
 			out = append(out, u.N)
@@ -526,11 +511,11 @@ func (g *Graph) holders(c, sup int32) []int32 {
 		case g.topOf(u.N) == g.topOf(c):
 		case g.kind(u.N) == "M" && u.Kind == snapshot.TYPE && strings.HasSuffix(g.desc(u.N), returns):
 			for _, call := range g.users(u.N, snapshot.CALL) { // an @AssistedFactory, also inside a @Module
-				if !g.diGlue[g.topOf(call.N)] {
+				if !g.glue(call.N) {
 					add(g.callerClass(call.N))
 				}
 			}
-		case g.diGlue[g.topOf(u.N)]:
+		case g.glue(u.N):
 		case g.kind(u.N) != "F" || strings.HasPrefix(g.name(u.N), "$") || strings.HasPrefix(g.name(u.N), "this$"):
 			// a lambda's capture
 		case u.Kind == snapshot.TYPE || slices.ContainsFunc(g.uses(u.N, snapshot.TYPE), func(t Use) bool { return t.N == sup }):
@@ -578,7 +563,7 @@ func (g *Graph) registeringScreens(n int32) map[int32]bool {
 			out[top] = true
 			continue
 		}
-		if g.diGlue[top] && !g.diModules[top] { // a module's method may add to a Set a screen reads
+		if g.glue(n) && !g.diModules[top] { // a module's method may add to a Set a screen reads
 			continue
 		}
 		for _, u := range g.users(n, snapshot.CALL, snapshot.LAMBDA, snapshot.INLINE) {

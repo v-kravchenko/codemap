@@ -650,7 +650,7 @@ func (wk *walker) typeStops(k Key) bool {
 		return false
 	}
 	top := g.topOf(k.N)
-	return top < 0 || !g.screenTops[top] && !g.diGlue[top]
+	return top < 0 || !g.screenTops[top] && !g.glue(k.N)
 }
 
 // leadsFrom: whether k is on the way to p, which would make k its own parent.
@@ -715,7 +715,7 @@ func (wk *walker) visit(key Key) {
 		}
 		return
 	}
-	if g.diGlue[top] && s.depth > 0 {
+	if g.glue(nid) && s.depth > 0 {
 		// a hand-written module may register a route's content (a tab of a multibound graph): the
 		// content is the route's screen, the module's own code stays glue
 		if g.diModules[top] {
@@ -956,7 +956,7 @@ func (wk *walker) creatorsOfCallback(s *step) {
 			continue
 		}
 		for _, u := range g.users(m, kind) {
-			if g.topOf(u.N) != g.topOf(nid) && !g.diGlue[g.topOf(u.N)] && !g.isSubtype(g.callerClass(u.N), nid) {
+			if g.topOf(u.N) != g.topOf(nid) && !g.glue(u.N) && !g.isSubtype(g.callerClass(u.N), nid) {
 				wk.push(g.key(u.N, noCtx), s.nd, &s.key, "creates "+g.label(nid))
 			}
 		}
@@ -973,10 +973,10 @@ func (wk *walker) injectedInto(s *step) {
 			continue
 		}
 		for _, u := range g.users(m, snapshot.CALL) {
-			if !g.diGlue[g.topOf(u.N)] && !g.isSubtype(g.callerClass(u.N), nid) && g.topOf(u.N) != g.topOf(nid) {
+			if !g.glue(u.N) && !g.isSubtype(g.callerClass(u.N), nid) && g.topOf(u.N) != g.topOf(nid) {
 				return // code makes it too: the walk goes there
 			}
-			di = di || g.diGlue[g.topOf(u.N)]
+			di = di || g.glue(u.N)
 		}
 	}
 	if !di {
@@ -984,7 +984,7 @@ func (wk *walker) injectedInto(s *step) {
 	}
 	for _, u := range g.users(nid, snapshot.TYPE) {
 		top := g.topOf(u.N)
-		if top == g.topOf(nid) || g.diGlue[top] {
+		if top == g.topOf(nid) || g.glue(u.N) {
 			continue
 		}
 		field := g.kind(u.N) == "F" && !strings.HasPrefix(g.name(u.N), "$") && !strings.HasPrefix(g.name(u.N), "this$")

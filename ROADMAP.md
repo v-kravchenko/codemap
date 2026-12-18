@@ -18,10 +18,6 @@ itself.
   singleton** (e.g. `Application.getInstance()` read from a base class's lifecycle callback) —
   today it fans out to every screen reachable from that lifecycle callback, which is correct
   but maximally unhelpful.
-- **Metro's generated code as DI glue.** `diGlue` knows Dagger's and Hilt's names, not Metro's
-  (`$MetroFactory`, `MetroGraph`): a Metro-made class is not seen as made only by DI, so a start
-  route a Metro `@Provides` returns opens nothing in `nav-path` (decisions/0048), and `impact`
-  walks through the generated graph to the `Application`.
 - **String routes kept in a variable, rebuilt beyond a simple template, or passed as `Any`.**
   Only a literal constant or a straightforward string template right before a
   register/open call resolves today; broadening this needs real data-flow tracking, not just

@@ -78,7 +78,7 @@ func (g *Graph) cmdCrash(o opts) int {
 					}
 					cf.walk = walks[s]
 					cf.reach = len(cf.walk.Screens) + len(cf.walk.Components)
-				} else if isDIGlue(strings.ReplaceAll(r.Class, ".", "/")) {
+				} else if c, ok := g.classByName[strings.ReplaceAll(r.Class, ".", "/")]; ok && g.generated[c] {
 					cf.status = frameGenerated
 				} else if g.packageInMap(r.Class) {
 					cf.status = frameNotFound

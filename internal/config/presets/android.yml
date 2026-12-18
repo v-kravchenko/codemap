@@ -40,6 +40,17 @@ di:
     - dev.zacsweers.metro.ElementsIntoSet
   provides: [dagger.Provides, dev.zacsweers.metro.Provides]
   inject: [javax.inject.Inject, jakarta.inject.Inject, dev.zacsweers.metro.Inject]
+  # what Dagger, Hilt and Metro generate carries one: an annotation, or a supertype of a factory
+  generated:
+    - dagger.internal.DaggerGenerated
+    - dagger.internal.Factory
+    - dagger.MembersInjector
+    - dagger.hilt.codegen.OriginatingElement
+    - dagger.hilt.processor.internal.aggregateddeps.AggregatedDeps
+    - dagger.hilt.internal.aggregatedroot.AggregatedRoot
+    - dev.zacsweers.metro.internal.Factory
+    - dev.zacsweers.metro.internal.MetroImplMarker
+    - dev.zacsweers.metro.internal.MetroContribution
 nav_path:
   push_actions: [com.google.firebase.MESSAGING_EVENT]
   costs: { own: 1, shared: 3, push: 30, auto: 10 }

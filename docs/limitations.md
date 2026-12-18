@@ -37,11 +37,14 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 
 ## Impact precision
 
-- Generated DI code is known by its name (`*_Factory`, `*_MembersInjector`, `Dagger*`, Hilt's
-  `*_HiltModules`, ...), which `impact` passes through, `used-by` marks and `find` hides. The classes
+- Generated DI code is known by the marker its generator puts on it (`di.generated`: Dagger's
+  `@DaggerGenerated`, Hilt's `@OriginatingElement`, Metro's `@MetroImplMarker`, a factory's
+  supertype), with the classes nested in it; `impact` passes through it, `used-by` marks it and
+  `find` hides it. Code a generator leaves unmarked is the project's own to codemap: the classes
   dagger-android generates for `@ContributesAndroidInjector` (`ScreensModule_PaymentsFragment` and its
-  nested `Subcomponent`, `Factory`) have no such name nor a `@DaggerGenerated`, so `find` lists them
-  (with no source location); `impact` and `nav-path` do not reach them.
+  nested `Subcomponent`, `Factory`) carry only `@Module`, so `find` lists them (with no source
+  location); `impact` and `nav-path` do not reach them. Dagger before 2.39 marked nothing but its
+  factories' and injectors' supertypes: its components are not known.
 - A non-abstract base `Activity`/`Fragment` is itself a screen (any concrete subclass of
   `android.app.Activity`/`androidx.fragment.app.Fragment` that isn't itself `abstract` or an
   interface counts), so the impact walk reaching that base class stops there instead of
@@ -107,8 +110,8 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   the class), and a value wrapped in `Provider<T>` or `Lazy<T>`.
 - A start route a plain `@Provides` returns is opened by the screen holding what DI fills with it
   (`di.provides`, `di.inject`, decisions/0048), matched by type: a type two such methods of one app
-  provide (told apart by a qualifier, `@Named`), a string route, a value a `Provider<T>` wraps and a
-  class Metro makes (its generated code is not known as DI glue) open nothing.
+  provide (told apart by a qualifier, `@Named`), a string route and a value a `Provider<T>` wraps
+  open nothing.
 - A route's `content` (`screens`) lists the repo composables called where the route is registered,
   so a helper composable called there is listed next to the screen; one that only a library draws
   is not listed, and without a LineNumberTable a wrapper's composables count too.
