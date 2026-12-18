@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -401,14 +402,26 @@ func (g *Graph) impactText(a *impactAnswer, o opts) {
 }
 
 // changedText: the changed symbols under "Changed:", each file on a line of its own as used-by
-// puts it, so the answer stays narrow and the full path stays a link in a terminal.
+// puts it, so the answer stays narrow and the full path stays a link in a terminal. In the order of
+// --json; nodes the text names alike (lambdas of one function, overloads, twins) are one entry with
+// their lines, else a diff over one composable lists the same name a dozen times.
 func (g *Graph) changedText(seeds []Seed) {
+	type entry struct {
+		head  string
+		files []string
+		lines map[string][]int
+	}
+	order := slices.Clone(seeds)
+	slices.SortStableFunc(order, func(a, b Seed) int {
+		return cmp.Or(strings.Compare(g.qualified(a.N), g.qualified(b.N)), cmpLocation(g.changedLocation(a.N), g.changedLocation(b.N)))
+	})
 	nameW, modW := 0, 0
-	for _, s := range seeds {
+	for _, s := range order {
 		nameW, modW = max(nameW, utf8.RuneCountInString(g.label(s.N))), max(modW, utf8.RuneCountInString(g.module(s.N)))
 	}
-	printed := map[string]bool{}
-	for _, s := range seeds {
+	var entries []*entry
+	byHead := map[string]*entry{}
+	for _, s := range order {
 		whole := ""
 		if s.Mode == modeWhole && g.kind(s.N) == "C" {
 			whole = "  (whole class)"
@@ -419,16 +432,60 @@ func (g *Graph) changedText(seeds []Seed) {
 		if q, ok := g.qualifiersOf(s.N); ok && len(q) > 0 {
 			whole += "  (" + strings.Join(q, ", ") + ")"
 		}
-		line := strings.TrimRight("  "+util.PaintPad(util.StyleChanged, g.label(s.N), nameW)+"  "+
+		head := strings.TrimRight("  "+util.PaintPad(util.StyleChanged, g.label(s.N), nameW)+"  "+
 			util.PaintPad(util.StyleModule, g.module(s.N), modW)+whole, " ")
-		if loc := g.changedLocation(s.N); loc != "" {
-			line += "\n      " + util.Paint(util.StyleDim, loc)
+		e := byHead[head]
+		if e == nil {
+			e = &entry{head: head, lines: map[string][]int{}}
+			byHead[head] = e
+			entries = append(entries, e)
 		}
-		if !printed[line] { // twins (`f` and `f$default`, a bridge) read the same
-			printed[line] = true
-			fmt.Println(line)
+		loc := g.changedLocation(s.N)
+		if loc == "" {
+			continue
+		}
+		file, line := splitLocation(loc)
+		if _, ok := e.lines[file]; !ok {
+			e.files = append(e.files, file)
+		}
+		if line > 0 && !slices.Contains(e.lines[file], line) { // twins (`f` and `f$default`, a bridge) read the same
+			e.lines[file] = append(e.lines[file], line)
+		} else if e.lines[file] == nil {
+			e.lines[file] = []int{}
 		}
 	}
+	for _, e := range entries {
+		fmt.Println(e.head)
+		for _, f := range e.files {
+			loc := f
+			if ls := e.lines[f]; len(ls) > 0 {
+				slices.Sort(ls)
+				nums := make([]string, len(ls))
+				for i, l := range ls {
+					nums[i] = strconv.Itoa(l)
+				}
+				loc += ":" + strings.Join(nums, ", ")
+			}
+			fmt.Println("      " + util.Paint(util.StyleDim, loc))
+		}
+	}
+}
+
+// splitLocation: a location "path:N" as its path and line; line 0 when it has none.
+func splitLocation(loc string) (string, int) {
+	if i := strings.LastIndexByte(loc, ':'); i > 0 {
+		if n, err := strconv.Atoi(loc[i+1:]); err == nil {
+			return loc[:i], n
+		}
+	}
+	return loc, 0
+}
+
+// cmpLocation: locations by path, then by line as a number (":9" before ":10").
+func cmpLocation(a, b string) int {
+	fa, la := splitLocation(a)
+	fb, lb := splitLocation(b)
+	return cmp.Or(strings.Compare(fa, fb), cmp.Compare(la, lb))
 }
 
 // modulesShown: the modules the text names, most affected first; a long list was wider than the answer.

@@ -1,0 +1,19 @@
+Changed:
+  StringAppKt{λ}            app
+      app/src/main/java/navapp/strings/StringApp.kt:22, 23, 32
+  StringAppKt.StringApp{λ}  app
+      app/src/main/java/navapp/strings/StringApp.kt:21, 22, 27, 29, 30, 34, 35, 36
+
+Screens: 5  (activity 1, route 4)
+
+Activities
+  MainActivity       app
+
+Compose routes
+  feed               app  host MainActivity
+  post/{id}          app  host MainActivity
+  signin             app  host MainActivity
+  comments/{postId}  app  host MainActivity
+
+Modules (affected symbols): app 33
+(33 symbols affected, N.Ns)
