@@ -7,6 +7,8 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-18
+
 ### Added
 
 - Routes a DI module registers through a multibinding (a Hilt `@IntoSet` of Navigation 3 entries,
@@ -546,7 +548,8 @@ The first public release.
   navigation events; anything project-specific goes into `codemap.yml`.
 - `codemap version`.
 
-[Unreleased]: https://github.com/v-kravchenko/codemap/compare/v0.18.1...HEAD
+[Unreleased]: https://github.com/v-kravchenko/codemap/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/v-kravchenko/codemap/compare/v0.18.1...v0.19.0
 [0.18.1]: https://github.com/v-kravchenko/codemap/compare/v0.18.0...v0.18.1
 [0.18.0]: https://github.com/v-kravchenko/codemap/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/v-kravchenko/codemap/compare/v0.16.0...v0.17.0
