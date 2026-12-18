@@ -925,6 +925,12 @@ func (wk *walker) class(s *step) {
 		if wk.bases != nil && u.Kind == snapshot.TYPE && !lambda && !(g.isViewModel(nid) && (g.screenTops[g.topOf(u.N)] || g.drawsWith(u.N, nid))) {
 			continue // who opens: code that runs it, not code naming its type
 		}
+		if u.Kind == snapshot.TYPE && s.key.Mode == modeState && g.isScreenClass(nid) {
+			// an Activity or Fragment reached through its code (a base's onUserInteraction ending the
+			// session) changes no code that only names its type (`currentActivity() as? BaseActivity`):
+			// the calls, the subclasses inheriting the code and the fields it writes carry the change
+			continue
+		}
 		if len(s.runs) > 0 && u.Kind == snapshot.EXTENDS { // a subclass inherits the callback: unless it overrides
 			if !g.runsOverride(u.N, s.runs) {
 				wk.push(Key{u.N, modeState, Ctx{-1, key.Runs}}, s.nd, key, edgeKinds[u.Kind])

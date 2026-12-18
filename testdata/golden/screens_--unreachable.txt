@@ -1,5 +1,5 @@
 
-Activities (54)
+Activities (56)
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
       ends at AvatarActivity: nothing opens it
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -91,6 +91,8 @@ Activities (54)
       ends at ProvidedActivity: nothing opens it
   QuietActivity                                      app                          app/src/main/java/navapp/impact/Overrides.kt:22
       ends at QuietActivity: nothing opens it
+  ReceiptActivity                                    app                          app/src/main/java/navapp/impact/Timeout.kt:25
+      ends at ReceiptActivity: nothing opens it
   RightSceneActivity                                 app                          app/src/main/java/navapp/scenes/Scenes.kt:110
       ends at RightSceneActivity: nothing opens it
   ScenesActivity                                     app                          app/src/main/java/navapp/scenes/Scenes.kt:68
@@ -128,6 +130,8 @@ Activities (54)
       ends at ThirdOpenerActivity: nothing opens it
   TieActivity                                        app                          app/src/main/java/navapp/tie/Tie.kt:21
       ends at TieActivity: nothing opens it
+  TimedOneActivity                                   app                          app/src/main/java/navapp/impact/Timeout.kt:17
+      ends at TimedOneActivity: nothing opens it
   TopicsActivity                                     app                          app/src/main/java/navapp/injected/Topics.kt:19
       ends at TopicsActivity: nothing opens it
   WatchedOneActivity                                 app                          app/src/main/java/navapp/watch/Screens.kt:5
@@ -189,4 +193,4 @@ Compose routes (14)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(74 screens no entry of the manifest reaches, as far as the code map sees)
+(76 screens no entry of the manifest reaches, as far as the code map sees)

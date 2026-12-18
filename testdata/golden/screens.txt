@@ -1,5 +1,5 @@
 
-Activities (80)
+Activities (82)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -64,6 +64,7 @@ Activities (80)
   ProvidedActivity                                   app                          app/src/main/java/navapp/provided/Provided.kt:29
   QuietActivity                                      app                          app/src/main/java/navapp/impact/Overrides.kt:22
   ReadyActivity                                      app                          app/src/main/java/navapp/auto/Auto.kt:53
+  ReceiptActivity                                    app                          app/src/main/java/navapp/impact/Timeout.kt:25
   RightSceneActivity                                 app                          app/src/main/java/navapp/scenes/Scenes.kt:110
   ScanActivity                                       app                          app/src/main/java/navapp/views/Contracts.kt:20
   ScenesActivity                                     app                          app/src/main/java/navapp/scenes/Scenes.kt:68
@@ -78,6 +79,7 @@ Activities (80)
   TargetActivity                                     app                          app/src/main/java/navapp/via/Via.kt:45
   ThirdOpenerActivity                                app                          app/src/main/java/navapp/via/Via.kt:68
   TieActivity                                        app                          app/src/main/java/navapp/tie/Tie.kt:21
+  TimedOneActivity                                   app                          app/src/main/java/navapp/impact/Timeout.kt:17
   TopicsActivity                                     app                          app/src/main/java/navapp/injected/Topics.kt:19
   ViewsActivity                                      app                          app/src/main/java/navapp/views/ViewsActivity.kt:16
   WaitActivity                                       app                          app/src/main/java/navapp/auto/Auto.kt:18

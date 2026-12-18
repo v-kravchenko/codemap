@@ -627,11 +627,35 @@
       "debug": false
     },
     {
+      "id": "navapp.impact.ReceiptActivity",
+      "name": "ReceiptActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Timeout.kt:25",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.impact.SecondActivity",
       "name": "SecondActivity",
       "kind": "activity",
       "module": "app",
       "location": "app/src/main/java/navapp/impact/Constructors.kt:18",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.impact.TimedOneActivity",
+      "name": "TimedOneActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Timeout.kt:17",
       "host": null,
       "hosts": [],
       "content": [],

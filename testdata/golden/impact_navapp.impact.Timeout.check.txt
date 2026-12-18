@@ -1,0 +1,12 @@
+Changed:
+  Timeout.check()  app
+      app/src/main/java/navapp/impact/Timeout.kt:20
+
+Screens: 1  (activity 1)
+
+Activities
+  TimedOneActivity  app
+      -> TimedActivity.onUserInteraction() -> TimedActivity -> TimedOneActivity
+
+Modules (affected symbols): app 4
+(4 symbols affected, N.Ns)

@@ -1238,6 +1238,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "ReceiptActivity",
+      "target": "navapp.impact.ReceiptActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/impact/Timeout.kt:25",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "ReceiptActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/impact/Timeout.kt:25",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "RightSceneActivity",
       "target": "navapp.scenes.RightSceneActivity",
       "host": null,
@@ -1732,6 +1759,33 @@
           "kind": "activity",
           "module": "app",
           "location": "app/src/main/java/navapp/tie/Tie.kt:21",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "TimedOneActivity",
+      "target": "navapp.impact.TimedOneActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/impact/Timeout.kt:17",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "TimedOneActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/impact/Timeout.kt:17",
           "host": null,
           "hosts": [],
           "entry": [

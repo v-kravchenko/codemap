@@ -144,6 +144,7 @@ var goldenText = [][]string{
 	{"changes", "--files", "lambdas.txt", "--no-paths"},        // lambdas of one function as one entry with their lines
 	{"changes", "--files", "header.txt", "--no-paths"},         // a class's header: its constructor, not an access$ accessor
 	{"used-by", "HeaderActivity.greet", "--all"},               // the accessor on greet's line, not the header's
+	{"impact", "navapp.impact.Timeout.check"},                  // a base callback: its subclasses, not code casting to the base
 	{"crash", "crash/invoice.txt"},
 }
 

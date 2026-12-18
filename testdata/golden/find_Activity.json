@@ -2,7 +2,7 @@
   "schema_version": "5.4.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 91,
+  "total": 94,
   "synthetic": 47,
   "symbols": [
     {
@@ -236,6 +236,14 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.impact.TimedActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Timeout.kt:10",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.tabs.TabNewsActivity",
       "kind": "class",
       "module": "app",
@@ -428,6 +436,14 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.impact.ReceiptActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Timeout.kt:25",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.sections.GuideActivity",
       "kind": "class",
       "module": "app",
@@ -504,6 +520,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/impact/DataClasses.kt:11",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.impact.TimedOneActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/impact/Timeout.kt:17",
       "visibility": "public",
       "synthetic": false
     },

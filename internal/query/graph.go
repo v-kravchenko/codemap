@@ -76,6 +76,7 @@ type Graph struct {
 	children                   map[int32][]int32
 	subCounts                  map[int32]int
 	viewmodels                 map[int32]bool
+	screenClasses              map[int32]bool // isScreenClass
 	routeHosts                 map[int32]map[int32]bool
 	resDef                     map[int32]int // node -> its first res_def row
 	sites                      map[int32][]int
@@ -665,6 +666,25 @@ func (g *Graph) isViewModel(c int32) bool {
 			}
 		}
 		g.viewmodels[c] = v
+	}
+	return v
+}
+
+// isScreenClass: c is an Activity, a Fragment or a dialog, or a base of them (screens.*_bases):
+// an object the framework makes and calls back, not a value code hands around.
+func (g *Graph) isScreenClass(c int32) bool {
+	v, ok := g.screenClasses[c]
+	if !ok {
+		for _, x := range append([]int32{c}, g.supertypes(c)...) {
+			for _, r := range g.supNames(x) {
+				n := g.m.Hierarchy.Sup.At(int(r))
+				v = v || config.ActivityBases[n] || config.FragmentBases[n] || config.DialogBases[n]
+			}
+		}
+		if g.screenClasses == nil {
+			g.screenClasses = map[int32]bool{}
+		}
+		g.screenClasses[c] = v
 	}
 	return v
 }

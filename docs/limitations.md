@@ -90,7 +90,9 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   is not known (it needs the flow of values, which the map does not keep).
 - A non-generic base contract many classes implement and DI binds reaches every implementation, and
   a call reached through a framework singleton (`Application.getInstance()` read from a base
-  lifecycle callback) every screen that callback reaches: correct, but wide (ROADMAP).
+  lifecycle callback) every screen that callback reaches: correct, but wide (ROADMAP). Past
+  `impact.base_subclasses` those screens are `via: base`, which `--direct` leaves out; code that only
+  names a screen's type (a cast to the base Activity) is not reached (decisions/0052).
 - Dead code (a reachable-looking branch nobody actually triggers, e.g. a `when` branch keyed on
   a string your code never constructs) is not detected — the walk cannot tell statically
   unreachable branches from live ones.

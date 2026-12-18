@@ -56,6 +56,8 @@ C     navapp.impact.LimitActivity                                               
       app/src/main/java/navapp/impact/Constants.kt:10
 C     navapp.impact.QuietActivity                                                            app
       app/src/main/java/navapp/impact/Overrides.kt:22
+C     navapp.impact.TimedActivity                                                            app
+      app/src/main/java/navapp/impact/Timeout.kt:10
 C     navapp.tabs.TabNewsActivity                                                            app
       app/src/main/java/navapp/tabs/Tabs.kt:62
 C     navapp.auto.NotifiedActivity                                                           app
@@ -104,6 +106,8 @@ C     navapp.graph.FlowNineActivity                                             
       app/src/main/java/navapp/graph/Flows.kt:85
 C     navapp.impact.CounterActivity                                                          app
       app/src/main/java/navapp/impact/Constructors.kt:8
+C     navapp.impact.ReceiptActivity                                                          app
+      app/src/main/java/navapp/impact/Timeout.kt:25
 C     navapp.sections.GuideActivity                                                          app
       app/src/main/java/navapp/sections/GuideActivity.kt:18
 C     navapp.views.LicensesActivity                                                          app
@@ -124,6 +128,8 @@ C     navapp.graph.FlowThreeActivity                                            
       app/src/main/java/navapp/graph/Flows.kt:43
 C     navapp.impact.NicknameActivity                                                         app
       app/src/main/java/navapp/impact/DataClasses.kt:11
+C     navapp.impact.TimedOneActivity                                                         app
+      app/src/main/java/navapp/impact/Timeout.kt:17
 C     navapp.injected.TopicsActivity                                                         app
       app/src/main/java/navapp/injected/Topics.kt:19
 C     navapp.pager.PagerHelpActivity                                                         app

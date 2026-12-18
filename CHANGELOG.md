@@ -47,6 +47,11 @@ notes from its section here (`tools/release-notes.sh`).
   through Metro's graph to the `Application` (decisions/0049).
 - `build` warns of each class file it cannot read, with its path and what broke, instead of only
   counting it in `parse_errors`: a class left out takes its calls and screens with it.
+- `impact` and `changes` no longer go from a screen class reached through its code (a base
+  Activity's `onUserInteraction` ending a timed-out session) to code that only names its type (a
+  helper casting the current Activity to the base), and from there to every route: a change to what
+  the logout cleans up reached half of a 78-module app's screens as `direct`; what is left is the
+  base's subclasses, `via: base`, which `--direct` leaves out (decisions/0052).
 - The text of `impact` and `changes` lists what changed in the order of `--json` instead of the
   diff's, and symbols it names alike (the lambdas of one composable, overloads) as one entry with
   all their lines: a pull request to one screen of Now in Android went from 41 entries to 28.
