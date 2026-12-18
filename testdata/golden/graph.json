@@ -929,6 +929,18 @@
       "debug": false
     },
     {
+      "id": "navapp.scenes.FlowSceneActivity",
+      "name": "FlowSceneActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:132",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.scenes.LeftSceneActivity",
       "name": "LeftSceneActivity",
       "kind": "activity",
@@ -975,6 +987,20 @@
       "host": "ScenesActivity",
       "hosts": [
         "ScenesActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.scenes.ScFlow",
+      "name": "ScFlow",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "host": "FlowSceneActivity",
+      "hosts": [
+        "FlowSceneActivity"
       ],
       "content": [],
       "previews": [],
@@ -2601,6 +2627,20 @@
       "source_location": "app/src/main/java/navapp/provided/Provided.kt:49"
     },
     {
+      "from": "navapp.scenes.FlowSceneActivity",
+      "to": "navapp.scenes.ScFlow",
+      "label": "<clinit>",
+      "hint": "ScFlowNavigator.<clinit>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:129",
+      "source_location": "app/src/main/java/navapp/scenes/Scenes.kt:136"
+    },
+    {
       "from": "navapp.scenes.LeftSceneActivity",
       "to": "navapp.scenes.ScLeft",
       "label": "<clinit>",
@@ -3565,7 +3605,7 @@
       "screen": "navapp.views.LinkActivity",
       "kind": "deeplink",
       "detail": "https://navapp.example/views",
-      "location": "app/src/main/AndroidManifest.xml:26"
+      "location": "app/src/main/AndroidManifest.xml:27"
     }
   ]
 }

@@ -56,6 +56,7 @@ navapp.pager.PagerActivity -> navapp.pager.SharedTipDialog  direct onCreate
 navapp.pager.PagerHelpActivity -> navapp.pager.SharedTipDialog  direct onCreate
 navapp.provided.ProvidedActivity -> navapp.provided.PvNext  direct onCreate
 navapp.provided.ProvidedActivity -> navapp.provided.PvStart  direct provideStart
+navapp.scenes.FlowSceneActivity -> navapp.scenes.ScFlow  direct <clinit>
 navapp.scenes.LeftSceneActivity -> navapp.scenes.ScLeft  direct <clinit>
 navapp.scenes.LeftSceneActivity -> navapp.scenes.ScRight  direct <clinit>
 navapp.scenes.RightSceneActivity -> navapp.scenes.ScLeft  direct <clinit>
@@ -108,4 +109,4 @@ navapp.watch.WatchedTwoActivity -> navapp.watch.SignOutActivity  opener signOut
 post/{id} -> comments/{postId}  direct StringApp
 signin -> feed  direct StringApp
 10 screens of navapp.graph.BaseFlowActivity -> 1 screens  base
-(132 screens, 109 ways, 3 navigators, 1 bases, 3 entries)
+(134 screens, 110 ways, 3 navigators, 1 bases, 3 entries)

@@ -587,10 +587,14 @@ func (g *Graph) registeringScreens(n int32) map[int32]bool {
 							stack = append(stack, u.N)
 							continue
 						}
+						screens := false
 						for _, c := range g.subclasses(g.owner(n)) {
 							if g.screenTops[c] {
-								out[c] = true
+								out[c], screens = true, true
 							}
+						}
+						if !screens { // a base no screen extends (a flow a screen holds): who calls the template
+							stack = append(stack, u.N)
 						}
 					}
 				}

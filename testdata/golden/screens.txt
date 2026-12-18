@@ -1,5 +1,5 @@
 
-Activities (77)
+Activities (78)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -11,6 +11,7 @@ Activities (77)
   FlowFourActivity                                   app                          app/src/main/java/navapp/graph/Flows.kt:50
   FlowNineActivity                                   app                          app/src/main/java/navapp/graph/Flows.kt:85
   FlowOneActivity                                    app                          app/src/main/java/navapp/graph/Flows.kt:29
+  FlowSceneActivity                                  app                          app/src/main/java/navapp/scenes/Scenes.kt:132
   FlowSevenActivity                                  app                          app/src/main/java/navapp/graph/Flows.kt:71
   FlowSixActivity                                    app                          app/src/main/java/navapp/graph/Flows.kt:64
   FlowTenActivity                                    app                          app/src/main/java/navapp/graph/Flows.kt:92
@@ -104,7 +105,7 @@ Dialog fragments (4)
   PageTipDialog                                      app                          app/src/main/java/navapp/pager/Pager.kt:38  host PagerActivity
   SharedTipDialog                                    app                          app/src/main/java/navapp/pager/Pager.kt:41
 
-Compose routes (38)
+Compose routes (39)
   About                                              app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity
       content SectionsAppKt.AboutScreen()
       previews navapp.sections.AboutPreviewsKt.AboutPreview, navapp.sections.AboutScreenPreviewsKt.AboutPreview
@@ -139,6 +140,7 @@ Compose routes (38)
   PvStart                                            app                          app/src/main/java/navapp/provided/Provided.kt  host ProvidedActivity
   ScDetail                                           app                          app/src/main/java/navapp/scenes/Scenes.kt  host ScenesActivity
   ScFeed                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host ScenesActivity
+  ScFlow                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host FlowSceneActivity
   ScLeft                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host LeftSceneActivity
   ScRight                                            app                          app/src/main/java/navapp/scenes/Scenes.kt  host RightSceneActivity
   Settings                                           app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity

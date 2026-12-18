@@ -248,6 +248,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "FlowSceneActivity",
+      "target": "navapp.scenes.FlowSceneActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:132",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "FlowSceneActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:132",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "FlowSevenActivity",
       "target": "navapp.graph.FlowSevenActivity",
       "host": null,
@@ -2165,6 +2192,35 @@
           "kind": "activity",
           "module": "app",
           "location": "app/src/main/java/navapp/scenes/Scenes.kt:68",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "ScFlow",
+      "target": "navapp.scenes.ScFlow",
+      "host": "FlowSceneActivity",
+      "hosts": [
+        "FlowSceneActivity"
+      ],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "FlowSceneActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:132",
           "host": null,
           "hosts": [],
           "entry": [

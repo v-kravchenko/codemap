@@ -2,8 +2,8 @@
   "schema_version": "5.4.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 88,
-  "synthetic": 37,
+  "total": 89,
+  "synthetic": 38,
   "symbols": [
     {
       "symbol": "navapp.MainActivity",
@@ -576,6 +576,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/impact/Defaults.kt:16",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.scenes.FlowSceneActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:132",
       "visibility": "public",
       "synthetic": false
     },

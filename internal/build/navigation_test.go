@@ -117,6 +117,7 @@ func TestNavigationPresets(t *testing.T) {
 		"ScDetail": {"scenes/ComposableSingletons$ScenesKt.lambda__911610120$lambda$0$0$0"},
 		"ScLeft":   {"scenes/ScSideNavigator.<clinit>"},
 		"ScRight":  {"scenes/ScSideNavigator.<clinit>"},
+		"ScFlow":   {"scenes/ScFlowNavigator.<clinit>"},
 	}
 	if !reflect.DeepEqual(got, want) {
 		for k, v := range want {

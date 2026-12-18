@@ -1,5 +1,5 @@
 
-Activities (52)
+Activities (53)
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
       ends at AvatarActivity: nothing opens it
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -18,6 +18,8 @@ Activities (52)
       ends at FlowNineActivity: nothing opens it
   FlowOneActivity                                    app                          app/src/main/java/navapp/graph/Flows.kt:29
       ends at FlowOneActivity: nothing opens it
+  FlowSceneActivity                                  app                          app/src/main/java/navapp/scenes/Scenes.kt:132
+      ends at FlowSceneActivity: nothing opens it
   FlowSevenActivity                                  app                          app/src/main/java/navapp/graph/Flows.kt:71
       ends at FlowSevenActivity: nothing opens it
   FlowSixActivity                                    app                          app/src/main/java/navapp/graph/Flows.kt:64
@@ -147,7 +149,7 @@ Fragments (6)
   StatementFragment                                  app                          app/src/main/java/navapp/crash/Crash.kt:57
       ends at StatementFragment: nothing opens it
 
-Compose routes (13)
+Compose routes (14)
   DocsGuide                                          app                          app/src/main/java/navapp/sections/GuideActivity.kt  host GuideActivity
       content DocsGuideScreenKt.DocsGuideScreen()
       previews navapp.sections.DocsGuidePreviewsKt.DocsGuidePreview
@@ -168,6 +170,8 @@ Compose routes (13)
       ends at ScenesActivity: nothing opens it
   ScFeed                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host ScenesActivity
       ends at ScenesActivity: nothing opens it
+  ScFlow                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host FlowSceneActivity
+      ends at FlowSceneActivity: nothing opens it
   ScLeft                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host LeftSceneActivity
       ends at LeftSceneActivity: nothing opens it
       ends at RightSceneActivity: nothing opens it
@@ -183,4 +187,4 @@ Compose routes (13)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(71 screens no entry of the manifest reaches, as far as the code map sees)
+(73 screens no entry of the manifest reaches, as far as the code map sees)

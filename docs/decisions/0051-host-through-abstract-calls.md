@@ -25,7 +25,8 @@ same graph elsewhere.
 - Not of a concrete one: its callers are mostly `super.onCreate()` in other subclasses, which never
   run this override.
 - A call from the overriding class or one of its supertypes (a template method on `this`) runs the
-  override in the class's own instances only: the screens extending the class host the routes.
+  override in the class's own instances only: the screens extending the class host the routes. A
+  class no screen extends (a flow a screen holds and calls) goes on to the template's callers.
 
 ## Consequences
 

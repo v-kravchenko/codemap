@@ -126,6 +126,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "FlowSceneActivity",
+      "target": "navapp.scenes.FlowSceneActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:132",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "FlowSevenActivity",
       "target": "navapp.graph.FlowSevenActivity",
       "host": null,
@@ -1388,6 +1399,19 @@
       "host": "ScenesActivity",
       "hosts": [
         "ScenesActivity"
+      ],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "ScFlow",
+      "target": "navapp.scenes.ScFlow",
+      "host": "FlowSceneActivity",
+      "hosts": [
+        "FlowSceneActivity"
       ],
       "location": "app/src/main/java/navapp/scenes/Scenes.kt",
       "content": [],

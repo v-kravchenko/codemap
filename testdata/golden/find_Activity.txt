@@ -142,6 +142,8 @@ C     navapp.components.AlertActivity                                           
       app/src/main/java/navapp/components/Components.kt:84
 C     navapp.impact.PlainCopyActivity                                                        app
       app/src/main/java/navapp/impact/Defaults.kt:16
+C     navapp.scenes.FlowSceneActivity                                                        app
+      app/src/main/java/navapp/scenes/Scenes.kt:132
 C     navapp.scenes.LeftSceneActivity                                                        app
       app/src/main/java/navapp/scenes/Scenes.kt:97
 C     navapp.scenes.SceneBaseActivity                                                        app
@@ -171,4 +173,4 @@ M     navapp.injected.PaymentsScreens.paymentsActivity                          
       app/src/main/java/navapp/injected/Payments.kt
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent          app
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory  app
-(37 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)
+(38 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)

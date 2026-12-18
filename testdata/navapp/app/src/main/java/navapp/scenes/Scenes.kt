@@ -108,3 +108,31 @@ abstract class RightSceneBase : SceneBaseActivity() {
 }
 
 class RightSceneActivity : RightSceneBase()
+
+// The template method in a base no screen extends: the screen calling it hosts the routes.
+
+@Serializable data object ScFlow : NavKey
+
+abstract class SceneFlow {
+    abstract fun routes(scope: EntryProviderScope<NavKey>)
+
+    fun render(scope: EntryProviderScope<NavKey>) = routes(scope)
+}
+
+class OnboardingFlow : SceneFlow() {
+    override fun routes(scope: EntryProviderScope<NavKey>) = with(scope) {
+        entry<ScFlow> { Text("flow") }
+    }
+}
+
+object ScFlowNavigator {
+    val backStack = mutableStateListOf<NavKey>(ScFlow)
+}
+
+class FlowSceneActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val flow = OnboardingFlow()
+        setContent { NavDisplay(backStack = ScFlowNavigator.backStack, entryProvider = entryProvider { flow.render(this) }) }
+    }
+}
