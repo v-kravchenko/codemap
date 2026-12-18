@@ -19,6 +19,9 @@ to an interface method reaches, and the code way to each:
 
 <img src="docs/assets/impact.png" alt="codemap impact UserDataRepository.setNewsResourceViewed on Now in Android: BookmarksNavKey, ForYouNavKey, SearchNavKey and TopicNavKey, each through its ViewModel and screen" width="100%">
 
+To repeat it on a pinned commit of Now in Android, and check each answer against its sources with
+`grep`: [docs/nowinandroid.md](docs/nowinandroid.md).
+
 `codemap graph MainActivity --to InfoDialog` draws the way to a screen as Mermaid, which GitHub and
 GitLab render (here on the test app):
 

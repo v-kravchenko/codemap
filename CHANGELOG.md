@@ -7,6 +7,11 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Added
+
+- `docs/nowinandroid.md`: codemap on a pinned commit of Now in Android, step by step, with each answer
+  and a `grep` that checks it against the app's sources.
+
 ### Changed
 
 - `build` warns of each class file it cannot read, with its path and what broke, instead of only
