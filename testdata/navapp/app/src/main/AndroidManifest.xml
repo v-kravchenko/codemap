@@ -11,6 +11,7 @@
         <activity android:name=".injected.PaymentsActivity" />
         <activity android:name=".pager.PagerActivity" />
         <activity android:name=".multibound.MultiboundActivity" />
+        <activity android:name=".provided.ProvidedActivity" />
         <activity android:name=".pager.PagerHelpActivity" />
         <activity android:name=".sections.GuideActivity" />
         <activity android:name=".sections.HelpActivity" />

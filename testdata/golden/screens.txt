@@ -1,5 +1,5 @@
 
-Activities (73)
+Activities (74)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -57,6 +57,7 @@ Activities (73)
   PlainCopyActivity                                  app                          app/src/main/java/navapp/impact/Defaults.kt:16
   PolledActivity                                     app                          app/src/main/java/navapp/auto/Auto.kt:71
   PreparedActivity                                   app                          app/src/main/java/navapp/auto/Auto.kt:110
+  ProvidedActivity                                   app                          app/src/main/java/navapp/provided/Provided.kt:29
   QuietActivity                                      app                          app/src/main/java/navapp/impact/Overrides.kt:22
   ReadyActivity                                      app                          app/src/main/java/navapp/auto/Auto.kt:53
   ScanActivity                                       app                          app/src/main/java/navapp/views/Contracts.kt:20
@@ -100,7 +101,7 @@ Dialog fragments (4)
   PageTipDialog                                      app                          app/src/main/java/navapp/pager/Pager.kt:38  host PagerActivity
   SharedTipDialog                                    app                          app/src/main/java/navapp/pager/Pager.kt:41
 
-Compose routes (32)
+Compose routes (34)
   About                                              app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity
       content SectionsAppKt.AboutScreen()
       previews navapp.sections.AboutPreviewsKt.AboutPreview, navapp.sections.AboutScreenPreviewsKt.AboutPreview
@@ -131,6 +132,8 @@ Compose routes (32)
       previews navapp.sections.PhotoGuideScreenKt.PhotoGuidePreview
   Profile                                            app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
       content TypedAppKt.ProfileScreen()
+  PvNext                                             app                          app/src/main/java/navapp/provided/Provided.kt  host ProvidedActivity
+  PvStart                                            app                          app/src/main/java/navapp/provided/Provided.kt  host ProvidedActivity
   Settings                                           app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
   Shop                                               app                          app/src/main/java/navapp/events/LiveEvents.kt  host MainActivity
       content LiveEventsKt.ShopScreen()

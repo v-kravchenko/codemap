@@ -46,6 +46,7 @@ var goldenCalls = [][]string{
 	{"impact", "navapp.tabs.TabHomeViewModel.title"},                            // a tab registered in a hand-written DI module
 	{"impact", "navapp.injected.PaymentsRepository.<init>"},                     // made only by Dagger's glue: its injected screen
 	{"impact", "navapp.injected.GetTopicsUseCase"},                              // a class reaches the screens of its members
+	{"impact", "navapp.provided.StartModule.provideStart"},                      // a start key DI hands a navigator's constructor
 	{"used-by", "navapp.injected.PaymentsRepository"},                           // Dagger's glue marked generated
 	{"used-by", "navapp.sections.ContactsFragment.ContactsScreen"},              // its preview is not the screen's code
 	{"used-by", "navapp.impact.defaultLabel"},
@@ -66,6 +67,7 @@ var goldenCalls = [][]string{
 	{"nav-path", "AboutFragment"},
 	{"nav-path", "AlertActivity"}, // opened only by a service taking a push
 	{"nav-path", "Terms"},         // registered in a section an inline navigation wrapper runs
+	{"nav-path", "PvStart"},       // the start key a plain @Provides returns
 	{"nav-path", "LicensesActivity"},
 	{"nav-path", "PickActivity"},     // through the ActivityResultContract SettingsFragment makes
 	{"nav-path", "ScanActivity"},     // a contract `object` nested in the Activity it opens

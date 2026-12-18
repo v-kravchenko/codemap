@@ -104,8 +104,11 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
 - A destination registered through a DI multibinding (a Hilt `@IntoSet` of navigation entries, an
   `@IntoMap` of tab graphs) is hosted by the screen reading the injected field (`di.multibinding`,
   decisions/0047). Not seen: a `Set` or `Map` only a constructor takes (the generated factory makes
-  the class), a value wrapped in `Provider<T>` or `Lazy<T>`, and a start route a plain `@Provides`
-  hands a navigator (`startDestination: NavKey`): nothing is seen opening it.
+  the class), and a value wrapped in `Provider<T>` or `Lazy<T>`.
+- A start route a plain `@Provides` returns is opened by the screen holding what DI fills with it
+  (`di.provides`, `di.inject`, decisions/0048), matched by type: a type two such methods of one app
+  provide (told apart by a qualifier, `@Named`), a string route, a value a `Provider<T>` wraps and a
+  class Metro makes (its generated code is not known as DI glue) open nothing.
 - A route's `content` (`screens`) lists the repo composables called where the route is registered,
   so a helper composable called there is listed next to the screen; one that only a library draws
   is not listed, and without a LineNumberTable a wrapper's composables count too.

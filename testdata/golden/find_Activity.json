@@ -2,8 +2,8 @@
   "schema_version": "5.3.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 83,
-  "synthetic": 27,
+  "total": 84,
+  "synthetic": 33,
   "symbols": [
     {
       "symbol": "navapp.MainActivity",
@@ -608,6 +608,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/injected/Payments.kt:33",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.provided.ProvidedActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:29",
       "visibility": "public",
       "synthetic": false
     },

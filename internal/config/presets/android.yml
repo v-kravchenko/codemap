@@ -38,6 +38,8 @@ di:
     - dev.zacsweers.metro.IntoSet
     - dev.zacsweers.metro.IntoMap
     - dev.zacsweers.metro.ElementsIntoSet
+  provides: [dagger.Provides, dev.zacsweers.metro.Provides]
+  inject: [javax.inject.Inject, jakarta.inject.Inject, dev.zacsweers.metro.Inject]
 nav_path:
   push_actions: [com.google.firebase.MESSAGING_EVENT]
   costs: { own: 1, shared: 3, push: 30, auto: 10 }

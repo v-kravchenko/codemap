@@ -1,5 +1,5 @@
 
-Activities (48)
+Activities (49)
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
       ends at AvatarActivity: nothing opens it
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -81,6 +81,8 @@ Activities (48)
       ends at PagerHelpActivity: nothing opens it
   PlainCopyActivity                                  app                          app/src/main/java/navapp/impact/Defaults.kt:16
       ends at PlainCopyActivity: nothing opens it
+  ProvidedActivity                                   app                          app/src/main/java/navapp/provided/Provided.kt:29
+      ends at ProvidedActivity: nothing opens it
   QuietActivity                                      app                          app/src/main/java/navapp/impact/Overrides.kt:22
       ends at QuietActivity: nothing opens it
   SecondActivity                                     app                          app/src/main/java/navapp/impact/Constructors.kt:18
@@ -139,7 +141,7 @@ Fragments (6)
   StatementFragment                                  app                          app/src/main/java/navapp/crash/Crash.kt:57
       ends at StatementFragment: nothing opens it
 
-Compose routes (7)
+Compose routes (9)
   DocsGuide                                          app                          app/src/main/java/navapp/sections/GuideActivity.kt  host GuideActivity
       content DocsGuideScreenKt.DocsGuideScreen()
       previews navapp.sections.DocsGuidePreviewsKt.DocsGuidePreview
@@ -152,6 +154,10 @@ Compose routes (7)
       content PhotoGuideScreenKt.PhotoGuideScreen()
       previews navapp.sections.PhotoGuideScreenKt.PhotoGuidePreview
       ends at GuideActivity: nothing opens it
+  PvNext                                             app                          app/src/main/java/navapp/provided/Provided.kt  host ProvidedActivity
+      ends at ProvidedActivity: nothing opens it
+  PvStart                                            app                          app/src/main/java/navapp/provided/Provided.kt  host ProvidedActivity
+      ends at ProvidedActivity: nothing opens it
   TieAlpha                                           app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
       ends at TieActivity: nothing opens it
   TieStart                                           app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
@@ -161,4 +167,4 @@ Compose routes (7)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(61 screens no entry of the manifest reaches, as far as the code map sees)
+(64 screens no entry of the manifest reaches, as far as the code map sees)

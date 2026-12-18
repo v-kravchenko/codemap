@@ -137,6 +137,20 @@
             "type": "string"
           },
           "description": "Annotations of a DI method that adds what it returns to a Set or a Map: a field or constructor parameter of that Set or Map reaches the method, so a screen reading it hosts the routes the method registers."
+        },
+        "provides": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Annotations of a DI method that provides what it returns: one returning a route object reaches what DI fills with its type (di.inject), so the screen holding that opens the route."
+        },
+        "inject": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Annotations of what DI fills: a field, a constructor, or a class whose constructor DI calls."
         }
       }
     },

@@ -1794,6 +1794,7 @@ func (b *Builder) screensAll() {
 			b.opens(snapshot.Edge{Src: cl[0], Dst: cl[1], Kind: snapshot.OPENS}, line)
 		}
 	}
+	b.linkProvidedRoutes()
 	b.navGraphs()
 	b.hosts()
 	b.relatedAll()

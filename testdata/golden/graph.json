@@ -889,6 +889,46 @@
       "debug": false
     },
     {
+      "id": "navapp.provided.ProvidedActivity",
+      "name": "ProvidedActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.provided.PvNext",
+      "name": "PvNext",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt",
+      "host": "ProvidedActivity",
+      "hosts": [
+        "ProvidedActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.provided.PvStart",
+      "name": "PvStart",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt",
+      "host": "ProvidedActivity",
+      "hosts": [
+        "ProvidedActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.sections.About",
       "name": "About",
       "kind": "route",
@@ -2441,6 +2481,34 @@
       "source_location": "app/src/main/java/navapp/pager/Pager.kt:46"
     },
     {
+      "from": "navapp.provided.ProvidedActivity",
+      "to": "navapp.provided.PvNext",
+      "label": "onCreate",
+      "hint": "ProvidedActivity.onCreate",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/provided/Provided.kt:38",
+      "source_location": "app/src/main/java/navapp/provided/Provided.kt:38"
+    },
+    {
+      "from": "navapp.provided.ProvidedActivity",
+      "to": "navapp.provided.PvStart",
+      "label": "provideStart",
+      "hint": "StartModule.provideStart",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/provided/Provided.kt:49",
+      "source_location": "app/src/main/java/navapp/provided/Provided.kt:49"
+    },
+    {
       "from": "navapp.sections.GuideActivity",
       "to": "navapp.sections.DocsGuide",
       "label": "onCreate",
@@ -3301,7 +3369,7 @@
       "screen": "navapp.views.LinkActivity",
       "kind": "deeplink",
       "detail": "https://navapp.example/views",
-      "location": "app/src/main/AndroidManifest.xml:22"
+      "location": "app/src/main/AndroidManifest.xml:23"
     }
   ]
 }

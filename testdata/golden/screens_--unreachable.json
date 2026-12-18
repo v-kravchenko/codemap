@@ -1103,6 +1103,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "ProvidedActivity",
+      "target": "navapp.provided.ProvidedActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "ProvidedActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "QuietActivity",
       "target": "navapp.impact.QuietActivity",
       "host": null,
@@ -1941,6 +1968,64 @@
           "kind": "activity",
           "module": "app",
           "location": "app/src/main/java/navapp/sections/GuideActivity.kt:18",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "PvNext",
+      "target": "navapp.provided.PvNext",
+      "host": "ProvidedActivity",
+      "hosts": [
+        "ProvidedActivity"
+      ],
+      "location": "app/src/main/java/navapp/provided/Provided.kt",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "ProvidedActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "PvStart",
+      "target": "navapp.provided.PvStart",
+      "host": "ProvidedActivity",
+      "hosts": [
+        "ProvidedActivity"
+      ],
+      "location": "app/src/main/java/navapp/provided/Provided.kt",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "ProvidedActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/provided/Provided.kt:29",
           "host": null,
           "hosts": [],
           "entry": [

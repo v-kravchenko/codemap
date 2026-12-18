@@ -108,8 +108,10 @@ func TestNavigationPresets(t *testing.T) {
 		"TieAlpha":  {"tie/ComposableSingletons$TieKt.lambda_1101734871$lambda$0$0$0"},
 		"TieTarget": {"tie/ComposableSingletons$TieKt.lambda_1101734871$lambda$0$1$0$0$0$0", "tie/ComposableSingletons$TieKt.lambda_1101734871$lambda$0$1$0$1$0$0"},
 		// nav3 entries DI modules add to a Set and a Map the Activity reads (di.multibinding)
-		"MbFeed": {"multibound/MbNavigator.<clinit>"},
-		"MbPost": {"multibound/ComposableSingletons$MultiboundKt.lambda_1442160871$lambda$0$0$0"},
+		"MbFeed":  {"multibound/MbNavigator.<clinit>"},
+		"MbPost":  {"multibound/ComposableSingletons$MultiboundKt.lambda_1442160871$lambda$0$0$0"},
+		"PvNext":  {"provided/ProvidedActivity.onCreate$lambda$0$0$0$0$0"},
+		"PvStart": {"provided/StartModule.provideStart"}, // the provider: DI hands the key to the navigator
 	}
 	if !reflect.DeepEqual(got, want) {
 		for k, v := range want {

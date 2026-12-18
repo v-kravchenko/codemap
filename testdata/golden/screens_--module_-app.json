@@ -612,6 +612,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "ProvidedActivity",
+      "target": "navapp.provided.ProvidedActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "QuietActivity",
       "target": "navapp.impact.QuietActivity",
       "host": null,
@@ -1295,6 +1306,32 @@
       "content": [
         "TypedAppKt.ProfileScreen()"
       ],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "PvNext",
+      "target": "navapp.provided.PvNext",
+      "host": "ProvidedActivity",
+      "hosts": [
+        "ProvidedActivity"
+      ],
+      "location": "app/src/main/java/navapp/provided/Provided.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "PvStart",
+      "target": "navapp.provided.PvStart",
+      "host": "ProvidedActivity",
+      "hosts": [
+        "ProvidedActivity"
+      ],
+      "location": "app/src/main/java/navapp/provided/Provided.kt",
+      "content": [],
       "previews": []
     },
     {

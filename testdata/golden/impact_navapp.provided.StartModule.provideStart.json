@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.3.0",
+  "command": "impact",
+  "changed": [
+    {
+      "symbol": "navapp.provided.StartModule.provideStart",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:49"
+    }
+  ],
+  "affected": [
+    {
+      "symbol": "navapp.provided.PvNavigator.<init>",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:25",
+      "depth": 1,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>"
+      ]
+    },
+    {
+      "symbol": "navapp.provided.StartModule_ProvideStartFactory.provideStart",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 1,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.StartModule_ProvideStartFactory.provideStart"
+      ]
+    },
+    {
+      "symbol": "navapp.provided.PvNavigator",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:25",
+      "depth": 2,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator"
+      ]
+    },
+    {
+      "symbol": "navapp.provided.PvNavigator_Factory.newInstance",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 2,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator_Factory.newInstance"
+      ]
+    },
+    {
+      "symbol": "navapp.provided.ProvidedActivity.getNavigator",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:30",
+      "depth": 3,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator",
+        "navapp.provided.ProvidedActivity.getNavigator"
+      ]
+    },
+    {
+      "symbol": "navapp.provided.ProvidedActivity.navigator",
+      "kind": "field",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt",
+      "depth": 3,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator",
+        "navapp.provided.ProvidedActivity.navigator"
+      ]
+    },
+    {
+      "symbol": "navapp.provided.ProvidedActivity.setNavigator",
+      "kind": "method",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:30",
+      "depth": 3,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator",
+        "navapp.provided.ProvidedActivity.setNavigator"
+      ]
+    },
+    {
+      "symbol": "navapp.provided.ProvidedActivity_MembersInjector.injectMembers",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 3,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator",
+        "navapp.provided.ProvidedActivity_MembersInjector.injectMembers"
+      ]
+    },
+    {
+      "symbol": "navapp.provided.ProvidedActivity_MembersInjector.injectNavigator",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 3,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator",
+        "navapp.provided.ProvidedActivity_MembersInjector.injectNavigator"
+      ]
+    },
+    {
+      "symbol": "navapp.provided.PvNavigator_Factory.get",
+      "kind": "method",
+      "module": "app",
+      "location": "",
+      "depth": 3,
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator",
+        "navapp.provided.PvNavigator_Factory.get"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "kind": "activity",
+      "name": "ProvidedActivity",
+      "target": "navapp.provided.ProvidedActivity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+      "host": null,
+      "hosts": [],
+      "depth": 3,
+      "via": "direct",
+      "opened_from": [],
+      "previews": [],
+      "path": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator",
+        "navapp.provided.ProvidedActivity.getNavigator"
+      ]
+    }
+  ],
+  "components": [],
+  "hidden": {},
+  "modules": {
+    "app": 11
+  },
+  "packages": {
+    "navapp.provided": 11
+  },
+  "not_covered": [],
+  "warnings": []
+}

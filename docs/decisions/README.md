@@ -79,3 +79,4 @@ a stale file path) may be fixed directly in place; a changed decision gets a new
 | [0045](0045-start-screen-breaks-a-tie.md) | The start screen breaks a tie of nav-path | accepted |
 | [0046](0046-agent-skill-in-the-repository.md) | An Agent Skill in the repository, which a project adds itself | accepted |
 | [0047](0047-di-multibinding.md) | A field DI fills from a multibinding reaches the methods that add to it | accepted |
+| [0048](0048-di-provided-start-route.md) | What DI fills with a provided route reaches the method providing it | accepted |

@@ -181,6 +181,33 @@ hosts the routes the method registers (a Hilt
 the method to the screens reading it. The `android` preset lists Dagger's and Metro's; another DI
 library's go here (docs/decisions/0047).
 
+### di.provides
+
+```yaml
+di:
+  provides: [dagger.Provides]
+```
+
+Type: array of dotted annotation names, add up. A method so annotated provides what it returns. One
+that returns a route object (a start key: `@Provides fun start(): NavKey = Home`) gets an edge from
+what DI fills with its return type (`di.inject`) in an app taking both modules: the screen holding
+that object opens the route (`nav-path`, `graph`), and `impact` goes from the method to that screen.
+Matched by type, as DI matches a binding without a qualifier: a type two such methods of one app
+provide is left unmatched. The `android` preset lists Dagger's and Metro's (docs/decisions/0048).
+
+### di.inject
+
+```yaml
+di:
+  inject: [javax.inject.Inject]
+```
+
+Type: array of dotted annotation names, add up. What DI fills: a field so annotated, a constructor
+so annotated or of a class so annotated (Metro), and the parameters of a `di.provides` or
+`di.multibinding` method. A class only DI makes runs its constructor where DI hands it over: in the
+class whose field or constructor takes it. The `android` preset lists `javax.inject`'s,
+`jakarta.inject`'s and Metro's (docs/decisions/0048).
+
 ### screens.preview_annotations
 
 ```yaml

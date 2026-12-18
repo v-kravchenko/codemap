@@ -13,6 +13,10 @@ notes from its section here (`tools/release-notes.sh`).
   an `@IntoMap` of tab graphs) are hosted by the screen reading the injected `Set` or `Map`, so
   `nav-path`, `screens` and `impact` go through it. The annotations are a new setting,
   `di.multibinding`; the `android` preset has Dagger's and Metro's (decisions/0047).
+- A start route a plain `@Provides` returns (`@Provides fun start(): NavKey = Home`) is opened by
+  the screen holding what DI fills with it, so `nav-path`, `graph` and `impact` go from the
+  Activity to it instead of answering "unknown". Two new settings, `di.provides` and `di.inject`;
+  the `android` preset has Dagger's, `javax.inject`'s, `jakarta.inject`'s and Metro's (decisions/0048).
 - `docs/nowinandroid.md`: codemap on a pinned commit of Now in Android, step by step, with each answer
   and a `grep` that checks it against the app's sources.
 

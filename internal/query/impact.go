@@ -899,6 +899,9 @@ func (wk *walker) class(s *step) {
 	if wk.bases != nil && !lambda && s.aff.Why == "framework callback" && !g.screenTops[nid] {
 		wk.creatorsOfCallback(s)
 	}
+	if wk.bases != nil && !lambda && s.aff.Why == "initializer" {
+		wk.injectedInto(s)
+	}
 	if lambda { // a lambda capturing nothing is a singleton: who reads its INSTANCE hands it over
 		for _, m := range g.members(nid) {
 			if g.kind(m) == "F" && g.name(m) == "INSTANCE" && g.flags(m)&snapshot.AccStatic != 0 {
@@ -956,6 +959,37 @@ func (wk *walker) creatorsOfCallback(s *step) {
 			if g.topOf(u.N) != g.topOf(nid) && !g.diGlue[g.topOf(u.N)] && !g.isSubtype(g.callerClass(u.N), nid) {
 				wk.push(g.key(u.N, noCtx), s.nd, &s.key, "creates "+g.label(nid))
 			}
+		}
+	}
+}
+
+// injectedInto: the constructor of a class only DI makes runs where DI hands the object over: in
+// the classes whose field or constructor takes it (`@Inject lateinit var navigator: Navigator`).
+func (wk *walker) injectedInto(s *step) {
+	g, nid := wk.g, s.key.N
+	di := false
+	for _, m := range g.members(nid) {
+		if g.kind(m) != "M" || g.name(m) != "<init>" {
+			continue
+		}
+		for _, u := range g.users(m, snapshot.CALL) {
+			if !g.diGlue[g.topOf(u.N)] && !g.isSubtype(g.callerClass(u.N), nid) && g.topOf(u.N) != g.topOf(nid) {
+				return // code makes it too: the walk goes there
+			}
+			di = di || g.diGlue[g.topOf(u.N)]
+		}
+	}
+	if !di {
+		return
+	}
+	for _, u := range g.users(nid, snapshot.TYPE) {
+		top := g.topOf(u.N)
+		if top == g.topOf(nid) || g.diGlue[top] {
+			continue
+		}
+		field := g.kind(u.N) == "F" && !strings.HasPrefix(g.name(u.N), "$") && !strings.HasPrefix(g.name(u.N), "this$")
+		if field || g.kind(u.N) == "M" && g.name(u.N) == "<init>" {
+			wk.push(g.key(g.owner(u.N), noCtx), s.nd, &s.key, "creates "+g.label(nid))
 		}
 	}
 }

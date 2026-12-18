@@ -1,0 +1,63 @@
+{
+  "schema_version": "5.3.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "PvStart",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt",
+      "host": "ProvidedActivity",
+      "hosts": [
+        "ProvidedActivity"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "ProvidedActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+      "host": null,
+      "hosts": [],
+      "depth": 1,
+      "cost": 1,
+      "hosted_in": null,
+      "opens": "PvStart",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "StartModule.provideStart",
+      "via": [
+        "navapp.provided.StartModule.provideStart",
+        "navapp.provided.PvNavigator.<init>",
+        "navapp.provided.PvNavigator",
+        "navapp.provided.ProvidedActivity"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "ProvidedActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "unknown",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "ProvidedActivity",
+      "PvStart"
+    ]
+  ],
+  "branches": []
+}
