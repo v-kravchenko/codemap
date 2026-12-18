@@ -1070,8 +1070,10 @@
       "kind": "route",
       "module": "app",
       "location": "app/src/main/java/navapp/tie/Tie.kt",
-      "host": null,
-      "hosts": [],
+      "host": "TieActivity",
+      "hosts": [
+        "TieActivity"
+      ],
       "content": [],
       "previews": [],
       "debug": false
@@ -1082,8 +1084,10 @@
       "kind": "route",
       "module": "app",
       "location": "app/src/main/java/navapp/tie/Tie.kt",
-      "host": null,
-      "hosts": [],
+      "host": "TieActivity",
+      "hosts": [
+        "TieActivity"
+      ],
       "content": [],
       "previews": [],
       "debug": false
@@ -1094,8 +1098,10 @@
       "kind": "route",
       "module": "app",
       "location": "app/src/main/java/navapp/tie/Tie.kt",
-      "host": null,
-      "hosts": [],
+      "host": "TieActivity",
+      "hosts": [
+        "TieActivity"
+      ],
       "content": [],
       "previews": [],
       "debug": false

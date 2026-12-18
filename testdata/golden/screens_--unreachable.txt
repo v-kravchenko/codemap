@@ -152,11 +152,11 @@ Compose routes (7)
       content PhotoGuideScreenKt.PhotoGuideScreen()
       previews navapp.sections.PhotoGuideScreenKt.PhotoGuidePreview
       ends at GuideActivity: nothing opens it
-  TieAlpha                                           app                          app/src/main/java/navapp/tie/Tie.kt
+  TieAlpha                                           app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
       ends at TieActivity: nothing opens it
-  TieStart                                           app                          app/src/main/java/navapp/tie/Tie.kt
+  TieStart                                           app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
       ends at TieActivity: nothing opens it
-  TieTarget                                          app                          app/src/main/java/navapp/tie/Tie.kt
+  TieTarget                                          app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
       ends at TieActivity: nothing opens it
 
 Not shown: preview 11 (--kind KIND, --kind all)

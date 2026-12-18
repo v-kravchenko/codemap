@@ -584,8 +584,9 @@ func (g *Graph) registeringScreens(n int32) map[int32]bool {
 		for _, u := range g.users(n, snapshot.CALL, snapshot.LAMBDA, snapshot.INLINE) {
 			stack = append(stack, u.N)
 		}
-		if g.kind(n) == "F" && len(g.uses(n, snapshot.CALL)) > 0 {
-			// a field DI fills with what methods add to a Set or Map (build's edge): its readers run them
+		if g.kind(n) == "F" && len(g.uses(n, snapshot.CALL, snapshot.LAMBDA)) > 0 {
+			// a field DI fills with what methods add to a Set or Map (build's edge), or one holding a
+			// lambda (ComposableSingletons): its readers run them
 			for _, u := range g.users(n, snapshot.READ) {
 				stack = append(stack, u.N)
 			}

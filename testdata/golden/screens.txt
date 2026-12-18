@@ -139,9 +139,9 @@ Compose routes (32)
   Terms                                              app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity
       content SectionsAppKt.TermsScreen()
       previews navapp.sections.AboutScreenPreviewsKt.ScreenPreview, navapp.sections.SectionsAppKt.TermsScreenPreview, navapp.sections.TermsPreviewsKt.ScreenPreview
-  TieAlpha                                           app                          app/src/main/java/navapp/tie/Tie.kt
-  TieStart                                           app                          app/src/main/java/navapp/tie/Tie.kt
-  TieTarget                                          app                          app/src/main/java/navapp/tie/Tie.kt
+  TieAlpha                                           app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
+  TieStart                                           app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
+  TieTarget                                          app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
   Wallet                                             app                          app/src/main/java/navapp/custom/Pages.kt  host MainActivity
       content PagesKt.WalletScreen()
   Welcome                                            app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity

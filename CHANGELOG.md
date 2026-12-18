@@ -21,6 +21,12 @@ notes from its section here (`tools/release-notes.sh`).
 - `build` warns of each class file it cannot read, with its path and what broke, instead of only
   counting it in `parse_errors`: a class left out takes its calls and screens with it.
 
+### Fixed
+
+- A route registered in a composable lambda that captures nothing (Compose keeps it in a
+  `ComposableSingletons` field) is hosted by the Activity whose `setContent` reads that field;
+  `screens` and `nav-path` showed it with no host.
+
 ## [0.18.1] - 2026-12-17
 
 ### Added

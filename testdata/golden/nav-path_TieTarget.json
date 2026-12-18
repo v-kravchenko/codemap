@@ -7,8 +7,10 @@
       "kind": "route",
       "module": "app",
       "location": "app/src/main/java/navapp/tie/Tie.kt",
-      "host": null,
-      "hosts": []
+      "host": "TieActivity",
+      "hosts": [
+        "TieActivity"
+      ]
     }
   ],
   "screens": [
@@ -17,8 +19,10 @@
       "kind": "route",
       "module": "app",
       "location": "app/src/main/java/navapp/tie/Tie.kt",
-      "host": null,
-      "hosts": [],
+      "host": "TieActivity",
+      "hosts": [
+        "TieActivity"
+      ],
       "depth": 1,
       "cost": 1,
       "hosted_in": null,

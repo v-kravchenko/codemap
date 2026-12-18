@@ -1957,8 +1957,10 @@
       "module": "app",
       "name": "TieAlpha",
       "target": "navapp.tie.TieAlpha",
-      "host": null,
-      "hosts": [],
+      "host": "TieActivity",
+      "hosts": [
+        "TieActivity"
+      ],
       "location": "app/src/main/java/navapp/tie/Tie.kt",
       "content": [],
       "previews": [],
@@ -1984,8 +1986,10 @@
       "module": "app",
       "name": "TieStart",
       "target": "navapp.tie.TieStart",
-      "host": null,
-      "hosts": [],
+      "host": "TieActivity",
+      "hosts": [
+        "TieActivity"
+      ],
       "location": "app/src/main/java/navapp/tie/Tie.kt",
       "content": [],
       "previews": [],
@@ -2011,8 +2015,10 @@
       "module": "app",
       "name": "TieTarget",
       "target": "navapp.tie.TieTarget",
-      "host": null,
-      "hosts": [],
+      "host": "TieActivity",
+      "hosts": [
+        "TieActivity"
+      ],
       "location": "app/src/main/java/navapp/tie/Tie.kt",
       "content": [],
       "previews": [],
