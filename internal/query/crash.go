@@ -14,13 +14,12 @@ import (
 	"github.com/v-kravchenko/codemap/internal/util"
 )
 
-// frame statuses: in the map; not in it, though its package is (removed, or made by R8); generated
-// DI code the map leaves out; a library's
+// frame statuses: in the map; not in it, though its package is (removed, or made by R8, or DI code
+// compiled apart: what marks it generated is in the class the map lacks); a library's
 const (
-	frameResolved  = "resolved"
-	frameNotFound  = "not_found"
-	frameGenerated = "generated"
-	frameLibrary   = "library"
+	frameResolved = "resolved"
+	frameNotFound = "not_found"
+	frameLibrary  = "library"
 )
 
 type crashFrame struct {
@@ -78,8 +77,6 @@ func (g *Graph) cmdCrash(o opts) int {
 					}
 					cf.walk = walks[s]
 					cf.reach = len(cf.walk.Screens) + len(cf.walk.Components)
-				} else if c, ok := g.classByName[strings.ReplaceAll(r.Class, ".", "/")]; ok && g.generated[c] {
-					cf.status = frameGenerated
 				} else if g.packageInMap(r.Class) {
 					cf.status = frameNotFound
 				}

@@ -525,8 +525,9 @@ Result:
   method, file, line, obfuscated, status, symbol, module, location, reach}`. `exception` indexes
   `exceptions`; `obfuscated` is the frame as the trace had it (`{class, method, file, line}`)
   when `--mapping` renamed it, else `null`; `status` is `resolved` (its method, or its class, is in
-  the map), `not_found` (its package is in the map, its class is not: removed or made by R8),
-  `generated` (DI code the map leaves out) or `library`. For a resolved frame `symbol`, `module`,
+  the map), `not_found` (its package is in the map, its class is not: removed, made by R8, or DI
+  code compiled apart such as Hilt's components) or `library` (`generated`, DI code by its class
+  name, is gone since 5.4.0: a frame of a generated class in the map is `resolved`). For a resolved frame `symbol`, `module`,
   `location` (the trace's line in the method's file) and `reach` (the screens and components a
   walk from it reaches, as `impact` walks); `null` otherwise. `line` is `null` when the trace has none.
 - `crashed_at` — the deepest resolved frame of the innermost cause that has one; `entry` — the
