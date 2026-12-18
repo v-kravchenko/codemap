@@ -105,8 +105,9 @@ classes of one name and a map holds one class of a name. Names the map (`<app>-<
 `snapshot_dir`, as Gradle names the APK `app-debug.apk`: the whole Gradle path, `:samples:demo` is
 `samples-demo-debug.snap`, so two apps named `demo` never share a file); `codemap build --app X` and a query's
 `--app X` override it for one run, and `meta.index.app` says which one answered. Without a model the
-apps are unknown: `--app` is an error, the map takes every module and is `<variant>.snap`, and `build`
-warns of classes of one name in two modules.
+apps are unknown: `build --app` is an error (a query's `--app` looks for that app's map, which no
+build made), and the map takes every module and is `<variant>.snap`. `build` warns of classes of one name in two
+modules, with or without a model.
 
 ### snapshot_dir
 

@@ -36,8 +36,8 @@ notes from its section here (`tools/release-notes.sh`).
   with the most project dependencies; `meta.index.app` names it (`schema_version` 5.4.0). The map
   moves from `<variant>.snap` to `<app>-<variant>.snap`, as Gradle names the APK
   (`build/codemap/app-debug.snap`): a script reading the
-  old path needs the new one. Without `codemap.model.json`, `build` warns of classes of one name in
-  two modules. The build hook keeps each app's map fresh, a dynamic feature's in its app's map:
+  old path needs the new one. `build` warns of classes of one name in two modules (one replaced
+  the other in the map). The build hook keeps each app's map fresh, a dynamic feature's in its app's map:
   rerun `codemap wrapper` to get it (decisions/0050).
 - Generated DI code is known by the marker its generator puts on it (`@DaggerGenerated`, Hilt's
   `@OriginatingElement`, Metro's `@MetroImplMarker`, a factory's supertype), a new setting
