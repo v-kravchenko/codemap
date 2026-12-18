@@ -1,0 +1,85 @@
+{
+  "schema_version": "5.3.0",
+  "command": "nav-path",
+  "targets": [
+    {
+      "name": "MbPost",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt",
+      "host": "MultiboundActivity",
+      "hosts": [
+        "MultiboundActivity"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "MbFeed",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt",
+      "host": "MultiboundActivity",
+      "hosts": [
+        "MultiboundActivity"
+      ],
+      "depth": 1,
+      "cost": 1,
+      "hosted_in": null,
+      "opens": "MbPost",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "MultiboundKt",
+      "via": [
+        "navapp.multibound.ComposableSingletons.MultiboundKt.lambda_1442160871$lambda$0$0$0",
+        "route MbFeed"
+      ]
+    },
+    {
+      "name": "MultiboundActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt:34",
+      "host": null,
+      "hosts": [],
+      "depth": 2,
+      "cost": 2,
+      "hosted_in": null,
+      "opens": "MbFeed",
+      "way": "own",
+      "marker": null,
+      "shared": null,
+      "hint": "MbNavigator.<clinit>",
+      "via": [
+        "navapp.multibound.MbNavigator.<clinit>",
+        "navapp.multibound.MbNavigator.INSTANCE",
+        "navapp.multibound.MultiboundActivity.onCreate$lambda$0"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "MultiboundActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt:34",
+      "host": null,
+      "hosts": [],
+      "entry": [
+        {
+          "kind": "unknown",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "paths": [
+    [
+      "MultiboundActivity",
+      "MbFeed",
+      "MbPost"
+    ]
+  ],
+  "branches": []
+}

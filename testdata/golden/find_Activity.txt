@@ -154,9 +154,11 @@ C     navapp.impact.LabelledCopyActivity                                        
       app/src/main/java/navapp/impact/Defaults.kt:23
 C     navapp.views.ScanActivity.Contract                                                     app
       app/src/main/java/navapp/views/Contracts.kt:21
+C     navapp.multibound.MultiboundActivity                                                   app
+      app/src/main/java/navapp/multibound/Multibound.kt:34
 C     navapp.injected.PaymentsScreens_PaymentsActivity                                       app
 M     navapp.injected.PaymentsScreens.paymentsActivity                                       app
       app/src/main/java/navapp/injected/Payments.kt
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent          app
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory  app
-(25 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)
+(27 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)

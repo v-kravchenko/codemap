@@ -165,6 +165,22 @@ these is a `worker` component in `impact` and `changes`: a manifest declares the
 services, receivers and providers, not the workers. Library classes are not in the map, so list
 every library base a project's workers extend directly (the `android` preset has WorkManager's).
 
+### di.multibinding
+
+```yaml
+di:
+  multibinding: [dagger.multibindings.IntoSet, dagger.multibindings.IntoMap]
+```
+
+Type: array of dotted annotation names, add up. A method so annotated adds what it returns to a
+`Set` or a `Map` that DI injects (a `Set` of them, when it returns one). A field or a constructor
+parameter whose generic type is a `Set` of that type, or a `Map` with values of it, gets an edge to
+the method, when an app takes both modules (by `codemap.model.json`): a screen that reads the field
+hosts the routes the method registers (a Hilt
+`@IntoSet` of Navigation 3 entry installers, an `@IntoMap` of tab graphs), and `impact` goes from
+the method to the screens reading it. The `android` preset lists Dagger's and Metro's; another DI
+library's go here (docs/decisions/0047).
+
 ### screens.preview_annotations
 
 ```yaml

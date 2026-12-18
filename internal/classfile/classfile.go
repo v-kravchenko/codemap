@@ -54,6 +54,7 @@ type Field struct {
 
 type Method struct {
 	Name, Desc  string
+	Signature   string
 	Flags       uint16
 	Annotations []string
 	Lines       []int
@@ -399,6 +400,8 @@ func parse(d []byte, strs *Strings) (c *Class, err error) {
 		m.Name, m.Desc, m.Flags = r.name, r.desc, r.flags
 		for _, a := range r.attrs {
 			switch a.name {
+			case "Signature":
+				m.Signature = p.utf(p.u16(a.pos))
 			case "RuntimeVisibleAnnotations", "RuntimeInvisibleAnnotations":
 				m.Annotations = append(m.Annotations, p.annotations(a.pos)...)
 			case "Code":

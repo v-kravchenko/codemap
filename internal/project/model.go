@@ -213,9 +213,9 @@ func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Mod
 			compiled = compiled || util.IsDir(filepath.Join(root, c))
 		}
 		mod := Module{Name: mm.Dir, Dir: mm.Dir, ClassDirs: classes, Sources: v.Sources, Res: resDirsOf(root, v.Res),
-			Manifests: v.Manifests}
+			Manifests: v.Manifests, Apps: inApp[mm.Path]}
 		// a module no app has (a test helper) misses nothing of the app's map
-		app := inApp == nil || inApp[mm.Path]
+		app := inApp == nil || len(inApp[mm.Path]) > 0
 		if app && !slices.ContainsFunc(classes, func(d string) bool { return hasFile(d, ".class") }) &&
 			slices.ContainsFunc(v.Sources, func(d string) bool { return hasFile(filepath.Join(root, d), ".kt", ".java") }) {
 			missing = append(missing, mod)
@@ -254,7 +254,7 @@ func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Mod
 // compile dependencies alone), and the modules they depend on with no variant matching (VariantFor).
 // Nothing when the model has no app or no dependencies (an older script): every module counts and
 // compiles by its own tasks.
-func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][]string, []string) {
+func appGraph(mods []ModelModule, variant string) (map[string][]string, map[string][]string, []string) {
 	byPath, unmatched, known := map[string]ModelVariant{}, map[string]bool{}, map[string]bool{}
 	var apps []ModelModule
 	for _, mm := range mods {
@@ -290,10 +290,10 @@ func appGraph(mods []ModelModule, variant string) (map[string]bool, map[string][
 		}
 		return util.SortedKeys(seen)
 	}
-	inApp, compiledBy := map[string]bool{}, map[string][]string{}
+	inApp, compiledBy := map[string][]string{}, map[string][]string{}
 	for _, a := range apps {
 		for _, p := range walk(a.Path, func(v ModelVariant) []string { return slices.Concat(v.CompileDeps, v.RuntimeDeps) }) {
-			inApp[p] = true
+			inApp[p] = append(inApp[p], a.Path)
 		}
 		for _, p := range walk(a.Path, func(v ModelVariant) []string { return v.CompileDeps }) {
 			if _, ok := compiledBy[p]; !ok { // one app's tasks are enough
@@ -331,7 +331,7 @@ func DebugOnly(m *ProjectModel, variant string) []string {
 	}
 	var out []string
 	for p := range debug {
-		if !rel[p] {
+		if len(rel[p]) == 0 {
 			out = append(out, dir[p])
 		}
 	}
@@ -464,6 +464,7 @@ type Module struct {
 	Sources   []string `json:"sources"`
 	Res       []string `json:"res"`
 	Manifests []string `json:"manifests"`
+	Apps      []string `json:"-"` // the paths of the apps that take it, from the model; none without one
 }
 
 // modulePathsJSON: the sources, resources and manifests of each module, for the stale check.

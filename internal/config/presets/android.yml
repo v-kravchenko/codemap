@@ -29,6 +29,15 @@ components:
     - androidx.work.CoroutineWorker
     - androidx.work.RxWorker
     - androidx.work.rxjava3.RxWorker
+di:
+  # Dagger and Hilt, Metro: ElementsIntoSet returns a Set of them
+  multibinding:
+    - dagger.multibindings.IntoSet
+    - dagger.multibindings.IntoMap
+    - dagger.multibindings.ElementsIntoSet
+    - dev.zacsweers.metro.IntoSet
+    - dev.zacsweers.metro.IntoMap
+    - dev.zacsweers.metro.ElementsIntoSet
 nav_path:
   push_actions: [com.google.firebase.MESSAGING_EVENT]
   costs: { own: 1, shared: 3, push: 30, auto: 10 }

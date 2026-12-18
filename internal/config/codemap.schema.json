@@ -127,6 +127,19 @@
         }
       }
     },
+    "di": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "multibinding": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Annotations of a DI method that adds what it returns to a Set or a Map: a field or constructor parameter of that Set or Map reaches the method, so a screen reading it hosts the routes the method registers."
+        }
+      }
+    },
     "navigation": {
       "type": "object",
       "additionalProperties": false,

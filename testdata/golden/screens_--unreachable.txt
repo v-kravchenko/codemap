@@ -1,5 +1,5 @@
 
-Activities (47)
+Activities (48)
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
       ends at AvatarActivity: nothing opens it
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -71,6 +71,8 @@ Activities (47)
       ends at LoudActivity: nothing opens it
   MessageActivity                                    app                          app/src/main/java/navapp/via/Via.kt:34
       ends at MessageActivity: nothing opens it
+  MultiboundActivity                                 app                          app/src/main/java/navapp/multibound/Multibound.kt:34
+      ends at MultiboundActivity: nothing opens it
   NextActivity                                       app                          app/src/main/java/navapp/late/Late.kt:50
       ends at StartActivity: nothing opens it
   NicknameActivity                                   app                          app/src/main/java/navapp/impact/DataClasses.kt:11
@@ -137,11 +139,15 @@ Fragments (6)
   StatementFragment                                  app                          app/src/main/java/navapp/crash/Crash.kt:57
       ends at StatementFragment: nothing opens it
 
-Compose routes (5)
+Compose routes (7)
   DocsGuide                                          app                          app/src/main/java/navapp/sections/GuideActivity.kt  host GuideActivity
       content DocsGuideScreenKt.DocsGuideScreen()
       previews navapp.sections.DocsGuidePreviewsKt.DocsGuidePreview
       ends at GuideActivity: nothing opens it
+  MbFeed                                             app                          app/src/main/java/navapp/multibound/Multibound.kt  host MultiboundActivity
+      ends at MultiboundActivity: nothing opens it
+  MbPost                                             app                          app/src/main/java/navapp/multibound/Multibound.kt  host MultiboundActivity
+      ends at MultiboundActivity: nothing opens it
   PhotoGuide                                         app                          app/src/main/java/navapp/sections/GuideActivity.kt  host GuideActivity
       content PhotoGuideScreenKt.PhotoGuideScreen()
       previews navapp.sections.PhotoGuideScreenKt.PhotoGuidePreview
@@ -155,4 +161,4 @@ Compose routes (5)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(58 screens no entry of the manifest reaches, as far as the code map sees)
+(61 screens no entry of the manifest reaches, as far as the code map sees)

@@ -73,6 +73,7 @@ var goldenCalls = [][]string{
 	{"nav-path", "TabNewsActivity"},  // from a ViewModel only the tab's composable names
 	{"nav-path", "TieTarget"},        // of equally cheap ways, the one through the start destination
 	{"nav-path", "Checkout"},         // a route a ViewModel posts on LiveData (nav-events)
+	{"nav-path", "MbPost"},           // hosted by the Activity reading the Map a DI module adds its entry to
 	{"nav-path", "NextActivity"},     // the call from onCreate explains the step, not the ViewModel StartActivity makes
 	{"nav-path", "CardLimits"},       // the project's own route base, in its own nested graph
 	{"nav-path", "PaymentsFragment"}, // dagger-android screens: their bases in the library

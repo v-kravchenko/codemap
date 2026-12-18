@@ -18,10 +18,9 @@ itself.
   singleton** (e.g. `Application.getInstance()` read from a base class's lifecycle callback) —
   today it fans out to every screen reachable from that lifecycle callback, which is correct
   but maximally unhelpful.
-- **nav-path through a DI multibinding** (a Hilt `@IntoSet`/map-multibinding of navigation
-  destinations, a Navigation-3-style scene registry) — currently reported as "No way" because
-  there's no static call edge from the registering code to the host that reads the set/map at
-  run time.
+- **A start route DI provides** (`@Provides fun startDestination(): NavKey = Home` that a navigator
+  takes): the route a multibinding registers has its host (decisions/0047), but nothing is seen
+  opening the start one.
 - **String routes kept in a variable, rebuilt beyond a simple template, or passed as `Any`.**
   Only a literal constant or a straightforward string template right before a
   register/open call resolves today; broadening this needs real data-flow tracking, not just

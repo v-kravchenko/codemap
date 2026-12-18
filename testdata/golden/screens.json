@@ -436,6 +436,17 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "MultiboundActivity",
+      "target": "navapp.multibound.MultiboundActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt:34",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "NestedWaitActivity",
       "target": "navapp.auto.NestedWaitActivity",
       "host": null,
@@ -1213,6 +1224,32 @@
       "content": [
         "TypedAppKt.LoginScreen()"
       ],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "MbFeed",
+      "target": "navapp.multibound.MbFeed",
+      "host": "MultiboundActivity",
+      "hosts": [
+        "MultiboundActivity"
+      ],
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt",
+      "content": [],
+      "previews": []
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "MbPost",
+      "target": "navapp.multibound.MbPost",
+      "host": "MultiboundActivity",
+      "hosts": [
+        "MultiboundActivity"
+      ],
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt",
+      "content": [],
       "previews": []
     },
     {

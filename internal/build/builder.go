@@ -292,7 +292,8 @@ type Builder struct {
 	parsedNames                                       []string
 	classTables                                       map[string][]tableSet
 	routeClasses, childClasses, navTypes, enumClasses map[string]bool
-	genericImpls                                      map[string][]string // `S<A>` -> the classes implementing it
+	genericImpls                                      map[string][]string      // `S<A>` -> the classes implementing it
+	multibound                                        map[string][]multibinder // element type -> the methods adding one to a DI Set or Map
 	tables                                            map[[2]string]*tableMap
 	sourceNames                                       map[string]map[string][]string
 	srcMu                                             sync.Mutex
@@ -883,6 +884,7 @@ func (b *Builder) edgesAll() {
 			}
 		}
 	}
+	b.multibound = b.multibinders()
 	parts := make([]*part, len(b.parsedNames))
 	chunks := b.Jobs * 4
 	size := max(1, (len(b.parsedNames)+chunks-1)/chunks)
@@ -1138,6 +1140,9 @@ func (c *classEdges) fields() {
 					c.add(snapshot.Edge{Src: fid, Dst: id, Kind: snapshot.INJECT})
 				}
 			}
+			for _, id := range b.multiboundBy(f.Signature, b.parsed[c.name].Module) {
+				c.add(snapshot.Edge{Src: fid, Dst: id, Kind: snapshot.CALL})
+			}
 		}
 	}
 }
@@ -1154,6 +1159,13 @@ func (c *classEdges) method(m *classfile.Method) {
 	for _, t := range descriptorClasses(m.Desc) {
 		if id, ok := b.classID[t]; ok && t != name {
 			c.add(snapshot.Edge{Src: c.mid, Dst: id, Kind: snapshot.TYPE})
+		}
+	}
+	if m.Name == "<init>" && m.Signature != "" {
+		for _, p := range paramSigs(m.Signature) {
+			for _, id := range b.multiboundBy(p, b.parsed[name].Module) {
+				c.add(snapshot.Edge{Src: c.mid, Dst: id, Kind: snapshot.CALL})
+			}
 		}
 	}
 	s := &methodEdges{classEdges: c, m: m, initializer: m.Name == "<init>" || m.Name == "<clinit>"}

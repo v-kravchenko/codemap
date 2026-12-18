@@ -116,7 +116,7 @@ Every query compares the map with the sources and warns on stderr when it is old
 The map holds one variant (debug by default) and the project's own classes, so:
 
 - **Not seen**: reflection, deep links resolved from a URI at runtime, string routes kept in
-  variables, DI multibindings of destinations, library internals, other variants' and flavors' code
+  variables, a start route DI provides, library internals, other variants' and flavors' code
   (`build --variant release`, then `diff`), back navigation and results (`popBackStack`,
   `setResult`).
 - **Wide by design**: a shared base class, resource or `const val` reaches every reader; a crash in

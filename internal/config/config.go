@@ -137,6 +137,9 @@ type Config struct {
 	Components struct {
 		WorkerBases []string `yaml:"worker_bases,omitempty" json:"worker_bases,omitempty"`
 	} `yaml:"components,omitempty" json:"components"`
+	DI struct {
+		Multibinding []string `yaml:"multibinding,omitempty" json:"multibinding,omitempty"`
+	} `yaml:"di,omitempty" json:"di"`
 	Navigation struct {
 		RouteBases       []string `yaml:"route_bases,omitempty" json:"route_bases,omitempty"`
 		ChildBases       []string `yaml:"child_bases,omitempty" json:"child_bases,omitempty"`
@@ -459,6 +462,7 @@ func ApplyConfig(c *Config) {
 	Cfg = c
 	ActivityBases, FragmentBases, DialogBases = k.activityBases, k.fragmentBases, k.dialogBases
 	WorkerBases = k.workerBases
+	Multibinding = classSet(c.DI.Multibinding)
 	PushActions = map[string]bool{}
 	for _, a := range c.NavPath.PushActions {
 		PushActions[a] = true
@@ -547,6 +551,7 @@ var (
 	ClassDirs, SourceSets, manifests          []string
 	ActivityBases, DialogBases, FragmentBases map[string]bool
 	WorkerBases                               map[string]bool
+	Multibinding                              map[string]bool // annotations of a DI method adding what it returns to a Set or Map
 	PushActions                               map[string]bool // intent filter actions of a component taking a push
 	PreviewMarkers                            map[string]bool
 	ScreenLayout                              *regexp.Regexp

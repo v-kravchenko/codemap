@@ -101,10 +101,11 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   template, or passed through as `Any`/an opaque parameter is not resolved; only a literal
   constant (or a `{placeholder}`/string-template segment) right before a `register`/`open`
   call is matched (`navigation.string_routes`).
-- A destination registered only through a DI multibinding (e.g. a Hilt `@IntoSet` of navigation
-  entries, a map of `NavKey` to content) has no static call edge from a registering class to a
-  host Activity — `nav-path` reports "No way": there's a receiving list, but nothing shows
-  which code populates and reaches it at run time.
+- A destination registered through a DI multibinding (a Hilt `@IntoSet` of navigation entries, an
+  `@IntoMap` of tab graphs) is hosted by the screen reading the injected field (`di.multibinding`,
+  decisions/0047). Not seen: a `Set` or `Map` only a constructor takes (the generated factory makes
+  the class), a value wrapped in `Provider<T>` or `Lazy<T>`, and a start route a plain `@Provides`
+  hands a navigator (`startDestination: NavKey`): nothing is seen opening it.
 - A route's `content` (`screens`) lists the repo composables called where the route is registered,
   so a helper composable called there is listed next to the screen; one that only a library draws
   is not listed, and without a LineNumberTable a wrapper's composables count too.

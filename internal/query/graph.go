@@ -578,11 +578,17 @@ func (g *Graph) registeringScreens(n int32) map[int32]bool {
 			out[top] = true
 			continue
 		}
-		if g.diGlue[top] {
+		if g.diGlue[top] && !g.diModules[top] { // a module's method may add to a Set a screen reads
 			continue
 		}
 		for _, u := range g.users(n, snapshot.CALL, snapshot.LAMBDA, snapshot.INLINE) {
 			stack = append(stack, u.N)
+		}
+		if g.kind(n) == "F" && len(g.uses(n, snapshot.CALL)) > 0 {
+			// a field DI fills with what methods add to a Set or Map (build's edge): its readers run them
+			for _, u := range g.users(n, snapshot.READ) {
+				stack = append(stack, u.N)
+			}
 		}
 		if g.kind(n) == "M" {
 			// a lambda's method is run by whoever makes its class: `navigation(R) { section() }`

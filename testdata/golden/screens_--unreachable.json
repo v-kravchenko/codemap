@@ -968,6 +968,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "MultiboundActivity",
+      "target": "navapp.multibound.MultiboundActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt:34",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "MultiboundActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/multibound/Multibound.kt:34",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "NextActivity",
       "target": "navapp.late.NextActivity",
       "host": null,
@@ -1823,6 +1850,64 @@
           "kind": "activity",
           "module": "app",
           "location": "app/src/main/java/navapp/sections/GuideActivity.kt:18",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "MbFeed",
+      "target": "navapp.multibound.MbFeed",
+      "host": "MultiboundActivity",
+      "hosts": [
+        "MultiboundActivity"
+      ],
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "MultiboundActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/multibound/Multibound.kt:34",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "MbPost",
+      "target": "navapp.multibound.MbPost",
+      "host": "MultiboundActivity",
+      "hosts": [
+        "MultiboundActivity"
+      ],
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "MultiboundActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/multibound/Multibound.kt:34",
           "host": null,
           "hosts": [],
           "entry": [

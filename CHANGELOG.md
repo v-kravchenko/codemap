@@ -9,6 +9,10 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Added
 
+- Routes a DI module registers through a multibinding (a Hilt `@IntoSet` of Navigation 3 entries,
+  an `@IntoMap` of tab graphs) are hosted by the screen reading the injected `Set` or `Map`, so
+  `nav-path`, `screens` and `impact` go through it. The annotations are a new setting,
+  `di.multibinding`; the `android` preset has Dagger's and Metro's (decisions/0047).
 - `docs/nowinandroid.md`: codemap on a pinned commit of Now in Android, step by step, with each answer
   and a `grep` that checks it against the app's sources.
 

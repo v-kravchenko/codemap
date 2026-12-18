@@ -689,6 +689,46 @@
       "debug": false
     },
     {
+      "id": "navapp.multibound.MbFeed",
+      "name": "MbFeed",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt",
+      "host": "MultiboundActivity",
+      "hosts": [
+        "MultiboundActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.multibound.MbPost",
+      "name": "MbPost",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt",
+      "host": "MultiboundActivity",
+      "hosts": [
+        "MultiboundActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.multibound.MultiboundActivity",
+      "name": "MultiboundActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt:34",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.nav3dsl.Compose",
       "name": "Compose",
       "kind": "route",
@@ -2241,6 +2281,34 @@
       "source_location": "app/src/main/java/navapp/late/Late.kt:46"
     },
     {
+      "from": "navapp.multibound.MbFeed",
+      "to": "navapp.multibound.MbPost",
+      "label": "MultiboundKt",
+      "hint": "MultiboundKt",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt:58",
+      "source_location": "app/src/main/java/navapp/multibound/Multibound.kt:58"
+    },
+    {
+      "from": "navapp.multibound.MultiboundActivity",
+      "to": "navapp.multibound.MbFeed",
+      "label": "<clinit>",
+      "hint": "MbNavigator.<clinit>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/multibound/Multibound.kt:31",
+      "source_location": "app/src/main/java/navapp/multibound/Multibound.kt:43"
+    },
+    {
       "from": "navapp.nav3dsl.Inbox",
       "to": "navapp.nav3dsl.Message",
       "label": "Nav3DslApp",
@@ -3227,7 +3295,7 @@
       "screen": "navapp.views.LinkActivity",
       "kind": "deeplink",
       "detail": "https://navapp.example/views",
-      "location": "app/src/main/AndroidManifest.xml:21"
+      "location": "app/src/main/AndroidManifest.xml:22"
     }
   ]
 }
