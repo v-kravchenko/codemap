@@ -3,6 +3,7 @@ package classfile
 import (
 	"archive/zip"
 	"encoding/binary"
+	"errors"
 	"io"
 	"path/filepath"
 	"reflect"
@@ -125,6 +126,19 @@ func TestParseForgedLength(t *testing.T) {
 	runtime.ReadMemStats(&after)
 	if mb := (after.TotalAlloc - before.TotalAlloc) >> 20; mb > 256 {
 		t.Errorf("parsing %d forged copies allocated %d MB", len(good)-13, mb)
+	}
+}
+
+// A class cut short past its constant pool fails as a bad class that names what broke, so a parser bug does not pass for a bad file.
+func TestParseKeepsCause(t *testing.T) {
+	for _, data := range fixtureClasses(t) {
+		if len(data) > 1000 {
+			_, err := Parse(data[:len(data)-3])
+			if !errors.Is(err, errBad) || !strings.Contains(err.Error(), "out of range") {
+				t.Errorf("a class without its last bytes: %v", err)
+			}
+			return
+		}
 	}
 }
 

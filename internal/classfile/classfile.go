@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"errors"
+	"fmt"
 	"hash/maphash"
 	"slices"
 	"strconv"
@@ -245,8 +246,11 @@ func Parse(d []byte) (*Class, error) { return parse(d, nil) }
 
 func parse(d []byte, strs *Strings) (c *Class, err error) {
 	defer func() {
-		if r := recover(); r != nil {
+		// a truncated or forged class and a parser bug both end here: keep the cause, so build can tell which
+		if r := recover(); r == errBad {
 			c, err = nil, errBad
+		} else if r != nil {
+			c, err = nil, fmt.Errorf("%w: %v", errBad, r)
 		}
 	}()
 	if len(d) < 10 || binary.BigEndian.Uint32(d) != 0xCAFEBABE {

@@ -524,7 +524,11 @@ func (b *Builder) Build() {
 	errors := 0
 	for _, r := range files {
 		if r.err != nil {
-			errors++
+			// a class left out takes its calls and screens with it: say so, never only in the stats
+			if errors++; errors <= 3 && b.log != nil {
+				rel, _ := filepath.Rel(b.root, r.path)
+				b.log(fmt.Sprintf("warning: %s left out of the map: %v", rel, r.err))
+			}
 			continue
 		}
 		rel, _ := filepath.Rel(b.root, r.path)
@@ -546,6 +550,9 @@ func (b *Builder) Build() {
 	b.Stats["source_files"] = fmt.Sprint(len(b.Sources))
 	b.Stats["class_files"] = fmt.Sprint(len(files))
 	b.Stats["parse_errors"] = fmt.Sprint(errors)
+	if errors > 3 && b.log != nil {
+		b.log(fmt.Sprintf("warning: %d class files left out of the map in all", errors))
+	}
 	b.Stats["parse_s"] = fmt.Sprintf("%.1f", time.Since(t0).Seconds())
 	Timed("parse", t0)
 	t := time.Now()

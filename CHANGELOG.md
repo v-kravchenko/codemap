@@ -7,6 +7,11 @@ notes from its section here (`tools/release-notes.sh`).
 
 ## [Unreleased]
 
+### Changed
+
+- `build` warns of each class file it cannot read, with its path and what broke, instead of only
+  counting it in `parse_errors`: a class left out takes its calls and screens with it.
+
 ## [0.18.1] - 2026-12-17
 
 ### Added
