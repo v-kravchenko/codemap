@@ -142,7 +142,11 @@ func (b *Builder) multibinders() map[string][]multibinder {
 // graph each (any, without a model to tell).
 func (b *Builder) multiboundBy(sig string, module int) []int64 {
 	var out []int64
-	for _, mb := range b.multibound[multiboundElement(sig)] {
+	e := multiboundElement(sig)
+	if e == "Ljava/lang/Object;" { // Hilt's ViewModel map binds Object: it says nothing of what is added
+		return nil
+	}
+	for _, mb := range b.multibound[e] {
 		apps, theirs := b.modules[module-1].Apps, b.modules[mb.module-1].Apps
 		if len(apps) == 0 || len(theirs) == 0 || slices.ContainsFunc(apps, func(a string) bool { return slices.Contains(theirs, a) }) {
 			out = append(out, mb.id)

@@ -22,8 +22,10 @@ parameter has `Set<T>` or `Map<K, T>` in its own, the wildcards Kotlin adds asid
 - `di.multibinding` lists the annotations of a method that adds what it returns to a `Set` or a
   `Map`; the `android` preset has Dagger's (Hilt's too) and Metro's `IntoSet`, `IntoMap` and
   `ElementsIntoSet`. A method returning a `Set` adds its elements too.
-- Build gives an `@Inject` field or a constructor parameter of `Set<T>`, or of `Map<K, T>`, a `call`
-  edge to each method adding a `T`: the field holds what they return. Only methods of a module one
+- Build gives what DI fills with a `Set<T>` or a `Map<K, T>` (`di.inject`: an `@Inject` field, a
+  parameter of an `@Inject` constructor, a field of a class DI makes) a `call` edge to each method
+  adding a `T`: the field holds what they return. Not any field of that type (a lambda's capture of
+  a `Map<String, Any>`), and not a `T` of `Object`, which Hilt's ViewModel map binds. Only methods of a module one
   of the field's apps takes too (by `codemap.model.json`): two apps of one build have a DI graph
   each. Without a model, every one.
 - The search for a route's host goes from such a field to the code reading it, and through a

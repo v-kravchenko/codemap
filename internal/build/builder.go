@@ -1140,6 +1140,17 @@ func (c *classEdges) supers() {
 	}
 }
 
+// madeByDI: DI calls the class's constructor (di.inject on it or on the class), so a field of a
+// Set or Map holds what DI hands that constructor.
+func (c *classEdges) madeByDI() bool {
+	if annotated(c.info.Annotations, config.Inject) {
+		return true
+	}
+	return slices.ContainsFunc(c.info.Methods, func(m classfile.Method) bool {
+		return m.Name == "<init>" && annotated(m.Annotations, config.Inject)
+	})
+}
+
 func (c *classEdges) fields() {
 	b := c.b
 	for _, f := range c.info.Fields {
@@ -1155,8 +1166,10 @@ func (c *classEdges) fields() {
 					c.add(snapshot.Edge{Src: fid, Dst: id, Kind: snapshot.INJECT})
 				}
 			}
-			for _, id := range b.multiboundBy(f.Signature, b.parsed[c.name].Module) {
-				c.add(snapshot.Edge{Src: fid, Dst: id, Kind: snapshot.CALL})
+			if annotated(f.Annotations, config.Inject) || c.madeByDI() { // DI's, not a lambda's capture
+				for _, id := range b.multiboundBy(f.Signature, b.parsed[c.name].Module) {
+					c.add(snapshot.Edge{Src: fid, Dst: id, Kind: snapshot.CALL})
+				}
 			}
 		}
 	}
@@ -1176,7 +1189,7 @@ func (c *classEdges) method(m *classfile.Method) {
 			c.add(snapshot.Edge{Src: c.mid, Dst: id, Kind: snapshot.TYPE})
 		}
 	}
-	if m.Name == "<init>" && m.Signature != "" {
+	if m.Name == "<init>" && m.Signature != "" && (annotated(m.Annotations, config.Inject) || annotated(c.info.Annotations, config.Inject)) {
 		for _, p := range paramSigs(m.Signature) {
 			for _, id := range b.multiboundBy(p, b.parsed[name].Module) {
 				c.add(snapshot.Edge{Src: c.mid, Dst: id, Kind: snapshot.CALL})
