@@ -16,12 +16,10 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   app with the most project dependencies and its debug variant; `--app`, `--variant` for one run;
   decisions/0050). Another app of the build (a sample, a catalog) is in its own map only: a question
   across two apps is two maps. Without `codemap.model.json` the apps are unknown and the map takes
-  every module; a class of one name in two of them keeps one, and `build` warns of it.
-- One map holds one build variant (`codemap.yml`'s `variant:`, default the main app's debug one; `--variant` for
-  one run). A release-only code path, a flavor-specific override, or code gated by `BuildConfig`
-  fields the variant does not take is invisible in its map. `codemap build --variant
-  release` next to the debug map and `codemap diff --base build/codemap/app-release.snap` shows what
-  only one of them has.
+  every module; a class of one name in two of them keeps one, and `build` warns of it. A
+  release-only code path, a flavor-specific override, or code gated by `BuildConfig` fields the
+  variant does not take is invisible in its map. `codemap build --variant release` next to the
+  debug map and `codemap diff --base build/codemap/app-release.snap` shows what only one of them has.
 - A module without the app's variant gives the one the Android Gradle plugin would match only by name:
   its build type (`freeDebug` takes `debug`), a JVM module's `main`. A build type matched through
   `matchingFallbacks` under another name (`qa` falling back to `debug`) or a library with a flavor

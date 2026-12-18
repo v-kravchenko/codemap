@@ -17,6 +17,8 @@ notes from its section here (`tools/release-notes.sh`).
   the screen holding what DI fills with it, so `nav-path`, `graph` and `impact` go from the
   Activity to it instead of answering "unknown". Two new settings, `di.provides` and `di.inject`;
   the `android` preset has Dagger's, `javax.inject`'s, `jakarta.inject`'s and Metro's (decisions/0048).
+- `--app` on `build` and the queries, and `app` in codemap.yml: the app a map is of, by its Gradle
+  path (`:app`) or directory, in a build with several (decisions/0050).
 - `docs/nowinandroid.md`: codemap on a pinned commit of Now in Android, step by step, with each answer
   and a `grep` that checks it against the app's sources.
 
@@ -30,7 +32,8 @@ notes from its section here (`tools/release-notes.sh`).
   moves from `<variant>.snap` to `<app>-<variant>.snap`, as Gradle names the APK
   (`build/codemap/app-debug.snap`): a script reading the
   old path needs the new one. Without `codemap.model.json`, `build` warns of classes of one name in
-  two modules (decisions/0050).
+  two modules. The build hook keeps each app's map fresh, a dynamic feature's in its app's map:
+  rerun `codemap wrapper` to get it (decisions/0050).
 - Generated DI code is known by the marker its generator puts on it (`@DaggerGenerated`, Hilt's
   `@OriginatingElement`, Metro's `@MetroImplMarker`, a factory's supertype), a new setting
   `di.generated`, instead of by Dagger's and Hilt's class names: Metro's factories and graph, and the

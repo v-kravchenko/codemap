@@ -48,6 +48,8 @@ or `nav-path` answer that no way leads there.
 | A `@Preview` wrapper annotation | `screens.preview_annotations` |
 | The naming of screen layouts | `screens.layout_pattern` |
 | A push service, a deep-link entry or code that opens screens without a tap (a task queue) | `nav_path.push_markers` |
+| The map is of the wrong app (a sample or catalog app next to the product), or another app is wanted | `app` (or `--app` for one run) |
+| Routes a DI library other than Dagger, Hilt or Metro registers have no host, or `impact` stops at its generated code | `di.multibinding`, `di.provides`, `di.inject`, `di.generated` |
 
 `register`, `open` and `graph` take `Class.member` globs with dotted class names
 (`com.example.ui.navigation.*.screen`, `Outer$Inner`). Lists add up from the presets
@@ -66,7 +68,8 @@ or `nav-path` answer that no way leads there.
 `./codemapw wrapper --version X.Y.Z` rewrites the wrapper files, the hook included.
 
 1. Read the release's entry in `CHANGELOG.md`; note a new `schema_version` of `--json` if scripts
-   or CI parse it.
+   or CI parse it, and a moved map file (0.19.0: `build/codemap/<app>-<variant>.snap`, was
+   `<variant>.snap`) if they read it.
 2. Get the user's approval: it changes a build script and the tool CI runs.
 3. Run it, then `./codemapw version`, a compile of one module (the hook logs no warning) and
    `./codemapw build --info`.

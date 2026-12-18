@@ -41,7 +41,7 @@ exactly what carries `@Inject` (a field, a constructor) and the parameters of a 
   before: none has such a provider, and the hand-over step changed none of their ways.
 - The Metro app's start route is still not opened by its Activity: Metro's generated code
   (`$MetroFactory`) is not known as DI glue, so its `Navigator` is not seen as made only by DI
-  (ROADMAP). `impact` of its method reaches the Activity already.
+  (fixed by 0049). `impact` of its method reaches the Activity already.
 - A string route (`@Named("start") fun start(): String`) and a type two providers of one app
   return are not matched: qualifiers are not read.
 - No new edge kind: `used-by` of the method lists the constructor or field as a `call`, as in 0047.

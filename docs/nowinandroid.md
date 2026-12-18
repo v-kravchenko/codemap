@@ -106,5 +106,4 @@ Cheapest way to TopicNavKey (deeplink https://www.nowinandroid.apps.samples.goog
 ## What it does not see
 
 On NiA as on any app, [limitations.md](limitations.md) holds: libraries are not read, so a call
-that goes through one ends the way; going back (`popBackStack`) is not modeled; routes registered
-only through a DI multibinding have no way to them.
+that goes through one ends the way; going back (`popBackStack`) is not modeled.

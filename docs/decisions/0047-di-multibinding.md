@@ -42,7 +42,7 @@ parameter has `Set<T>` or `Map<K, T>` in its own, the wildcards Kotlin adds asid
 - A constructor parameter's edge comes from the constructor, which only the generated factory
   calls: it serves `impact` and `used-by`, a host is found only through a field a screen reads.
 - A start route DI provides with a plain `@Provides` (a `startDestination: NavKey` a navigator
-  takes) is still not seen as opening the route.
+  takes) is still not seen as opening the route (fixed by 0048).
 - A value wrapped in `Provider<T>` or `Lazy<T>` (`Map<K, Provider<V>>`) is not matched.
 
 ## Alternatives considered
