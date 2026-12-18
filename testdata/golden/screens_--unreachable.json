@@ -887,6 +887,33 @@
     {
       "kind": "activity",
       "module": "app",
+      "name": "LeftSceneActivity",
+      "target": "navapp.scenes.LeftSceneActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:97",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "LeftSceneActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:97",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
       "name": "LimitActivity",
       "target": "navapp.impact.LimitActivity",
       "host": null,
@@ -1143,6 +1170,60 @@
           "kind": "activity",
           "module": "app",
           "location": "app/src/main/java/navapp/impact/Overrides.kt:22",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "RightSceneActivity",
+      "target": "navapp.scenes.RightSceneActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:110",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "RightSceneActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:110",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "module": "app",
+      "name": "ScenesActivity",
+      "target": "navapp.scenes.ScenesActivity",
+      "host": null,
+      "hosts": [],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:68",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "ScenesActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:68",
           "host": null,
           "hosts": [],
           "entry": [
@@ -2026,6 +2107,150 @@
           "kind": "activity",
           "module": "app",
           "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "ScDetail",
+      "target": "navapp.scenes.ScDetail",
+      "host": "ScenesActivity",
+      "hosts": [
+        "ScenesActivity"
+      ],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "ScenesActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:68",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "ScFeed",
+      "target": "navapp.scenes.ScFeed",
+      "host": "ScenesActivity",
+      "hosts": [
+        "ScenesActivity"
+      ],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "ScenesActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:68",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "ScLeft",
+      "target": "navapp.scenes.ScLeft",
+      "host": "LeftSceneActivity",
+      "hosts": [
+        "LeftSceneActivity"
+      ],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "LeftSceneActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:97",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        },
+        {
+          "name": "RightSceneActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:110",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "module": "app",
+      "name": "ScRight",
+      "target": "navapp.scenes.ScRight",
+      "host": "RightSceneActivity",
+      "hosts": [
+        "RightSceneActivity"
+      ],
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "content": [],
+      "previews": [],
+      "entries": [
+        {
+          "name": "LeftSceneActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:97",
+          "host": null,
+          "hosts": [],
+          "entry": [
+            {
+              "kind": "unknown",
+              "detail": null
+            }
+          ]
+        },
+        {
+          "name": "RightSceneActivity",
+          "kind": "activity",
+          "module": "app",
+          "location": "app/src/main/java/navapp/scenes/Scenes.kt:110",
           "host": null,
           "hosts": [],
           "entry": [

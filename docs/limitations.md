@@ -111,8 +111,15 @@ workaround if there is one. Items with an open fix are also in `ROADMAP.md`.
   call is matched (`navigation.string_routes`).
 - A destination registered through a DI multibinding (a Hilt `@IntoSet` of navigation entries, an
   `@IntoMap` of tab graphs) is hosted by the screen reading the injected field (`di.multibinding`,
-  decisions/0047). Not seen: a `Set` or `Map` only a constructor takes (the generated factory makes
-  the class), and a value wrapped in `Provider<T>` or `Lazy<T>`.
+  decisions/0047), or kept in a field of a class whose constructor takes it, through the interface
+  calls between them (`scenes.forEach { it.register(scope) }`, decisions/0051). Not seen: a `Set` or
+  `Map` a constructor only uses and does not keep (the generated factory makes the class), and a
+  value wrapped in `Provider<T>` or `Lazy<T>`.
+- The search for a host goes through a call to an abstract method (an interface's) the registering
+  code overrides, not to a concrete one: a route registered in an override of an open method that
+  something else calls through its base has no host from that call (decisions/0051). A template
+  method calling its own abstract method on `this` hosts the routes in the screens extending the
+  overriding class.
 - A start route a plain `@Provides` returns is opened by the screen holding what DI fills with it
   (`di.provides`, `di.inject`, decisions/0048), matched by type: a type two such methods of one app
   provide (told apart by a qualifier, `@Named`), a string route and a value a `Provider<T>` wraps

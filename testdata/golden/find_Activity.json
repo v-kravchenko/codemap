@@ -2,8 +2,8 @@
   "schema_version": "5.4.0",
   "command": "find",
   "pattern": "Activity",
-  "total": 84,
-  "synthetic": 33,
+  "total": 88,
+  "synthetic": 37,
   "symbols": [
     {
       "symbol": "navapp.MainActivity",
@@ -316,6 +316,14 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.scenes.ScenesActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:68",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.sections.HelpActivity",
       "kind": "class",
       "module": "app",
@@ -572,6 +580,22 @@
       "synthetic": false
     },
     {
+      "symbol": "navapp.scenes.LeftSceneActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:97",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.scenes.SceneBaseActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:88",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
       "symbol": "navapp.via.SecondOpenerActivity",
       "kind": "class",
       "module": "app",
@@ -616,6 +640,14 @@
       "kind": "class",
       "module": "app",
       "location": "app/src/main/java/navapp/provided/Provided.kt:29",
+      "visibility": "public",
+      "synthetic": false
+    },
+    {
+      "symbol": "navapp.scenes.RightSceneActivity",
+      "kind": "class",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:110",
       "visibility": "public",
       "synthetic": false
     },

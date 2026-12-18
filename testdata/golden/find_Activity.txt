@@ -76,6 +76,8 @@ C     navapp.impact.AvatarActivity                                              
       app/src/main/java/navapp/impact/DataClasses.kt:18
 C     navapp.impact.SecondActivity                                                           app
       app/src/main/java/navapp/impact/Constructors.kt:18
+C     navapp.scenes.ScenesActivity                                                           app
+      app/src/main/java/navapp/scenes/Scenes.kt:68
 C     navapp.sections.HelpActivity                                                           app
       app/src/main/java/navapp/sections/HelpActivity.kt:10
 C     navapp.views.PickAllActivity                                                           app
@@ -140,6 +142,10 @@ C     navapp.components.AlertActivity                                           
       app/src/main/java/navapp/components/Components.kt:84
 C     navapp.impact.PlainCopyActivity                                                        app
       app/src/main/java/navapp/impact/Defaults.kt:16
+C     navapp.scenes.LeftSceneActivity                                                        app
+      app/src/main/java/navapp/scenes/Scenes.kt:97
+C     navapp.scenes.SceneBaseActivity                                                        app
+      app/src/main/java/navapp/scenes/Scenes.kt:88
 C     navapp.via.SecondOpenerActivity                                                        app
       app/src/main/java/navapp/via/Via.kt:61
 C     navapp.watch.WatchedOneActivity                                                        app
@@ -152,6 +158,8 @@ C     navapp.injected.PaymentsActivity                                          
       app/src/main/java/navapp/injected/Payments.kt:33
 C     navapp.provided.ProvidedActivity                                                       app
       app/src/main/java/navapp/provided/Provided.kt:29
+C     navapp.scenes.RightSceneActivity                                                       app
+      app/src/main/java/navapp/scenes/Scenes.kt:110
 C     navapp.impact.LabelledCopyActivity                                                     app
       app/src/main/java/navapp/impact/Defaults.kt:23
 C     navapp.views.ScanActivity.Contract                                                     app
@@ -163,4 +171,4 @@ M     navapp.injected.PaymentsScreens.paymentsActivity                          
       app/src/main/java/navapp/injected/Payments.kt
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent          app
 C     navapp.injected.PaymentsScreens_PaymentsActivity.PaymentsActivitySubcomponent.Factory  app
-(33 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)
+(37 synthetic hidden: DI glue, lambdas, compiler-made classes and members; --all shows them)

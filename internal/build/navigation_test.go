@@ -112,6 +112,11 @@ func TestNavigationPresets(t *testing.T) {
 		"MbPost":  {"multibound/ComposableSingletons$MultiboundKt.lambda_1442160871$lambda$0$0$0"},
 		"PvNext":  {"provided/ProvidedActivity.onCreate$lambda$0$0$0$0$0"},
 		"PvStart": {"provided/StartModule.provideStart"}, // the provider: DI hands the key to the navigator
+		// scenes registering through an interface over a Set, a base's template method
+		"ScFeed":   {"scenes/ScNavigator.<clinit>"},
+		"ScDetail": {"scenes/ComposableSingletons$ScenesKt.lambda__911610120$lambda$0$0$0"},
+		"ScLeft":   {"scenes/ScSideNavigator.<clinit>"},
+		"ScRight":  {"scenes/ScSideNavigator.<clinit>"},
 	}
 	if !reflect.DeepEqual(got, want) {
 		for k, v := range want {

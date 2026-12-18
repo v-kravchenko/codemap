@@ -48,6 +48,10 @@ notes from its section here (`tools/release-notes.sh`).
 - A route registered in a composable lambda that captures nothing (Compose keeps it in a
   `ComposableSingletons` field) is hosted by the Activity whose `setContent` reads that field;
   `screens` and `nav-path` showed it with no host.
+- A route a class registers in its override of an interface's method (a feature's `Scene` bound
+  `@IntoSet`, whose `register` a provider calls over the `Set`) is hosted by the screen reaching that
+  call, and one an abstract base's override registers by the screens extending it: on a Navigation 3
+  app six of its seven screens had no host (decisions/0051).
 
 ## [0.18.1] - 2026-12-17
 

@@ -929,6 +929,98 @@
       "debug": false
     },
     {
+      "id": "navapp.scenes.LeftSceneActivity",
+      "name": "LeftSceneActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:97",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.scenes.RightSceneActivity",
+      "name": "RightSceneActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:110",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.scenes.ScDetail",
+      "name": "ScDetail",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "host": "ScenesActivity",
+      "hosts": [
+        "ScenesActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.scenes.ScFeed",
+      "name": "ScFeed",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "host": "ScenesActivity",
+      "hosts": [
+        "ScenesActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.scenes.ScLeft",
+      "name": "ScLeft",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "host": "LeftSceneActivity",
+      "hosts": [
+        "LeftSceneActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.scenes.ScRight",
+      "name": "ScRight",
+      "kind": "route",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt",
+      "host": "RightSceneActivity",
+      "hosts": [
+        "RightSceneActivity"
+      ],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
+      "id": "navapp.scenes.ScenesActivity",
+      "name": "ScenesActivity",
+      "kind": "activity",
+      "module": "app",
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:68",
+      "host": null,
+      "hosts": [],
+      "content": [],
+      "previews": [],
+      "debug": false
+    },
+    {
       "id": "navapp.sections.About",
       "name": "About",
       "kind": "route",
@@ -2509,6 +2601,110 @@
       "source_location": "app/src/main/java/navapp/provided/Provided.kt:49"
     },
     {
+      "from": "navapp.scenes.LeftSceneActivity",
+      "to": "navapp.scenes.ScLeft",
+      "label": "<clinit>",
+      "hint": "SceneBaseActivity.onCreate > ScSideNavigator.<clinit>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [
+        {
+          "id": "navapp.scenes.SceneBaseActivity",
+          "sources": 2
+        }
+      ],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:85",
+      "source_location": "app/src/main/java/navapp/scenes/Scenes.kt:93"
+    },
+    {
+      "from": "navapp.scenes.LeftSceneActivity",
+      "to": "navapp.scenes.ScRight",
+      "label": "<clinit>",
+      "hint": "SceneBaseActivity.onCreate > ScSideNavigator.<clinit>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [
+        {
+          "id": "navapp.scenes.SceneBaseActivity",
+          "sources": 2
+        }
+      ],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:85",
+      "source_location": "app/src/main/java/navapp/scenes/Scenes.kt:93"
+    },
+    {
+      "from": "navapp.scenes.RightSceneActivity",
+      "to": "navapp.scenes.ScLeft",
+      "label": "<clinit>",
+      "hint": "SceneBaseActivity.onCreate > ScSideNavigator.<clinit>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [
+        {
+          "id": "navapp.scenes.SceneBaseActivity",
+          "sources": 2
+        }
+      ],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:85",
+      "source_location": "app/src/main/java/navapp/scenes/Scenes.kt:93"
+    },
+    {
+      "from": "navapp.scenes.RightSceneActivity",
+      "to": "navapp.scenes.ScRight",
+      "label": "<clinit>",
+      "hint": "SceneBaseActivity.onCreate > ScSideNavigator.<clinit>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [
+        {
+          "id": "navapp.scenes.SceneBaseActivity",
+          "sources": 2
+        }
+      ],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:85",
+      "source_location": "app/src/main/java/navapp/scenes/Scenes.kt:93"
+    },
+    {
+      "from": "navapp.scenes.ScFeed",
+      "to": "navapp.scenes.ScDetail",
+      "label": "ScenesKt",
+      "hint": "ScenesKt",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:38",
+      "source_location": "app/src/main/java/navapp/scenes/Scenes.kt:38"
+    },
+    {
+      "from": "navapp.scenes.ScenesActivity",
+      "to": "navapp.scenes.ScFeed",
+      "label": "<clinit>",
+      "hint": "ScNavigator.<clinit>",
+      "via": "direct",
+      "hub": null,
+      "base": null,
+      "shared": [],
+      "host": null,
+      "host_module": null,
+      "location": "app/src/main/java/navapp/scenes/Scenes.kt:29",
+      "source_location": "app/src/main/java/navapp/scenes/Scenes.kt:73"
+    },
+    {
       "from": "navapp.sections.GuideActivity",
       "to": "navapp.sections.DocsGuide",
       "label": "onCreate",
@@ -3369,7 +3565,7 @@
       "screen": "navapp.views.LinkActivity",
       "kind": "deeplink",
       "detail": "https://navapp.example/views",
-      "location": "app/src/main/AndroidManifest.xml:23"
+      "location": "app/src/main/AndroidManifest.xml:26"
     }
   ]
 }

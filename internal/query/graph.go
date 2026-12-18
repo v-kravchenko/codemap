@@ -18,8 +18,9 @@ import (
 )
 
 const (
-	accPrivate = 0x0002
-	accStatic  = 0x0008
+	accPrivate  = 0x0002
+	accStatic   = 0x0008
+	accAbstract = 0x0400
 )
 
 var edgeKinds = map[int32]string{snapshot.CALL: "call", snapshot.READ: "read", snapshot.WRITE: "write", snapshot.TYPE: "type", snapshot.EXTENDS: "extends",
@@ -569,6 +570,32 @@ func (g *Graph) registeringScreens(n int32) map[int32]bool {
 		for _, u := range g.users(n, snapshot.CALL, snapshot.LAMBDA, snapshot.INLINE) {
 			stack = append(stack, u.N)
 		}
+		if g.kind(n) == "M" {
+			// a call to the abstract method a supertype declares runs this one: `scene.register(scope)`
+			// over a Set<NavScene>, a NavProvider's entryProvider. Not a concrete one: its callers are
+			// mostly `super.onCreate()` of other subclasses. A call from the class or a supertype (a
+			// base's template method on `this`) runs it in this class's own instances only: the
+			// screens extending the class host it, not every subclass of the base.
+			if sups := g.overridden(n); len(sups) > 0 {
+				own := append([]int32{g.owner(n)}, g.supertypes(g.owner(n))...)
+				for _, sup := range sups {
+					if g.flags(sup)&accAbstract == 0 {
+						continue
+					}
+					for _, u := range g.users(sup, snapshot.CALL, snapshot.LAMBDA, snapshot.INLINE) {
+						if !slices.Contains(own, g.callerClass(u.N)) {
+							stack = append(stack, u.N)
+							continue
+						}
+						for _, c := range g.subclasses(g.owner(n)) {
+							if g.screenTops[c] {
+								out[c] = true
+							}
+						}
+					}
+				}
+			}
+		}
 		if g.kind(n) == "F" && len(g.uses(n, snapshot.CALL, snapshot.LAMBDA)) > 0 {
 			// a field DI fills with what methods add to a Set or Map (build's edge), or one holding a
 			// lambda (ComposableSingletons): its readers run them
@@ -627,6 +654,23 @@ func (g *Graph) isViewModel(c int32) bool {
 		g.viewmodels[c] = v
 	}
 	return v
+}
+
+// subclasses: the classes extending `c`, at any depth.
+func (g *Graph) subclasses(c int32) []int32 {
+	g.subclassCount(c) // makes g.children
+	var out []int32
+	seen, stack := map[int32]bool{}, slices.Clone(g.children[c])
+	for len(stack) > 0 {
+		x := stack[len(stack)-1]
+		stack = stack[:len(stack)-1]
+		if !seen[x] {
+			seen[x] = true
+			out = append(out, x)
+			stack = append(stack, g.children[x]...)
+		}
+	}
+	return out
 }
 
 func (g *Graph) subclassCount(c int32) int {

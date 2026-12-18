@@ -82,3 +82,4 @@ a stale file path) may be fixed directly in place; a changed decision gets a new
 | [0048](0048-di-provided-start-route.md) | What DI fills with a provided route reaches the method providing it | accepted |
 | [0049](0049-di-glue-by-marker.md) | Generated DI code is known by its generator's marker, not by its name | accepted |
 | [0050](0050-map-per-app.md) | A map is of one app, as an APK is | accepted |
+| [0051](0051-host-through-abstract-calls.md) | A route's host is found through a call to the abstract method its code overrides | accepted |

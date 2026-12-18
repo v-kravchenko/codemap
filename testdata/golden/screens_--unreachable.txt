@@ -1,5 +1,5 @@
 
-Activities (49)
+Activities (52)
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
       ends at AvatarActivity: nothing opens it
   EntryActivity                                      app                          app/src/main/java/navapp/via/Via.kt:75
@@ -65,6 +65,8 @@ Activities (49)
       ends at InboxActivity: nothing opens it
   LabelledCopyActivity                               app                          app/src/main/java/navapp/impact/Defaults.kt:23
       ends at LabelledCopyActivity: nothing opens it
+  LeftSceneActivity                                  app                          app/src/main/java/navapp/scenes/Scenes.kt:97
+      ends at LeftSceneActivity: nothing opens it
   LimitActivity                                      app                          app/src/main/java/navapp/impact/Constants.kt:10
       ends at LimitActivity: nothing opens it
   LoudActivity                                       app                          app/src/main/java/navapp/impact/Overrides.kt:20
@@ -85,6 +87,10 @@ Activities (49)
       ends at ProvidedActivity: nothing opens it
   QuietActivity                                      app                          app/src/main/java/navapp/impact/Overrides.kt:22
       ends at QuietActivity: nothing opens it
+  RightSceneActivity                                 app                          app/src/main/java/navapp/scenes/Scenes.kt:110
+      ends at RightSceneActivity: nothing opens it
+  ScenesActivity                                     app                          app/src/main/java/navapp/scenes/Scenes.kt:68
+      ends at ScenesActivity: nothing opens it
   SecondActivity                                     app                          app/src/main/java/navapp/impact/Constructors.kt:18
       ends at SecondActivity: nothing opens it
   SecondOpenerActivity                               app                          app/src/main/java/navapp/via/Via.kt:61
@@ -141,7 +147,7 @@ Fragments (6)
   StatementFragment                                  app                          app/src/main/java/navapp/crash/Crash.kt:57
       ends at StatementFragment: nothing opens it
 
-Compose routes (9)
+Compose routes (13)
   DocsGuide                                          app                          app/src/main/java/navapp/sections/GuideActivity.kt  host GuideActivity
       content DocsGuideScreenKt.DocsGuideScreen()
       previews navapp.sections.DocsGuidePreviewsKt.DocsGuidePreview
@@ -158,6 +164,16 @@ Compose routes (9)
       ends at ProvidedActivity: nothing opens it
   PvStart                                            app                          app/src/main/java/navapp/provided/Provided.kt  host ProvidedActivity
       ends at ProvidedActivity: nothing opens it
+  ScDetail                                           app                          app/src/main/java/navapp/scenes/Scenes.kt  host ScenesActivity
+      ends at ScenesActivity: nothing opens it
+  ScFeed                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host ScenesActivity
+      ends at ScenesActivity: nothing opens it
+  ScLeft                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host LeftSceneActivity
+      ends at LeftSceneActivity: nothing opens it
+      ends at RightSceneActivity: nothing opens it
+  ScRight                                            app                          app/src/main/java/navapp/scenes/Scenes.kt  host RightSceneActivity
+      ends at LeftSceneActivity: nothing opens it
+      ends at RightSceneActivity: nothing opens it
   TieAlpha                                           app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
       ends at TieActivity: nothing opens it
   TieStart                                           app                          app/src/main/java/navapp/tie/Tie.kt  host TieActivity
@@ -167,4 +183,4 @@ Compose routes (9)
 
 Not shown: preview 11 (--kind KIND, --kind all)
 
-(64 screens no entry of the manifest reaches, as far as the code map sees)
+(71 screens no entry of the manifest reaches, as far as the code map sees)

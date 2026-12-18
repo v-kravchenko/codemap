@@ -1,5 +1,5 @@
 
-Activities (74)
+Activities (77)
   AlertActivity                                      app                          app/src/main/java/navapp/components/Components.kt:84
   AvatarActivity                                     app                          app/src/main/java/navapp/impact/DataClasses.kt:18
   BusWaitActivity                                    app                          app/src/main/java/navapp/auto/Auto.kt:75
@@ -34,6 +34,7 @@ Activities (74)
   InboxActivity                                      app                          app/src/main/java/navapp/auto/Auto.kt:114
   InboxActivity                                      app                          app/src/main/java/navapp/via/Via.kt:27
   LabelledCopyActivity                               app                          app/src/main/java/navapp/impact/Defaults.kt:23
+  LeftSceneActivity                                  app                          app/src/main/java/navapp/scenes/Scenes.kt:97
   LicensesActivity                                   app                          app/src/main/java/navapp/views/ViewsActivity.kt:60
   LimitActivity                                      app                          app/src/main/java/navapp/impact/Constants.kt:10
   LinkActivity                                       app                          app/src/main/java/navapp/views/ViewsActivity.kt:63
@@ -60,7 +61,9 @@ Activities (74)
   ProvidedActivity                                   app                          app/src/main/java/navapp/provided/Provided.kt:29
   QuietActivity                                      app                          app/src/main/java/navapp/impact/Overrides.kt:22
   ReadyActivity                                      app                          app/src/main/java/navapp/auto/Auto.kt:53
+  RightSceneActivity                                 app                          app/src/main/java/navapp/scenes/Scenes.kt:110
   ScanActivity                                       app                          app/src/main/java/navapp/views/Contracts.kt:20
+  ScenesActivity                                     app                          app/src/main/java/navapp/scenes/Scenes.kt:68
   SecondActivity                                     app                          app/src/main/java/navapp/impact/Constructors.kt:18
   SecondOpenerActivity                               app                          app/src/main/java/navapp/via/Via.kt:61
   SessionActivity                                    app                          app/src/main/java/navapp/graph/Flows.kt:27
@@ -101,7 +104,7 @@ Dialog fragments (4)
   PageTipDialog                                      app                          app/src/main/java/navapp/pager/Pager.kt:38  host PagerActivity
   SharedTipDialog                                    app                          app/src/main/java/navapp/pager/Pager.kt:41
 
-Compose routes (34)
+Compose routes (38)
   About                                              app                          app/src/main/java/navapp/sections/SectionsApp.kt  host MainActivity
       content SectionsAppKt.AboutScreen()
       previews navapp.sections.AboutPreviewsKt.AboutPreview, navapp.sections.AboutScreenPreviewsKt.AboutPreview
@@ -134,6 +137,10 @@ Compose routes (34)
       content TypedAppKt.ProfileScreen()
   PvNext                                             app                          app/src/main/java/navapp/provided/Provided.kt  host ProvidedActivity
   PvStart                                            app                          app/src/main/java/navapp/provided/Provided.kt  host ProvidedActivity
+  ScDetail                                           app                          app/src/main/java/navapp/scenes/Scenes.kt  host ScenesActivity
+  ScFeed                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host ScenesActivity
+  ScLeft                                             app                          app/src/main/java/navapp/scenes/Scenes.kt  host LeftSceneActivity
+  ScRight                                            app                          app/src/main/java/navapp/scenes/Scenes.kt  host RightSceneActivity
   Settings                                           app                          app/src/main/java/navapp/typed/TypedApp.kt  host MainActivity
   Shop                                               app                          app/src/main/java/navapp/events/LiveEvents.kt  host MainActivity
       content LiveEventsKt.ShopScreen()

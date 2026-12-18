@@ -3,8 +3,8 @@
 # min_api: 24
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: 950964844e7825711e6e2f1cb97b03d96680b0107fe9495e3d39055ca0d3dc15
-# pg_map_hash: SHA-256 950964844e7825711e6e2f1cb97b03d96680b0107fe9495e3d39055ca0d3dc15
+# pg_map_id: 75051c9882247f8ae2c4cbd0538b5c1f260d9f0da40c38fa179a06e0946e52df
+# pg_map_hash: SHA-256 75051c9882247f8ae2c4cbd0538b5c1f260d9f0da40c38fa179a06e0946e52df
 navapp.MainActivity -> navapp.MainActivity:
 # {"id":"sourceFile","fileName":"MainActivity.kt"}
     int $r8$clinit -> z
@@ -35,14 +35,14 @@ navapp.actions.ActionsKt$$ExternalSyntheticLambda4 -> u2:
     int ActionsKt$$ExternalSyntheticLambda4.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function1 navapp.actions.ActionsKt$$InternalSyntheticLambda$6$fdf831bacfd8ec7ee2c069e90da2eb4202a204f6065e6ca035fb507cf4f057c8$1.f$0 -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lq60;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lp60;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:9:void ActionsKt$$ExternalSyntheticLambda4.<init>(Function110):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lq60;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lp60;)V"}
     10:10:void ActionsKt$$ExternalSyntheticLambda4.<init>(Function110,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lq60;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lp60;I)V"}
     12:15:kotlin.Unit androidx.compose.runtime.Updater.reconcile_impl$lambda$0(kotlin.jvm.functions.Function1,java.lang.Object,kotlin.Unit):1296:1296 -> g
     12:15:java.lang.Object ActionsKt$$ExternalSyntheticLambda4.invoke(java.lang.Object,java.lang.Object):0 -> g
       # {"id":"com.android.tools.r8.synthesized"}
@@ -104,40 +104,53 @@ navapp.actions.ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0 -> wl:
     758:795:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
     796:823:kotlin.Unit navapp.sections.ComposableSingletons$SectionsAppKt.lambda_58558561$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):58:58 -> f
     796:823:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    824:843:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    844:870:kotlin.Unit androidx.navigation3.scene.ComposableSingletons$SceneSetupNavEntryDecoratorKt.lambda__51699941$lambda$0(kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int):0:0 -> f
-    844:870:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    871:882:kotlin.Unit androidx.navigation3.scene.ComposableSingletons$SceneSetupNavEntryDecoratorKt.lambda__51699941$lambda$0(kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int):75:75 -> f
-    871:882:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    883:920:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    921:948:kotlin.Unit navapp.custom.ComposableSingletons$PagesKt.lambda_191230059$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):61:61 -> f
-    921:948:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    949:986:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    987:1014:kotlin.Unit navapp.custom.ComposableSingletons$PagesKt.lambda_1472074144$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):56:56 -> f
-    987:1014:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    1015:1052:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    1053:1080:kotlin.Unit navapp.nav3when.ComposableSingletons$Nav3WhenAppKt.lambda__186789284$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):27:27 -> f
-    1053:1080:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    1081:1096:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    1097:1118:kotlin.Unit navapp.nav3dsl.ComposableSingletons$Nav3DslAppKt.lambda__357646364$lambda$0(navapp.nav3dsl.Compose,androidx.compose.runtime.Composer,int):0:0 -> f
-    1097:1118:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    1119:1146:kotlin.Unit navapp.nav3dsl.ComposableSingletons$Nav3DslAppKt.lambda__357646364$lambda$0(navapp.nav3dsl.Compose,androidx.compose.runtime.Composer,int):34:34 -> f
+    824:839:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    840:861:kotlin.Unit navapp.scenes.ComposableSingletons$ScenesKt.lambda_1553414902$lambda$0(navapp.scenes.ScRight,androidx.compose.runtime.Composer,int):0:0 -> f
+    840:861:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    862:889:kotlin.Unit navapp.scenes.ComposableSingletons$ScenesKt.lambda_1553414902$lambda$0(navapp.scenes.ScRight,androidx.compose.runtime.Composer,int):106:106 -> f
+    862:889:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    890:905:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    906:927:kotlin.Unit navapp.scenes.ComposableSingletons$ScenesKt.lambda__1933250558$lambda$0(navapp.scenes.ScLeft,androidx.compose.runtime.Composer,int):0:0 -> f
+    906:927:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    928:955:kotlin.Unit navapp.scenes.ComposableSingletons$ScenesKt.lambda__1933250558$lambda$0(navapp.scenes.ScLeft,androidx.compose.runtime.Composer,int):99:99 -> f
+    928:955:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    956:993:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    994:1021:kotlin.Unit navapp.scenes.ComposableSingletons$ScenesKt.lambda_703658728$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):38:38 -> f
+    994:1021:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    1022:1041:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    1042:1068:kotlin.Unit androidx.navigation3.scene.ComposableSingletons$SceneSetupNavEntryDecoratorKt.lambda__51699941$lambda$0(kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int):0:0 -> f
+    1042:1068:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    1069:1080:kotlin.Unit androidx.navigation3.scene.ComposableSingletons$SceneSetupNavEntryDecoratorKt.lambda__51699941$lambda$0(kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int):75:75 -> f
+    1069:1080:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    1081:1118:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    1119:1146:kotlin.Unit navapp.custom.ComposableSingletons$PagesKt.lambda_191230059$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):61:61 -> f
     1119:1146:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
     1147:1184:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    1185:1212:kotlin.Unit navapp.nav3dsl.ComposableSingletons$Nav3DslAppKt.lambda_474005968$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):29:29 -> f
+    1185:1212:kotlin.Unit navapp.custom.ComposableSingletons$PagesKt.lambda_1472074144$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):56:56 -> f
     1185:1212:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
     1213:1250:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    1251:1278:kotlin.Unit navapp.events.ComposableSingletons$LiveEventsKt.lambda_535017286$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):56:56 -> f
+    1251:1278:kotlin.Unit navapp.nav3when.ComposableSingletons$Nav3WhenAppKt.lambda__186789284$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):27:27 -> f
     1251:1278:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    1279:1316:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    1317:1344:kotlin.Unit navapp.events.ComposableSingletons$LiveEventsKt.lambda_1537181149$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):55:55 -> f
+    1279:1294:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    1295:1316:kotlin.Unit navapp.nav3dsl.ComposableSingletons$Nav3DslAppKt.lambda__357646364$lambda$0(navapp.nav3dsl.Compose,androidx.compose.runtime.Composer,int):0:0 -> f
+    1295:1316:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    1317:1344:kotlin.Unit navapp.nav3dsl.ComposableSingletons$Nav3DslAppKt.lambda__357646364$lambda$0(navapp.nav3dsl.Compose,androidx.compose.runtime.Composer,int):34:34 -> f
     1317:1344:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    1345:1398:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    1399:1426:kotlin.Unit navapp.actions.ComposableSingletons$ActionsKt.lambda_1480862085$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):30:30 -> f
-    1399:1426:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-    1427:1464:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
-    1465:1492:kotlin.Unit navapp.actions.ComposableSingletons$ActionsKt.lambda_1682717683$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):25:25 -> f
-    1465:1492:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    1345:1382:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    1383:1410:kotlin.Unit navapp.nav3dsl.ComposableSingletons$Nav3DslAppKt.lambda_474005968$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):29:29 -> f
+    1383:1410:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    1411:1448:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    1449:1476:kotlin.Unit navapp.events.ComposableSingletons$LiveEventsKt.lambda_535017286$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):56:56 -> f
+    1449:1476:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    1477:1514:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    1515:1542:kotlin.Unit navapp.events.ComposableSingletons$LiveEventsKt.lambda_1537181149$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):55:55 -> f
+    1515:1542:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    1543:1596:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    1597:1624:kotlin.Unit navapp.actions.ComposableSingletons$ActionsKt.lambda_1480862085$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):30:30 -> f
+    1597:1624:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
+    1625:1662:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> f
+    1663:1690:kotlin.Unit navapp.actions.ComposableSingletons$ActionsKt.lambda_1682717683$lambda$0(androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,int):25:25 -> f
+    1663:1690:java.lang.Object ComposableSingletons$ActionsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
 navapp.actions.Contacts -> ep:
 # {"id":"sourceFile","fileName":"Actions.kt"}
     navapp.actions.Contacts INSTANCE -> INSTANCE
@@ -157,7 +170,7 @@ navapp.actions.Contacts -> ep:
 navapp.actions.ContactsViewModel -> fp:
 # {"id":"sourceFile","fileName":"Actions.kt"}
     kotlinx.coroutines.flow.MutableStateFlow items -> b
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lej1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Llj1;"}
     1:3:void <init>():33:33 -> <init>
     4:11:void <init>():34:34 -> <init>
     12:27:void <init>():37:37 -> <init>
@@ -171,7 +184,7 @@ navapp.actions.ContactsViewModel -> fp:
     42:47:void search(java.lang.String):41:41 -> g
     48:51:void kotlinx.coroutines.flow.StateFlowImpl.setValue(java.lang.Object):321:321 -> g
     48:51:void search(java.lang.String):41 -> g
-navapp.auto.AppContext -> R8$$REMOVED$$CLASS$$598:
+navapp.auto.AppContext -> R8$$REMOVED$$CLASS$$599:
 # {"id":"sourceFile","fileName":"Auto.kt"}
 navapp.auto.Bus -> gf:
 # {"id":"sourceFile","fileName":"Auto.kt"}
@@ -225,7 +238,7 @@ navapp.auto.OrdersActivity -> navapp.auto.OrdersActivity:
     4:8:void onCreate(android.os.Bundle):38:38 -> onCreate
     9:17:void onCreate(android.os.Bundle):39:39 -> onCreate
     18:21:void onCreate(android.os.Bundle):40:40 -> onCreate
-navapp.auto.Poll$StatusViewModel -> a21:
+navapp.auto.Poll$StatusViewModel -> c21:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:3:void <init>():61:61 -> <init>
     4:12:void <init>():63:63 -> <init>
@@ -238,12 +251,12 @@ navapp.auto.PolledActivity -> navapp.auto.PolledActivity:
 navapp.auto.PreparedActivity -> navapp.auto.PreparedActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:4:void <init>():110:110 -> <init>
-navapp.auto.PushRouter -> R8$$REMOVED$$CLASS$$599:
+navapp.auto.PushRouter -> R8$$REMOVED$$CLASS$$600:
 # {"id":"sourceFile","fileName":"Auto.kt"}
 navapp.auto.ReadyActivity -> navapp.auto.ReadyActivity:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:4:void <init>():53:53 -> <init>
-navapp.auto.TapViewModel -> nm1:
+navapp.auto.TapViewModel -> um1:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:3:void <init>():105:105 -> <init>
     4:5:void <init>():106:106 -> <init>
@@ -269,7 +282,7 @@ navapp.auto.TapWaitActivity -> navapp.auto.TapWaitActivity:
     4:8:void onCreate(android.os.Bundle):99:99 -> onCreate
     9:17:void onCreate(android.os.Bundle):100:100 -> onCreate
     18:21:void onCreate(android.os.Bundle):101:101 -> onCreate
-navapp.auto.TapWaitActivity$special$$inlined$viewModels$default$1 -> om1:
+navapp.auto.TapWaitActivity$special$$inlined$viewModels$default$1 -> vm1:
 # {"id":"sourceFile","fileName":"ActivityViewModelLazy.kt"}
     int TapWaitActivity$special$$inlined$viewModels$default$1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
@@ -288,7 +301,7 @@ navapp.auto.WaitActivity -> navapp.auto.WaitActivity:
     1:3:void <init>():18:18 -> <init>
     4:9:kotlin.Lazy androidx.activity.ActivityViewModelLazyKt.viewModels$default(androidx.activity.ComponentActivity,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,int,java.lang.Object):76:76 -> <init>
     4:9:void <init>():19 -> <init>
-navapp.auto.WaitViewModel -> jw1:
+navapp.auto.WaitViewModel -> qw1:
 # {"id":"sourceFile","fileName":"Auto.kt"}
     1:3:void <init>():22:22 -> <init>
     4:11:void <init>():24:24 -> <init>
@@ -298,7 +311,7 @@ navapp.auto.WaitViewModel -> jw1:
 navapp.components.AlertActivity -> navapp.components.AlertActivity:
 # {"id":"sourceFile","fileName":"Components.kt"}
     1:4:void <init>():84:84 -> <init>
-navapp.components.Alerts -> R8$$REMOVED$$CLASS$$600:
+navapp.components.Alerts -> R8$$REMOVED$$CLASS$$601:
 # {"id":"sourceFile","fileName":"Components.kt"}
 navapp.components.BootReceiver -> navapp.components.BootReceiver:
 # {"id":"sourceFile","fileName":"Components.kt"}
@@ -337,7 +350,7 @@ navapp.components.SyncService -> navapp.components.SyncService:
     1:2:int onStartCommand(android.content.Intent,int,int):37:37 -> onStartCommand
     3:9:void navapp.components.Tracker.track(java.lang.String):23:23 -> onStartCommand
     3:9:int onStartCommand(android.content.Intent,int,int):37 -> onStartCommand
-navapp.components.Tracker -> R8$$REMOVED$$CLASS$$601:
+navapp.components.Tracker -> R8$$REMOVED$$CLASS$$602:
 # {"id":"sourceFile","fileName":"Components.kt"}
 navapp.crash.InvoiceFragment -> qe0:
 # {"id":"sourceFile","fileName":"Crash.kt"}
@@ -379,7 +392,7 @@ navapp.crash.Money -> io0:
     1:4:void <init>():17:17 -> <init>
     9:32:java.lang.String format(long):20:20 -> a
     33:56:java.lang.String format(long):19:19 -> a
-navapp.crash.ReceiptFragment -> u41:
+navapp.crash.ReceiptFragment -> w41:
 # {"id":"sourceFile","fileName":"Crash.kt"}
     int $stable -> q0
     1:4:void <init>():38:38 -> <init>
@@ -392,12 +405,12 @@ navapp.crash.ReportWorker -> navapp.crash.ReportWorker:
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Laq;)Ljava/lang/Object;"}
     8:13:androidx.work.ListenableWorker$Result androidx.work.ListenableWorker$Result.success():366:366 -> v
     8:13:java.lang.Object doWork(kotlin.coroutines.Continuation):47 -> v
-navapp.crash.StatementFragment -> nj1:
+navapp.crash.StatementFragment -> uj1:
 # {"id":"sourceFile","fileName":"Crash.kt"}
     int $stable -> q0
     1:4:void <init>():57:57 -> <init>
     4:18:void onViewCreated(android.view.View,android.os.Bundle):59:59 -> d1
-navapp.crash.StatementViewModel -> oj1:
+navapp.crash.StatementViewModel -> vj1:
 # {"id":"sourceFile","fileName":"Crash.kt"}
     java.lang.String account -> b
     java.lang.String balance -> c
@@ -429,7 +442,7 @@ navapp.custom.Cards -> xg:
     androidx.navigation3.scene.UrlMetadataKey androidx.navigation3.scene.UrlMetadataKey.INSTANCE -> H
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lxg;"}
     androidx.compose.ui.platform.WindowRecomposerFactory androidx.compose.ui.platform.WindowRecomposerFactory$Companion.LifecycleAware -> I
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lly1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsy1;"}
     int Cards.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     navapp.custom.Cards INSTANCE -> f
@@ -467,7 +480,7 @@ navapp.custom.Cards -> xg:
     androidx.compose.ui.draganddrop.DragAndDropNode$Companion$DragAndDropTraversableKey androidx.compose.ui.draganddrop.DragAndDropNode$Companion$DragAndDropTraversableKey.INSTANCE -> v
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lxg;"}
     androidx.compose.ui.geometry.Rect androidx.compose.ui.focus.FocusProperties$Companion.UnsetFocusRect -> w
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Li51;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lk51;"}
     androidx.compose.ui.graphics.layer.GraphicsLayerImpl$Companion androidx.compose.ui.graphics.layer.GraphicsLayerImpl$Companion.$$INSTANCE -> x
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lxg;"}
     kotlinx.coroutines.Job$Key kotlinx.coroutines.Job$Key.$$INSTANCE -> y
@@ -762,17 +775,17 @@ navapp.custom.Cards -> xg:
     17:19:java.lang.String androidx.compose.runtime.StructuralEqualityPolicy.toString():92:92 -> toString
     20:22:java.lang.String androidx.compose.runtime.ReferentialEqualityPolicy.toString():75:75 -> toString
     23:26:java.lang.String androidx.compose.runtime.NeverEqualPolicy.toString():109:109 -> toString
-navapp.custom.PagesKt$$ExternalSyntheticLambda2 -> iz0:
+navapp.custom.PagesKt$$ExternalSyntheticLambda2 -> kz0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     int PagesKt$$ExternalSyntheticLambda2.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     androidx.navigation.NavHostController navapp.custom.PagesKt$$InternalSyntheticLambda$3$bee5017a5ac234a38dddcb2162aa49d3f9a614c161e20dff4a4f6ca7df909a00$0.f$0 -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lns0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lps0;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void PagesKt$$ExternalSyntheticLambda2.<init>(NavHostController,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lns0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lps0;I)V"}
     31:36:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$1$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):0:0 -> g
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"}
     37:40:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$1$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):48:48 -> g
@@ -786,21 +799,21 @@ navapp.custom.PagesKt$$ExternalSyntheticLambda2 -> iz0:
     94:98:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):46:46 -> g
     99:101:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):79:79 -> g
     102:112:kotlin.Unit navapp.custom.PagesKt.PagesApp$lambda$0$0$0(androidx.navigation.NavHostController,androidx.compose.runtime.Composer,int):46:46 -> g
-navapp.custom.PagesKt$$ExternalSyntheticLambda7 -> jz0:
+navapp.custom.PagesKt$$ExternalSyntheticLambda7 -> lz0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     int PagesKt$$ExternalSyntheticLambda7.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function0 navapp.custom.PagesKt$$InternalSyntheticLambda$5$97a028a1f900d93c32aab37538867b48dcaa714882624dcb6625f762fbd67af5$0.f$0 -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lo60;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ln60;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void PagesKt$$ExternalSyntheticLambda7.<init>(Function0,int,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lo60;II)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ln60;II)V"}
     18:25:kotlin.Unit navapp.custom.PagesKt.CardListScreen$lambda$0(kotlin.jvm.functions.Function0,int,androidx.compose.runtime.Composer,int):0:0 -> g
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"}
     26:34:kotlin.Unit navapp.custom.PagesKt.WalletScreen$lambda$0(kotlin.jvm.functions.Function0,int,androidx.compose.runtime.Composer,int):0:0 -> g
-navapp.custom.Wallet -> ow1:
+navapp.custom.Wallet -> vw1:
 # {"id":"sourceFile","fileName":"Pages.kt"}
 navapp.events.Basket -> ld:
 # {"id":"sourceFile","fileName":"LiveEvents.kt"}
@@ -840,11 +853,11 @@ navapp.events.LiveEventsKt$$ExternalSyntheticLambda0 -> sj0:
     int LiveEventsKt$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     androidx.navigation.NavHostController navapp.events.LiveEventsKt$$InternalSyntheticLambda$2$e9945df57000ffe0bc4e5b70986044d2ac540e958aa8496fe18e06704392499c$0.f$0 -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lns0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lps0;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void LiveEventsKt$$ExternalSyntheticLambda0.<init>(NavHostController,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lns0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lps0;I)V"}
     27:29:kotlin.Unit navapp.typed.TypedAppKt.TypedApp$lambda$0$0(androidx.navigation.NavHostController,androidx.navigation.NavGraphBuilder):0:0 -> i
     27:29:java.lang.Object LiveEventsKt$$ExternalSyntheticLambda0.invoke(java.lang.Object):0 -> i
       # {"id":"com.android.tools.r8.synthesized"}
@@ -1101,11 +1114,11 @@ navapp.events.LiveEventsKt$$ExternalSyntheticLambda2 -> tj0:
     int LiveEventsKt$$ExternalSyntheticLambda2.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     androidx.navigation.NavHostController navapp.events.LiveEventsKt$$InternalSyntheticLambda$3$cea5bd293158302d43dafa85b1badd19be74380022f9e3b987e01aeebd877835$0.f$0 -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lns0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lps0;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void LiveEventsKt$$ExternalSyntheticLambda2.<init>(NavHostController,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lns0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lps0;I)V"}
     37:42:kotlin.Unit navapp.typed.TypedAppKt.TypedApp$lambda$0$0$1(androidx.navigation.NavHostController,androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):158:158 -> l
     37:42:java.lang.Object LiveEventsKt$$ExternalSyntheticLambda2.invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):0 -> l
       # {"id":"com.android.tools.r8.synthesized"}
@@ -1299,31 +1312,31 @@ navapp.events.LiveEventsKt$$ExternalSyntheticLambda6 -> uj0:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function1 navapp.events.LiveEventsKt$$InternalSyntheticLambda$6$8b71991d78deaf9dc03c6c4a5bc2b01bdab0f05b4988c1ca0689f52c54e7ce12$0.f$0 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lq60;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lp60;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:6:void LiveEventsKt$$ExternalSyntheticLambda6.<init>(Function110):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lq60;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lp60;)V"}
     1:3:void navapp.events.LiveEventsKt.ShopScreen$lambda$0$0$0(kotlin.jvm.functions.Function1,java.lang.Object):0:0 -> b
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;)V"}
     4:9:void navapp.events.LiveEventsKt.ShopScreen$lambda$0$0$0(kotlin.jvm.functions.Function1,java.lang.Object):51:51 -> b
-navapp.events.Shop -> ag1:
+navapp.events.Shop -> ig1:
 # {"id":"sourceFile","fileName":"LiveEvents.kt"}
     navapp.events.Shop INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lag1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lig1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
     3:5:void <init>():19:19 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
-    8:23:void <clinit>():19:19 -> <clinit>
+    8:22:void <clinit>():19:19 -> <clinit>
     5:11:boolean equals(java.lang.Object):0:0 -> equals
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():19:19 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():19 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.events.ShopViewModel -> bg1:
+navapp.events.ShopViewModel -> jg1:
 # {"id":"sourceFile","fileName":"LiveEvents.kt"}
     androidx.lifecycle.MutableLiveData _events -> b
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lkp0;"}
@@ -1332,7 +1345,7 @@ navapp.events.ShopViewModel -> bg1:
     6:8:void androidx.lifecycle.MutableLiveData.<init>():40:40 -> <init>
     6:8:void <init>():26 -> <init>
     9:11:void <init>():26:26 -> <init>
-navapp.injected.InjectedFragment -> ob0:
+navapp.injected.InjectedFragment -> nb0:
 # {"id":"sourceFile","fileName":"Payments.kt"}
     1:4:void <init>():22:22 -> <init>
 navapp.injected.PaymentsActivity -> navapp.injected.PaymentsActivity:
@@ -1388,7 +1401,7 @@ navapp.injected.PaymentsActivity -> navapp.injected.PaymentsActivity:
     58:62:void dagger.android.AndroidInjection.inject(android.app.Activity):55 -> B
     58:62:void dagger.android.support.DaggerAppCompatActivity.onCreate(android.os.Bundle):52 -> B
     1:5:void onCreate(android.os.Bundle):35:35 -> onCreate
-navapp.injected.PaymentsFragment -> e01:
+navapp.injected.PaymentsFragment -> g01:
 # {"id":"sourceFile","fileName":"Payments.kt"}
     1:4:void <init>():24:24 -> <init>
     4:10:navapp.injected.PaymentsRepository getPayments():25:25 -> d1
@@ -1441,7 +1454,7 @@ navapp.late.StartActivity -> navapp.late.StartActivity:
     18:28:kotlin.Lazy androidx.activity.ActivityViewModelLazyKt.viewModels$default(androidx.activity.ComponentActivity,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,int,java.lang.Object):70:70 -> onCreate
     18:28:void navapp.late.StartViewModel.start():42 -> onCreate
     18:28:void onCreate(android.os.Bundle):46 -> onCreate
-navapp.late.StartActivity$special$$inlined$viewModels$default$1 -> ui1:
+navapp.late.StartActivity$special$$inlined$viewModels$default$1 -> bj1:
 # {"id":"sourceFile","fileName":"ActivityViewModelLazy.kt"}
     int StartActivity$special$$inlined$viewModels$default$1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
@@ -1455,7 +1468,7 @@ navapp.late.StartActivity$special$$inlined$viewModels$default$1 -> ui1:
     13:17:java.lang.Object navapp.late.StartActivity$special$$inlined$viewModels$default$2.invoke():78 -> a
     18:22:androidx.lifecycle.ViewModelProvider$Factory invoke():74:74 -> a
     18:22:java.lang.Object invoke():74 -> a
-navapp.late.StartViewModel -> yi1:
+navapp.late.StartViewModel -> fj1:
 # {"id":"sourceFile","fileName":"Late.kt"}
     1:4:void <init>():28:28 -> <init>
     4:10:android.content.Context navapp.auto.AppContext.getGet():32:32 -> g
@@ -1481,10 +1494,7 @@ navapp.multibound.MbNavigator -> jm0:
 # {"id":"sourceFile","fileName":"Multibound.kt"}
     int $r8$clinit -> a
       # {"id":"com.android.tools.r8.synthesized"}
-    2:8:void <clinit>():31:31 -> <clinit>
-    9:21:androidx.compose.runtime.snapshots.SnapshotStateList androidx.compose.runtime.SnapshotStateKt__SnapshotStateKt.mutableStateListOf(java.lang.Object[]):250:250 -> <clinit>
-    9:21:androidx.compose.runtime.snapshots.SnapshotStateList androidx.compose.runtime.SnapshotStateKt.mutableStateListOf(java.lang.Object[]):1 -> <clinit>
-    9:21:void <clinit>():31 -> <clinit>
+    2:12:void <clinit>():31:31 -> <clinit>
 navapp.multibound.MultiboundActivity -> navapp.multibound.MultiboundActivity:
 # {"id":"sourceFile","fileName":"Multibound.kt"}
     int $r8$clinit -> z
@@ -1511,10 +1521,10 @@ navapp.nav3dsl.Compose -> am:
     1:9:kotlinx.serialization.KSerializer serializer():18 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.nav3dsl.Inbox -> sa0:
+navapp.nav3dsl.Inbox -> ra0:
 # {"id":"sourceFile","fileName":"Nav3DslApp.kt"}
     navapp.nav3dsl.Inbox INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsa0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lra0;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
     3:5:void <init>():14:14 -> <clinit>
@@ -1545,7 +1555,7 @@ navapp.nav3dsl.Message -> on0:
     5:11:java.lang.String toString():0:0 -> toString
     5:11:java.lang.String Message.toString():0 -> toString
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.outlineCallsite","positions":{"1":12,"3":14,"6":17,"9":21,"12":26},"outline":"Lny0;j(ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;"}
+      # {"id":"com.android.tools.r8.outlineCallsite","positions":{"1":12,"3":14,"6":17,"9":21,"12":26},"outline":"Lpy0;j(ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;"}
     12:12:java.lang.String toString():0:0 -> toString
     14:14:java.lang.String toString():0:0 -> toString
     17:17:java.lang.String toString():0:0 -> toString
@@ -1556,34 +1566,34 @@ navapp.nav3dsl.Message$$serializer -> mn0:
     navapp.nav3dsl.Message$$serializer INSTANCE -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lmn0;"}
     kotlinx.serialization.descriptors.SerialDescriptor descriptor -> descriptor
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lne1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lve1;"}
     3:5:void <init>():16:16 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
     8:23:void <clinit>():16:16 -> <clinit>
-    2:9:kotlinx.serialization.KSerializer[] childSerializers():16:16 -> a
+    1:5:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16:16 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lnz1;Ljava/lang/Object;)V"}
+    6:11:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16:16 -> a
+    6:11:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> a
+    12:14:void navapp.nav3dsl.Message.write$Self$app(navapp.nav3dsl.Message,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):16:16 -> a
+    12:14:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16 -> a
+    12:14:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> a
+    15:21:void kotlinx.serialization.encoding.AbstractEncoder.encodeIntElement(kotlinx.serialization.descriptors.SerialDescriptor,int,int):60:60 -> a
+    15:21:void navapp.nav3dsl.Message.write$Self$app(navapp.nav3dsl.Message,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):16 -> a
+    15:21:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16 -> a
+    15:21:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> a
+    2:9:kotlinx.serialization.KSerializer[] childSerializers():16:16 -> b
       # {"id":"com.android.tools.r8.residualsignature","signature":"()[Lnf0;"}
     1:22:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16:16 -> c
     1:22:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> c
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lhm0;)Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lir1;)Ljava/lang/Object;"}
     23:28:int kotlinx.serialization.encoding.AbstractDecoder.decodeIntElement(kotlinx.serialization.descriptors.SerialDescriptor,int):53:53 -> c
     23:28:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16 -> c
     23:28:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> c
     29:42:navapp.nav3dsl.Message deserialize(kotlinx.serialization.encoding.Decoder):16:16 -> c
     29:42:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):16 -> c
-    1:5:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16:16 -> d
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lbr1;Ljava/lang/Object;)V"}
-    6:11:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16:16 -> d
-    6:11:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> d
-    12:14:void navapp.nav3dsl.Message.write$Self$app(navapp.nav3dsl.Message,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):16:16 -> d
-    12:14:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16 -> d
-    12:14:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> d
-    15:21:void kotlinx.serialization.encoding.AbstractEncoder.encodeIntElement(kotlinx.serialization.descriptors.SerialDescriptor,int,int):60:60 -> d
-    15:21:void navapp.nav3dsl.Message.write$Self$app(navapp.nav3dsl.Message,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):16 -> d
-    15:21:void serialize(kotlinx.serialization.encoding.Encoder,navapp.nav3dsl.Message):16 -> d
-    15:21:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):16 -> d
     1:3:kotlinx.serialization.descriptors.SerialDescriptor getDescriptor():0:0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lne1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lve1;"}
 navapp.nav3dsl.Message$Companion -> nn0:
 # {"id":"sourceFile","fileName":"Nav3DslApp.kt"}
     1:3:kotlinx.serialization.KSerializer serializer():16:16 -> serializer
@@ -1648,8 +1658,6 @@ navapp.nav3dsl.Nav3DslAppKt$$ExternalSyntheticLambda1 -> vq0:
     170:186:java.lang.Object Nav3DslAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
     187:190:kotlin.Unit navapp.nav3dsl.Nav3DslAppKt.Nav3DslApp$lambda$1$0(androidx.navigation3.runtime.NavBackStack,navapp.nav3dsl.Inbox,androidx.compose.runtime.Composer,int):28:28 -> f
     187:190:java.lang.Object Nav3DslAppKt$$ExternalSyntheticLambda1.invoke(java.lang.Object,java.lang.Object,java.lang.Object):0 -> f
-navapp.nav3dsl.Nav3DslAppKt$Nav3DslApp$$inlined$entryProvider$default$1 -> R8$$REMOVED$$CLASS$$602:
-# {"id":"sourceFile","fileName":"EntryProvider.kt"}
 navapp.nav3when.Catalog -> bh:
 # {"id":"sourceFile","fileName":"Nav3WhenApp.kt"}
     navapp.nav3when.Catalog INSTANCE -> a
@@ -1671,27 +1679,27 @@ navapp.nav3when.Nav3WhenAppKt$$ExternalSyntheticLambda0 -> wq0:
     int Nav3WhenAppKt$$ExternalSyntheticLambda0.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     androidx.compose.runtime.snapshots.SnapshotStateList navapp.nav3when.Nav3WhenAppKt$$InternalSyntheticLambda$2$5f66c7598d260a06769b5cda5b06f7a9a14c91cdb3a21fbdbf9a10dea4f1f236$0.f$0 -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lph1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lxh1;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:8:void Nav3WhenAppKt$$ExternalSyntheticLambda0.<init>(SnapshotStateList,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lph1;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lxh1;I)V"}
     10:11:kotlin.Unit navapp.nav3when.Nav3WhenAppKt.Nav3WhenApp$lambda$2$0$0$0$0(androidx.compose.runtime.snapshots.SnapshotStateList):27:27 -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Ljava/lang/Object;"}
     12:14:void navapp.nav3when.Item.<init>(int):15:15 -> a
     12:14:kotlin.Unit navapp.nav3when.Nav3WhenAppKt.Nav3WhenApp$lambda$2$0$0$0$0(androidx.compose.runtime.snapshots.SnapshotStateList):27 -> a
     15:18:kotlin.Unit navapp.nav3when.Nav3WhenAppKt.Nav3WhenApp$lambda$2$0$0$0$0(androidx.compose.runtime.snapshots.SnapshotStateList):27:27 -> a
     19:22:kotlin.Unit navapp.nav3when.Nav3WhenAppKt.Nav3WhenApp$lambda$1$0(androidx.compose.runtime.snapshots.SnapshotStateList):22:22 -> a
-navapp.pager.FeedFragment -> p00:
+navapp.pager.FeedFragment -> o00:
 # {"id":"sourceFile","fileName":"Pager.kt"}
     1:4:void <init>():14:14 -> <init>
-navapp.pager.NewsFragment -> vu0:
+navapp.pager.NewsFragment -> xu0:
 # {"id":"sourceFile","fileName":"Pager.kt"}
     1:4:void <init>():16:16 -> <init>
-navapp.pager.NoticeDialog -> ov0:
+navapp.pager.NoticeDialog -> qv0:
 # {"id":"sourceFile","fileName":"Pager.kt"}
     1:4:void <init>():36:36 -> <init>
-navapp.pager.PageTipDialog -> ez0:
+navapp.pager.PageTipDialog -> gz0:
 # {"id":"sourceFile","fileName":"Pager.kt"}
     1:4:void <init>():38:38 -> <init>
 navapp.pager.PagerActivity -> navapp.pager.PagerActivity:
@@ -1711,12 +1719,12 @@ navapp.pager.PagerHelpActivity -> navapp.pager.PagerHelpActivity:
     1:4:void <init>():43:43 -> <init>
     1:3:void onCreate(android.os.Bundle):45:45 -> onCreate
     4:17:void onCreate(android.os.Bundle):46:46 -> onCreate
-navapp.pager.PagesAdapter -> hz0:
+navapp.pager.PagesAdapter -> jz0:
 # {"id":"sourceFile","fileName":"Pager.kt"}
     androidx.lifecycle.Lifecycle androidx.viewpager2.adapter.FragmentStateAdapter.mLifecycle -> d
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lhh0;"}
     androidx.fragment.app.FragmentManager androidx.viewpager2.adapter.FragmentStateAdapter.mFragmentManager -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lz40;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ly40;"}
     androidx.collection.LongSparseArray androidx.viewpager2.adapter.FragmentStateAdapter.mFragments -> f
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lbl0;"}
     androidx.collection.LongSparseArray androidx.viewpager2.adapter.FragmentStateAdapter.mSavedStates -> g
@@ -1724,7 +1732,7 @@ navapp.pager.PagesAdapter -> hz0:
     androidx.collection.LongSparseArray androidx.viewpager2.adapter.FragmentStateAdapter.mItemIdToViewHolder -> h
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lbl0;"}
     androidx.viewpager2.adapter.FragmentStateAdapter$FragmentMaxLifecycleEnforcer androidx.viewpager2.adapter.FragmentStateAdapter.mFragmentMaxLifecycleEnforcer -> i
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ll50;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lk50;"}
     androidx.viewpager2.adapter.FragmentStateAdapter$FragmentEventDispatcher androidx.viewpager2.adapter.FragmentStateAdapter.mFragmentEventDispatcher -> j
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lm3;"}
     boolean androidx.viewpager2.adapter.FragmentStateAdapter.mIsInGracePeriod -> k
@@ -1829,7 +1837,7 @@ navapp.pager.PagesAdapter -> hz0:
     26:34:java.lang.Long androidx.viewpager2.adapter.FragmentStateAdapter.itemForViewHolder(int):255:255 -> d
     35:44:java.lang.Long androidx.viewpager2.adapter.FragmentStateAdapter.itemForViewHolder(int):252:252 -> d
     1:4:void androidx.viewpager2.adapter.FragmentStateAdapter.placeFragmentInViewHolder(androidx.viewpager2.adapter.FragmentViewHolder):282:282 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lc60;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lb60;)V"}
     5:6:long androidx.recyclerview.widget.RecyclerView$ViewHolder.getItemId():12121:12121 -> e
     5:6:void androidx.viewpager2.adapter.FragmentStateAdapter.placeFragmentInViewHolder(androidx.viewpager2.adapter.FragmentViewHolder):282 -> e
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
@@ -1965,7 +1973,7 @@ navapp.pager.PagesAdapter -> hz0:
     191:193:void androidx.viewpager2.adapter.FragmentStateAdapter.removeFragment(long):474 -> f
     194:197:java.util.List androidx.viewpager2.adapter.FragmentStateAdapter$FragmentEventDispatcher.dispatchPreRemoved(androidx.fragment.app.Fragment):845:845 -> f
     194:197:void androidx.viewpager2.adapter.FragmentStateAdapter.removeFragment(long):474 -> f
-navapp.pager.SharedTipDialog -> xf1:
+navapp.pager.SharedTipDialog -> fg1:
 # {"id":"sourceFile","fileName":"Pager.kt"}
     1:4:void <init>():41:41 -> <init>
 navapp.provided.ProvidedActivity -> navapp.provided.ProvidedActivity:
@@ -1978,6 +1986,109 @@ navapp.provided.ProvidedActivity -> navapp.provided.ProvidedActivity:
     11:19:androidx.compose.runtime.internal.ComposableLambda androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance(int,boolean,java.lang.Object):1373:1373 -> onCreate
     11:19:void onCreate(android.os.Bundle):34 -> onCreate
     20:23:void onCreate(android.os.Bundle):34:34 -> onCreate
+navapp.scenes.LeftSceneActivity -> navapp.scenes.LeftSceneActivity:
+# {"id":"sourceFile","fileName":"Scenes.kt"}
+    1:4:void navapp.scenes.SceneBaseActivity.<init>():88:88 -> <init>
+    1:4:void <init>():97 -> <init>
+    1:2:void routes(androidx.navigation3.runtime.EntryProviderScope):99:99 -> w
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Llb;)V"}
+    3:4:void androidx.navigation3.runtime.EntryProviderScope.entry$default(androidx.navigation3.runtime.EntryProviderScope,kotlin.jvm.functions.Function1,java.util.Map,kotlin.jvm.functions.Function3,int,java.lang.Object):205:205 -> w
+    3:4:void routes(androidx.navigation3.runtime.EntryProviderScope):99 -> w
+    5:14:void androidx.navigation3.runtime.EntryProviderScope.entry$default(androidx.navigation3.runtime.EntryProviderScope,kotlin.jvm.functions.Function1,java.util.Map,kotlin.jvm.functions.Function3,int,java.lang.Object):209:209 -> w
+    5:14:void routes(androidx.navigation3.runtime.EntryProviderScope):99 -> w
+    15:17:void navapp.scenes.LeftSceneActivity$routes$lambda$0$$inlined$entry$default$2.<init>(java.util.Map):0:0 -> w
+    15:17:void routes(androidx.navigation3.runtime.EntryProviderScope):117 -> w
+    18:21:void androidx.navigation3.runtime.EntryProviderScope.entry$default(androidx.navigation3.runtime.EntryProviderScope,kotlin.jvm.functions.Function1,java.util.Map,kotlin.jvm.functions.Function3,int,java.lang.Object):209:209 -> w
+    18:21:void routes(androidx.navigation3.runtime.EntryProviderScope):99 -> w
+navapp.scenes.RightSceneActivity -> navapp.scenes.RightSceneActivity:
+# {"id":"sourceFile","fileName":"Scenes.kt"}
+    1:4:void navapp.scenes.SceneBaseActivity.<init>():88:88 -> <init>
+    1:4:void navapp.scenes.RightSceneBase.<init>():104 -> <init>
+    1:4:void <init>():110 -> <init>
+    1:2:void navapp.scenes.RightSceneBase.routes(androidx.navigation3.runtime.EntryProviderScope):106:106 -> w
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Llb;)V"}
+    3:4:void navapp.scenes.RightSceneBase.routes(androidx.navigation3.runtime.EntryProviderScope):113:113 -> w
+    5:14:void navapp.scenes.RightSceneBase.routes(androidx.navigation3.runtime.EntryProviderScope):117:117 -> w
+    15:17:void navapp.scenes.RightSceneBase$routes$lambda$0$$inlined$entry$default$2.<init>(java.util.Map):0:0 -> w
+    15:17:void navapp.scenes.RightSceneBase.routes(androidx.navigation3.runtime.EntryProviderScope):117 -> w
+    18:21:void navapp.scenes.RightSceneBase.routes(androidx.navigation3.runtime.EntryProviderScope):117:117 -> w
+navapp.scenes.ScFeed -> rb1:
+# {"id":"sourceFile","fileName":"Scenes.kt"}
+    navapp.scenes.ScFeed INSTANCE -> INSTANCE
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lrb1;"}
+    kotlin.Lazy $cachedSerializer$delegate -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
+    3:5:void <init>():24:24 -> <clinit>
+    3:5:void <clinit>():0 -> <clinit>
+    6:7:void <clinit>():0:0 -> <clinit>
+    8:23:void <clinit>():24:24 -> <clinit>
+    5:11:boolean equals(java.lang.Object):0:0 -> equals
+    1:4:int hashCode():0:0 -> hashCode
+    1:9:kotlinx.serialization.KSerializer get$cachedSerializer():24:24 -> serializer
+    1:9:kotlinx.serialization.KSerializer serializer():24 -> serializer
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
+    1:3:java.lang.String toString():0:0 -> toString
+navapp.scenes.ScLeft -> sb1:
+# {"id":"sourceFile","fileName":"Scenes.kt"}
+    navapp.scenes.ScLeft INSTANCE -> INSTANCE
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsb1;"}
+    kotlin.Lazy $cachedSerializer$delegate -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
+    3:5:void <init>():80:80 -> <clinit>
+    3:5:void <clinit>():0 -> <clinit>
+    6:7:void <clinit>():0:0 -> <clinit>
+    8:23:void <clinit>():80:80 -> <clinit>
+    5:11:boolean equals(java.lang.Object):0:0 -> equals
+    1:4:int hashCode():0:0 -> hashCode
+    1:9:kotlinx.serialization.KSerializer get$cachedSerializer():80:80 -> serializer
+    1:9:kotlinx.serialization.KSerializer serializer():80 -> serializer
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
+    1:3:java.lang.String toString():0:0 -> toString
+navapp.scenes.ScNavigator -> tb1:
+# {"id":"sourceFile","fileName":"Scenes.kt"}
+    int $r8$clinit -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    2:12:void <clinit>():29:29 -> <clinit>
+navapp.scenes.ScRight -> ub1:
+# {"id":"sourceFile","fileName":"Scenes.kt"}
+    navapp.scenes.ScRight INSTANCE -> INSTANCE
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lub1;"}
+    kotlin.Lazy $cachedSerializer$delegate -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
+    3:5:void <init>():82:82 -> <clinit>
+    3:5:void <clinit>():0 -> <clinit>
+    6:7:void <clinit>():0:0 -> <clinit>
+    8:23:void <clinit>():82:82 -> <clinit>
+    5:11:boolean equals(java.lang.Object):0:0 -> equals
+    1:4:int hashCode():0:0 -> hashCode
+    1:9:kotlinx.serialization.KSerializer get$cachedSerializer():82:82 -> serializer
+    1:9:kotlinx.serialization.KSerializer serializer():82 -> serializer
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
+    1:3:java.lang.String toString():0:0 -> toString
+navapp.scenes.ScSideNavigator -> vb1:
+# {"id":"sourceFile","fileName":"Scenes.kt"}
+    androidx.compose.runtime.snapshots.SnapshotStateList backStack -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lxh1;"}
+    2:20:void <clinit>():85:85 -> <clinit>
+navapp.scenes.SceneBaseActivity -> bc1:
+# {"id":"sourceFile","fileName":"Scenes.kt"}
+    1:3:void onCreate(android.os.Bundle):92:92 -> onCreate
+    4:10:void onCreate(android.os.Bundle):93:93 -> onCreate
+    11:19:androidx.compose.runtime.internal.ComposableLambda androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance(int,boolean,java.lang.Object):1373:1373 -> onCreate
+    11:19:void onCreate(android.os.Bundle):93 -> onCreate
+    20:23:void onCreate(android.os.Bundle):93:93 -> onCreate
+    void routes(androidx.navigation3.runtime.EntryProviderScope) -> w
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Llb;)V"}
+navapp.scenes.ScenesActivity -> navapp.scenes.ScenesActivity:
+# {"id":"sourceFile","fileName":"Scenes.kt"}
+    int $r8$clinit -> z
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void <init>():68:68 -> <init>
+    1:3:void onCreate(android.os.Bundle):72:72 -> onCreate
+    4:8:void onCreate(android.os.Bundle):73:73 -> onCreate
+    9:17:androidx.compose.runtime.internal.ComposableLambda androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance(int,boolean,java.lang.Object):1373:1373 -> onCreate
+    9:17:void onCreate(android.os.Bundle):73 -> onCreate
+    18:21:void onCreate(android.os.Bundle):73:73 -> onCreate
 navapp.sections.About -> c:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     navapp.sections.About INSTANCE -> INSTANCE
@@ -2130,7 +2241,7 @@ navapp.sections.GuideActivity -> navapp.sections.GuideActivity:
     10:18:androidx.compose.runtime.internal.ComposableLambda androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance(int,boolean,java.lang.Object):1373:1373 -> onCreate
     10:18:void onCreate(android.os.Bundle):21 -> onCreate
     19:22:void onCreate(android.os.Bundle):21:21 -> onCreate
-navapp.sections.GuideActivity$onCreate$lambda$0$0$0$$inlined$screen$1 -> i90:
+navapp.sections.GuideActivity$onCreate$lambda$0$0$0$$inlined$screen$1 -> h90:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     1:17:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25:25 -> l
     18:20:void invoke(androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):25:25 -> l
@@ -2141,7 +2252,7 @@ navapp.sections.GuideActivity$onCreate$lambda$0$0$0$$inlined$screen$1 -> i90:
     27:34:void invoke(androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):25:25 -> l
     27:34:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25 -> l
     35:37:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25:25 -> l
-navapp.sections.GuideBodyKt$$ExternalSyntheticLambda0 -> j90:
+navapp.sections.GuideBodyKt$$ExternalSyntheticLambda0 -> i90:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     int GuideBodyKt$$ExternalSyntheticLambda0.$r8$classId -> e
@@ -2167,10 +2278,10 @@ navapp.sections.HelpActivity -> navapp.sections.HelpActivity:
     1:4:void <init>():10:10 -> <init>
     1:3:void onCreate(android.os.Bundle):12:12 -> onCreate
     4:9:void onCreate(android.os.Bundle):13:13 -> onCreate
-navapp.sections.Onboarding -> zw0:
+navapp.sections.Onboarding -> bx0:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     navapp.sections.Onboarding INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lzw0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lbx0;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
     3:5:void <init>():16:16 -> <clinit>
@@ -2183,10 +2294,10 @@ navapp.sections.Onboarding -> zw0:
     1:9:kotlinx.serialization.KSerializer serializer():16 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.sections.PhotoGuide -> x01:
+navapp.sections.PhotoGuide -> z01:
 # {"id":"sourceFile","fileName":"GuideActivity.kt"}
     navapp.sections.PhotoGuide INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lx01;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lz01;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
     3:5:void <init>():11:11 -> <clinit>
@@ -2199,43 +2310,43 @@ navapp.sections.PhotoGuide -> x01:
     1:9:kotlinx.serialization.KSerializer serializer():11 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.sections.SectionsAppKt$SectionsApp$1$1$1$1 -> xc1:
+navapp.sections.SectionsAppKt$SectionsApp$1$1$1$1 -> fd1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     int SectionsAppKt$SectionsApp$1$1$1$1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     androidx.navigation.NavHostController $nav -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lns0;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lps0;"}
     1:8:void SectionsAppKt$SectionsApp$1$1$1$1.<init>(NavHostController,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lns0;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lps0;I)V"}
     10:15:void navapp.sections.SectionsAppKt$SectionsApp$1$1$1$2.invoke():40:40 -> a
     10:15:java.lang.Object navapp.sections.SectionsAppKt$SectionsApp$1$1$1$2.invoke():40 -> a
     16:22:void invoke():40:40 -> a
     16:22:java.lang.Object invoke():40 -> a
-navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1 -> zc1:
+navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1 -> hd1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     int SectionsAppKt$onboardingSteps$$inlined$screen$1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function0 $onNext$inlined -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lo60;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ln60;"}
     1:8:void SectionsAppKt$onboardingSteps$$inlined$screen$1.<init>(int,Function0):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILo60;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILn60;)V"}
     14:30:java.lang.Object navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2.invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25:25 -> l
     31:46:void navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2.invoke(androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):25:25 -> l
     31:46:java.lang.Object navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2.invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25 -> l
     47:63:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25:25 -> l
     64:80:void invoke(androidx.compose.animation.AnimatedContentScope,androidx.navigation.NavBackStackEntry,androidx.compose.runtime.Composer,int):25:25 -> l
     64:80:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):25 -> l
-navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1$1 -> yc1:
+navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1$1 -> gd1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     int SectionsAppKt$onboardingSteps$$inlined$screen$1$1.$r8$classId -> e
       # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function0 $onNext$inlined -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lo60;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ln60;"}
     1:8:void SectionsAppKt$onboardingSteps$$inlined$screen$1$1.<init>(int,Function0):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILo60;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILn60;)V"}
     13:28:java.lang.Object navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2$1.invoke(java.lang.Object,java.lang.Object):25:25 -> g
     29:37:void navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2$1.invoke(androidx.compose.runtime.Composer,int):0:0 -> g
     29:37:java.lang.Object navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$2$1.invoke(java.lang.Object,java.lang.Object):25 -> g
@@ -2258,26 +2369,26 @@ navapp.sections.SectionsAppKt$onboardingSteps$$inlined$screen$1$1 -> yc1:
     87:90:java.lang.Object invoke(java.lang.Object,java.lang.Object):25 -> g
     91:94:void invoke(androidx.compose.runtime.Composer,int):25:25 -> g
     91:94:java.lang.Object invoke(java.lang.Object,java.lang.Object):25 -> g
-navapp.sections.Terms -> vm1:
+navapp.sections.Terms -> cn1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     navapp.sections.Terms INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lvm1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lcn1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
     3:5:void <init>():20:20 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
-    8:22:void <clinit>():20:20 -> <clinit>
+    8:23:void <clinit>():20:20 -> <clinit>
     5:11:boolean equals(java.lang.Object):0:0 -> equals
     1:4:int hashCode():0:0 -> hashCode
     1:9:kotlinx.serialization.KSerializer get$cachedSerializer():20:20 -> serializer
     1:9:kotlinx.serialization.KSerializer serializer():20 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.sections.Welcome -> sw1:
+navapp.sections.Welcome -> zw1:
 # {"id":"sourceFile","fileName":"SectionsApp.kt"}
     navapp.sections.Welcome INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsw1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lzw1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
     3:5:void <init>():18:18 -> <clinit>
@@ -2290,10 +2401,10 @@ navapp.sections.Welcome -> sw1:
     1:9:kotlinx.serialization.KSerializer serializer():18 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.tabs.TabHome -> dm1:
+navapp.tabs.TabHome -> km1:
 # {"id":"sourceFile","fileName":"Tabs.kt"}
     navapp.tabs.TabHome INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ldm1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lkm1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
     3:5:void <init>():26:26 -> <clinit>
@@ -2309,7 +2420,7 @@ navapp.tabs.TabHome -> dm1:
 navapp.tabs.TabNewsActivity -> navapp.tabs.TabNewsActivity:
 # {"id":"sourceFile","fileName":"Tabs.kt"}
     1:4:void <init>():62:62 -> <init>
-navapp.tabs.TabsKt$$ExternalSyntheticLambda0 -> im1:
+navapp.tabs.TabsKt$$ExternalSyntheticLambda0 -> pm1:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     int TabsKt$$ExternalSyntheticLambda0.$r8$classId -> e
@@ -2962,10 +3073,10 @@ navapp.typed.Confirm -> tn:
     1:9:kotlinx.serialization.KSerializer serializer():29 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.typed.Home -> y90:
+navapp.typed.Home -> x90:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Home INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ly90;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lx90;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
     3:5:void <init>():23:23 -> <clinit>
@@ -2994,10 +3105,10 @@ navapp.typed.Login -> rk0:
     1:9:kotlinx.serialization.KSerializer serializer():33 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.typed.Profile -> w31:
+navapp.typed.Profile -> y31:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Profile$Companion Companion -> Companion
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lv31;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lx31;"}
     java.lang.String id -> a
     3:5:void navapp.typed.Profile$Companion.<init>():25:25 -> <clinit>
     3:5:void navapp.typed.Profile$Companion.<init>(kotlin.jvm.internal.DefaultConstructorMarker):0 -> <clinit>
@@ -3012,49 +3123,49 @@ navapp.typed.Profile -> w31:
     5:11:java.lang.String toString():0:0 -> toString
     5:11:java.lang.String Profile.toString():0 -> toString
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.outlineCallsite","positions":{"1":12,"3":14,"6":17,"9":21,"12":26},"outline":"Lny0;m(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"}
+      # {"id":"com.android.tools.r8.outlineCallsite","positions":{"1":12,"3":14,"6":17,"9":21,"12":26},"outline":"Lpy0;m(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"}
     12:12:java.lang.String toString():0:0 -> toString
     14:14:java.lang.String toString():0:0 -> toString
     17:17:java.lang.String toString():0:0 -> toString
     21:21:java.lang.String toString():0:0 -> toString
     26:26:java.lang.String toString():0:0 -> toString
-navapp.typed.Profile$$serializer -> u31:
+navapp.typed.Profile$$serializer -> w31:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Profile$$serializer INSTANCE -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu31;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lw31;"}
     kotlinx.serialization.descriptors.SerialDescriptor descriptor -> descriptor
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lne1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lve1;"}
     3:5:void <init>():25:25 -> <clinit>
     3:5:void <clinit>():0 -> <clinit>
     6:7:void <clinit>():0:0 -> <clinit>
     8:23:void <clinit>():25:25 -> <clinit>
-    2:9:kotlinx.serialization.KSerializer[] childSerializers():25:25 -> a
+    1:5:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25:25 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lnz1;Ljava/lang/Object;)V"}
+    6:11:void serialize(kotlinx.serialization.encoding.Encoder,navapp.typed.Profile):25:25 -> a
+    6:11:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25 -> a
+    12:17:void navapp.typed.Profile.write$Self$app(navapp.typed.Profile,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):25:25 -> a
+    12:17:void serialize(kotlinx.serialization.encoding.Encoder,navapp.typed.Profile):25 -> a
+    12:17:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25 -> a
+    2:9:kotlinx.serialization.KSerializer[] childSerializers():25:25 -> b
       # {"id":"com.android.tools.r8.residualsignature","signature":"()[Lnf0;"}
     1:22:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25:25 -> c
     1:22:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> c
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lhm0;)Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lir1;)Ljava/lang/Object;"}
     23:28:java.lang.String kotlinx.serialization.encoding.AbstractDecoder.decodeStringElement(kotlinx.serialization.descriptors.SerialDescriptor,int):58:58 -> c
     23:28:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25 -> c
     23:28:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> c
     29:42:navapp.typed.Profile deserialize(kotlinx.serialization.encoding.Decoder):25:25 -> c
     29:42:java.lang.Object deserialize(kotlinx.serialization.encoding.Decoder):25 -> c
-    1:5:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25:25 -> d
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lbr1;Ljava/lang/Object;)V"}
-    6:11:void serialize(kotlinx.serialization.encoding.Encoder,navapp.typed.Profile):25:25 -> d
-    6:11:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25 -> d
-    12:17:void navapp.typed.Profile.write$Self$app(navapp.typed.Profile,kotlinx.serialization.encoding.CompositeEncoder,kotlinx.serialization.descriptors.SerialDescriptor):25:25 -> d
-    12:17:void serialize(kotlinx.serialization.encoding.Encoder,navapp.typed.Profile):25 -> d
-    12:17:void serialize(kotlinx.serialization.encoding.Encoder,java.lang.Object):25 -> d
     1:3:kotlinx.serialization.descriptors.SerialDescriptor getDescriptor():0:0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lne1;"}
-navapp.typed.Profile$Companion -> v31:
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lve1;"}
+navapp.typed.Profile$Companion -> x31:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     1:3:kotlinx.serialization.KSerializer serializer():25:25 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
-navapp.typed.Settings -> df1:
+navapp.typed.Settings -> kf1:
 # {"id":"sourceFile","fileName":"TypedApp.kt"}
     navapp.typed.Settings INSTANCE -> INSTANCE
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ldf1;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lkf1;"}
     kotlin.Lazy $cachedSerializer$delegate -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Lvg0;"}
     3:5:void <init>():27:27 -> <clinit>
@@ -3067,24 +3178,24 @@ navapp.typed.Settings -> df1:
     1:9:kotlinx.serialization.KSerializer serializer():27 -> serializer
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lnf0;"}
     1:3:java.lang.String toString():0:0 -> toString
-navapp.typed.TypedAppKt$$ExternalSyntheticLambda13 -> dr1:
+navapp.typed.TypedAppKt$$ExternalSyntheticLambda13 -> kr1:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$0 -> e
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lo60;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ln60;"}
       # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$1 -> f
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lo60;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ln60;"}
       # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$2 -> g
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lo60;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ln60;"}
       # {"id":"com.android.tools.r8.synthesized"}
     kotlin.jvm.functions.Function0 navapp.typed.TypedAppKt$$InternalSyntheticLambda$5$35b81648cc8ab5b48b1eeb620181eee4d9bc20eac5c7660d3ee4e6208c28440a$0.f$3 -> h
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lo60;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ln60;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:12:void TypedAppKt$$ExternalSyntheticLambda13.<init>(Function0,Function0,Function0,Function0,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lo60;Lo60;Lo60;Lo60;I)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ln60;Ln60;Ln60;Ln60;I)V"}
     10:27:kotlin.Unit navapp.typed.TypedAppKt.HomeScreen$lambda$0(kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function0,int,androidx.compose.runtime.Composer,int):0:0 -> g
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"}
 navapp.views.AboutFragment -> navapp.views.AboutFragment:
@@ -3190,14 +3301,14 @@ navapp.views.PickActivity -> navapp.views.PickActivity:
 navapp.views.PickAllActivity -> navapp.views.PickAllActivity:
 # {"id":"sourceFile","fileName":"Contracts.kt"}
     1:4:void <init>():35:35 -> <init>
-navapp.views.PickAllContract -> y01:
+navapp.views.PickAllContract -> a11:
 # {"id":"sourceFile","fileName":"Contracts.kt"}
     int PickAllContract.$r8$classId -> a
       # {"id":"com.android.tools.r8.synthesized"}
     navapp.views.PickAllContract INSTANCE -> b
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ly01;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La11;"}
     navapp.views.ScanActivity$Contract navapp.views.ScanActivity$Contract.INSTANCE -> c
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Ly01;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La11;"}
     4:6:void androidx.activity.result.contract.ActivityResultContract.<init>():29:29 -> <clinit>
     4:6:void <init>():29 -> <clinit>
     4:6:void <clinit>():0 -> <clinit>
