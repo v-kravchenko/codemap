@@ -241,7 +241,7 @@ every class nested in it (Metro nests its factories in the class they make): `im
 `nav-path` pass through it to the code DI hands objects to, `used-by` marks it `(generated DI)` and
 `find` hides it. The `android` preset lists Dagger's (`@DaggerGenerated`, the supertypes of its
 factories and members injectors), Hilt's (`@OriginatingElement`, `@AggregatedDeps`,
-`@AggregatedRoot`) and Metro's (`@MetroImplMarker`, `@MetroContribution`, its `Factory`); another DI
+`@AggregatedRoot`, `@ComponentTreeDeps`, its components' `GeneratedComponent`) and Metro's (`@MetroImplMarker`, `@MetroContribution`, its `Factory`); another DI
 library's go here (docs/decisions/0049).
 
 ### screens.preview_annotations

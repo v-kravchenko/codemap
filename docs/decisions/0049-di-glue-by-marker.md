@@ -20,7 +20,8 @@ Hilt's class names, written in the code: `*_Factory`, `*_MembersInjector`, `Dagg
 Tools that skip generated code (coverage, static analysis) go by a marker the generator puts on it,
 an annotation, not by a naming convention a generator may change. Each generator here leaves one
 in the class file: Dagger's `@DaggerGenerated` (since 2.39) and the supertypes of its factories and
-members injectors, Hilt's `@OriginatingElement`, `@AggregatedDeps` and `@AggregatedRoot`, Metro's
+members injectors, Hilt's `@OriginatingElement`, `@AggregatedDeps`, `@AggregatedRoot` and `@ComponentTreeDeps` and its
+components' `GeneratedComponent` supertype, Metro's
 `@MetroImplMarker`, `@MetroContribution` and its `Factory` supertype.
 
 ## Decision
@@ -34,7 +35,10 @@ members injectors, Hilt's `@OriginatingElement`, `@AggregatedDeps` and `@Aggrega
 ## Consequences
 
 - On a 78-module production app, Now in Android, the Navigation 3 recipes, a sample and the
-  dagger-android app tried, every class glue by name is glue by marker. More are: Metro's (24 on the
+  dagger-android app tried, every class glue by name is glue by marker. Hilt's components
+  (`X_HiltComponents$SingletonC`) and `X_ComponentTreeDeps`, which those maps do not hold (Hilt
+  compiles them apart, in `hiltJavaCompile`), carry only `GeneratedComponent` and
+  `@ComponentTreeDeps`, which the preset lists too. More are: Metro's (24 on the
   recipes), Hilt's `HiltWrapper_*` and `_AssistedFactory_Impl`, and on the dagger-android app 157
   factories of providers not named `provide…`.
 - `screens`, `graph` and `nav-path` answer as before on all of them. `impact` of a class DI provides
