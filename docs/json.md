@@ -408,7 +408,8 @@ and `meta.refs: {input, base, head, base_map}` where `input` is `"git"`, `"diff"
 resolved base ref/commit (or `null` without `--diff`/`--files` and no `--base`), `head` is the
 resolved head commit or `"WORKTREE"`, and `base_map` is `{commit, app, variant, dirty}` of the `--base-db` map
 (`null` without it; `app` since 5.4.0). A base map of another commit than the resolved base, built from
-a dirty tree or of another app or variant than the head's adds and removes what the change does not:
+a dirty tree or of another app (a map built with no model is of none, which is no other) or variant
+than the head's adds and removes what the change does not:
 `warnings` says so, and with `--strict` it is an error, exit 3, with no answer.
 
 ```json

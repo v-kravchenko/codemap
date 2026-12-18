@@ -292,6 +292,34 @@ func TestChangesBaseDB(t *testing.T) {
 	}
 }
 
+// TestChangesBaseDBNoApp: a base map built with no model is of no known app, so a map of the app
+// does not call it another app's.
+func TestChangesBaseDBNoApp(t *testing.T) {
+	root := fixture.FixtureRoot(t)
+	run := func(args ...string) (string, error) {
+		cmd := exec.Command(os.Args[0], args...)
+		cmd.Dir, cmd.Env = root, append(os.Environ(), "CODEMAP_AS_MAIN=1")
+		out, err := cmd.CombinedOutput()
+		return string(out), err
+	}
+	if out, err := run("build", "--out", "base.snap"); err != nil {
+		t.Fatalf("build base: %v\n%s", err, out)
+	}
+	model := `{"version": 1, "variants": ["debug"], "modules": [
+	  {"path": ":app", "dir": "app", "type": "application", "variants": {"debug": {"classes": ["app/classes"],
+	    "sources": ["app/src/main/java"], "res": ["app/src/main/res"], "manifests": ["app/src/main/AndroidManifest.xml"]}}}]}`
+	os.MkdirAll(filepath.Join(root, "build/codemap"), 0o755)
+	os.WriteFile(filepath.Join(root, "build/codemap/gradle-model.json"), []byte(model), 0o644)
+	if out, err := run("build"); err != nil {
+		t.Fatalf("build: %v\n%s", err, out)
+	}
+	os.WriteFile(filepath.Join(root, "files.txt"), []byte("app/src/main/java/navapp/impact/Overrides.kt:22\n"), 0o644)
+	out, err := run("changes", "--files", "files.txt", "--base-db", "base.snap", "--json", "--no-check")
+	if err != nil || strings.Contains(out, "is of the app") || !strings.Contains(out, `"app": ":app"`) {
+		t.Errorf("changes: %v\n%.1500s", err, out)
+	}
+}
+
 // TestChangesMovedPreview: a top-level preview moved to another file of its package is neither
 // added nor removed but moved from the base's; one of two the base lacks is added.
 func TestChangesMovedPreview(t *testing.T) {

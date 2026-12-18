@@ -406,7 +406,8 @@ func (g *Graph) cmdChanges(o opts) int {
 		if bm.MetaValue("dirty") == "1" {
 			wrong = append(wrong, "is built from a working tree with uncommitted changes")
 		}
-		if bc.App != config.Cfg.App {
+		// a map built with no model (a fresh worktree keeps none) is of no known app, not another one
+		if bc.App != "" && bc.App != config.Cfg.App {
 			wrong = append(wrong, "is of the app "+cmp.Or(bc.App, "(none)")+", not "+cmp.Or(config.Cfg.App, "(none)"))
 		}
 		if v := cmp.Or(config.Cfg.Variant, "debug"); variant != v {
