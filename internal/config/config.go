@@ -101,7 +101,8 @@ func modelApps(root string) ([]modelApp, bool) {
 // Pick: the app a map is of, by Gradle path, and its variant (0043, 0050). The app: the one named (by
 // its Gradle path, with or without the colon, or its directory), else codemap.yml's, else of the model's apps the one with the most project dependencies
 // (the product, not a catalog or a sample next to it; a tie goes to the first by directory). The
-// variant: the one named, else codemap.yml's when the app is codemap.yml's, else the app's debug one,
+// variant: the one named, else codemap.yml's when the app is the configured one (codemap.yml's, else
+// the one with the most dependencies, named or not), else the app's debug one,
 // else its first debug one by name (a flavored app has no debug). Without a model or with no app in it
 // the app is the one named, unchecked, and the variant as named, else codemap.yml's, else "".
 func Pick(root, app, variant, cfgApp, cfgVariant string) (string, string, error) {
@@ -109,9 +110,25 @@ func Pick(root, app, variant, cfgApp, cfgVariant string) (string, string, error)
 	if !ok || len(apps) == 0 {
 		return cmp.Or(app, cfgApp), cmp.Or(variant, cfgVariant), nil
 	}
-	want := cmp.Or(app, cfgApp)
-	var a *modelApp
-	if want == "" {
+	// the configured app: codemap.yml's, else the one with the most project dependencies; its
+	// variant is codemap.yml's whether it is named or not, so --app of it names the same map
+	find := func(want string) (*modelApp, error) {
+		var names []string
+		for i := range apps {
+			names = append(names, apps[i].Path)
+			if apps[i].is(want) {
+				return &apps[i], nil
+			}
+		}
+		return nil, fmt.Errorf("no app %q in %s (apps: %s)", want, ModelFile, strings.Join(names, ", "))
+	}
+	var cfg *modelApp
+	if cfgApp != "" {
+		var err error
+		if cfg, err = find(cfgApp); err != nil {
+			return "", "", err
+		}
+	} else {
 		most := -1
 		for i := range apps {
 			deps := 0
@@ -119,22 +136,18 @@ func Pick(root, app, variant, cfgApp, cfgVariant string) (string, string, error)
 				deps = max(deps, len(v.RuntimeDeps))
 			}
 			if deps > most {
-				most, a = deps, &apps[i]
+				most, cfg = deps, &apps[i]
 			}
-		}
-	} else {
-		var names []string
-		for i := range apps {
-			names = append(names, apps[i].Path)
-			if a == nil && apps[i].is(want) {
-				a = &apps[i]
-			}
-		}
-		if a == nil {
-			return "", "", fmt.Errorf("no app %q in %s (apps: %s)", want, ModelFile, strings.Join(names, ", "))
 		}
 	}
-	if variant == "" && (app == "" || a.is(cfgApp)) {
+	a := cfg
+	if app != "" {
+		var err error
+		if a, err = find(app); err != nil {
+			return "", "", err
+		}
+	}
+	if variant == "" && a == cfg {
 		variant = cfgVariant
 	}
 	if variant == "" {

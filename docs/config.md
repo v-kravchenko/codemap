@@ -79,7 +79,8 @@ variant: debug
 
 Type: string. Default: with a `codemap.model.json`, the debug variant of the map's app (`app`): `debug`,
 else the first by name ending in `Debug` (`demoDebug` of a flavored app; decisions/0043); a
-`--app` other than the configured one takes its own default, not this setting; without a model, `debug` (set by the
+`--app` other than the configured one (`app`, else the default app) takes its own default, not
+this setting; without a model, `debug` (set by the
 `android` preset; if truly unset anywhere, `ApplyConfig` falls back to `debug`). The Gradle build variant whose classes are read, e.g.
 `debug`, `googleDebug`. Substituted into `build.class_dirs`/`build.source_sets` (`{variant}`),
 names the map (`<app>-<variant>.snap` in `snapshot_dir`) and is read from `codemap.model.json`'s per-variant data (`codemap init` /

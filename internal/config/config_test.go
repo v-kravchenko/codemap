@@ -112,6 +112,15 @@ func TestConfigFound(t *testing.T) {
 	if c, _ = LoadConfig(root); !slices.Equal(c.Extends, []string{"android"}) || c.Variant != "prodDebug" {
 		t.Errorf("file: presets %v, variant %s", c.Extends, c.Variant)
 	}
+	// naming the app the file's variant is of keeps it: build and the queries name one map
+	for _, a := range []string{"", "app", ":app"} {
+		if p, _ := SnapshotPath(root, a, ""); filepath.Base(p) != "app-prodDebug.snap" {
+			t.Errorf("%q: snapshot %s", a, p)
+		}
+		if _, v, _ := Pick(root, a, "", c.App, c.Variant); v != "prodDebug" {
+			t.Errorf("%q: variant %s", a, v)
+		}
+	}
 	os.WriteFile(filepath.Join(root, ConfigFile), []byte("version: 1\nextends: [android]\n"), 0o644)
 	if c, _ = LoadConfig(root); c.Variant != "demoDebug" {
 		t.Errorf("file with no variant: %s", c.Variant)
