@@ -23,13 +23,17 @@
       },
       "description": "Built-in presets, merged in order before this file."
     },
+    "app": {
+      "type": "string",
+      "description": "App module the map is of, by directory or Gradle path, e.g. app or :app; default: the app with the most project dependencies."
+    },
     "variant": {
       "type": "string",
-      "description": "Build variant whose classes are read, e.g. debug, googleDebug."
+      "description": "Build variant whose classes are read, e.g. debug, googleDebug; default: the app's debug one."
     },
     "snapshot_dir": {
       "type": "string",
-      "description": "Directory of the maps, relative to the root; the map of a variant is <variant>.snap in it."
+      "description": "Directory of the maps, relative to the root; the map of an app's variant is <app>-<variant>.snap in it."
     },
     "build": {
       "type": "object",

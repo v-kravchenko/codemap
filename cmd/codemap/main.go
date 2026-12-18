@@ -2,6 +2,7 @@
 package main
 
 import (
+	"cmp"
 	"crypto/sha1"
 	"encoding/hex"
 	"flag"
@@ -116,8 +117,9 @@ func main() {
 func buildCmd(args []string) {
 	fs := flag.NewFlagSet("build", flag.ExitOnError)
 	root := fs.String("root", util.FindRoot(), "project root")
-	out := fs.String("out", "", "snapshot (default: <variant>.snap in snapshot_dir of codemap.yml)")
-	variant := fs.String("variant", "", "build variant (default: codemap.yml's, else the main app's debug one)")
+	out := fs.String("out", "", "snapshot (default: <app>-<variant>.snap in snapshot_dir of codemap.yml)")
+	app := fs.String("app", "", "app module, by directory or Gradle path (default: codemap.yml's, else the main app)")
+	variant := fs.String("variant", "", "build variant (default: codemap.yml's, else the app's debug one)")
 	jobs := fs.Int("jobs", 0, "parallel workers (default: CPUs - 1)")
 	force := fs.Bool("force", false, "rebuild even when the inputs did not change")
 	fs.Parse(args)
@@ -133,27 +135,38 @@ func buildCmd(args []string) {
 	if err != nil {
 		util.Fail("%v", err)
 	}
-	if *out == "" {
-		if *out, err = config.SnapshotPath(abs, *variant); err != nil {
-			util.Fail("%v", err)
-		}
+	if err := config.CheckApp(*app); err != nil {
+		util.Fail("%v", err)
 	}
 	if *variant != "" {
 		if err := config.CheckVariant(*variant); err != nil {
 			util.Fail("%v", err)
 		}
-		c.Variant = *variant
+	}
+	if *out == "" {
+		if *out, err = config.SnapshotPath(abs, *app, *variant); err != nil {
+			util.Fail("%v", err)
+		}
+	}
+	if *app != "" || *variant != "" {
+		a, v, err := config.Pick(abs, *app, *variant, c.App, c.Variant)
+		if err != nil {
+			util.Fail("%v", err)
+		}
+		c.App, c.Variant = a, cmp.Or(v, c.Variant)
 	}
 	config.ApplyConfig(c)
 	var modules, missing []project.Module
 	var unmatched, debugOnly []string
 	if pm, err := project.LoadModel(abs); err == nil {
-		if modules, missing, unmatched, err = project.ModelModules(abs, pm, c.Variant); err != nil {
+		if modules, missing, unmatched, err = project.ModelModules(abs, pm, c.App, c.Variant); err != nil {
 			util.Fail("%v", err)
 		}
-		debugOnly = project.DebugOnly(pm, c.Variant)
+		debugOnly = project.DebugOnly(pm, c.App, c.Variant)
 	} else if !os.IsNotExist(err) {
 		util.Fail("%v", err)
+	} else if c.App != "" {
+		util.Fail("app %s: the apps are known from %s: run `codemap init`", c.App, config.ModelFile)
 	} else {
 		modules = build.DiscoverModules(abs)
 	}

@@ -8,8 +8,8 @@ Settings are in [config.md](config.md), the `--json` of each command in [json.md
 ```sh
 codemap init [--gradle CMD]                        # once, and after build files change
 codemap wrapper [--version V]                      # codemapw and the build hook for the project
-codemap build [--variant V] [--out SNAPSHOT] [--jobs N] [--force]  # default: <variant>.snap in snapshot_dir
-codemap used-by|uses|impact|changes|diff|crash|nav-path|graph|screens|find|build --info ... [--variant V] [--json]
+codemap build [--app A] [--variant V] [--out SNAPSHOT] [--jobs N] [--force]  # default: <app>-<variant>.snap in snapshot_dir
+codemap used-by|uses|impact|changes|diff|crash|nav-path|graph|screens|find|build --info ... [--app A] [--variant V] [--json]
 codemap modules [MODULE...] [--base REF] [--json]  # the modules a change reaches, from the Gradle model
 codemap modules --graph [MODULE...] [--all-edges]  # the module dependency graph, as a Mermaid flowchart
 codemap COMMAND --help                             # its options; one it does not take is an error
@@ -76,11 +76,14 @@ ran for: those of the own frame reaching the fewest, so a shared helper that thr
 every screen using it ([decisions/0029](decisions/0029-crash-screens-by-the-narrowest-frame.md)). `--mapping mapping.txt`
 reads an obfuscated trace by the build's R8 mapping.
 
-### Variants and freshness
+### Apps, variants and freshness
 
-`build --variant release` builds the map of another variant next to the configured one
-(`build/codemap/release.snap`); a query reads it with `--variant release`.
-`diff --base build/codemap/release.snap` lists the screens, manifest entries and opens one map has
+A map is of one app and one of its variants, as an APK is. `build --variant release` builds the map of
+another variant next to the configured one (`build/codemap/app-release.snap`); a query reads it with
+`--variant release`. In a build with several apps (a sample next to the product), `build --app :samples:demo`
+builds the map of another one (`build/codemap/samples-demo-debug.snap`), and a query reads it with
+`--app :samples:demo`; the main app is the one with the most project dependencies, or `app` in codemap.yml.
+`diff --base build/codemap/app-release.snap` lists the screens, manifest entries and opens one map has
 and the other has not: two variants, or two revisions.
 
 `build` skips a map built by the same binary from the same inputs (`--force` rebuilds it). Queries

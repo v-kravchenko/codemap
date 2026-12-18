@@ -33,10 +33,11 @@ var (
 	optAvoid    = flagSpec{name: "avoid", arg: "GLOB", many: true, help: "no way through a screen whose name or class matches (*: any run of characters)"}
 	optModule   = flagSpec{name: "module", arg: "GLOB", many: true, help: "show only what is in a matching module: the module and those under it (*: one level, **: any, !GLOB: not)"}
 	optJSON     = flagSpec{name: "json", help: "the answer as JSON (docs/json.md)"}
-	optDB       = flagSpec{name: "db", arg: "FILE", help: "the code map (default: <variant>.snap in snapshot_dir of codemap.yml)"}
-	optVariant  = flagSpec{name: "variant", arg: "VARIANT", help: "the code map of this build variant (default: codemap.yml's, else the main app's debug one; not with --db)"}
+	optDB       = flagSpec{name: "db", arg: "FILE", help: "the code map (default: <app>-<variant>.snap in snapshot_dir of codemap.yml)"}
+	optApp      = flagSpec{name: "app", arg: "APP", help: "the code map of this app module, by directory or Gradle path (default: codemap.yml's, else the main app; not with --db)"}
+	optVariant  = flagSpec{name: "variant", arg: "VARIANT", help: "the code map of this build variant (default: codemap.yml's, else the app's debug one; not with --db)"}
 	commonFlags = []flagSpec{
-		optJSON, optDB, optVariant,
+		optJSON, optDB, optApp, optVariant,
 		{name: "no-check", help: "skip the check that the map is newer than its inputs"},
 		{name: "strict", help: "exit 3 when the map misses modules not compiled, is stale and the answer uses a changed file, or (changes) the --diff does not match its sources"},
 	}
@@ -46,13 +47,14 @@ var commands = []command{
 	{name: "build", about: "Build the code map from the compiled classes and resources (skipped when nothing changed).",
 		flags: []flagSpec{
 			{name: "root", arg: "DIR", help: "project root (default: found from the working directory)"},
-			{name: "out", arg: "SNAPSHOT", help: "where to write the map (default: <variant>.snap in snapshot_dir of codemap.yml)"},
-			{name: "variant", arg: "VARIANT", help: "the build variant whose classes are read (default: codemap.yml's, else the main app's debug one)"},
+			{name: "out", arg: "SNAPSHOT", help: "where to write the map (default: <app>-<variant>.snap in snapshot_dir of codemap.yml)"},
+			{name: "app", arg: "APP", help: "the app module whose map it is, by directory or Gradle path (default: codemap.yml's, else the main app: the one with the most project dependencies)"},
+			{name: "variant", arg: "VARIANT", help: "the build variant whose classes are read (default: codemap.yml's, else the app's debug one)"},
 			{name: "jobs", arg: "N", help: "parallel workers (default: CPUs - 1)"},
 			{name: "force", help: "rebuild even when the inputs did not change"},
 		}},
 	{name: "build --info", about: "What the code map holds and what it was built from.",
-		flags: []flagSpec{optJSON, optDB, optVariant}},
+		flags: []flagSpec{optJSON, optDB, optApp, optVariant}},
 	{name: "used-by", args: "SYMBOL...", query: true, about: "What uses the classes, methods or fields directly.",
 		flags: []flagSpec{optAll, {name: "no-self", help: "leave out uses from the symbol's own top-level class"},
 			{name: "no-di", help: "leave out generated DI code (Hilt/Dagger factories, components, modules)"}, optModule}},
@@ -93,7 +95,7 @@ var commands = []command{
 			optNav, optDepth, optKind, optNoPrev, optDirect, optNoPaths, optModule}},
 	{name: "diff", query: true, about: "What this map has and another has not: screens, manifest entries, the screens that open them.",
 		flags: []flagSpec{
-			{name: "base", arg: "FILE", help: "the other code map: another variant's (build/codemap/release.snap) or another revision's"},
+			{name: "base", arg: "FILE", help: "the other code map: another variant's (build/codemap/app-release.snap) or another revision's"},
 			optModule}},
 	{name: "nav-path", args: "SCREEN", query: true, about: "How a user gets to a screen: the cheapest way from an entry, and the branches.",
 		flags: []flagSpec{

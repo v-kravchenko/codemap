@@ -397,14 +397,17 @@ func (g *Graph) cmdChanges(o opts) int {
 			commit = c
 		}
 		variant := cmp.Or(bc.Variant, "debug")
-		baseMap = obj{{"commit", commit}, {"variant", variant}, {"dirty", bm.MetaValue("dirty") == "1"}}
-		// a map of another revision than the base, or of another variant, adds and removes what the change does not
+		baseMap = obj{{"commit", commit}, {"app", orNull(bc.App)}, {"variant", variant}, {"dirty", bm.MetaValue("dirty") == "1"}}
+		// a map of another revision than the base, or of another app or variant, adds and removes what the change does not
 		var wrong []string
 		if c, _ := commit.(string); c != "" && baseRev != "" && c != baseRev {
 			wrong = append(wrong, "is built from "+short(c)+", not the base "+short(baseRev))
 		}
 		if bm.MetaValue("dirty") == "1" {
 			wrong = append(wrong, "is built from a working tree with uncommitted changes")
+		}
+		if bc.App != config.Cfg.App {
+			wrong = append(wrong, "is of the app "+cmp.Or(bc.App, "(none)")+", not "+cmp.Or(config.Cfg.App, "(none)"))
 		}
 		if v := cmp.Or(config.Cfg.Variant, "debug"); variant != v {
 			wrong = append(wrong, "is of the variant "+variant+", not "+v)

@@ -95,8 +95,17 @@ func TestConfigFound(t *testing.T) {
 	if want := []string{"android", "nav2-compose", "dagger-android", "nav3"}; !slices.Equal(c.Extends, want) || c.Variant != "demoDebug" {
 		t.Errorf("found: presets %v, variant %s", c.Extends, c.Variant)
 	}
-	if p, _ := SnapshotPath(root, ""); filepath.Base(p) != "demoDebug.snap" {
-		t.Errorf("snapshot %s", p)
+	if p, _ := SnapshotPath(root, "", ""); filepath.Base(p) != "app-demoDebug.snap" || c.App != ":app" {
+		t.Errorf("snapshot %s, app %s", p, c.App)
+	}
+	// another app: its own debug variant, by Gradle path with or without the colon; an app the model has not is an error
+	for _, a := range []string{"catalog", ":catalog"} {
+		if p, _ := SnapshotPath(root, a, ""); filepath.Base(p) != "catalog-debug.snap" {
+			t.Errorf("%s: snapshot %s", a, p)
+		}
+	}
+	if _, err := SnapshotPath(root, "lib", ""); err == nil || !strings.Contains(err.Error(), "apps: :app, :catalog") {
+		t.Errorf("no app: %v", err)
 	}
 	// a variant the file names wins; its presets are its own
 	os.WriteFile(filepath.Join(root, ConfigFile), []byte("version: 1\nextends: [android]\nvariant: prodDebug\n"), 0o644)
@@ -106,6 +115,18 @@ func TestConfigFound(t *testing.T) {
 	os.WriteFile(filepath.Join(root, ConfigFile), []byte("version: 1\nextends: [android]\n"), 0o644)
 	if c, _ = LoadConfig(root); c.Variant != "demoDebug" {
 		t.Errorf("file with no variant: %s", c.Variant)
+	}
+	// the file's app takes its variant; another app named takes its own
+	os.WriteFile(filepath.Join(root, ConfigFile), []byte("version: 1\napp: catalog\nvariant: release\n"), 0o644)
+	if c, _ = LoadConfig(root); c.App != ":catalog" || c.Variant != "release" {
+		t.Errorf("file's app: %s %s", c.App, c.Variant)
+	}
+	if a, v, _ := Pick(root, "app", "", c.App, c.Variant); a != ":app" || v != "demoDebug" {
+		t.Errorf("another app: %s %s", a, v)
+	}
+	// the file name is the whole Gradle path, as the APK's starts with the project's name
+	if n := SnapshotName(":samples:demo", "debug"); n != "samples-demo-debug.snap" {
+		t.Errorf("nested app: %s", n)
 	}
 }
 

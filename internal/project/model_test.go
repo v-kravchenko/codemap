@@ -57,7 +57,7 @@ func TestModelModules(t *testing.T) {
 		{Path: ":a:x", Dir: "a/x", Variants: v("a/x")}, {Path: ":c", Dir: "c", Variants: v("c")},
 		{Path: ":d", Dir: "d", Variants: v("d")}}}
 	m.Generated.InputsSha1 = buildFilesSha1(root)
-	mods, missing, _, err := ModelModules(root, m, "debug")
+	mods, missing, _, err := ModelModules(root, m, "", "debug")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -78,11 +78,11 @@ func TestModelModules(t *testing.T) {
 	if got := MissingJSON(root, missing); got != `[{"module":"a-b","class_dirs":["a-b/build/classes"]},{"module":"c","class_dirs":["c/build/classes"]}]` {
 		t.Errorf("MissingJSON %s", got)
 	}
-	if _, _, _, err := ModelModules(root, m, "release"); err == nil || !strings.Contains(err.Error(), `no variant "release"`) {
+	if _, _, _, err := ModelModules(root, m, "", "release"); err == nil || !strings.Contains(err.Error(), `no variant "release"`) {
 		t.Errorf("unknown variant: %v", err)
 	}
 	writeFiles(t, root, map[string]string{"b/build.gradle": "changed"})
-	if _, _, _, err := ModelModules(root, m, "debug"); err == nil || !strings.Contains(err.Error(), "run `codemap init`") {
+	if _, _, _, err := ModelModules(root, m, "", "debug"); err == nil || !strings.Contains(err.Error(), "run `codemap init`") {
 		t.Errorf("changed build files: %v", err)
 	}
 }
@@ -109,7 +109,7 @@ func TestModelModulesAppGraph(t *testing.T) {
 	r, w, _ := os.Pipe()
 	stderr := os.Stderr
 	os.Stderr = w
-	_, missing, _, err := ModelModules(root, m, "debug")
+	_, missing, _, err := ModelModules(root, m, "", "debug")
 	os.Stderr = stderr
 	w.Close()
 	log, _ := io.ReadAll(r)
@@ -135,7 +135,7 @@ func TestModelModulesAppGraph(t *testing.T) {
 		v.CompileDeps, v.RuntimeDeps = nil, nil
 		m.Modules[i].Variants["debug"] = v
 	}
-	if _, missing, _, _ := ModelModules(root, m, "debug"); len(missing) != 3 {
+	if _, missing, _, _ := ModelModules(root, m, "", "debug"); len(missing) != 3 {
 		t.Errorf("without dependencies: %d missing, want 3", len(missing))
 	}
 }
@@ -213,7 +213,7 @@ func TestModelModulesFlavored(t *testing.T) {
 		{Path: ":kt", Dir: "kt", Type: "jvm", Variants: map[string]ModelVariant{"main": v("kt", []string{})}},
 		{Path: ":other", Dir: "other", Type: "application", Variants: map[string]ModelVariant{"debug": v("other", []string{":lib"})}}}}
 	m.Generated.InputsSha1 = buildFilesSha1(root)
-	mods, missing, unmatched, err := ModelModules(root, m, "freeDebug")
+	mods, missing, unmatched, err := ModelModules(root, m, "", "freeDebug")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -228,6 +228,52 @@ func TestModelModulesFlavored(t *testing.T) {
 		"lib=" + filepath.Join(root, "lib/build/classes")}
 	if !slices.Equal(got, want) || len(missing) != 0 {
 		t.Errorf("modules %v, missing %d", got, len(missing))
+	}
+}
+
+// TestModelModulesApps: a map is of one app: its modules, its dynamic features and the modules no app
+// takes, not the modules only another app of the same variant takes (two apps may have classes of one
+// name); its variants are the app's (0050).
+func TestModelModulesApps(t *testing.T) {
+	root := t.TempDir()
+	files := map[string]string{"settings.gradle": ""}
+	dirs := []string{"app", "feature", "shared", "one", "two", "other", "helper"}
+	for _, d := range dirs {
+		files[d+"/build.gradle"], files[d+"/build/classes/C.class"] = "", ""
+	}
+	writeFiles(t, root, files)
+	v := func(dir string, deps ...string) ModelVariant {
+		deps = append([]string{}, deps...)
+		return ModelVariant{Classes: []string{dir + "/build/classes"}, CompileDeps: deps, RuntimeDeps: deps}
+	}
+	mod := func(path, typ string, vs map[string]ModelVariant) ModelModule {
+		return ModelModule{Path: ":" + path, Dir: path, Type: typ, Variants: vs}
+	}
+	m := &ProjectModel{Version: 1, Variants: []string{"debug", "freeDebug"}, Modules: []ModelModule{
+		mod("app", "application", map[string]ModelVariant{"debug": v("app", ":shared", ":one")}),
+		mod("feature", "dynamic-feature", map[string]ModelVariant{"debug": v("feature", ":app")}),
+		mod("other", "application", map[string]ModelVariant{"debug": v("other", ":shared", ":two"), "freeDebug": v("other", ":shared")}),
+		mod("shared", "library", map[string]ModelVariant{"debug": v("shared")}),
+		mod("one", "library", map[string]ModelVariant{"debug": v("one")}),
+		mod("two", "library", map[string]ModelVariant{"debug": v("two")}),
+		mod("helper", "library", map[string]ModelVariant{"debug": v("helper", ":shared")})}}
+	m.Generated.InputsSha1 = buildFilesSha1(root)
+	for app, want := range map[string]string{"app": "app feature helper one shared", ":other": "helper other shared two",
+		"": "app feature helper one other shared two"} {
+		mods, _, _, err := ModelModules(root, m, app, "debug")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, x := range mods {
+			got = append(got, x.Dir)
+		}
+		if slices.Sort(got); strings.Join(got, " ") != want {
+			t.Errorf("%q: %v, want %s", app, got, want)
+		}
+	}
+	if _, _, _, err := ModelModules(root, m, "app", "freeDebug"); err == nil || !strings.Contains(err.Error(), "(variants: debug)") {
+		t.Errorf("a variant of another app: %v", err)
 	}
 }
 
@@ -286,11 +332,11 @@ func TestDebugOnly(t *testing.T) {
 		{Path: ":testmanifest", Dir: "ui/testmanifest", Type: "library", Variants: map[string]ModelVariant{
 			"debug": v(":drawer"), "release": v(":drawer")}},
 		{Path: ":drawer", Dir: "drawer", Type: "library", Variants: map[string]ModelVariant{"debug": v(), "release": v()}}}}
-	if got := DebugOnly(m, "freeDebug"); !slices.Equal(got, []string{"drawer", "ui/testmanifest"}) {
+	if got := DebugOnly(m, "", "freeDebug"); !slices.Equal(got, []string{"drawer", "ui/testmanifest"}) {
 		t.Errorf("freeDebug: %v", got)
 	}
 	for _, variant := range []string{"paidDebug", "freeRelease"} {
-		if got := DebugOnly(m, variant); got != nil {
+		if got := DebugOnly(m, "", variant); got != nil {
 			t.Errorf("%s: %v, want none", variant, got)
 		}
 	}

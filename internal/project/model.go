@@ -1,6 +1,7 @@
 package project
 
 import (
+	"cmp"
 	"crypto/sha1"
 	_ "embed"
 	"encoding/hex"
@@ -182,28 +183,35 @@ func BuildWide(root, rel string) bool {
 
 func hasSettings(dir string) bool { return util.HasSettings(dir) }
 
-// ModelModules: the modules of the variant with class directories, and the missing ones: with sources
-// and no class file, not compiled (in the map, with an empty class directory, or left out); and the
-// modules the app depends on that no variant matches, for build to name when it builds the map, not on
-// each build of the hook that finds it up to date.
-func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Module, []string, error) {
+// ModelModules: the modules of app's variant (config.Pick's app, a Gradle path; "" in a model with no app) with class
+// directories, and the missing ones: with sources and no class file, not compiled (in the map, with an
+// empty class directory, or left out); and the modules the app depends on that no variant matches, for
+// build to name when it builds the map, not on each build of the hook that finds it up to date. A module
+// only other apps take is no module of the map: two apps of one build may have classes of one name, and
+// a map holds one class of a name (0050).
+func ModelModules(root string, m *ProjectModel, app, variant string) ([]Module, []Module, []string, error) {
 	if m.Generated.InputsSha1 != buildFilesSha1(root) {
 		return nil, nil, nil, fmt.Errorf("the build files changed since `codemap init` wrote %s: run `codemap init`", modelFile)
 	}
-	if !slices.Contains(m.Variants, variant) {
-		return nil, nil, nil, fmt.Errorf("no variant %q in %s (variants: %s): set variant in %s", variant, modelFile,
-			strings.Join(m.Variants, ", "), config.ConfigFile)
+	variants := m.Variants
+	if a := m.app(app); a != nil {
+		variants = util.SortedKeys(a.Variants)
+	}
+	if !slices.Contains(variants, variant) {
+		return nil, nil, nil, fmt.Errorf("no variant %q of %s in %s (variants: %s): set variant in %s", variant,
+			cmp.Or(app, "the apps"), modelFile, strings.Join(variants, ", "), config.ConfigFile)
 	}
 	mods := slices.Clone(m.Modules)
 	slices.SortFunc(mods, func(a, b ModelModule) int { // the order of the tree walk
 		return slices.Compare(strings.Split(a.Dir, "/"), strings.Split(b.Dir, "/"))
 	})
 	inApp, compiledBy, unmatched := appGraph(mods, variant)
+	roots := m.appRoots(app, variant)
 	var out, missing []Module
 	var tasks, left []string
 	for _, mm := range mods {
 		v, ok := mm.VariantFor(variant)
-		if !ok {
+		if !ok || !roots.takes(inApp[mm.Path]) {
 			continue
 		}
 		var classes []string
@@ -247,6 +255,41 @@ func ModelModules(root string, m *ProjectModel, variant string) ([]Module, []Mod
 		fmt.Fprintf(os.Stderr, "warning: %d modules not compiled, left out of the map: run %s\n", len(left), run)
 	}
 	return out, missing, unmatched, nil
+}
+
+// app: the application module name names (config.Pick's: its Gradle path, with or without the colon,
+// or its directory); nil for "" or none.
+func (m *ProjectModel) app(name string) *ModelModule {
+	for i, mm := range m.Modules {
+		if mm.Type == "application" && name != "" && (mm.Path == name || mm.Path == ":"+name || mm.Dir == name) {
+			return &m.Modules[i]
+		}
+	}
+	return nil
+}
+
+// appSet: the Gradle paths of an app and of its dynamic features (they depend on it); nil: every app.
+type appSet map[string]bool
+
+// takes: whether a module the apps of paths take (none: no app's, a test helper) is of the set's map.
+func (s appSet) takes(paths []string) bool {
+	return s == nil || len(paths) == 0 || slices.ContainsFunc(paths, func(p string) bool { return s[p] })
+}
+
+// appRoots: the appSet of app's variant; nil without an app (none named, or a model with none).
+func (m *ProjectModel) appRoots(name, variant string) appSet {
+	a := m.app(name)
+	if a == nil {
+		return nil
+	}
+	s := appSet{a.Path: true}
+	for _, mm := range m.Modules {
+		if v, ok := mm.Variants[variant]; ok && mm.Type == "dynamic-feature" &&
+			slices.Contains(slices.Concat(v.CompileDeps, v.RuntimeDeps), a.Path) {
+			s[mm.Path] = true
+		}
+	}
+	return s
 }
 
 // appGraph: the modules of the apps (application and dynamic-feature modules and what they depend
@@ -308,7 +351,7 @@ func appGraph(mods []ModelModule, variant string) (map[string][]string, map[stri
 // counterpart (the same flavors) does not, a `debugImplementation` (a test manifest, a debug drawer):
 // their screens are in no release build. Nothing for a variant that is no debug one or has no
 // release counterpart, or a model with no dependencies.
-func DebugOnly(m *ProjectModel, variant string) []string {
+func DebugOnly(m *ProjectModel, app, variant string) []string {
 	base, ok := strings.CutSuffix(variant, "Debug")
 	release := base + "Release"
 	if !ok {
@@ -329,9 +372,10 @@ func DebugOnly(m *ProjectModel, variant string) []string {
 	for _, mm := range m.Modules {
 		dir[mm.Path] = mm.Dir
 	}
+	roots := m.appRoots(app, variant)
 	var out []string
 	for p := range debug {
-		if len(rel[p]) == 0 {
+		if len(rel[p]) == 0 && roots.takes(debug[p]) {
 			out = append(out, dir[p])
 		}
 	}

@@ -113,11 +113,12 @@ Every query compares the map with the sources and warns on stderr when it is old
 
 ## Limits: where the map is blind
 
-The map holds one variant (debug by default) and the project's own classes, so:
+The map holds one app and one variant (the main app's debug by default) and the project's own classes, so:
 
 - **Not seen**: reflection, deep links resolved from a URI at runtime, string routes kept in
   variables, a start route DI provides behind a qualifier, library internals, other variants' and flavors' code
-  (`build --variant release`, then `diff`), back navigation and results (`popBackStack`,
+  (`build --variant release`, then `diff`), another app of the build, a sample or a catalog
+  (`build --app :NAME`, then the query with `--app :NAME`), back navigation and results (`popBackStack`,
   `setResult`).
 - **Wide by design**: a shared base class, resource or `const val` reaches every reader; a crash in
   a coroutine or a callback has no frame of the screen that launched it.

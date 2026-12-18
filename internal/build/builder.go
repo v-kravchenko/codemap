@@ -523,6 +523,7 @@ func (b *Builder) Build() {
 	b.Inputs = map[string]Stamp{}
 	b.parsed = map[string]Parsed{}
 	errors := 0
+	var twice []string // classes of one name in two modules: the map keeps the later module's
 	for _, r := range files {
 		if r.err != nil {
 			// a class left out takes its calls and screens with it: say so, never only in the stats
@@ -534,7 +535,21 @@ func (b *Builder) Build() {
 		}
 		rel, _ := filepath.Rel(b.root, r.path)
 		b.Inputs[rel] = r.stamp
+		if p, ok := b.parsed[r.cls.Name]; ok && p.Module != r.module {
+			twice = append(twice, r.cls.Name)
+		}
 		b.parsed[r.cls.Name] = Parsed{r.module, r.cls}
+	}
+	if len(twice) > 0 && b.log != nil {
+		// two apps of one build (no app's APK has two classes of a name): one replaced the other, and
+		// what calls it reaches the wrong one
+		slices.Sort(twice)
+		names := strings.ReplaceAll(strings.Join(twice[:min(3, len(twice))], ", "), "/", ".")
+		if len(twice) > 3 {
+			names += ", ..."
+		}
+		b.log(fmt.Sprintf("warning: %d classes are in more than one module, the map keeps one of each: %s; "+
+			"a map is of one app: run `codemap init`, then `codemap build --app APP`", len(twice), names))
 	}
 	b.parsedNames = make([]string, 0, len(b.parsed))
 	for n := range b.parsed {

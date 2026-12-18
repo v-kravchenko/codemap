@@ -66,7 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/v-kravchenko/codemap/main/install.s
 ./gradlew assembleDebug
 ```
 
-**3. Build the map** (`build/codemap/debug.snap`, ~3 s on a large app)
+**3. Build the map** (`build/codemap/app-debug.snap`, ~3 s on a large app)
 
 ```sh
 codemap build                             # an app with flavors: --variant freeDebug

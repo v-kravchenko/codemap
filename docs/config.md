@@ -77,16 +77,35 @@ nav2-compose, nav2-compose-strings, nav3` to exercise every style in one fixture
 variant: debug
 ```
 
-Type: string. Default: with a `codemap.model.json`, the debug variant of its app with the most project
-dependencies (the product, not a catalog or sample app next to it): `debug`, else the first by name
-ending in `Debug` (`demoDebug` of a flavored app; decisions/0043); without one, `debug` (set by the
+Type: string. Default: with a `codemap.model.json`, the debug variant of the map's app (`app`): `debug`,
+else the first by name ending in `Debug` (`demoDebug` of a flavored app; decisions/0043); a
+`--app` other than the configured one takes its own default, not this setting; without a model, `debug` (set by the
 `android` preset; if truly unset anywhere, `ApplyConfig` falls back to `debug`). The Gradle build variant whose classes are read, e.g.
 `debug`, `googleDebug`. Substituted into `build.class_dirs`/`build.source_sets` (`{variant}`),
-names the map (`<variant>.snap` in `snapshot_dir`) and is read from `codemap.model.json`'s per-variant data (`codemap init` /
-`project.ModelModules`), one of the apps' variants: a library without the app's flavor or build type gives the variant the Android
+names the map (`<app>-<variant>.snap` in `snapshot_dir`) and is read from `codemap.model.json`'s per-variant data (`codemap init` /
+`project.ModelModules`), one of the app's variants: a library without the app's flavor or build type gives the variant the Android
 Gradle plugin matches (`freeDebug` takes its `debug`, a JVM module its `main`). `codemap build --variant X` and a query's `--variant X` override it for one
 run: the map of `release` sits next to the map of `debug`, and `meta.index.variant` says which one
 answered.
+
+### app
+
+```yaml
+app: ":app"
+```
+
+Type: string. Default: with a `codemap.model.json`, of its application modules the one with the most
+project dependencies (the product, not a catalog or sample app next to it; a tie goes to the first
+by directory); without one, none. The app module whose map it is, by Gradle path (`:app`, or
+`app` without the colon) or directory; an app the model does not have is an error that lists those
+it has. A map is of one app, as an APK is (decisions/0050): its modules, its dynamic features and the
+modules no app takes, not the modules only another app of the build takes, as two apps may have
+classes of one name and a map holds one class of a name. Names the map (`<app>-<variant>.snap` in
+`snapshot_dir`, as Gradle names the APK `app-debug.apk`: the whole Gradle path, `:samples:demo` is
+`samples-demo-debug.snap`, so two apps named `demo` never share a file); `codemap build --app X` and a query's
+`--app X` override it for one run, and `meta.index.app` says which one answered. Without a model the
+apps are unknown: `--app` is an error, the map takes every module and is `<variant>.snap`, and `build`
+warns of classes of one name in two modules.
 
 ### snapshot_dir
 
@@ -95,10 +114,10 @@ snapshot_dir: build/codemap
 ```
 
 Type: string. Default: `build/codemap`, relative to the root. The directory of the binary maps:
-`codemap build` writes the map of a variant to `<variant>.snap` in it (`debug.snap`,
-`release.snap`), and a query reads the one of its `--variant` or the configured `variant`
-(`--out`/`--db` override per invocation). The file name is not configurable, so maps of two
-variants never share a file. This and `variant` are the keys the queries read straight from the
+`codemap build` writes the map of an app's variant to `<app>-<variant>.snap` in it (`app-debug.snap`,
+`app-release.snap`; `<variant>.snap` without a model), and a query reads the one of its `--app` and
+`--variant` or the configured ones (`--out`/`--db` override per invocation). The file name is not
+configurable, so maps of two apps or variants never share a file. This, `app` and `variant` are the keys the queries read straight from the
 YAML file before loading the map (`config.SnapshotPath`) — the map itself carries the rest of the
 settings it was built with. The former `snapshot` key (a file path) is refused with a pointer here.
 

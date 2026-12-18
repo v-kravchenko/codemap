@@ -11,12 +11,13 @@ strips it since `meta.run` is never reproducible).
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "impact",
   "meta": {
     "tool_version": "0.3.0",
     "index": {
       "version": "...",
+      "app": ":app",
       "variant": "debug",
       "commit": "a1b2c3d...",
       "dirty": false,
@@ -33,7 +34,7 @@ strips it since `meta.run` is never reproducible).
 }
 ```
 
-- `schema_version` — the shape of the JSON output (`"5.3.0"`, `internal/query/cli.go`). Independent
+- `schema_version` — the shape of the JSON output (`"5.4.0"`, `internal/query/cli.go`). Independent
   of `tool_version`.
 - `command` — the command name that produced the result (`"used-by"`, `"uses"`, `"impact"`,
   `"changes"`, `"diff"`, `"crash"`, `"nav-path"`, `"graph"`, `"screens"`, `"find"`, `"build"`,
@@ -46,6 +47,9 @@ strips it since `meta.run` is never reproducible).
 - `meta.index.missing_columns` — the columns of the map a newer codemap adds that this map lacks
   (built by an older one), sorted: what they hold is left out of the answer (`null` in the fields
   they fill) and a query warns on stderr; `[]` for a map of this codemap; since 5.0.0.
+- `meta.index.app` — the Gradle path of the app module whose map it is (`":app"`; `codemap build --app`, else `app`
+  in codemap.yml, else the model's main app; decisions/0050), `null` for a map built with no
+  `codemap.model.json` or before 5.4.0; since 5.4.0.
 - `meta.index.variant` — the build variant whose classes the map was built from (`codemap build
   --variant`, else `variant` in codemap.yml); since 3.6.0.
 - `meta.index.commit` — the git HEAD the map was built from, or `null` when the project has no git
@@ -103,7 +107,7 @@ stdout, an envelope with no `meta` (the map may not have loaded) and an `error` 
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "impact",
   "error": {
     "kind": "not_found",
@@ -221,7 +225,7 @@ Result fields:
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "used-by",
   "symbols": ["navapp.impact.DefaultsKt.defaultLabel"],
   "items": [
@@ -308,7 +312,7 @@ Result fields (full `impact`, no `--to`):
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "impact",
   "changed": [
     {
@@ -402,14 +406,14 @@ Result: the shape of `impact` (it calls the same `reportImpactWith`), plus:
 
 and `meta.refs: {input, base, head, base_map}` where `input` is `"git"`, `"diff"` or `"files"`, `base` is the
 resolved base ref/commit (or `null` without `--diff`/`--files` and no `--base`), `head` is the
-resolved head commit or `"WORKTREE"`, and `base_map` is `{commit, variant, dirty}` of the `--base-db` map
-(`null` without it). A base map of another commit than the resolved base, built from
-a dirty tree or of another variant than the head's adds and removes what the change does not:
+resolved head commit or `"WORKTREE"`, and `base_map` is `{commit, app, variant, dirty}` of the `--base-db` map
+(`null` without it; `app` since 5.4.0). A base map of another commit than the resolved base, built from
+a dirty tree or of another app or variant than the head's adds and removes what the change does not:
 `warnings` says so, and with `--strict` it is an error, exit 3, with no answer.
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "changes",
   "changed": [
     { "symbol": "@navigation/views_graph", "kind": "resource", "module": "app",
@@ -434,7 +438,7 @@ the diff gives), then `not_covered` and `warnings` as without `--to` (schema 5.1
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "changes",
   "to": "LoudActivity",
   "changed": ["navapp.impact.Session.listen"],
@@ -458,7 +462,7 @@ codemap diff --base FILE [--module GLOB]... [--json]
 
 What the map (`--db`/`--variant`, as any query) has and the map at `--base` has not, and the other
 way round, by node id (docs/decisions/0023): another variant's map (`--base
-build/codemap/release.snap`: a debug-only screen, a release-only path) or another revision's (`build
+build/codemap/app-release.snap`: a debug-only screen, a release-only path) or another revision's (`build
 --out` on a checkout of the base). Since 4.0.0.
 
 - `--base FILE` (required) — the other map.
@@ -473,14 +477,14 @@ Result: `screens`, `entries` and `opens`, each `{added, removed}`: `added` what 
 - `opens` — a screen opening another, as `graph` draws it: `{from, to, from_module, to_module}`,
   sorted by from, to; every open of an added or removed screen is listed (the text shows only
   those between screens both maps have, and counts the rest).
-- `warnings` — maps built with other settings than the variant (another `codemap.yml`) differ with
+- `warnings` — maps built with other settings than the app and variant (another `codemap.yml`) differ with
   no change of code: said here, exit 3 with `--strict`.
 
-`meta.refs: {base_map: {commit, variant, dirty}}` names the map at `--base`.
+`meta.refs: {base_map: {commit, app, variant, dirty}}` names the map at `--base` (`app` since 5.4.0).
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "diff",
   "screens": {
     "added": [{ "name": "LinkActivity", "kind": "activity", "module": "app",
@@ -539,7 +543,7 @@ Result:
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "crash",
   "exceptions": [{ "class": "java.lang.IllegalArgumentException", "message": "negative amount: -1" }],
   "crashed_at": { "frame": 0, "symbol": "navapp.crash.Money.format", "module": "app",
@@ -617,7 +621,7 @@ Result fields:
 
 ```json
 {
-  "schema_version": "5.3.0", "command": "nav-path",
+  "schema_version": "5.4.0", "command": "nav-path",
   "targets": [{ "name": "Login", "kind": "route", "module": "app",
     "location": "app/src/main/java/navapp/typed/TypedApp.kt", "host": null, "hosts": [] }],
   "screens": [
@@ -742,7 +746,7 @@ Every node has the same keys:
 
 ```json
 {
-  "schema_version": "5.3.0", "command": "graph",
+  "schema_version": "5.4.0", "command": "graph",
   "walk": "all",
   "nodes": [
     { "id": "navapp.graph.FlowTwoActivity", "name": "FlowTwoActivity", "kind": "activity",
@@ -815,7 +819,7 @@ where the walk back ends, as in `nav-path` (`{name, kind, module, location, host
 
 ```json
 {
-  "schema_version": "5.3.0", "command": "screens",
+  "schema_version": "5.4.0", "command": "screens",
   "screens": [
     { "kind": "activity", "module": "app", "name": "AvatarActivity",
       "target": "navapp.impact.AvatarActivity", "host": null, "hosts": [],
@@ -865,7 +869,7 @@ separate symbols; `hidden_by_module` — with `--module` only:
 
 ```json
 {
-  "schema_version": "5.3.0", "command": "find", "pattern": "Activity",
+  "schema_version": "5.4.0", "command": "find", "pattern": "Activity",
   "total": 15, "synthetic": 0,
   "symbols": [
     { "symbol": "navapp.MainActivity", "kind": "class", "module": "app",
@@ -933,7 +937,7 @@ files the model was written from, and whether those changed since) in place of `
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "modules",
   "changed": [
     { "module": "core", "path": ":core", "type": "jvm", "files": ["core/src/main/kotlin/Clock.kt"],
@@ -983,7 +987,7 @@ Result fields, with `meta` as above and `refs` `null`:
 
 ```json
 {
-  "schema_version": "5.3.0",
+  "schema_version": "5.4.0",
   "command": "modules",
   "roots": [], "walk": "all",
   "nodes": [
@@ -1010,7 +1014,7 @@ No positional arguments. Reports the metadata of the current snapshot without to
 
 Result fields: `index` — every key/value of the snapshot's meta table, sorted by key:
 `build_s`, `built_at`, `class_dirs`, `class_files`, `config` (the settings the map was built with,
-as a JSON string), `debug_modules` (the modules only the debug variant takes, a JSON array; since
+as a JSON string; its `app` since 5.4.0), `debug_modules` (the modules only the debug variant takes, a JSON array; since
 5.3.0), `dirty`, `edges`, `git_head`, `index_version`, `inputs_sha1`, `module_paths`,
 `nodes`, `parse_errors`, `parse_s`, `resources`, `root`, `screens`, `source_files`,
 `start_routes` (the routes handed to a `navigation.start` call, a JSON array; since 5.3.0), `tool_sha1`;

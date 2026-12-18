@@ -60,48 +60,102 @@ func defaultsFor(root string) []string {
 	return extends
 }
 
-// modelVariant: the variant for a codemap.yml that names none, from the model (0043): of the apps, the
-// one with the most project dependencies (the product, not a catalog or a sample next to it), and of
-// its variants debug, else the first debug one by name (a flavored app has no debug); "" without a model.
-func modelVariant(root string) string {
+// modelApp: an application module of the model (codemap.model.json), as Pick reads it.
+type modelApp struct {
+	Path, Dir string
+	Variants  map[string]struct {
+		RuntimeDeps []string `json:"runtime_deps"`
+	}
+}
+
+// is: whether name names the app: its Gradle path, with or without the leading colon, or its directory.
+func (a modelApp) is(name string) bool {
+	return name == a.Path || ":"+name == a.Path || a.Dir != "" && name == a.Dir
+}
+
+// modelApps: the application modules of the model, sorted by directory; false without a model.
+func modelApps(root string) ([]modelApp, bool) {
 	data, err := os.ReadFile(filepath.Join(root, ModelFile))
 	if err != nil {
-		return ""
+		return nil, false
 	}
 	var m struct {
 		Modules []struct {
-			Type     string
-			Variants map[string]struct {
-				RuntimeDeps []string `json:"runtime_deps"`
-			}
+			modelApp
+			Type string
 		}
 	}
 	if json.Unmarshal(data, &m) != nil {
-		return ""
+		return nil, false
 	}
-	var app []string
-	most := -1
-	for _, mod := range m.Modules { // sorted by directory: a tie goes to the first
-		if mod.Type != "application" {
-			continue
-		}
-		deps := 0
-		for _, v := range mod.Variants {
-			deps = max(deps, len(v.RuntimeDeps))
-		}
-		if deps > most {
-			most, app = deps, util.SortedKeys(mod.Variants)
+	var apps []modelApp
+	for _, mod := range m.Modules {
+		if mod.Type == "application" {
+			apps = append(apps, mod.modelApp)
 		}
 	}
-	if slices.Contains(app, "debug") {
-		return "debug"
+	slices.SortStableFunc(apps, func(a, b modelApp) int { return strings.Compare(cmp.Or(a.Dir, a.Path), cmp.Or(b.Dir, b.Path)) })
+	return apps, true
+}
+
+// Pick: the app a map is of, by Gradle path, and its variant (0043, 0050). The app: the one named (by
+// its Gradle path, with or without the colon, or its directory), else codemap.yml's, else of the model's apps the one with the most project dependencies
+// (the product, not a catalog or a sample next to it; a tie goes to the first by directory). The
+// variant: the one named, else codemap.yml's when the app is codemap.yml's, else the app's debug one,
+// else its first debug one by name (a flavored app has no debug). Without a model or with no app in it
+// the app is the one named, unchecked, and the variant as named, else codemap.yml's, else "".
+func Pick(root, app, variant, cfgApp, cfgVariant string) (string, string, error) {
+	apps, ok := modelApps(root)
+	if !ok || len(apps) == 0 {
+		return cmp.Or(app, cfgApp), cmp.Or(variant, cfgVariant), nil
 	}
-	for _, v := range app {
-		if strings.HasSuffix(v, "Debug") {
-			return v
+	want := cmp.Or(app, cfgApp)
+	var a *modelApp
+	if want == "" {
+		most := -1
+		for i := range apps {
+			deps := 0
+			for _, v := range apps[i].Variants {
+				deps = max(deps, len(v.RuntimeDeps))
+			}
+			if deps > most {
+				most, a = deps, &apps[i]
+			}
+		}
+	} else {
+		var names []string
+		for i := range apps {
+			names = append(names, apps[i].Path)
+			if a == nil && apps[i].is(want) {
+				a = &apps[i]
+			}
+		}
+		if a == nil {
+			return "", "", fmt.Errorf("no app %q in %s (apps: %s)", want, ModelFile, strings.Join(names, ", "))
 		}
 	}
-	return ""
+	if variant == "" && (app == "" || a.is(cfgApp)) {
+		variant = cfgVariant
+	}
+	if variant == "" {
+		names := util.SortedKeys(a.Variants)
+		if slices.Contains(names, "debug") {
+			variant = "debug"
+		} else if i := slices.IndexFunc(names, func(v string) bool { return strings.HasSuffix(v, "Debug") }); i >= 0 {
+			variant = names[i]
+		}
+	}
+	return a.Path, variant, nil
+}
+
+// SnapshotName: the file of the map of an app's variant, as Gradle names the app's APK
+// (app-debug.apk): :app's is app-debug.snap, :samples:demo's samples-demo-debug.snap (the whole
+// path: two apps named demo never share a file); <variant>.snap for a map of no known app (no model).
+func SnapshotName(app, variant string) string {
+	if app == "" {
+		return variant + ".snap"
+	}
+	return strings.NewReplacer(":", "-", "/", "-").Replace(strings.TrimPrefix(app, ":")) + "-" + variant + ".snap"
 }
 
 //go:embed presets/*.yml
@@ -116,6 +170,7 @@ var configSchema []byte
 type Config struct {
 	Version     int      `yaml:"version" json:"version"`
 	Extends     []string `yaml:"extends,omitempty" json:"extends,omitempty"`
+	App         string   `yaml:"app,omitempty" json:"app,omitempty"`
 	Variant     string   `yaml:"variant,omitempty" json:"variant,omitempty"`
 	SnapshotDir string   `yaml:"snapshot_dir,omitempty" json:"snapshot_dir,omitempty"`
 	Build       struct {
@@ -280,8 +335,8 @@ func toMap(c *Config) map[string]any {
 	return m
 }
 
-// loadConfig: ROOT/codemap.yml with its presets, checked; defaultsFor when there is no file. A file
-// that names no variant gets the model's (modelVariant).
+// loadConfig: ROOT/codemap.yml with its presets, checked; defaultsFor when there is no file. The app
+// and the variant are Pick's: a file that names none gets the model's.
 func LoadConfig(root string) (*Config, error) {
 	path := filepath.Join(root, ConfigFile)
 	data, err := os.ReadFile(path)
@@ -301,9 +356,11 @@ func LoadConfig(root string) (*Config, error) {
 		return nil, fmt.Errorf("%s: %v", ConfigFile, err)
 	}
 	r.Version, r.Extends = 1, c.Extends
-	if c.Variant == "" {
-		r.Variant = cmp.Or(modelVariant(root), r.Variant)
+	app, variant, err := Pick(root, "", "", c.App, c.Variant)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %v", ConfigFile, err)
 	}
+	r.App, r.Variant = app, cmp.Or(variant, r.Variant)
 	if _, err := r.compile(); err != nil {
 		return nil, fmt.Errorf("%s: %v", ConfigFile, err)
 	}
@@ -320,13 +377,14 @@ func (c *Config) Sha1() string {
 	return hex.EncodeToString(s[:])
 }
 
-// SnapshotPath: where the map of variant is (the configured one when ""): <variant>.snap in the
-// config's snapshot_dir (relative to root), so maps of two variants never share a file. The queries
-// read only the snapshot_dir and variant keys of the file, the rest comes with the map.
-func SnapshotPath(root, variant string) (string, error) {
+// SnapshotPath: where the map of an app's variant is (Pick's when ""): SnapshotName in the config's
+// snapshot_dir (relative to root), so maps of two apps or variants never share a file. The queries read
+// only the snapshot_dir, app and variant keys of the file, the rest comes with the map.
+func SnapshotPath(root, app, variant string) (string, error) {
 	c := struct {
 		Snapshot    string `yaml:"snapshot"`
 		SnapshotDir string `yaml:"snapshot_dir"`
+		App         string `yaml:"app"`
 		Variant     string `yaml:"variant"`
 	}{}
 	if data, err := os.ReadFile(filepath.Join(root, ConfigFile)); err == nil {
@@ -335,14 +393,31 @@ func SnapshotPath(root, variant string) (string, error) {
 	if c.Snapshot != "" {
 		return "", fmt.Errorf("%s: %s", ConfigFile, errSnapshotKey)
 	}
-	variant = cmp.Or(variant, c.Variant, modelVariant(root), "debug")
+	app, variant, err := Pick(root, app, variant, c.App, c.Variant)
+	if err != nil {
+		return "", err
+	}
+	variant = cmp.Or(variant, "debug")
 	if err := CheckVariant(variant); err != nil {
 		return "", err
 	}
-	return filepath.Join(root, cmp.Or(c.SnapshotDir, "build/codemap"), variant+".snap"), nil
+	if err := CheckApp(app); err != nil {
+		return "", err
+	}
+	return filepath.Join(root, cmp.Or(c.SnapshotDir, "build/codemap"), SnapshotName(app, variant)), nil
 }
 
-const errSnapshotKey = "snapshot is now snapshot_dir, the directory of the maps (<variant>.snap in it)"
+var appName = regexp.MustCompile(`^[A-Za-z0-9_][A-Za-z0-9_.\-]*(/[A-Za-z0-9_][A-Za-z0-9_.\-]*)*$`)
+
+// CheckApp: a is an app's Gradle path or directory, so it can go into a path; "" is no app.
+func CheckApp(a string) error {
+	if a != "" && !appName.MatchString(strings.ReplaceAll(strings.TrimPrefix(a, ":"), ":", "/")) {
+		return fmt.Errorf("app %q: expected an app module's Gradle path or directory, such as :app", a)
+	}
+	return nil
+}
+
+const errSnapshotKey = "snapshot is now snapshot_dir, the directory of the maps (<app>-<variant>.snap in it)"
 
 var variantName = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]*$`)
 
@@ -545,7 +620,7 @@ func ConfigCmd(args []string) int {
 	if !util.IsFile(filepath.Join(root, ConfigFile)) {
 		src = "no " + ConfigFile + ", defaults"
 	}
-	fmt.Printf("ok: %s, presets %s, variant %s\n", src, strings.Join(c.Extends, ", "), c.Variant)
+	fmt.Printf("ok: %s, presets %s, app %s, variant %s\n", src, strings.Join(c.Extends, ", "), cmp.Or(c.App, "(none)"), c.Variant)
 	return 0
 }
 

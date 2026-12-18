@@ -22,6 +22,15 @@ notes from its section here (`tools/release-notes.sh`).
 
 ### Changed
 
+- A map is of one app, as an APK is: in a build with several apps of one variant (a sample next to
+  the product) it held them all, and a class of one name in two apps silently replaced the other
+  (on the Navigation 3 recipes, `app`'s screen picker, so 150 of its screens had no way). The app is
+  `--app` on `build` and the queries (its Gradle path, `:app`), `app` in codemap.yml, else the one
+  with the most project dependencies; `meta.index.app` names it (`schema_version` 5.4.0). The map
+  moves from `<variant>.snap` to `<app>-<variant>.snap`, as Gradle names the APK
+  (`build/codemap/app-debug.snap`): a script reading the
+  old path needs the new one. Without `codemap.model.json`, `build` warns of classes of one name in
+  two modules (decisions/0050).
 - Generated DI code is known by the marker its generator puts on it (`@DaggerGenerated`, Hilt's
   `@OriginatingElement`, Metro's `@MetroImplMarker`, a factory's supertype), a new setting
   `di.generated`, instead of by Dagger's and Hilt's class names: Metro's factories and graph, and the

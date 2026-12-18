@@ -24,7 +24,7 @@ import (
 )
 
 const (
-	schemaVersion = "5.3.0"
+	schemaVersion = "5.4.0"
 	exitOK        = 0
 	exitError     = 2
 )
@@ -44,12 +44,12 @@ type queryError struct{ kind, reason, module, msg string }
 func queryErr(kind, msg string) queryError { return queryError{kind: kind, msg: msg} }
 
 type opts struct {
-	db, variant, to, base, baseDB, head, diff, files, from, entry, direction, host, mapping, owner string
-	json, all, noPaths, noSelf, noDI, noCheck, nav                                                 bool
-	strict, verbose, info, ways, in, unreachable, noPreview, direct                                bool
-	graph, tests, allEdges                                                                         bool
-	depth, limit                                                                                   int
-	kinds, pos, via, avoid, modules, types                                                         []string
+	db, app, variant, to, base, baseDB, head, diff, files, from, entry, direction, host, mapping, owner string
+	json, all, noPaths, noSelf, noDI, noCheck, nav                                                      bool
+	strict, verbose, info, ways, in, unreachable, noPreview, direct                                     bool
+	graph, tests, allEdges                                                                              bool
+	depth, limit                                                                                        int
+	kinds, pos, via, avoid, modules, types                                                              []string
 }
 
 // fields: where each option goes: a switch sets its bool, a value its string, a repeatable one
@@ -59,7 +59,7 @@ func (o *opts) fields() (map[string]*bool, map[string]*string, map[string]*[]str
 		"no-paths": &o.noPaths, "no-self": &o.noSelf, "no-di": &o.noDI, "unreachable": &o.unreachable,
 		"no-check": &o.noCheck, "strict": &o.strict, "nav": &o.nav, "ways": &o.ways, "in": &o.in,
 		"no-preview": &o.noPreview, "direct": &o.direct, "graph": &o.graph, "tests": &o.tests, "all-edges": &o.allEdges}
-	values := map[string]*string{"db": &o.db, "variant": &o.variant, "to": &o.to, "base": &o.base, "base-db": &o.baseDB, "head": &o.head, "diff": &o.diff,
+	values := map[string]*string{"db": &o.db, "app": &o.app, "variant": &o.variant, "to": &o.to, "base": &o.base, "base-db": &o.baseDB, "head": &o.head, "diff": &o.diff,
 		"files": &o.files, "host": &o.host, "from": &o.from, "entry": &o.entry, "direction": &o.direction,
 		"mapping": &o.mapping, "owner": &o.owner}
 	lists := map[string]*[]string{"kind": &o.kinds, "type": &o.types, "via": &o.via, "avoid": &o.avoid,
@@ -120,6 +120,12 @@ func parseOpts(cmd string, args []string) opts {
 	o.direction = strings.ToUpper(o.direction)
 	if o.db != "" && o.variant != "" {
 		panic(util.UserError("argument --variant: not with --db (the map at --db has its own variant)"))
+	}
+	if o.db != "" && o.app != "" {
+		panic(util.UserError("argument --app: not with --db (the map at --db has its own app)"))
+	}
+	if err := config.CheckApp(o.app); err != nil {
+		panic(util.UserError("argument --app: " + err.Error()))
 	}
 	o.check(spec)
 	return o
@@ -193,6 +199,9 @@ func Query(cmd string, args []string) (code int) {
 	o := parseOpts(cmd, args)
 	root := util.FindRoot()
 	rebuild := "codemap build"
+	if o.app != "" {
+		rebuild += " --app " + o.app
+	}
 	if o.variant != "" {
 		rebuild += " --variant " + o.variant
 	}
@@ -201,7 +210,7 @@ func Query(cmd string, args []string) (code int) {
 		if err = project.ImportModel(root); err != nil {
 			panic(util.UserError(err.Error()))
 		}
-		if o.db, err = config.SnapshotPath(root, o.variant); err != nil {
+		if o.db, err = config.SnapshotPath(root, o.app, o.variant); err != nil {
 			panic(util.UserError(err.Error()))
 		}
 	}
@@ -466,7 +475,8 @@ func (g *Graph) printJSON(command string, result obj) {
 		{"command", command},
 		{"meta", obj{
 			{"tool_version", ToolVersion},
-			{"index", obj{{"version", m.MetaValue("index_version")}, {"variant", cmp.Or(config.Cfg.Variant, "debug")}, {"commit", commit},
+			{"index", obj{{"version", m.MetaValue("index_version")}, {"app", orNull(config.Cfg.App)},
+				{"variant", cmp.Or(config.Cfg.Variant, "debug")}, {"commit", commit},
 				{"dirty", m.MetaValue("dirty") == "1"}, {"inputs_sha1", m.MetaValue("inputs_sha1")},
 				{"stale", stale}, {"stale_inputs", g.staleJSON()}, {"uncompiled", uncompiled},
 				{"missing_modules", strs(g.missingNames())}, {"missing_columns", strs(m.Missing)}}},
@@ -479,4 +489,12 @@ func (g *Graph) printJSON(command string, result obj) {
 	writeJSON(b, data, 0)
 	b.WriteString("\n")
 	b.Flush()
+}
+
+// orNull: s, null for "" (a map of no known app).
+func orNull(s string) any {
+	if s == "" {
+		return nil
+	}
+	return s
 }

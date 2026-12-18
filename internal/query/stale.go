@@ -251,13 +251,13 @@ func (g *Graph) findStale() *staleInfo {
 }
 
 // configChanged: whether codemap.yml with its presets now gives other settings than the map's, for
-// the map's variant; a codemap.yml that does not load is for build to report.
+// the map's app and variant; a codemap.yml that does not load is for build to report.
 func (g *Graph) configChanged() bool {
 	c, err := config.LoadConfig(g.root)
 	if err != nil {
 		return false
 	}
-	c.Variant = config.Cfg.Variant
+	c.App, c.Variant = config.Cfg.App, config.Cfg.Variant
 	return c.JSON() != g.m.MetaValue("config")
 }
 

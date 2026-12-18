@@ -49,14 +49,14 @@ func (g *Graph) facts() mapFacts {
 	return f
 }
 
-// settingsJSON: the settings a map was built with, but its variant: two variants' maps differ by
-// it and nothing else should.
+// settingsJSON: the settings a map was built with, but its app and variant: two apps' or variants'
+// maps differ by them and nothing else should.
 func settingsJSON(raw string) string {
 	var c config.Config
 	if err := json.Unmarshal([]byte(raw), &c); err != nil {
 		return raw
 	}
-	c.Variant = ""
+	c.App, c.Variant = "", ""
 	return c.JSON()
 }
 
@@ -70,7 +70,7 @@ func (g *Graph) cmdDiff(o opts) int {
 	if c := bm.MetaValue("git_head"); c != "" {
 		commit = c
 	}
-	g.refs = obj{{"base_map", obj{{"commit", commit}, {"variant", cmp.Or(bc.Variant, "debug")}, {"dirty", bm.MetaValue("dirty") == "1"}}}}
+	g.refs = obj{{"base_map", obj{{"commit", commit}, {"app", orNull(bc.App)}, {"variant", cmp.Or(bc.Variant, "debug")}, {"dirty", bm.MetaValue("dirty") == "1"}}}}
 	var warnings []string
 	if settingsJSON(bm.MetaValue("config")) != settingsJSON(g.m.MetaValue("config")) {
 		msg := "the maps are built with other settings (codemap.yml): screens and opens may differ with no change of code"
